@@ -1369,7 +1369,7 @@ sub pick_list {
   my ($l, $cls, @items) = @_;
   # badges are the owner's own words (star = "Foodidu recommends", tags = what it is for), never Amazon data like prices or ratings
   my $tags = sub { my $p = shift; my $t = join '', ($p->{star} ? '<span class="pill pill-leaf">' . icon('gift') . T($l, 'pk_star') . '</span>' : ()), map { '<span class="pill">' . esc($_) . '</span>' } @{ ($p->{tags} // {})->{$l} // [] }; $t ? qq{<p class="pick-tags">$t</p>} : '' };
-  '<ul class="picks' . ($cls ? " $cls" : '') . '">' . join('', map { '<li class="pick' . ($_->{star} ? ' star' : '') . '"><span class="pick-ic pk-' . ($_->{icon} // 'bag') . '" aria-hidden="true">' . icon($_->{icon} ? "pk_$_->{icon}" : 'bag') . '</span><div>' . $tags->($_) . '<b>' . esc($_->{name}{$l}) . '</b><span>' . esc($_->{note}{$l}) . '</span></div><a class="btn btn-leaf" href="'
+  '<ul class="picks' . ($cls ? " $cls" : '') . '">' . join('', map { '<li class="pick' . ($_->{star} ? ' star' : '') . '"><span class="pick-ic pk-' . ($_->{icon} // 'bag') . '" aria-hidden="true">' . icon($_->{icon} ? "pk_$_->{icon}" : 'bag') . '</span><div>' . $tags->($_) . '<b>' . esc($_->{name}{$l}) . '</b><span>' . esc($_->{note}{$l}) . '</span></div><a class="btn btn-sun" href="'
     . esc("$PICKS->{store}/dp/$_->{asin}?tag=$PICKS->{tag}") . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$PICKS->{brand}">} . T($l, 'pk_go') . ' ' . icon('external') . '</a></li>' } @items) . '</ul>';
 }
 # The latest published articles on the home page (nothing until one is published).

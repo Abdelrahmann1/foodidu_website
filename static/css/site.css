@@ -935,7 +935,12 @@ a.store:hover { background: #000; transform: translateY(-2px); }
 }
 [lang="ar"] .how li::before { content: counter(how, arabic-indic); }
 .picks { list-style: none; display: grid; gap: 12px; }
-.pick { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; background: var(--paper); border: 2px solid var(--line); border-radius: 18px; }
+.pick {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; background: var(--paper); border: 2px solid var(--line); border-radius: 18px;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s;
+}
+.pick:hover { transform: translateY(-3px); box-shadow: var(--shadow-1); border-color: var(--line-2); }
+.pick:hover .btn-sun { background: var(--sun-2); }
 .pick b { display: block; font-size: 1.05rem; }
 .pick span { color: var(--ink-2); }
 .pick .btn { flex: none; }
@@ -950,7 +955,8 @@ a.store:hover { background: #000; transform: translateY(-2px); }
 .pick .pick-tags .pill { display: inline-flex; overflow: visible; -webkit-line-clamp: unset; color: var(--ink); font-size: .78rem; padding: 3px 10px; background: var(--sun-4); }
 .pick .pick-tags .pill-leaf { background: var(--leaf-soft); color: var(--leaf-deep); }
 .pick .pick-tags .icon { width: 14px; height: 14px; }
-.pick.star { border-color: var(--leaf-deep); }
+.pick.star { border-color: #CFE3B6; }   /* "Foodidu recommends": a soft green edge, not a heavy dark one */
+.pick.star:hover { border-color: var(--leaf); }
 .picks.grid2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
 .pk-note { margin: 0 0 14px; }
 @media (max-width: 560px) { .pick { flex-wrap: wrap; } .pick > div { flex: 1 1 calc(100% - 80px); } .pick .btn { flex: 1 1 100%; justify-content: center; } }
