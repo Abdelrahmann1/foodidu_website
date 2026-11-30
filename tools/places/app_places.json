@@ -1,0 +1,645 @@
+{
+ "note": "Places in the Foodidu app (id, name, Google place id), exported 2026-11-30. Used to add \"Open in the app\" links.",
+ "places": [
+  {
+   "id": "027YtpXJB8r3WWPTZY6C",
+   "name": "Abu Auf",
+   "gid": ""
+  },
+  {
+   "id": "0HMIjPxgLimq5H0iRFEk",
+   "name": "Sakura Sushi",
+   "gid": "ChIJZwOGIG04WBQRnNCGO05XdVM"
+  },
+  {
+   "id": "0KBnnQiydCGEG2YMGDrW",
+   "name": "Snö Gelato",
+   "gid": "ChIJjw6FBeY5WBQR9UZ2f0AMc4U"
+  },
+  {
+   "id": "0O1AsU1ZDtBiDcY9m1o6",
+   "name": "Mini Beirut",
+   "gid": ""
+  },
+  {
+   "id": "0XXtBhtycwbcgMJgoSn5",
+   "name": "Burger King - Maadi DK",
+   "gid": "ChIJl2-jhi1HWBQRL-TDLm4wHiQ"
+  },
+  {
+   "id": "1vfbPrbaANSbNEQCJiuj",
+   "name": "Di Grano - ديجرانو",
+   "gid": "ChIJFY42XwA5WBQRy-EUwbUFZRM"
+  },
+  {
+   "id": "27ngyjE0d0cuMGTCEHF2",
+   "name": "Swiss Cottage Restaurant",
+   "gid": "ChIJvYzQB204WBQRrDZ62LJWFec"
+  },
+  {
+   "id": "3IcKTwc2IUJeWLGIIUpy",
+   "name": "Ming and Tea (Milk tea & Fresh fruit tea)",
+   "gid": "ChIJX84BXew5WBQRHhaTeWmgohQ"
+  },
+  {
+   "id": "3RHhDcf0mTiUZOd8NgIs",
+   "name": "Frank and Co",
+   "gid": "ChIJ56Q7Egw4WBQR5sNdUG6aQN8"
+  },
+  {
+   "id": "4cUKPIerOmOQEvMHv6cQ",
+   "name": "TBS",
+   "gid": ""
+  },
+  {
+   "id": "4fD0IoIzfOcaqSfSyC3F",
+   "name": "Tazah",
+   "gid": ""
+  },
+  {
+   "id": "6No3En5V2MMxN36ipk8l",
+   "name": "Jared’s Bagels",
+   "gid": "ChIJzdlUShM4WBQR4OgH1EeN-M8"
+  },
+  {
+   "id": "6qBu6O9YfGJCAi2z8IZ2",
+   "name": "Naomi restaurant & cafe Maadi branch",
+   "gid": "ChIJy4mH3sxHWBQRADprsCzJLks"
+  },
+  {
+   "id": "6re0sxeSmUn7p1L2bM4M",
+   "name": "Vegan In Our House",
+   "gid": "ChIJh1qqZbtHWBQRdl3qAStBt68"
+  },
+  {
+   "id": "70qJJkiRMP3c0tp9xDC1",
+   "name": "Vittorio's",
+   "gid": "ChIJYy4p4Gw4WBQR6yc4seGc9sw"
+  },
+  {
+   "id": "75KG5L9dNCYaeuv2cmaC",
+   "name": "Mr. Potato",
+   "gid": "ChIJxUO3DidHWBQRjfJ-wNbEXbA"
+  },
+  {
+   "id": "7IOQpidAjB7ijFx5pjcV",
+   "name": "Amazon Egypt",
+   "gid": ""
+  },
+  {
+   "id": "7gJUzCH4WdHBxJLPgkgB",
+   "name": "Taco Town Restaurant",
+   "gid": "ChIJ9RURdUc5WBQRIxT29WVSHBc"
+  },
+  {
+   "id": "7k6jUCB4NDIp6vnBLPNT",
+   "name": "Have a ice day",
+   "gid": "ChIJI_7WU805WBQRsZxNQh9unXY"
+  },
+  {
+   "id": "8Nr68qWE5KJI5ut0DYlA",
+   "name": "SUI Bakery",
+   "gid": "ChIJSc8ZY0s5WBQR45XekdRrGrc"
+  },
+  {
+   "id": "8VSoU8C7ldCutY0scaT0",
+   "name": "Omaya Ice Cream",
+   "gid": "ChIJHeHNFfNHWBQRz7lZuFlI2X4"
+  },
+  {
+   "id": "8vN4wb14njXo0SjPToVg",
+   "name": "Sushi Planet",
+   "gid": "ChIJnSS1TmA4WBQRKWtEixi3Dtg"
+  },
+  {
+   "id": "8xmKaXrkOvjvkqP7uQ0W",
+   "name": "Clams and Claws",
+   "gid": ""
+  },
+  {
+   "id": "96eFn7V9rbcOcM65BbW9",
+   "name": "DOBAE",
+   "gid": "ChIJiRqv2Ss5WBQR2QW1v_BmAR8"
+  },
+  {
+   "id": "9pMKGw5Ko6L8F9uooKbO",
+   "name": "Shalabya",
+   "gid": "ChIJx7P3UdBHWBQRu1Ze4hjVbhA"
+  },
+  {
+   "id": "A6ardDMxjHjekYDlYBei",
+   "name": "Mayyal Mayyal",
+   "gid": "ChIJMa8pGgA5WBQRsvW9EodVR5c"
+  },
+  {
+   "id": "BO6Ke1jgT905BOhTwGXY",
+   "name": "204. Bakery and Coffeehouse",
+   "gid": "ChIJ8YIfIgA5WBQR2Sncn-qlYcY"
+  },
+  {
+   "id": "BvujSUGLpqscsoMFDyad",
+   "name": "Zumra Food",
+   "gid": ""
+  },
+  {
+   "id": "Bw7lgtwlTw4yZxu9ZFyR",
+   "name": "Café Greco",
+   "gid": "ChIJDYbNt_dHWBQRoDOz4ujCGGA"
+  },
+  {
+   "id": "BzLFpFWEeupfJ19SgOYn",
+   "name": "Koupa Fruit Bar & Coffee.",
+   "gid": "ChIJ2wu8s085WBQRwPWFitv9Xxk"
+  },
+  {
+   "id": "DRhfxbjY8kzayP3xodYC",
+   "name": "Sizzler Steak House (Maadi)",
+   "gid": "ChIJ3UuKKRM4WBQRZO4yVy-oXOc"
+  },
+  {
+   "id": "EzT8TNDhyRWomdKow7nj",
+   "name": "Beano's Café",
+   "gid": "ChIJMQ-1cRI4WBQRHLLSktDVys4"
+  },
+  {
+   "id": "FUanHg6FWwND41hjPno5",
+   "name": "InstaShop",
+   "gid": ""
+  },
+  {
+   "id": "FUoknhYUyE6LEPkARpeS",
+   "name": "（Jixiangzhai）吉祥斋一分店买阿迪家乐福对面（مطعم مسلم صيني معادي）",
+   "gid": "ChIJM6LgsBc5WBQRHAA88nwy-lc"
+  },
+  {
+   "id": "H5sEmhcN56aTo25ba1WB",
+   "name": "Mori Sushi - Maadi",
+   "gid": "ChIJfzrJYfNHWBQRT1qJOicbMNY"
+  },
+  {
+   "id": "HWjz6FXxhvkXUJaGTnEL",
+   "name": "Senem",
+   "gid": ""
+  },
+  {
+   "id": "HXwgofZplFpn0wvAMd9P",
+   "name": "Qasr El Mashweyat",
+   "gid": "ChIJk_4TiXs4WBQR5XQ2oxIyu2A"
+  },
+  {
+   "id": "IoIhCb7ILRzeaNBbpLkl",
+   "name": "Willy's Kitchen",
+   "gid": ""
+  },
+  {
+   "id": "Ir95TAdsVxUg6dGWtpDd",
+   "name": "Villa 9 Restaurant | cafe | Rooftop",
+   "gid": "ChIJGTIUhkU5WBQR-lVD3QfI0qA"
+  },
+  {
+   "id": "JU1b9D9V9xwgAo0TxgOP",
+   "name": "Blue Nile Boat Maadi",
+   "gid": "ChIJnU9lD3BHWBQRfbC4gcCc_Hk"
+  },
+  {
+   "id": "JkxWfjxg5UcNvESaGF8v",
+   "name": "Gogi Restaurant",
+   "gid": "ChIJcYobXXNBWBQRdCXSspIcuZ0"
+  },
+  {
+   "id": "KLLN96cRCF0eUICPo15v",
+   "name": "Mina Restaurant",
+   "gid": "ChIJs7IHg284WBQRiYQyIVTkW3o"
+  },
+  {
+   "id": "LpYNcCRuu0bKrnckLvX7",
+   "name": "HurryApp",
+   "gid": ""
+  },
+  {
+   "id": "Mp4Q8OKMYZeOSvSG9f0L",
+   "name": "Just Smash Burger",
+   "gid": ""
+  },
+  {
+   "id": "MqTyDnjYP2z0zzxhCIdv",
+   "name": "Lil Kitchen",
+   "gid": ""
+  },
+  {
+   "id": "Nin8wo5o3Qc6jyOq8NP7",
+   "name": "Jomaro Resturant and Cafe",
+   "gid": "ChIJT17nJ5U5WBQRBy63t8OvlqQ"
+  },
+  {
+   "id": "Owc7WH1AKjXvzCra8ctC",
+   "name": "Juicy Burger Maadi",
+   "gid": "ChIJgz5BQwA5WBQRICGlqRV4mlg"
+  },
+  {
+   "id": "PIIApCeH8WD60qeb0da6",
+   "name": "قنديل للماكولات البحرية - Qandil seafood resturant",
+   "gid": "ChIJqYsgGFs7WBQRAC2xJIzSzSI"
+  },
+  {
+   "id": "PjwIEFI16sBV1KI4OJCE",
+   "name": "Moka Bistro Zahraa el maadi",
+   "gid": "ChIJ8-WRk6s5WBQRCDCiJqKCeQU"
+  },
+  {
+   "id": "QYoF0RsVIxErTEPzDGJW",
+   "name": "Pizzaiola",
+   "gid": "ChIJmfGabgA5WBQRSSJfvZ1GqjY"
+  },
+  {
+   "id": "S14TjnRiTHs5BSYU6Pkp",
+   "name": "Carmel California",
+   "gid": "ChIJGzfbQno9WBQR0beSHRB1ttk"
+  },
+  {
+   "id": "S5ufD8Cp4y5BUKrRy2dq",
+   "name": "Butcher's Burger",
+   "gid": ""
+  },
+  {
+   "id": "SlBj4sJBCgEfHImTuD5Q",
+   "name": "VIA 82 Restaurant & Terrace",
+   "gid": "ChIJkx3HtLRHWBQRIT37ESYT9zY"
+  },
+  {
+   "id": "SygbWIkq580eqC6z0CjO",
+   "name": "Voilà! Bella Vista",
+   "gid": "ChIJEVwTfgJHWBQRhTD_U7WFM9c"
+  },
+  {
+   "id": "TH6s45bnuANn3P1EnRVE",
+   "name": "Power Burger",
+   "gid": "ChIJy8rKIQA5WBQRWkavW5rezWg"
+  },
+  {
+   "id": "TOhe2RlezJnsDOdNYEwr",
+   "name": "Brew Loops Speciality Coffee",
+   "gid": "ChIJvRlC5O45WBQR-cF6N5ubQp0"
+  },
+  {
+   "id": "ToDt9AWTN157HmxnNIYY",
+   "name": "Rustico",
+   "gid": "ChIJE-1NG9lHWBQRDQoaHrGESMA"
+  },
+  {
+   "id": "TqTz7FL9lrNesinc1ysc",
+   "name": "Gaya Sushi Restaurant",
+   "gid": "ChIJF-7gWg04WBQRAz_9kaubTZc"
+  },
+  {
+   "id": "UTZYoJ72QO1mjfEERd5i",
+   "name": "BUDZ Pizzeria & Brewery",
+   "gid": "ChIJ5xSLJwA5WBQR63JMdnlFCfA"
+  },
+  {
+   "id": "VOnsQ6ffVnMIWAUtwH1z",
+   "name": "Klay Deli",
+   "gid": ""
+  },
+  {
+   "id": "VTwgSYtVOpBimuuKA2sC",
+   "name": "Rabbit",
+   "gid": ""
+  },
+  {
+   "id": "VVfhDYwpOAO4mtO9Fzjb",
+   "name": "Bazooka",
+   "gid": ""
+  },
+  {
+   "id": "VkQfjHj1UrcaHee8ZswK",
+   "name": "Spinneys",
+   "gid": ""
+  },
+  {
+   "id": "WPIJ2wssTeLAodjAh2bg",
+   "name": "TOMATO KOREAN RESTAURANT",
+   "gid": "ChIJEWxz5mw4WBQRUhNgMUov2o4"
+  },
+  {
+   "id": "XQZ7SxzQaxvgFnqINaOz",
+   "name": "Pasta Ruby",
+   "gid": "ChIJR7c1w_05WBQR_fFWDAF425A"
+  },
+  {
+   "id": "XRN4fFsnUOGF8y8PygUt",
+   "name": "Mandarine Koueider",
+   "gid": "ChIJkX-cYOpHWBQRUn7AMSdDPDY"
+  },
+  {
+   "id": "XSJhdoJm80sT6rVwyKXB",
+   "name": "Penguin",
+   "gid": "ChIJDSCxG5c5WBQRP1bUo7lwYpc"
+  },
+  {
+   "id": "Xx0Xl9vDGoX78p3td8Zd",
+   "name": "مطعم fish_غلك للمأكولات البحرية",
+   "gid": "ChIJS9EFonk5WBQRbbS952c9oiE"
+  },
+  {
+   "id": "YCTe2PPGllED527phupQ",
+   "name": "What the Crust",
+   "gid": "ChIJnzbuYwc5WBQRQgXPceynt3o"
+  },
+  {
+   "id": "YT948h40YRMQ1e2yB75I",
+   "name": "Calisto resturant &cafe",
+   "gid": "ChIJc0PQWRFZWBQRT65JuqtLE_M"
+  },
+  {
+   "id": "YZNfmomJ9GHYQ4LHYEGM",
+   "name": "Mr. Moussa Italian Bakery",
+   "gid": "ChIJ6YnzEHU5WBQRuPHh-VUHpKM"
+  },
+  {
+   "id": "YmUjhJQ57gQ4WrEcNjMB",
+   "name": "Zad Market",
+   "gid": ""
+  },
+  {
+   "id": "YoSbfHAzk49BRnDuUZCu",
+   "name": "Wokao Chinese BBQ我烤中国烧烤",
+   "gid": "ChIJ83m9ZbY5WBQRxwDyqiSjAAs"
+  },
+  {
+   "id": "ZdwGfj9DKJnMmUo7ApA9",
+   "name": "KFC",
+   "gid": ""
+  },
+  {
+   "id": "aKVr20UQMYnw6e81wQfJ",
+   "name": "B&F Burger & Fries",
+   "gid": ""
+  },
+  {
+   "id": "b9c2TYfoYZMjEotQb2Zs",
+   "name": "Daddy's Burger - Maadi branch",
+   "gid": "ChIJsy_KbC85WBQRVRwhxBkWLRI"
+  },
+  {
+   "id": "bSGTDf1vBNITmtI35jMO",
+   "name": "BRGR The Field",
+   "gid": "ChIJzeFbql85WBQR7GI_kaIWcYI"
+  },
+  {
+   "id": "bhhZwhdcyZOSxGdeNIkI",
+   "name": "Maharaja Indian restaurant Maadi Rd 9 - مهراجا مطعم هندي المعادي شارع ٩",
+   "gid": "ChIJ5TQgbitHWBQRhp532TLnwwQ"
+  },
+  {
+   "id": "d4eZnLo5kpC9pZIg2aO9",
+   "name": "Kiss Pizza Cafe - Korneish Maadi I مطعم بوس البيتزا - فرع كورنيش المعادي",
+   "gid": "ChIJca5diNxHWBQRvFylGxe1DXI"
+  },
+  {
+   "id": "dQrLjt4INk90SBWfLqZW",
+   "name": "Scores Sport Bar and Restaurant - مطعم و بار سكورز",
+   "gid": "ChIJ2ZecwYJHWBQRTCcqAAgsqlY"
+  },
+  {
+   "id": "dkPU1Zy4V9AyTcHkIMCv",
+   "name": "Tenaya Riverside Dining",
+   "gid": "ChIJSe3PfABHWBQRRq2HMHnF33M"
+  },
+  {
+   "id": "dnnZVmAqhht6gd2mCVeb",
+   "name": "Pizza King",
+   "gid": ""
+  },
+  {
+   "id": "e6lcvr66kBcF7L6GM6py",
+   "name": "Kansas Fried Chicken",
+   "gid": "ChIJAYMfzg4_WBQRzZntr7C72Tg"
+  },
+  {
+   "id": "eEcCI6j3JmwkRUWZyk17",
+   "name": "CHEERA BITES , COFFEE & TALES",
+   "gid": "ChIJZydX7B05WBQRQ13Fc-uzs9U"
+  },
+  {
+   "id": "eYFzjgZZem05UEv5eIga",
+   "name": "Pizza Hut",
+   "gid": ""
+  },
+  {
+   "id": "fCgnDooPaWBstO9BwSC6",
+   "name": "Golden K Crunch",
+   "gid": "ChIJK5BtUwA5WBQRf5U8NbV2BiQ"
+  },
+  {
+   "id": "fXjztNDSMwoT6QQyp2IK",
+   "name": "La pastaiola",
+   "gid": "ChIJ4QFIk71HWBQRXIi21J7V4AQ"
+  },
+  {
+   "id": "gNJTvwysiMJBXL7WtSCh",
+   "name": "The Hot Chicken Company",
+   "gid": "ChIJe894I8Q5WBQR0gT1-YGTj2k"
+  },
+  {
+   "id": "hX0AgU220xRLTaYhVopC",
+   "name": "Vinny's Pizza",
+   "gid": "ChIJAQAAAG04WBQRIUkgDLKgVSA"
+  },
+  {
+   "id": "i7WDR7ASFtpw0nh93Z5p",
+   "name": "Hearty Bites 三味真火",
+   "gid": "ChIJD_T7u2w5WBQRoMDaCkpNIaw"
+  },
+  {
+   "id": "iZGS9Qlo7p7R9N9itFWB",
+   "name": "Açaíro",
+   "gid": "ChIJpURzvrE5WBQRoUdW2KPnLTQ"
+  },
+  {
+   "id": "jqWZrBFzCdeUnNQgIx9T",
+   "name": "Duck House",
+   "gid": "ChIJLXix-fI5WBQRnokwDATs6wI"
+  },
+  {
+   "id": "kWCU3yucOamj5Igp2Ywp",
+   "name": "Breadfast",
+   "gid": ""
+  },
+  {
+   "id": "kb8bxcWFl6WRR5R1ZpS5",
+   "name": "Clove Restaurant",
+   "gid": "ChIJv8rqg4s5WBQRyG3fgzTwFfQ"
+  },
+  {
+   "id": "lPBwRZACjhtCLxj3XH4d",
+   "name": "Hashville",
+   "gid": "ChIJbxxYAQA5WBQRVv4FpnhGLyY"
+  },
+  {
+   "id": "lbjAk9mo47Gb9BgZfPkQ",
+   "name": "1980 Coffee Maadi",
+   "gid": "ChIJbQf9iZQ5WBQRtLUvgyRMl3M"
+  },
+  {
+   "id": "lh46BR7IM1GEJ8wjFMX7",
+   "name": "Grounds Bakery",
+   "gid": "ChIJhYpRo_FHWBQR-1WYVYZdE_c"
+  },
+  {
+   "id": "m2HWf2wlYmpsdEj2l3CI",
+   "name": "Stavolta Gelato",
+   "gid": "ChIJlxgwHW04WBQRiId3kfJeDbI"
+  },
+  {
+   "id": "mAevOmbPMCD8Fv5Jfqeu",
+   "name": "Shishakana",
+   "gid": "ChIJ5-Sh8gk5WBQRG9rD8YIE4BY"
+  },
+  {
+   "id": "mZ1QjwA3kjFtcWHBwj7V",
+   "name": "مطبخ ملك أكل بيتي",
+   "gid": "ChIJoSb79Uo5WBQRzZNpg0203mQ"
+  },
+  {
+   "id": "mZDugJuDPGCEpMTZt9a6",
+   "name": "Ratios Underground",
+   "gid": "ChIJYfT2k_Y5WBQR74Pde0aLjQ4"
+  },
+  {
+   "id": "mtFctePBqcIbqLx9cCed",
+   "name": "Estro - an Italian Rooftop",
+   "gid": "ChIJ-5uQtrA5WBQRIOFvVFjyNJI"
+  },
+  {
+   "id": "naSAbecSenHy9UEaEGx7",
+   "name": "Waffarha",
+   "gid": ""
+  },
+  {
+   "id": "nf1ABEO7XAqAUxMyBQCM",
+   "name": "Crispy Hen",
+   "gid": ""
+  },
+  {
+   "id": "oe0kEsHW0rRJDcgjj29P",
+   "name": "My Buffalo",
+   "gid": ""
+  },
+  {
+   "id": "ovASOtEpOpVTajekUdND",
+   "name": "Panda sushi",
+   "gid": "ChIJ0Rkgo245WBQRPMIesD7CjnU"
+  },
+  {
+   "id": "oyPD17SOD3kNOpf51Iuo",
+   "name": "Coffee and Cream",
+   "gid": ""
+  },
+  {
+   "id": "p4HM5BWpIFhCtdpuzMU8",
+   "name": "El Qahwa Khan",
+   "gid": "ChIJlQ0T5RI5WBQRFQdjAqFG03A"
+  },
+  {
+   "id": "pnycWt9NX26fnqSebuQ0",
+   "name": "Garnell Sushi & Poke - Maadi",
+   "gid": "ChIJmx1FJ3E5WBQR4Ds-iANpUWw"
+  },
+  {
+   "id": "pooeXFVDi8wfcMvRF1YR",
+   "name": "Ovio Maadi Restaurant",
+   "gid": "ChIJMUqqEgw4WBQRz4ylwBfwYkk"
+  },
+  {
+   "id": "q5cMhxt6nIZb4oPCcLmz",
+   "name": "Blues Dry Music Bar & Restaurant",
+   "gid": "ChIJTfxC0-ZHWBQRSmBuIOcA7Ag"
+  },
+  {
+   "id": "qNnRcrbicqJ6g9kLpLcI",
+   "name": "عم سمير بتاع الفطير",
+   "gid": "ChIJHR-oMwA5WBQRxhXfify3f2s"
+  },
+  {
+   "id": "rbVFoZ6RuPLhJxX8olvW",
+   "name": "iHerb",
+   "gid": ""
+  },
+  {
+   "id": "sYA2utgWJTLiBPb213Jc",
+   "name": "noon",
+   "gid": ""
+  },
+  {
+   "id": "tHiHDJOPiRVKUFa9F4jC",
+   "name": "Lavania",
+   "gid": ""
+  },
+  {
+   "id": "uEQ2mp1mjtsbBQrWeskx",
+   "name": "Eldahan Maadi",
+   "gid": "ChIJabYLIO1BWBQRzOnup0s64LQ"
+  },
+  {
+   "id": "vBOEVsOB7L3WA3u47aLM",
+   "name": "Buffalo Burger",
+   "gid": ""
+  },
+  {
+   "id": "vE5k8Rszq104Wgvw6Q9R",
+   "name": "Munchix",
+   "gid": "ChIJt1e-DjU5WBQRGgsw6geDBQg"
+  },
+  {
+   "id": "vyuV6oYPErlu1nfVNvkD",
+   "name": "La Fiesta Loca",
+   "gid": "ChIJAR6WDwA5WBQRDZEcm4s9aCY"
+  },
+  {
+   "id": "w1BoxvXBLOKTb1bRUdpM",
+   "name": "Torrone Restaurant & Ceramic Cafe",
+   "gid": "ChIJD_to1E45WBQRgzluGIkApJo"
+  },
+  {
+   "id": "wUkPJlFc1gJnnrNRwXxA",
+   "name": "Pizza Party - بيتزا بارتي",
+   "gid": "ChIJ2cGJ90Y5WBQRVdyJj7bLUis"
+  },
+  {
+   "id": "wsFGWIAlpWpEsnZDySsg",
+   "name": "Fish Time",
+   "gid": "ChIJU4oBSgA5WBQR8mKh6mlTYtA"
+  },
+  {
+   "id": "xcekw3CFlNSWjq1z1g4C",
+   "name": "Just smash",
+   "gid": "ChIJi3ElIdY5WBQRY-xuNq5oOTc"
+  },
+  {
+   "id": "yCvhU7jzk8ePggIGvDon",
+   "name": "talabat mart",
+   "gid": ""
+  },
+  {
+   "id": "yE6In1FR9MF9D9rdk9II",
+   "name": "Moishi Resto",
+   "gid": "ChIJr20bPgA5WBQRH4cuJ2mE4RA"
+  },
+  {
+   "id": "z9ESLfaLh6hPSt6Y2F9N",
+   "name": "حلواني العبد - El Abd Patisserie",
+   "gid": "ChIJRSrtf-Q5WBQRuu5TJ70zUek"
+  },
+  {
+   "id": "zbYX4rttBlWVRpxNiepe",
+   "name": "Ratios Bakery رشيوس",
+   "gid": "ChIJ2QkOenA5WBQR0yuS4yp2twI"
+  },
+  {
+   "id": "zgdU4Q7CoANxTL0XK6jM",
+   "name": "Farooja",
+   "gid": ""
+  }
+ ]
+}

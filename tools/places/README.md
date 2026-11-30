@@ -1,0 +1,56 @@
+# Best places pages (`/best/…`)
+
+Pages like "Best sushi in Maadi" for every area of Egypt in `areas.json` and every
+food category, in English and Arabic. `tools/build.pl` makes them from
+`data/places.json`; this folder makes that file from Google Maps listings.
+
+| URL | What it lists |
+|---|---|
+| `/best/` | Egypt: the top restaurants, every city, every category |
+| `/best/<category>/` | one category in Egypt (`/best/sushi/`) |
+| `/best/cairo/`, `/best/alexandria/` | a city with several areas (Giza's areas are under Cairo) |
+| `/best/cairo/maadi/` | an area: its top restaurants |
+| `/best/cairo/maadi/sushi/` | one category in an area |
+| `/best/luxor/`, `/best/luxor/seafood/` | a town that is one area |
+
+## Refreshing the data
+
+1. Start the scraper (Docker). The image's own Playwright path is wrong, so set it:
+   ```bash
+   docker run -d --name foodidu-places-scraper -p 127.0.0.1:8081:8080 \
+     -e PLAYWRIGHT_DRIVER_PATH=/opt/ms-playwright-go/1.57.0 \
+     -v "$PWD/.places-raw/jobs:/gmapsdata" gosom/google-maps-scraper:v1.15.0 -web -data-folder /gmapsdata
+   ```
+2. Collect: `python3 tools/places/scrape.py --raw .places-raw --port 8081`
+   (one job per area, about a minute per search, 1,137 searches in all). It is
+   resumable: an area whose CSV is in `.places-raw/csv/` is skipped, so delete a
+   CSV to collect that area again. A second container on another port and a
+   second worker halve the time. `--only maadi,zamalek` limits it to some areas.
+   Google slows down or blocks an IP that asks too much; the worker waits and
+   retries, and lists what it gave up on in `.places-raw/failed/`.
+3. Build the data: `python3 tools/places/build_data.py --raw .places-raw`
+   writes `data/places.json` and prints how many areas, places and pages came out.
+4. `perl tools/build.pl && perl tools/seo-audit.pl`, preview, commit `data/places.json`.
+
+`.places-raw/` (the CSVs) is not in git; `data/places.json` is.
+
+## Rules (in `build_data.py`)
+
+- A place belongs to the nearest area whose centre is within that area's reach
+  (`REACH`), whatever search returned it.
+- Categories come from Google's category text and the place name (`GOOGLE_WORDS`,
+  `NAME_WORDS`). Anything Google does not call a place to eat is left out.
+- A list takes places with 4.0 stars or more from at least 30 reviews, ordered by
+  a score that weighs the rating by the number of reviews, one branch per brand.
+- A list needs 5 places to become a page, and an area 8 to get pages at all, so
+  thin pages are never made. Area pages show up to 20 places, city and country
+  pages up to 30.
+- Only facts are used (name, category, rating, review count, address, hours,
+  phone, website). No review texts and no photos.
+- A place that is in the Foodidu app (`app_places.json`, matched by Google place
+  id) gets an "Open in the Foodidu app" link; a brand with a promo-code page
+  gets a link to it.
+
+Adding an area: one entry in `areas.json` (`tier` `a` = a district searched with
+the long keyword list, `b` = a whole town), then steps 2 to 4. A new category:
+one line in `CATEGORIES` plus its words; its slug must not be an area's slug.

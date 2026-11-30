@@ -40,6 +40,10 @@ firebase deploy --only hosting
 
 Add an entry to `data/day-deals.json`: `days` (`sat sun mon tue wed thu fri`), `brand` (a key from `brands.json`, or `name`/`logo` for a brand without a page), `title`, `details`, the official `source` link and `lastChecked`. The deal shows on the home page, on `/day-deals/` (grouped by day, with FAQ) and on the brand's page, and is highlighted automatically on its day (Cairo time). Only add deals you can link to an official source.
 
+### Best places pages (`/best/…`)
+
+`data/places.json` drives the "Best sushi in Maadi" pages: Egypt, each city, each area, and every food category in each of them, in English and Arabic. The file is generated, not edited by hand: `tools/places/` collects the places from Google Maps and builds it (steps and rules in `tools/places/README.md`). Without the file the site builds as before, with no `/best/` pages.
+
 ### Amazon picks (affiliate)
 
 `data/amazon-picks.json` lists products the owner chose on amazon.eg (product ID `asin`, `name` and a short `note` in English and Arabic). They show on the Amazon Egypt page and, the first four, on the home page under the featured banners. Every link gets the Associates tag and `rel="nofollow sponsored"`, with an affiliate disclosure above the list. Never add prices: Amazon allows only prices that update from Amazon itself. Edit them from the dashboard (إدارة المحتوى > اختيارات أمازون); the sections are hidden while the list is empty.

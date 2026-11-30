@@ -31,6 +31,7 @@ my @SOCIAL = (
 my ($WA) = map { $_->[2] } grep { $_->[0] eq 'whatsapp' } @SOCIAL;   # the WhatsApp channel: follow cards on the pages
 
 my $PLAY_URL = 'https://play.google.com/store/apps/details?id=com.fooddidu.app';
+my $APP_ID = '6818665166';
 my $APPSTORE_URL = 'https://apps.apple.com/app/id6818665166';   # Apple sends each visitor to their own country's store
 my $YOUTUBE_URL = 'https://www.youtube.com/@Foodidu';
 my $LOGO = '/img/foodidu-logo.svg';   # the "welcome to Foodidu" brand logo, 767x304
@@ -1058,6 +1059,7 @@ sub layout {
 @{[ $a{noindex} ? '' : qq{<link rel="canonical" href="$url">} ]}
 $alt_links
 <meta name="theme-color" content="#FFD15C">
+@{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<meta name="apple-itunes-app" content="app-id=$APP_ID">} ]}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Foodidu">
 <meta property="og:title" content="$etitle">
@@ -1110,6 +1112,7 @@ $a{body}
 <li><a href="@{[ path_for($l, '/code-finder/') ]}">@{[ T($l, 'cf_nav') ]}</a></li>
 @{[ @DDEALS ? '<li><a href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_nav') . '</a></li>' : '' ]}
 @{[ @PUB ? '<li><a href="' . path_for($l, '/blog/') . '">' . T($l, 'blog_h1') . '</a></li>' : '' ]}
+@{[ -f "$ROOT/data/places.json" ? '<li><a href="' . path_for($l, '/best/') . '">' . ($l eq 'ar' ? 'أفضل المطاعم في مصر' : 'Best restaurants in Egypt') . '</a></li>' : '' ]}
 @{[ join '', map { '<li><a href="' . rest_url($_, $l) . '">' . Te($l, 'ro_h1', name => $_->{name}{$l}) . '</a></li>' } @RESTS ]}
 <li><a href="@{[ path_for($l, '/business/') ]}">Foodidu Business</a></li>
 @{[ $BIZ ? join '', map { '<li><a href="' . path_for($l, "/business/$_->{key}/") . '">' . esc($_->{name}{$l}) . '</a></li>' } grep { $_->{page} // 1 } @{ $BIZ->{services} } : '' ]}
@@ -2493,6 +2496,240 @@ HTML
       . qq{<section class="wrap section-tight two-col" aria-labelledby="faq-title"><div><h2 class="h2" id="faq-title">} . T($l, 'ab_faq_h') . '</h2></div>' . faq_html(@qa) . '</section>';
     layout(lang => $l, key => $key, title => T($l, 'ab_seo'), desc => T($l, 'ab_desc'), body => $body, crumbs => $crumbs, pagetype => 'AboutPage',
       about => { '@id' => "$SITE/#org" }, lastmod => '2026-11-27', ld => [ app_ld($l), faq_ld(@qa) ]);
+  }
+}
+
+# ------------------------------------------------------------------ best places by area and category (data/places.json)
+# The data file is made by tools/places/build_data.py from Google Maps listings (tools/places/README.md).
+# /best/ is Egypt, /best/<hub>/ a city (or a town that is one area) and /best/<hub>/<area>/ an area of Cairo or
+# Alexandria. Each of them lists its restaurants; the same address + /<category>/ lists one category there.
+{
+  my $PL_FILE = "$ROOT/data/places.json";
+  my $PL = -f $PL_FILE ? JSON::PP->new->utf8->decode(slurp($PL_FILE, 1)) : undef;
+  if ($PL && @{ $PL->{areas} }) {
+    my %P = %{ $PL->{places} };
+    my @PCATS = @{ $PL->{categories} };
+    my %PCAT = map { ($_->{slug} => $_) } @PCATS;
+    my %PAREA = map { ($_->{slug} => $_) } @{ $PL->{areas} };
+    my $PDATE = $PL->{updated};
+    my ($MINR, $MINV) = (sprintf('%.1f', $PL->{rules}{min_rating}), $PL->{rules}{min_reviews});
+    my %BS = (
+      en => {
+        crumb => 'Best places', h1 => 'Best {cat} in {place}',
+        lede => 'The best {best} in {place}: {places} ranked by their Google rating and by how many people rated them. Checked on {date}.',
+        updated => 'Updated {date}', reviews => '{v} Google reviews', directions => 'Directions', website => 'Website',
+        in_app => 'Open in the Foodidu app', code => '{name} promo code', branches => '{n} branches in this area',
+        cats_h => 'Browse {place} by category', areas_h => 'Areas of {place}', by_area_h => '{cat} by area', near_h => '{cat} in nearby areas',
+        all_in => 'All of {place}', list_h => 'The list',
+        how_h => 'How this list is made',
+        how_p => 'We read {seen} {best} in {place} on Google Maps. A place makes the list with {minr} stars or more from at least {minv} reviews: {kept} did. '
+          . 'The order weighs each rating by the number of people behind it, so 4.9 from 40 reviews does not beat 4.7 from 3,000, and a chain appears once however many branches it has. '
+          . 'The ratings are Google\'s, read on {date}. Foodidu did not rate these places and none of them paid to be listed.',
+        q_top => 'Which {best} in {place} have the highest rating?', a_top => '{a} comes first with {ar} stars from {av} Google reviews', a_then => ', followed by {rest}',
+        q_late => 'Which {best} in {place} are open after midnight?', a_late => '{names} stay open past midnight on at least one day of the week.',
+        q_count => 'How many {best} are there in {place}?', a_count => 'Google Maps lists {seen} in {place}. {kept} of them have {minr} stars or more from at least {minv} reviews.',
+        and => ' and ', comma => ', ', by_google => 'by Google Rating', top => 'Top {n}',
+        desc => 'The {n} best {best} in {place} by Google rating: {top}.', desc_tail => ' Address, opening hours and phone for each.',
+      },
+      ar => {
+        crumb => 'أفضل الأماكن', h1 => 'أفضل {cat} في {place}',
+        lede => 'أفضل {best} في {place}: {places} مرتبة حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.',
+        updated => 'آخر تحديث {date}', reviews => '{v} تقييم على جوجل', directions => 'الاتجاهات', website => 'الموقع',
+        in_app => 'افتح في تطبيق فوديدو', code => 'كود خصم {name}', branches => '{n} فروع في المنطقة',
+        cats_h => 'تصفّح {place} حسب الفئة', areas_h => 'مناطق {place}', by_area_h => '{cat} حسب المنطقة', near_h => '{cat} في مناطق قريبة',
+        all_in => 'كل {place}', list_h => 'القائمة',
+        how_h => 'كيف رتّبنا القائمة',
+        how_p => 'راجعنا {seen} من {best} في {place} على خرائط جوجل. المكان يدخل القائمة إذا كان تقييمه {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل، وانطبق ذلك على {kept}. '
+          . 'الترتيب يحسب التقييم مع عدد المقيّمين، فتقييم 4.9 من 40 شخصًا لا يسبق 4.7 من 3,000، والسلسلة تظهر مرة واحدة مهما كان عدد فروعها. '
+          . 'التقييمات من جوجل وقرأناها يوم {date}. فوديدو لم يقيّم هذه الأماكن، ولا يوجد مكان دفع ليظهر في القائمة.',
+        q_top => 'ما أعلى {best} تقييمًا في {place}؟', a_top => '{a} في المركز الأول بتقييم {ar} من {av} تقييم على جوجل', a_then => '، ثم {rest}',
+        q_late => 'ما {best} المفتوحة بعد منتصف الليل في {place}؟', a_late => '{names} تفتح بعد منتصف الليل في يوم واحد على الأقل من الأسبوع.',
+        q_count => 'كم عدد {best} في {place}؟', a_count => 'خرائط جوجل تعرض {seen} في {place}، منها {kept} بتقييم {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل.',
+        and => ' و', comma => '، ', by_google => 'حسب تقييمات جوجل', top => 'أفضل {n}',
+        desc => 'أفضل {best} في {place} حسب تقييم جوجل: {top}.', desc_tail => ' العنوان ومواعيد العمل ورقم الهاتف لكل مكان.',
+      },
+    );
+    my $B = sub { my ($l, $k, %v) = @_; my $s = $BS{$l}{$k} // die "missing best string $l.$k\n"; $s =~ s/\{(\w+)\}/exists $v{$1} ? $v{$1} : "{$1}"/ge; $s };
+    my $nplaces = sub { my ($l, $n) = @_; return $n == 1 ? '1 place' : "$n places" if $l eq 'en'; $n == 1 ? 'مكان واحد' : $n == 2 ? 'مكانان' : $n <= 10 ? "$n أماكن" : "$n مكانًا" };
+    my $join = sub { my ($l, @x) = @_; @x < 2 ? ($x[0] // '') : join($B->($l, 'comma'), @x[0 .. $#x - 1]) . $B->($l, 'and') . $x[-1] };
+
+    # ---- everything a list can be about: Egypt, a city, an area
+    my $country = { kind => 'country', key => '/best/', en => 'Egypt', ar => 'مصر', full_en => 'Egypt', full_ar => 'مصر',
+      lists => $PL->{country}{lists}, numbers => $PL->{country}{numbers}, places => $PL->{country}{places}, up => [] };
+    my @SCOPES = ($country);
+    for my $h (@{ $PL->{hubs} }) {
+      my @members = map { $PAREA{$_} } @{ $h->{areas} };
+      if (@members == 1) {   # a town is one area: a single set of pages at /best/<town>/
+        my $a = $members[0];
+        push @SCOPES, { kind => 'area', key => "/best/$h->{slug}/", en => $a->{en}, ar => $a->{ar}, full_en => $a->{en}, full_ar => $a->{ar},
+          lists => $a->{lists}, numbers => $a->{numbers}, places => $a->{places}, up => [$country], parent => $country, area => $a };
+        next;
+      }
+      my $hs = { kind => 'hub', key => "/best/$h->{slug}/", en => $h->{en}, ar => $h->{ar}, full_en => $h->{en}, full_ar => $h->{ar},
+        lists => $h->{lists}, numbers => $h->{numbers}, places => $h->{places}, up => [$country], parent => $country };
+      push @SCOPES, $hs;
+      for my $a (@members) {
+        push @SCOPES, { kind => 'area', key => "/best/$h->{slug}/$a->{slug}/", en => $a->{en}, ar => $a->{ar},
+          full_en => (index($a->{en}, $a->{city_en}) >= 0 ? $a->{en} : "$a->{en}, $a->{city_en}"), full_ar => "$a->{ar}، $a->{city_ar}",
+          lists => $a->{lists}, numbers => $a->{numbers}, places => $a->{places}, up => [$country, $hs], parent => $hs, area => $a };
+      }
+    }
+    @SCOPES = grep { %{ $_->{lists} // {} } } @SCOPES;
+    my %taken;   # /best/<x>/ is a city or a category, /best/<hub>/<x>/ an area or a category: one slug must not mean both
+    for my $s (@SCOPES) {
+      $s->{main} = $s->{lists}{restaurants} ? 'restaurants' : (grep { $s->{lists}{$_} } map { $_->{slug} } @PCATS)[0];
+      $s->{kids} = [ grep { $_->{parent} && $_->{parent} == $s } @SCOPES ];
+      die "places: $s->{key} is used twice\n" if $taken{ $s->{key} }++;
+      for my $c (grep { $_ ne $s->{main} } keys %{ $s->{lists} }) { die "places: $s->{key}$c/ is both a place and a category\n" if $taken{"$s->{key}$c/"}++ }
+    }
+    my $pkey = sub { my ($s, $c) = @_; $c eq $s->{main} ? $s->{key} : "$s->{key}$c/" };
+    my $flat_km = sub { my ($a, $b) = @_; my $x = ($a->{lon} - $b->{lon}) * 96; my $y = ($a->{lat} - $b->{lat}) * 111; sqrt($x * $x + $y * $y) };
+
+    my $card = sub {
+      my ($l, $id, $rank, $wide) = @_;   # $wide: the list covers several areas, so say where each place is
+      my $p = $P{$id} // die "places: unknown place $id\n";
+      my $a = $PAREA{ $p->{a} };
+      my $kinds = $l eq 'ar' ? join(' · ', map { $PCAT{$_}{ar} } grep { $PCAT{$_} } @{ $p->{c} // [] }) : $p->{g};
+      my $meta = join ' · ', grep { ($_ // '') ne '' } $kinds, ($wide ? ($l eq 'ar' ? "$a->{ar}، $a->{city_ar}" : (index($a->{en}, $a->{city_en}) >= 0 ? $a->{en} : "$a->{en}, $a->{city_en}")) : ());
+      my $maps = 'https://www.google.com/maps/search/?api=1&amp;query=' . url_enc($p->{n}) . '&amp;query_place_id=' . url_enc($p->{pid});
+      my @facts;
+      push @facts, '<li>' . icon('pin') . '<span dir="auto">' . esc($p->{ad}) . '</span></li>' if $p->{ad};
+      push @facts, '<li>' . icon('clock') . '<span>' . esc($l eq 'ar' ? $p->{ha} : $p->{he}) . '</span></li>' if $p->{he};
+      push @facts, '<li>' . icon('phone') . qq{<a href="tel:} . esc($p->{tel}) . qq{"><bdi dir="ltr">} . esc($p->{ph}) . '</bdi></a></li>' if $p->{ph};
+      push @facts, '<li>' . icon('store') . '<span>' . $B->($l, 'branches', n => $p->{br}) . '</span></li>' if $p->{br};
+      my @acts = (qq{<a class="go" href="$maps" target="_blank" rel="noopener nofollow">} . icon('pin') . $B->($l, 'directions') . '</a>');
+      push @acts, qq{<a href="} . esc($p->{w}) . qq{" target="_blank" rel="noopener nofollow">} . icon('external') . $B->($l, 'website') . '</a>' if $p->{w};
+      if (my $b = $p->{code} ? $BYKEY{ $p->{code} } : undef) {
+        push @acts, qq{<a class="deal" href="} . brand_url($b, $l) . '">' . icon('tag') . $B->($l, 'code', name => esc($b->{name}{$l})) . '</a>';
+      }
+      push @acts, qq{<a class="deal" href="$SITE/place/} . esc($p->{app}) . qq{">} . icon('bolt') . $B->($l, 'in_app') . '</a>' if $p->{app};
+      qq{<li class="best" id="p-$id"><span class="best-rank" aria-hidden="true">$rank</span><div>}
+        . '<h3 dir="auto">' . esc($p->{n}) . '</h3>' . ($meta ne '' ? '<p class="best-meta">' . esc($meta) . '</p>' : '')
+        . '<p class="best-rate"><b>' . sprintf('%.1f', $p->{r}) . '</b><span class="star" aria-hidden="true">★</span><span>' . $B->($l, 'reviews', v => fmt_n($p->{v})) . '</span></p>'
+        . (@facts ? '<ul class="best-facts">' . join('', @facts) . '</ul>' : '')
+        . '<div class="best-acts">' . join('', @acts) . '</div></div></li>';
+    };
+
+    my $pages = 0;
+    for my $l (@LANGS) {
+      for my $s (@SCOPES) {
+        my @cats = grep { $s->{lists}{$_} } map { $_->{slug} } @PCATS;
+        for my $c (@cats) {
+          my @ids = @{ $s->{lists}{$c} };
+          my $n = scalar @ids;
+          my $cat = $PCAT{$c};
+          my $key = $pkey->($s, $c);
+          my $best = $l eq 'ar' ? $cat->{ar_best} : $cat->{en_best};
+          my $catn = $l eq 'ar' ? $cat->{ar_best} : $cat->{en};
+          my ($short, $full) = ($s->{$l}, $s->{"full_$l"});
+          my $date = fmt_date($l, $PDATE);
+          my $num = $s->{numbers}{$c} // { seen => $n, kept => $n };
+          my $h1 = $B->($l, 'h1', cat => esc($catn), place => esc($short));
+
+          # title: the longest of these that fits in 65 characters (they stay unique: every page has its own place + category)
+          my $base = $B->($l, 'h1', cat => $catn, place => $full);
+          my @titles = $l eq 'ar'
+            ? ("$base " . $B->($l, 'by_google'), "$base | فوديدو", $base, $B->($l, 'h1', cat => $catn, place => $short))
+            : ("$base: " . $B->($l, 'top', n => $n) . ' ' . $B->($l, 'by_google'), "$base: " . $B->($l, 'top', n => $n) . ' | Foodidu', "$base: " . $B->($l, 'top', n => $n), $base);
+          my ($title) = grep { length($_) <= 65 } @titles;
+          $title //= $titles[-1];
+
+          # description: as many of the first three names as fit in 165 characters
+          my @named = map { "$P{$_}{n} (" . sprintf('%.1f', $P{$_}{r}) . ')' } @ids[0 .. ($n > 3 ? 2 : $n - 1)];
+          my $desc;
+          for my $take (reverse 1 .. scalar @named) {
+            for my $tail ($B->($l, 'desc_tail'), '') {
+              my $d = $B->($l, 'desc', n => $n, best => $best, place => $full, top => $join->($l, @named[0 .. $take - 1])) . $tail;
+              if (length($d) <= 165) { $desc = $d; last }
+            }
+            last if $desc;
+          }
+          $desc //= $B->($l, 'desc', n => $n, best => $best, place => $full, top => $named[0]);
+
+          my @crumbs = ([T($l, 'home'), path_for($l, '/')], [$B->($l, 'crumb'), path_for($l, '/best/')]);
+          push @crumbs, [$_->{$l}, path_for($l, $_->{key})] for grep { $_->{kind} ne 'country' } @{ $s->{up} };
+          push @crumbs, [$short, path_for($l, $s->{key})] if $s->{kind} ne 'country';
+          push @crumbs, [$cat->{$l}, path_for($l, $key)] if $c ne $s->{main};
+
+          my $chips = join '', map {
+            my $k = $_;
+            qq{<a href="} . path_for($l, $pkey->($s, $k)) . '"' . ($k eq $c ? ' aria-current="page"' : '') . '>' . esc($PCAT{$k}{$l}) . '<span class="n">' . scalar(@{ $s->{lists}{$k} }) . '</span></a>';
+          } @cats;
+
+          # the places under this one that have the same list (Egypt -> cities, a city -> its areas)
+          my @kids = grep { $_->{lists}{$c} } @{ $s->{kids} };
+          my $kids = @kids ? qq{<section class="wrap section-tight" aria-labelledby="best-kids"><div class="section-head"><h2 class="h2" id="best-kids">}
+            . ($c eq $s->{main} ? $B->($l, 'areas_h', place => esc($short)) : $B->($l, 'by_area_h', cat => esc($cat->{$l}))) . '</h2></div><ul class="best-grid">'
+            . join('', map { qq{<li><a href="} . path_for($l, $pkey->($_, $c)) . '"><b>' . esc($_->{$l}) . '</b><small>' . $nplaces->($l, scalar @{ $_->{lists}{$c} }) . '</small></a></li>' }
+                sort { $a->{en} cmp $b->{en} } @kids) . '</ul></section>' : '';
+
+          # an area of a city: the same list in the areas around it, and in the whole city
+          my $near = '';
+          if ($s->{kind} eq 'area' && $s->{parent}{kind} eq 'hub') {
+            my @around = grep { $_ != $s && $_->{lists}{$c} } @{ $s->{parent}{kids} };
+            @around = (sort { $flat_km->($a->{area}, $s->{area}) <=> $flat_km->($b->{area}, $s->{area}) } @around)[0 .. ($#around < 5 ? $#around : 5)];
+            my @links = map { qq{<li><a href="} . path_for($l, $pkey->($_, $c)) . '"><b>' . esc($_->{$l}) . '</b><small>' . $nplaces->($l, scalar @{ $_->{lists}{$c} }) . '</small></a></li>' } @around;
+            unshift @links, qq{<li><a href="} . path_for($l, $pkey->($s->{parent}, $c)) . '"><b>' . $B->($l, 'all_in', place => esc($s->{parent}{$l})) . '</b><small>'
+              . $nplaces->($l, scalar @{ $s->{parent}{lists}{$c} }) . '</small></a></li>' if $s->{parent}{lists}{$c};
+            $near = qq{<section class="wrap section-tight" aria-labelledby="best-near"><div class="section-head"><h2 class="h2" id="best-near">} . $B->($l, 'near_h', cat => esc($cat->{$l}))
+              . '</h2></div><ul class="best-grid">' . join('', @links) . '</ul></section>' if @links;
+          }
+
+          my $wide = $s->{kind} ne 'area';
+          my $i = 0;
+          my $list = join '', map { $card->($l, $_, ++$i, $wide) } @ids;
+          my %v = (best => esc($best), place => esc($full), seen => fmt_n($num->{seen}), kept => fmt_n($num->{kept}), minr => $MINR, minv => $MINV, date => $date);
+          my @qa;
+          {
+            my ($first, @rest) = @ids[0 .. ($n > 3 ? 2 : $n - 1)];
+            my $ans = $B->($l, 'a_top', a => esc($P{$first}{n}), ar => sprintf('%.1f', $P{$first}{r}), av => fmt_n($P{$first}{v}));
+            $ans .= $B->($l, 'a_then', rest => $join->($l, map { esc($P{$_}{n}) . ' (' . sprintf('%.1f', $P{$_}{r}) . ')' } @rest)) if @rest;
+            push @qa, [$B->($l, 'q_top', %v), "$ans."];
+            my @late = grep { $P{$_}{late} } @ids;
+            push @qa, [$B->($l, 'q_late', %v), $B->($l, 'a_late', names => $join->($l, map { esc($P{$_}{n}) } @late[0 .. ($#late < 4 ? $#late : 4)]))] if @late;
+            push @qa, [$B->($l, 'q_count', %v), $B->($l, 'a_count', %v)];
+          }
+
+          my $body = <<"HTML";
+<section class="page-hero">
+<div class="wrap">
+@{[ crumbs_html($l, \@crumbs) ]}
+<h1>$h1</h1>
+<p class="lede">@{[ $B->($l, 'lede', %v, places => $nplaces->($l, $n)) ]}</p>
+<div class="pill-row"><span class="pill">@{[ $nplaces->($l, $n) ]}</span><span class="pill">@{[ $B->($l, 'updated', date => $date) ]}</span></div>
+</div>
+</section>
+<div class="scallop" aria-hidden="true"></div>
+<section class="wrap section-tight" aria-labelledby="best-cats">
+<h2 class="best-h" id="best-cats">@{[ $B->($l, 'cats_h', place => esc($short)) ]}</h2>
+<nav class="best-nav" aria-labelledby="best-cats">$chips</nav>
+</section>
+@{[ $c eq $s->{main} ? $kids : '' ]}
+<section class="wrap section-tight" aria-labelledby="best-list">
+<h2 class="best-h" id="best-list">@{[ $B->($l, 'list_h') ]}</h2>
+<ol class="best-list">$list</ol>
+</section>
+@{[ $c eq $s->{main} ? '' : $kids ]}
+$near
+<section class="wrap section-tight" aria-labelledby="best-how">
+<div class="section-head"><h2 class="h2" id="best-how">@{[ $B->($l, 'how_h') ]}</h2></div>
+<p class="best-note">@{[ $B->($l, 'how_p', %v) ]}</p>
+</section>
+<section class="wrap section-tight two-col" aria-labelledby="best-faq">
+<div><p class="eyebrow">@{[ T($l, 'faq_eyebrow') ]}</p><h2 class="h2" id="best-faq">@{[ T($l, 'faq_title') ]}</h2></div>
+@{[ faq_html(@qa) ]}
+</section>
+@{[ app_section($l) ]}
+HTML
+          my $pos = 0;
+          layout(lang => $l, key => $key, title => $title, desc => $desc, body => $body, crumbs => \@crumbs, pagetype => 'CollectionPage', lastmod => $PDATE,
+            ld => [ { '@type' => 'ItemList', name => strip_tags($h1), numberOfItems => $n,
+              itemListElement => [ map { { '@type' => 'ListItem', position => ++$pos, name => $P{$_}{n}, url => absu(path_for($l, $key)) . "#p-$_" } } @ids ] }, faq_ld(@qa) ]);
+          $pages++;
+        }
+      }
+    }
+    printf "Built %d best-places pages for %d areas (%d places)\n", $pages, scalar(grep { $_->{kind} eq 'area' } @SCOPES), scalar keys %P;
   }
 }
 
