@@ -85,6 +85,8 @@ ul, ol { margin: 0; padding: 0; }
 .btn-sun:hover { background: var(--sun-2); }
 .btn-line { border-color: currentColor; background: transparent; }
 .btn-line:hover { background: rgba(84, 58, 20, .06); }
+.btn-paper { background: var(--paper); color: var(--ink); border-color: var(--ink); box-shadow: 0 4px 0 var(--line-2); }   /* a light "see all" button */
+.btn-paper:hover { background: var(--sun-4); transform: translateY(-2px); }
 .btn-leaf { background: var(--leaf-deep); color: #fff; box-shadow: 0 4px 0 #36591A; }
 .btn-leaf:hover { background: #3F6A18; }
 

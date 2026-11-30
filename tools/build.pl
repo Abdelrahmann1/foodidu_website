@@ -1389,7 +1389,7 @@ sub picks_home {
   return '' unless @items && $b;
   $#items = 3 if @items > 4;
   qq{<section class="wrap section-tight" aria-labelledby="hpk-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'pk_eyebrow') . qq{</p><h2 class="h2" id="hpk-title">} . T($l, 'pk_h2') . '</h2><p class="section-sub">' . T($l, 'pk_note') . '</p></div>'
-    . '<a class="btn btn-ink" href="' . brand_url($b, $l) . '#picks-title">' . T($l, 'pk_all') . ' ' . icon('arrow', 'flip') . '</a></div>' . pick_list($l, 'grid2', @items) . '</section>';
+    . '<a class="btn btn-paper" href="' . brand_url($b, $l) . '#picks-title">' . T($l, 'pk_all') . ' ' . icon('arrow', 'flip') . '</a></div>' . pick_list($l, 'grid2', @items) . '</section>';
 }
 # Amazon deals (data/amazon-deals.json): the full section on the Amazon page ($home false), a short one on the home page.
 # Every link opens Amazon itself (its deals page, or a category with its loose discount filter), tagged, nofollow sponsored.
