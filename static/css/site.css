@@ -293,10 +293,15 @@ ul, ol { margin: 0; padding: 0; }
 .stack .mini:nth-child(2) { inset-inline-end: 0; top: 112px; --rot: 5deg; z-index: 2; }
 .stack .mini:nth-child(3) { inset-inline-start: 6%; top: 232px; --rot: -2deg; z-index: 3; }
 [dir="rtl"] .stack .mini { --flip: -1; }
-.stack .mini { transform: rotate(calc(var(--rot) * var(--flip, 1))); animation: deal .7s var(--ease) both; }
+/* The deal-in animation fills "backwards" only: a fill that stays on after it ends ("both") owns the transform, so the hover
+   below would jump instead of easing. The ticket rises in front at once and goes back behind only after it has settled. */
+.stack .mini {
+  transform: rotate(calc(var(--rot) * var(--flip, 1))); animation: deal .7s var(--ease) backwards;
+  transition: transform .5s var(--ease), z-index 0s linear .5s;
+}
 .stack .mini:nth-child(2) { animation-delay: .12s; }
 .stack .mini:nth-child(3) { animation-delay: .24s; }
-.stack .mini:hover { z-index: 6; transform: rotate(0) translateY(-6px) scale(1.02); transition: transform .3s var(--ease); }
+.stack .mini:hover { z-index: 6; transform: rotate(0) translateY(-8px) scale(1.03); transition: transform .5s var(--ease), z-index 0s; }
 @keyframes deal { from { opacity: 0; transform: translateY(40px) rotate(0deg) scale(.94); } }
 @keyframes pop { from { opacity: 0; transform: scale(.4) rotate(-30deg); } }
 .hero-art { position: relative; }
@@ -732,23 +737,27 @@ a.store:hover { background: #000; transform: translateY(-2px); }
 
 /* featured partner slot under the home hero (data/featured.json) */
 .feat-slot { margin-top: clamp(20px, 3vw, 30px); }
+/* A light card like the code tickets (it used to be dark brown, too heavy under the yellow hero): white paper,
+   a yellow edge to say "featured", ink text. */
 .feat {
   display: flex; align-items: center; gap: 14px 18px; padding: 14px; padding-inline-start: 16px;
-  background: var(--ink); color: var(--sun-3); border-radius: var(--r-lg); text-decoration: none;
-  box-shadow: var(--shadow-2); position: relative; isolation: isolate; overflow: hidden;
+  background: var(--paper); color: var(--ink-2); border: 2px solid var(--sun); border-radius: var(--r-lg); text-decoration: none;
+  box-shadow: var(--shadow-1); position: relative; isolation: isolate; overflow: hidden;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
 }
+.feat:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
 .feat::after {   /* faint ticket perforation along the start edge */
   content: ""; position: absolute; inset-block: 10px; inset-inline-start: 90px; z-index: -1;
-  border-inline-start: 2px dashed rgba(255, 209, 92, .22);
+  border-inline-start: 2px dashed var(--line-2);
 }
-.feat .logo-tile { width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 0 0 3px var(--sun); }
+.feat .logo-tile { width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 0 0 2px var(--line); }
 .feat-body { display: grid; justify-items: start; gap: 3px; min-width: 0; flex: 1; padding-inline-start: 10px; }
 .feat-tag {
-  padding: 4px 10px; border-radius: 999px; background: var(--sun); color: var(--ink);
+  padding: 4px 10px; border-radius: 999px; background: var(--sun-3); color: var(--ink);
   font-size: .72rem; font-weight: 700; line-height: 1.2; letter-spacing: .05em; text-transform: uppercase;
 }
 [dir="rtl"] .feat-tag { font-size: .78rem; letter-spacing: 0; }
-.feat-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 2.3vw, 1.55rem); line-height: 1.2; color: var(--sun); }
+.feat-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.25rem, 2.3vw, 1.55rem); line-height: 1.2; color: var(--ink-deep); }
 [dir="rtl"] .feat-title { line-height: 1.5; }
 .feat-text { font-size: .94rem; line-height: 1.45; }
 .feat-cta {
