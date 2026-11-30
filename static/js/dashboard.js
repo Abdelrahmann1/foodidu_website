@@ -513,7 +513,6 @@
     const seen = Number(store.get("dash-apps-seen") || 0), isNew = (d) => seen && when(d) && when(d).getTime() > seen;
     const fresh = docs.filter(isNew).length;
     store.set("dash-apps-seen", String(Date.now()));
-    const fmt = (d) => { const w = when(d), t = w ? `${w.getDate()} ${MONTHS[w.getMonth()]} ${w.getFullYear()}` : "–"; return isNew(d) ? el("span", null, t + " ", chip("good", "جديد")) : t; };
     // per page: all, last 30 days, and how many came from the quick form (it has no email)
     const since = Date.now() - 30 * 864e5, src = {};
     docs.forEach((d) => { const k = d.page || "–", r = src[k] || (src[k] = { page: k, all: 0, d30: 0, quick: 0 }); const w = when(d);
@@ -532,10 +531,82 @@
       docs.length ? el("h3", { text: "الطلبات جت منين" }) : null,
       docs.length ? table([{ label: "الصفحة", get: (r) => el("span", { class: "ltr", text: r.page }) }, { label: "آخر 30 يوم", get: (r) => num(r.d30) }, { label: "الكل", get: (r) => num(r.all) },
         { label: "سريع", get: (r) => num(r.quick) }, { label: "كامل", get: (r) => num(r.all - r.quick) }], bySource) : null,
-      table([{ label: "التاريخ", get: fmt }, { label: "النشاط", get: (d) => d.businessName }, { label: "المسؤول", get: (d) => d.contactPerson },
-        { label: "تليفون", get: (d) => el("a", { href: "tel:" + d.phone, class: "ltr", text: d.phone }) }, { label: "إيميل", get: (d) => d.email ? el("a", { href: "mailto:" + d.email, class: "ltr", text: d.email }) : "–" },
-        { label: "المكان", get: (d) => d.location || "–" }, { label: "النوع", get: (d) => d.businessType || "–" },
-        { label: "الصفحة", get: (d) => d.page || "–" }, { label: "تفاصيل", get: (d) => d.description || "–" }], docs, { empty: "مفيش طلبات شراكة لسه." }));   // the quick form sends only name, person and phone
+      docs.length ? el("h3", { class: "dash-sub", text: "الطلبات" }) : null,
+      appList(docs, when, isNew));
+  }
+
+  /* One card per request instead of a nine-column table: the name, type and date on top, then ways to reach them
+     (call, WhatsApp, email), the services and plan they picked as chips, and their own message. Free text gets dir="auto",
+     so an English request reads left to right inside the Arabic page. */
+  const APP_TYPES = { restaurant: "مطعم", cafe: "كافيه", "cloud-kitchen": "مطبخ سحابي", "food-truck": "عربة طعام", bakery: "مخبز", other: "نشاط تاني" };
+  const QUICK_RE = /^(طلب سريع|Quick request)/;
+  function appParts(d) {   // the form puts "Services: a، b" and "Plan: x" on their own lines above the message (static/js/site.js)
+    const out = { services: [], plan: "", quick: QUICK_RE.test(d.description || ""), msg: [] };
+    for (const line of String(d.description || "").split(/\r?\n/)) {
+      const s = line.match(/^\s*(?:Services you are interested in|الخدمات اللي تهمك)\s*:\s*(.+)$/), p = line.match(/^\s*(?:Plan|الباقة)\s*:\s*(.+)$/);
+      if (s) out.services.push(...s[1].split(/\s*[،,]\s*/).filter(Boolean));
+      else if (p) out.plan = p[1].trim();
+      else if (!QUICK_RE.test(line)) out.msg.push(line);
+    }
+    out.msg = out.msg.join("\n").trim();
+    return out;
+  }
+  function waNumber(phone) {   // an Egyptian mobile "010…" becomes "2010…" for wa.me
+    let n = String(phone || "").replace(/\D/g, "").replace(/^00/, "");
+    if (/^0\d{10}$/.test(n)) n = "2" + n;
+    return n.length >= 10 ? n : "";
+  }
+  function appList(docs, when, isNew) {
+    if (!docs.length) return el("p", { class: "empty", text: "مفيش طلبات شراكة لسه." });
+    const time = (w) => { try { return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(w); } catch (e) { return ""; } };
+    const items = docs.map((d) => {
+      const w = when(d), x = appParts(d), wa = waNumber(d.phone), fresh = isNew(d);
+      const contact = el("div", { class: "app-contact" },
+        d.contactPerson ? el("span", { class: "app-person", dir: "auto", text: d.contactPerson }) : null,
+        d.phone ? el("a", { class: "app-act", href: "tel:" + d.phone }, el("span", { dir: "ltr", text: d.phone })) : null,
+        wa ? el("a", { class: "app-act wa", href: "https://wa.me/" + wa, target: "_blank", rel: "noopener", text: "واتساب" }) : null,
+        d.email ? el("a", { class: "app-act", href: "mailto:" + d.email }, el("span", { dir: "ltr", text: d.email })) : null,
+        d.website ? el("a", { class: "app-act", href: /^https?:\/\//i.test(d.website) ? d.website : "https://" + d.website, target: "_blank", rel: "noopener" }, el("span", { dir: "ltr", text: d.website.replace(/^https?:\/\/(www\.)?/i, "") })) : null);
+      const chips = (x.services.length || x.plan) ? el("div", { class: "app-chips" },
+        x.services.map((s) => el("span", { class: "app-chip", dir: "auto", text: s })),
+        x.plan ? el("span", { class: "app-chip plan", dir: "auto", text: x.plan }) : null) : null;
+      const card = el("li", { class: "app" + (fresh ? " is-new" : "") },
+        el("div", { class: "app-top" },
+          el("div", { class: "app-title" },
+            el("b", { dir: "auto", text: d.businessName || "–" }),
+            d.businessType ? chip("info", APP_TYPES[d.businessType] || d.businessType) : null,
+            chip(x.quick ? "warning" : "good", x.quick ? "طلب سريع: عايز مكالمة" : "طلب كامل"),
+            fresh ? chip("critical", "جديد") : null),
+          el("span", { class: "app-when" }, el("bdi", { text: w ? `${w.getDate()} ${MONTHS[w.getMonth()]} ${w.getFullYear()}` : "–" }), w ? " · " : null, w ? el("bdi", { dir: "ltr", text: time(w) }) : null)),
+        contact, chips,
+        x.msg ? el("p", { class: "app-msg", dir: "auto", text: x.msg }) : null,
+        el("div", { class: "app-meta" },
+          d.location ? el("span", null, "المكان: ", el("bdi", { text: d.location })) : null,
+          d.page ? el("span", null, "من صفحة ", el("span", { dir: "ltr", text: d.page })) : null));
+      card._text = [d.businessName, d.contactPerson, d.phone, d.email, d.location, d.description].join(" ").toLowerCase();
+      card._kind = x.quick ? "quick" : "full";
+      card._new = fresh;
+      return card;
+    });
+    // filters: all / new / full / quick, and a search over the name, person, phone, email, place and message
+    const nNew = items.filter((i) => i._new).length, nQuick = items.filter((i) => i._kind === "quick").length;
+    const kinds = [["all", "الكل", items.length], nNew ? ["new", "جديد", nNew] : null, ["full", "كامل", items.length - nQuick], ["quick", "سريع", nQuick]].filter(Boolean);
+    let kind = "all", q = "";
+    const list = el("ul", { class: "apps" }, items);
+    const none = el("p", { class: "empty", hidden: true, text: "مفيش طلبات بالشكل ده." });
+    const apply = () => {
+      let shown = 0;
+      for (const i of items) {
+        const ok = (kind === "all" || (kind === "new" ? i._new : i._kind === kind)) && (!q || i._text.includes(q));
+        i.hidden = !ok; if (ok) shown++;
+      }
+      none.hidden = shown > 0;
+    };
+    const btns = kinds.map(([k, label, n]) => el("button", { type: "button", "aria-pressed": k === kind ? "true" : "false",
+      onclick: (e) => { kind = k; btns.forEach((b) => b.setAttribute("aria-pressed", b === e.currentTarget ? "true" : "false")); apply(); } }, label + " ", el("span", { class: "n", text: num(n) })));
+    const search = el("input", { type: "search", class: "app-search", placeholder: "دوّر باسم أو تليفون أو إيميل…", "aria-label": "دوّر في الطلبات",
+      oninput: (e) => { q = e.target.value.trim().toLowerCase(); apply(); } });
+    return el("div", null, el("div", { class: "app-filters" }, el("div", { class: "app-kinds", role: "group", "aria-label": "نوع الطلب" }, btns), search), list, none);
   }
 
   /* ---------- 5b. Microsoft Clarity: visitor behaviour from its Data Export API ----------
