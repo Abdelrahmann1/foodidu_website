@@ -27,7 +27,9 @@ HERE = pathlib.Path(__file__).resolve().parent
 KEEP = ['input_id', 'link', 'title', 'category', 'address', 'open_hours', 'website', 'phone', 'plus_code', 'review_count',
         'review_rating', 'reviews_per_rating', 'latitude', 'longitude', 'cid', 'status', 'descriptions', 'price_range',
         'data_id', 'place_id', 'reservations', 'order_online', 'menu', 'complete_address', 'about']
-MIN_ROWS = 12          # fewer than this for a whole area means the job was cut short
+# Fewer rows than this for a whole area means the job was cut short (the computer slept, Google throttled):
+# a district answers 250-600 rows, a town 100 or more.
+MIN_ROWS = {'a': 150, 'b': 30}
 PER_KEYWORD_SECONDS = 150
 
 csv.field_size_limit(10**9)
@@ -113,15 +115,15 @@ def main():
         for attempt in range(1, 4):
             try:
                 rows = run_area(base, area, conf['keywords'])
-                if len(rows) >= MIN_ROWS:
+                if len(rows) >= MIN_ROWS[area['tier']]:
                     break
                 error = f'only {len(rows)} rows'
             except Exception as e:  # network, scraper restart, failed job
                 error = str(e)[:200]
             log(raw, worker, f"{area['slug']}: attempt {attempt} failed ({error}); waiting 5 min")
-            rows = None if rows is not None and len(rows) < MIN_ROWS else rows
+            rows = None if rows is not None and len(rows) < MIN_ROWS[area['tier']] else rows
             time.sleep(300)
-        if rows is None or len(rows) < MIN_ROWS:
+        if rows is None or len(rows) < MIN_ROWS[area['tier']]:
             (raw / 'failed' / area['slug']).write_text(error + '\n', encoding='utf-8')
             lock.unlink(missing_ok=True)
             bad_streak += 1

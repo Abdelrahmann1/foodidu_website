@@ -14,6 +14,8 @@ What it does, in order:
     from MIN_REVIEWS or more reviews; lists are ordered by a score that
     weighs the rating by how many people gave it, one branch per brand;
   * a list becomes a page only with MIN_LIST places or more.
+  * an area gets pages only once its own CSV exists (a neighbour's searches
+    return some of its places, but not enough to rank it).
 Only the places that appear on some page are written out.
 """
 import argparse
@@ -36,7 +38,7 @@ MIN_LIST = 5        # places a category page needs
 MIN_AREA = 8        # places an area needs to get pages at all
 LIST_MAX = 20       # places shown on an area page
 HUB_MAX = 30        # places shown on a city or country page
-PRIOR_REVIEWS, PRIOR_RATING = 100, 4.2   # the score pulls small review counts towards 4.2
+PRIOR_REVIEWS, PRIOR_RATING = 300, 4.2   # the score pulls small review counts towards 4.2: 4.9 from 32 reviews stays below 4.3 from 45,000
 
 # slug, English, Arabic, English for "the best X", Arabic for "أفضل X" (with the article: أفضل مطاعم السوشي)
 CATEGORIES = [
@@ -311,8 +313,12 @@ def main():
                 p['br'][c] = max(p['br'].get(c, 1), branches[p['brand']])
         return lists, numbers
 
+    # An area gets pages once its own searches are in: what spilled over from a neighbour's searches is only part of it.
+    collected = {f.stem for f in files}
     out_areas, by_hub = [], collections.defaultdict(list)
     for x in areas:
+        if x['slug'] not in collected:
+            continue
         group = [p for p in kept if p['area'] == x['slug']]
         if sum(1 for p in group if p['ok']) < MIN_AREA:
             continue
