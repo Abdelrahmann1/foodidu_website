@@ -200,7 +200,8 @@ def hours(raw):
     else:
         en = ' · '.join(f"{span(g, DAY_EN, '–')} {g[2]}" for g in groups)
         ar = ' · '.join(f"{span(g, DAY_AR, ' – ')} {ar_time(g[2])}" for g in groups)
-    late = any(t == 'Open 24 hours' or re.search(r'–\s*(12|[1-5])(:\d\d)?\s*AM', t) for t in per)
+    # past midnight: closes between 12:01 and 5:59 AM (closing at 12 AM sharp is midnight, not after it)
+    late = any(t == 'Open 24 hours' or re.search(r'–\s*(12:(?!00)\d\d|[1-5](:\d\d)?)\s*AM', t) for t in per)
     return en, ar, bool(late)
 
 

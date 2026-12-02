@@ -1131,6 +1131,7 @@ $a{body}
 <p>@{[ T($l, 'cookie_text') ]} <a href="@{[ path_for($l, '/privacy-policy/') ]}">@{[ T($l, 'privacy') ]}</a></p>
 <div class="row"><button class="btn btn-ink" type="button" data-accept>@{[ T($l, 'accept') ]}</button><button class="btn btn-line" type="button" data-decline>@{[ T($l, 'decline') ]}</button></div>
 </div>
+@{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>Foodidu</b><span>} . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="$APPSTORE_URL" data-android="$PLAY_URL" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
 <script id="fd-data" type="application/json">$fd</script>
 </body>
 </html>
@@ -2516,6 +2517,12 @@ HTML
     my %BS = (
       en => {
         crumb => 'Best places', h1 => 'Best {cat} in {place}',
+        eyebrow => 'Ranked by Google rating', st_top => 'highest rating', st_late => 'open after midnight', st_reviews => 'Google reviews behind the list',
+        t_reviews => '{v} reviews', t_late => 'Open after midnight', t_app => 'In the Foodidu app', top_tag => 'Top rated',
+        app_t => 'The same places, sorted by how close they are to you', app_p => 'The Foodidu app shows what is open near you right now, with today\'s promo codes. Free, no sign-up.',
+        s1 => '{seen} places read', s1p => 'Every one Google Maps lists for {best} in {place}, read on {date}.',
+        s2 => '{kept} made the cut', s2p => 'A place needs {minr} stars or more from at least {minv} reviews. A chain counts once, however many branches it has.',
+        s3 => 'Rating first, weighed by reviews', s3p => 'A 4.9 from 40 people does not beat a 4.7 from 3,000. The ratings are Google\'s; Foodidu did not rate these places and none paid to be here.',
         lede => 'The best {best} in {place}: {places} ranked by their Google rating and by how many people rated them. Checked on {date}.',
         updated => 'Updated {date}', reviews => '{v} Google reviews', directions => 'Directions', website => 'Website',
         in_app => 'Open in the Foodidu app', code => '{name} promo code', branches => '{n} branches in this area',
@@ -2533,6 +2540,12 @@ HTML
       },
       ar => {
         crumb => 'أفضل الأماكن', h1 => 'أفضل {cat} في {place}',
+        eyebrow => 'مرتبة حسب تقييم جوجل', st_top => 'أعلى تقييم', st_late => 'مفتوح بعد منتصف الليل', st_reviews => 'تقييم على جوجل وراء القائمة',
+        t_reviews => '{v} تقييم', t_late => 'مفتوح بعد منتصف الليل', t_app => 'موجود في تطبيق فوديدو', top_tag => 'الأعلى تقييمًا',
+        app_t => 'نفس الأماكن مرتبة حسب قربها منك', app_p => 'تطبيق فوديدو يعرض المفتوح الآن بالقرب منك مع أكواد خصم اليوم. مجاني وبدون تسجيل.',
+        s1 => 'راجعنا {seen} مكانًا', s1p => 'كل ما تعرضه خرائط جوجل من {best} في {place}، وقرأناه يوم {date}.',
+        s2 => '{kept} دخلت القائمة', s2p => 'المكان يحتاج {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل. السلسلة تُحسب مرة واحدة مهما كان عدد فروعها.',
+        s3 => 'التقييم أولًا مع عدد المقيّمين', s3p => 'تقييم 4.9 من 40 شخصًا لا يسبق 4.7 من 3,000. التقييمات من جوجل، وفوديدو لم يقيّم هذه الأماكن ولم يدفع أي مكان ليظهر هنا.',
         lede => 'أفضل {best} في {place}: {places} مرتبة حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.',
         updated => 'آخر تحديث {date}', reviews => '{v} تقييم على جوجل', directions => 'الاتجاهات', website => 'الموقع',
         in_app => 'افتح في تطبيق فوديدو', code => 'كود خصم {name}', branches => '{n} فروع في المنطقة',
@@ -2585,29 +2598,41 @@ HTML
     my $pkey = sub { my ($s, $c) = @_; $c eq $s->{main} ? $s->{key} : "$s->{key}$c/" };
     my $flat_km = sub { my ($a, $b) = @_; my $x = ($a->{lon} - $b->{lon}) * 96; my $y = ($a->{lat} - $b->{lat}) * 111; sqrt($x * $x + $y * $y) };
 
+    # a picture for each category: its emoji on one of four tints (there are no photos on these pages)
+    my %EMO = (restaurants => '🍽️', cafes => '☕', desserts => '🍰', bakery => '🥐', 'ice-cream' => '🍦', juice => '🥤', breakfast => '🍳', burger => '🍔',
+      pizza => '🍕', italian => '🍝', sushi => '🍣', asian => '🥡', indian => '🍛', seafood => '🦐', koshary => '🍲', egyptian => '🧆', grills => '🍖',
+      'syrian-lebanese' => '🌯', chicken => '🍗', 'fast-food' => '🍟', healthy => '🥗');
+    my %TINT; { my $n = 0; $TINT{ $_->{slug} } = $n++ % 4 for @PCATS }
     my $card = sub {
-      my ($l, $id, $rank, $wide) = @_;   # $wide: the list covers several areas, so say where each place is
+      my ($l, $id, $rank, $wide, $c) = @_;   # $wide: the list covers several areas, so say where each place is; $c: the list's category
       my $p = $P{$id} // die "places: unknown place $id\n";
       my $a = $PAREA{ $p->{a} };
       my $kinds = $l eq 'ar' ? join(' · ', map { $PCAT{$_}{ar} } grep { $PCAT{$_} } @{ $p->{c} // [] }) : $p->{g};
       my $meta = join ' · ', grep { ($_ // '') ne '' } $kinds, ($wide ? ($l eq 'ar' ? "$a->{ar}، $a->{city_ar}" : (index($a->{en}, $a->{city_en}) >= 0 ? $a->{en} : "$a->{en}, $a->{city_en}")) : ());
       my $maps = 'https://www.google.com/maps/search/?api=1&amp;query=' . url_enc($p->{n}) . '&amp;query_place_id=' . url_enc($p->{pid});
+      my $pic = $c eq 'restaurants' ? ((grep { $EMO{$_} } @{ $p->{c} // [] })[0] // 'restaurants') : $c;   # the general list shows what each place is
+      my @tags = ('<span>' . $B->($l, 't_reviews', v => fmt_n($p->{v})) . '</span>');
+      push @tags, '<span class="leaf">' . $B->($l, 't_late') . '</span>' if $p->{late};
+      push @tags, '<span class="leaf">' . $B->($l, 't_app') . '</span>' if $p->{app};
+      push @tags, '<span>' . $B->($l, 'branches', n => $p->{br}) . '</span>' if $p->{br};
       my @facts;
       push @facts, '<li>' . icon('pin') . '<span dir="auto">' . esc($p->{ad}) . '</span></li>' if $p->{ad};
       push @facts, '<li>' . icon('clock') . '<span>' . esc($l eq 'ar' ? $p->{ha} : $p->{he}) . '</span></li>' if $p->{he};
       push @facts, '<li>' . icon('phone') . qq{<a href="tel:} . esc($p->{tel}) . qq{"><bdi dir="ltr">} . esc($p->{ph}) . '</bdi></a></li>' if $p->{ph};
-      push @facts, '<li>' . icon('store') . '<span>' . $B->($l, 'branches', n => $p->{br}) . '</span></li>' if $p->{br};
       my @acts = (qq{<a class="go" href="$maps" target="_blank" rel="noopener nofollow">} . icon('pin') . $B->($l, 'directions') . '</a>');
       push @acts, qq{<a href="} . esc($p->{w}) . qq{" target="_blank" rel="noopener nofollow">} . icon('external') . $B->($l, 'website') . '</a>' if $p->{w};
       if (my $b = $p->{code} ? $BYKEY{ $p->{code} } : undef) {
         push @acts, qq{<a class="deal" href="} . brand_url($b, $l) . '">' . icon('tag') . $B->($l, 'code', name => esc($b->{name}{$l})) . '</a>';
       }
       push @acts, qq{<a class="deal" href="$SITE/place/} . esc($p->{app}) . qq{">} . icon('bolt') . $B->($l, 'in_app') . '</a>' if $p->{app};
-      qq{<li class="best" id="p-$id"><span class="best-rank" aria-hidden="true">$rank</span><div>}
-        . '<h3 dir="auto">' . esc($p->{n}) . '</h3>' . ($meta ne '' ? '<p class="best-meta">' . esc($meta) . '</p>' : '')
-        . '<p class="best-rate"><b>' . sprintf('%.1f', $p->{r}) . '</b><span class="star" aria-hidden="true">★</span><span>' . $B->($l, 'reviews', v => fmt_n($p->{v})) . '</span></p>'
+      qq{<li class="best} . ($rank <= 3 ? " r$rank" : '') . qq{" id="p-$id">}
+        . ($rank == 1 ? '<span class="best-flag">' . $B->($l, 'top_tag') . '</span>' : '')
+        . qq{<div class="best-head"><span class="best-tile t$TINT{$pic}" aria-hidden="true">$EMO{$pic}<b class="best-rank">$rank</b></span>}
+        . '<div><h3 dir="auto">' . esc($p->{n}) . '</h3>' . ($meta ne '' ? '<p class="best-meta">' . esc($meta) . '</p>' : '') . '</div>'
+        . '<div class="best-score"><b>' . sprintf('%.1f', $p->{r}) . '</b><small><span aria-hidden="true">★</span> Google</small></div></div>'
+        . '<p class="best-tags">' . join('', @tags) . '</p>'
         . (@facts ? '<ul class="best-facts">' . join('', @facts) . '</ul>' : '')
-        . '<div class="best-acts">' . join('', @acts) . '</div></div></li>';
+        . '<div class="best-acts">' . join('', @acts) . '</div></li>';
     };
 
     my $pages = 0;
@@ -2653,7 +2678,7 @@ HTML
 
           my $chips = join '', map {
             my $k = $_;
-            qq{<a href="} . path_for($l, $pkey->($s, $k)) . '"' . ($k eq $c ? ' aria-current="page"' : '') . '>' . esc($PCAT{$k}{$l}) . '<span class="n">' . scalar(@{ $s->{lists}{$k} }) . '</span></a>';
+            qq{<a href="} . path_for($l, $pkey->($s, $k)) . '"' . ($k eq $c ? ' aria-current="page"' : '') . qq{><span class="e" aria-hidden="true">$EMO{$k}</span>} . esc($PCAT{$k}{$l}) . '<span class="n">' . scalar(@{ $s->{lists}{$k} }) . '</span></a>';
           } @cats;
 
           # the places under this one that have the same list (Egypt -> cities, a city -> its areas)
@@ -2677,7 +2702,18 @@ HTML
 
           my $wide = $s->{kind} ne 'area';
           my $i = 0;
-          my $list = join '', map { $card->($l, $_, ++$i, $wide) } @ids;
+          my @cards = map { $card->($l, $_, ++$i, $wide, $c) } @ids;
+          my $cut = @cards > 7 ? 4 : 0;   # a long list gets the app card after its first four places
+          my $app_card = '<aside class="best-app"><img src="/img/mascot/didu-point.svg" alt="" width="96" height="96" loading="lazy"><div><p class="best-app-t">' . $B->($l, 'app_t')
+            . '</p><p>' . $B->($l, 'app_p') . '</p>' . store_buttons($l) . '</div></aside>';
+          my $list = $cut ? '<ol class="best-list">' . join('', @cards[0 .. $cut - 1]) . "</ol>$app_card<ol class=\"best-list\" start=\"" . ($cut + 1) . '">' . join('', @cards[$cut .. $#cards]) . '</ol>'
+            : '<ol class="best-list">' . join('', @cards) . "</ol>$app_card";
+          my $late_n = scalar grep { $P{$_}{late} } @ids;
+          my $reviews_n = 0; $reviews_n += $P{$_}{v} for @ids;
+          my @stats = ([$n, $nplaces->($l, $n) =~ s/^[\d,]+\s*//r || $nplaces->($l, $n)], [sprintf('%.1f', (sort { $b <=> $a } map { $P{$_}{r} } @ids)[0]), $B->($l, 'st_top')],
+            ($late_n >= 3 ? [$late_n, $B->($l, 'st_late')] : [fmt_n($reviews_n), $B->($l, 'st_reviews')]));
+          my $stats = '<ul class="best-stats">' . join('', map { "<li><b>$_->[0]</b><span>$_->[1]</span></li>" } @stats) . '</ul>';
+          my @nums = $l eq 'ar' ? ('١', '٢', '٣') : (1, 2, 3);
           my %v = (best => esc($best), place => esc($full), seen => fmt_n($num->{seen}), kept => fmt_n($num->{kept}), minr => $MINR, minv => $MINV, date => $date);
           my @qa;
           {
@@ -2691,29 +2727,34 @@ HTML
           }
 
           my $body = <<"HTML";
-<section class="page-hero">
+<section class="page-hero best-hero">
 <div class="wrap">
 @{[ crumbs_html($l, \@crumbs) ]}
+<p class="eyebrow">@{[ $B->($l, 'eyebrow') ]}</p>
 <h1>$h1</h1>
 <p class="lede">@{[ $B->($l, 'lede', %v, places => $nplaces->($l, $n)) ]}</p>
-<div class="pill-row"><span class="pill">@{[ $nplaces->($l, $n) ]}</span><span class="pill">@{[ $B->($l, 'updated', date => $date) ]}</span></div>
+$stats
 </div>
 </section>
 <div class="scallop" aria-hidden="true"></div>
-<section class="wrap section-tight" aria-labelledby="best-cats">
+<section class="wrap best-cats" aria-labelledby="best-cats">
 <h2 class="best-h" id="best-cats">@{[ $B->($l, 'cats_h', place => esc($short)) ]}</h2>
 <nav class="best-nav" aria-labelledby="best-cats">$chips</nav>
 </section>
 @{[ $c eq $s->{main} ? $kids : '' ]}
 <section class="wrap section-tight" aria-labelledby="best-list">
 <h2 class="best-h" id="best-list">@{[ $B->($l, 'list_h') ]}</h2>
-<ol class="best-list">$list</ol>
+$list
 </section>
 @{[ $c eq $s->{main} ? '' : $kids ]}
 $near
 <section class="wrap section-tight" aria-labelledby="best-how">
 <div class="section-head"><h2 class="h2" id="best-how">@{[ $B->($l, 'how_h') ]}</h2></div>
-<p class="best-note">@{[ $B->($l, 'how_p', %v) ]}</p>
+<ol class="steps">
+<li class="step"><span class="num" aria-hidden="true">$nums[0]</span><h3>@{[ $B->($l, 's1', %v) ]}</h3><p>@{[ $B->($l, 's1p', %v) ]}</p></li>
+<li class="step"><span class="num" aria-hidden="true">$nums[1]</span><h3>@{[ $B->($l, 's2', %v) ]}</h3><p>@{[ $B->($l, 's2p', %v) ]}</p></li>
+<li class="step"><span class="num" aria-hidden="true">$nums[2]</span><h3>@{[ $B->($l, 's3', %v) ]}</h3><p>@{[ $B->($l, 's3p', %v) ]}</p></li>
+</ol>
 </section>
 <section class="wrap section-tight two-col" aria-labelledby="best-faq">
 <div><p class="eyebrow">@{[ T($l, 'faq_eyebrow') ]}</p><h2 class="h2" id="best-faq">@{[ T($l, 'faq_title') ]}</h2></div>
