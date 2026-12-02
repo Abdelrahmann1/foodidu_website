@@ -530,31 +530,37 @@
     }).catch(function () {});
   }
 
-  /* ---------- app install banner (phones) ----------
-     Slides up after a few seconds or some scrolling, links to the visitor's own store, and stays away for two weeks
-     once it is closed or used. Not on Safari for iPhone: there Apple shows its own banner (the apple-itunes-app
-     meta tag). In-app browsers (Instagram, Facebook, TikTok) and Chrome get this one. Never on a computer. */
+  /* ---------- app install banner ----------
+     Slides up a moment after the page opens (or after some scrolling) and stays away for a week once it is closed
+     or used. A phone gets a button to its own store; a computer gets a card in the corner with a QR code that opens
+     /get/, which sends the phone that scanned it to its store. Safari on iPhone also shows Apple's own banner at
+     the top (the apple-itunes-app meta tag), but only until the visitor closes it once, so this one shows there too. */
   (function () {
-    var pop = document.getElementById("app-pop");
-    if (!pop) return;
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
-    if (!ios && !android) return;
-    if (ios && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/.test(ua)) return;
+    if (/^\/get\/?$/.test(location.pathname)) {   // the QR code's link
+      var store = document.querySelector('.store[data-store="' + (android ? "google_play" : "app_store") + '"]');
+      if ((ios || android) && store) location.replace(store.href + (android ? "&referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dqr_code" : ""));
+      return;
+    }
+    var pop = document.getElementById("app-pop");
+    if (!pop) return;
     var closed = Number(LS.get("appPopClosed") || 0);
-    if (closed && Date.now() - closed < 14 * 864e5) return;
+    if (closed && Date.now() - closed < 7 * 864e5) return;
+    var phone = ios || android;
     var link = pop.querySelector("a");
-    link.href = link.getAttribute(android ? "data-android" : "data-ios");
-    link.setAttribute("data-store", android ? "install_banner_android" : "install_banner_ios");
+    link.href = link.getAttribute(android ? "data-android" : ios ? "data-ios" : "data-get");
+    link.setAttribute("data-store", "install_banner_" + (android ? "android" : ios ? "ios" : "desktop"));
+    if (!phone) pop.classList.add("desk");
     var shown = false;
     function show() {
       if (shown) return;
       var cookie = document.getElementById("cookie");
-      if (cookie && !cookie.hidden) { setTimeout(show, 1500); return; }   // one thing at a time at the bottom of the screen
+      if (phone && cookie && !cookie.hidden) { setTimeout(show, 1500); return; }   // on a phone both sit at the bottom: one at a time
       shown = true;
       pop.hidden = false;
       requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add("show"); }); });
-      track("app_banner_view", { store: android ? "google_play" : "app_store" });
+      track("app_banner_view", { store: android ? "google_play" : ios ? "app_store" : "desktop" });
     }
     function close() {
       LS.set("appPopClosed", String(Date.now()));
@@ -563,9 +569,9 @@
     }
     pop.querySelector("[data-app-pop-close]").addEventListener("click", close);
     link.addEventListener("click", close);
-    setTimeout(show, 6000);
+    setTimeout(show, 2500);
     window.addEventListener("scroll", function onScroll() {
-      if (window.scrollY < 600) return;
+      if (window.scrollY < 300) return;
       window.removeEventListener("scroll", onScroll);
       show();
     }, { passive: true });

@@ -1131,7 +1131,7 @@ $a{body}
 <p>@{[ T($l, 'cookie_text') ]} <a href="@{[ path_for($l, '/privacy-policy/') ]}">@{[ T($l, 'privacy') ]}</a></p>
 <div class="row"><button class="btn btn-ink" type="button" data-accept>@{[ T($l, 'accept') ]}</button><button class="btn btn-line" type="button" data-decline>@{[ T($l, 'decline') ]}</button></div>
 </div>
-@{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>Foodidu</b><span>} . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="$APPSTORE_URL" data-android="$PLAY_URL" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
+@{[ $a{noindex} ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>} . ($l eq 'ar' ? 'تطبيق فوديدو' : 'Foodidu app') . '</b><span>' . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="$APPSTORE_URL" data-android="$PLAY_URL&amp;referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dinstall_banner" data-get="/get/" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><div class="app-pop-qr"><img src="/img/app-qr.svg" alt="} . ($l eq 'ar' ? 'كود QR لتحميل تطبيق فوديدو' : 'QR code to download the Foodidu app') . qq{" width="96" height="96" loading="lazy"><span>} . ($l eq 'ar' ? 'صوّر الكود بكاميرا موبايلك وحمّل التطبيق على طول.' : 'Point your phone camera at the code to get the app.') . qq{</span></div><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
 <script id="fd-data" type="application/json">$fd</script>
 </body>
 </html>
@@ -2517,6 +2517,7 @@ HTML
     my %BS = (
       en => {
         crumb => 'Best places', h1 => 'Best {cat} in {place}',
+        five => '{p}% of its reviews are 5 stars', top3 => 'The top 3', see_all => 'See all {n}',
         eyebrow => 'Ranked by Google rating', st_top => 'highest rating', st_late => 'open after midnight', st_reviews => 'Google reviews behind the list',
         t_reviews => '{v} reviews', t_late => 'Open after midnight', t_app => 'In the Foodidu app', top_tag => 'Top rated',
         app_t => 'The same places, sorted by how close they are to you', app_p => 'The Foodidu app shows what is open near you right now, with today\'s promo codes. Free, no sign-up.',
@@ -2540,6 +2541,7 @@ HTML
       },
       ar => {
         crumb => 'أفضل الأماكن', h1 => 'أفضل {cat} في {place}',
+        five => '{p}% من تقييماته 5 نجوم', top3 => 'أفضل 3', see_all => 'شاهد القائمة كاملة ({n})',
         eyebrow => 'مرتبة حسب تقييم جوجل', st_top => 'أعلى تقييم', st_late => 'مفتوح بعد منتصف الليل', st_reviews => 'تقييم على جوجل وراء القائمة',
         t_reviews => '{v} تقييم', t_late => 'مفتوح بعد منتصف الليل', t_app => 'موجود في تطبيق فوديدو', top_tag => 'الأعلى تقييمًا',
         app_t => 'نفس الأماكن مرتبة حسب قربها منك', app_p => 'تطبيق فوديدو يعرض المفتوح الآن بالقرب منك مع أكواد خصم اليوم. مجاني وبدون تسجيل.',
@@ -2611,13 +2613,10 @@ HTML
       my $meta = join ' · ', grep { ($_ // '') ne '' } $kinds, ($wide ? ($l eq 'ar' ? "$a->{ar}، $a->{city_ar}" : (index($a->{en}, $a->{city_en}) >= 0 ? $a->{en} : "$a->{en}, $a->{city_en}")) : ());
       my $maps = 'https://www.google.com/maps/search/?api=1&amp;query=' . url_enc($p->{n}) . '&amp;query_place_id=' . url_enc($p->{pid});
       my $pic = $c eq 'restaurants' ? ((grep { $EMO{$_} } @{ $p->{c} // [] })[0] // 'restaurants') : $c;   # the general list shows what each place is
-      my @tags = ('<span>' . $B->($l, 't_reviews', v => fmt_n($p->{v})) . '</span>');
-      push @tags, '<span class="leaf">' . $B->($l, 't_late') . '</span>' if $p->{late};
-      push @tags, '<span class="leaf">' . $B->($l, 't_app') . '</span>' if $p->{app};
-      push @tags, '<span>' . $B->($l, 'branches', n => $p->{br}) . '</span>' if $p->{br};
+      $meta = join ' · ', grep { $_ ne '' } $meta, ($p->{br} ? $B->($l, 'branches', n => $p->{br}) : ());
       my @facts;
       push @facts, '<li>' . icon('pin') . '<span dir="auto">' . esc($p->{ad}) . '</span></li>' if $p->{ad};
-      push @facts, '<li>' . icon('clock') . '<span>' . esc($l eq 'ar' ? $p->{ha} : $p->{he}) . '</span></li>' if $p->{he};
+      push @facts, '<li>' . icon('clock') . '<span>' . esc($l eq 'ar' ? $p->{ha} : $p->{he}) . ($p->{late} ? ' <em>' . $B->($l, 't_late') . '</em>' : '') . '</span></li>' if $p->{he};
       push @facts, '<li>' . icon('phone') . qq{<a href="tel:} . esc($p->{tel}) . qq{"><bdi dir="ltr">} . esc($p->{ph}) . '</bdi></a></li>' if $p->{ph};
       my @acts = (qq{<a class="go" href="$maps" target="_blank" rel="noopener nofollow">} . icon('pin') . $B->($l, 'directions') . '</a>');
       push @acts, qq{<a href="} . esc($p->{w}) . qq{" target="_blank" rel="noopener nofollow">} . icon('external') . $B->($l, 'website') . '</a>' if $p->{w};
@@ -2625,14 +2624,14 @@ HTML
         push @acts, qq{<a class="deal" href="} . brand_url($b, $l) . '">' . icon('tag') . $B->($l, 'code', name => esc($b->{name}{$l})) . '</a>';
       }
       push @acts, qq{<a class="deal" href="$SITE/place/} . esc($p->{app}) . qq{">} . icon('bolt') . $B->($l, 'in_app') . '</a>' if $p->{app};
-      qq{<li class="best} . ($rank <= 3 ? " r$rank" : '') . qq{" id="p-$id">}
-        . ($rank == 1 ? '<span class="best-flag">' . $B->($l, 'top_tag') . '</span>' : '')
-        . qq{<div class="best-head"><span class="best-tile t$TINT{$pic}" aria-hidden="true">$EMO{$pic}<b class="best-rank">$rank</b></span>}
-        . '<div><h3 dir="auto">' . esc($p->{n}) . '</h3>' . ($meta ne '' ? '<p class="best-meta">' . esc($meta) . '</p>' : '') . '</div>'
-        . '<div class="best-score"><b>' . sprintf('%.1f', $p->{r}) . '</b><small><span aria-hidden="true">★</span> Google</small></div></div>'
-        . '<p class="best-tags">' . join('', @tags) . '</p>'
+      # a calm card: the rank, the name, one line of rating, the facts, the actions
+      qq{<li class="best} . ($rank <= 3 ? " r$rank" : '') . qq{" id="p-$id"><span class="best-rank" aria-hidden="true">$rank</span><div>}
+        . '<h3 dir="auto">' . esc($p->{n}) . '</h3>'
+        . qq{<p class="best-meta"><span aria-hidden="true">$EMO{$pic}</span> } . esc($meta) . '</p>'
+        . '<p class="best-rate"><span class="star" aria-hidden="true">★</span><b>' . sprintf('%.1f', $p->{r}) . '</b><span>' . $B->($l, 'reviews', v => fmt_n($p->{v})) . '</span></p>'
+        . (defined $p->{s5} ? qq{<p class="best-five"><span class="best-bar" aria-hidden="true"><i style="width:$p->{s5}%"></i></span>} . $B->($l, 'five', p => $p->{s5}) . '</p>' : '')
         . (@facts ? '<ul class="best-facts">' . join('', @facts) . '</ul>' : '')
-        . '<div class="best-acts">' . join('', @acts) . '</div></li>';
+        . '<div class="best-acts">' . join('', @acts) . '</div></div></li>';
     };
 
     my $pages = 0;
@@ -2714,6 +2713,10 @@ HTML
             ($late_n >= 3 ? [$late_n, $B->($l, 'st_late')] : [fmt_n($reviews_n), $B->($l, 'st_reviews')]));
           my $stats = '<ul class="best-stats">' . join('', map { "<li><b>$_->[0]</b><span>$_->[1]</span></li>" } @stats) . '</ul>';
           my @nums = $l eq 'ar' ? ('١', '٢', '٣') : (1, 2, 3);
+          my $ti = 0;
+          my $top3 = '<aside class="best-top"><img class="didu" src="/img/mascot/didu-party.svg" alt="" width="84" height="84"><p class="best-top-h">' . $B->($l, 'top3') . '</p><ol>'
+            . join('', map { my $q = $P{$_}; '<li><a href="#p-' . $_ . '"><span class="rk">' . ++$ti . '</span><span class="nm" dir="auto">' . esc($q->{n}) . '</span><span class="rt"><b>' . sprintf('%.1f', $q->{r}) . '</b> <span aria-hidden="true">★</span></span></a></li>' } @ids[0 .. 2])
+            . '</ol><a class="best-top-all" href="#best-list">' . $B->($l, 'see_all', n => $n) . ' ' . icon('arrow', 'flip') . '</a></aside>';
           my %v = (best => esc($best), place => esc($full), seen => fmt_n($num->{seen}), kept => fmt_n($num->{kept}), minr => $MINR, minv => $MINV, date => $date);
           my @qa;
           {
@@ -2728,12 +2731,15 @@ HTML
 
           my $body = <<"HTML";
 <section class="page-hero best-hero">
-<div class="wrap">
+<div class="wrap best-hero-in">
+<div>
 @{[ crumbs_html($l, \@crumbs) ]}
 <p class="eyebrow">@{[ $B->($l, 'eyebrow') ]}</p>
 <h1>$h1</h1>
 <p class="lede">@{[ $B->($l, 'lede', %v, places => $nplaces->($l, $n)) ]}</p>
 $stats
+</div>
+$top3
 </div>
 </section>
 <div class="scallop" aria-hidden="true"></div>
@@ -2772,6 +2778,14 @@ HTML
     }
     printf "Built %d best-places pages for %d areas (%d places)\n", $pages, scalar(grep { $_->{kind} eq 'area' } @SCOPES), scalar keys %P;
   }
+}
+
+# ---------- /get/ : the link behind the app banner's QR code. static/js/site.js sends a phone straight to its own store;
+# a computer sees both buttons. Not indexed, not in the sitemap.
+{
+  my $body = '<section class="page-hero"><div class="wrap"><h1>Get the Foodidu app</h1><p class="lede">Promo codes and places near you. Free, no sign-up.</p>'
+    . '<p class="lede" lang="ar" dir="rtl">حمّل تطبيق فوديدو: أكواد خصم وأماكن قريبة منك. مجاني وبدون تسجيل.</p><div class="get-stores">' . store_buttons('en') . '</div></div></section><div class="scallop" aria-hidden="true"></div>';
+  layout(lang => 'en', key => '/get/', title => 'Get the Foodidu app | Foodidu', desc => 'Download Foodidu for iPhone and Android: promo codes and places near you.', body => $body, noindex => 1, nolang => 1);
 }
 
 # ---------- 404 (bilingual, noindex)

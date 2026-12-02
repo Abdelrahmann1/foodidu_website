@@ -161,7 +161,11 @@ def categories_of(gcat, title):
 
 def brand_key(title, area_names):
     """One key per brand, so three branches of a chain take one place in a list."""
-    t = re.split(r'\s+[-–|]\s+|\(', title.lower())[0]
+    # "مطعم البركة فرع المندرة - El Baraka Fried Chicken" and "El Baraka Fried Chicken" are one brand: when a name
+    # has several parts, the first one written in Latin letters is the brand (else the first part).
+    parts = [x.strip() for x in re.split(r'\s+[-–|]\s+|\(', title.lower()) if x.strip()]
+    latin = [x for x in parts if re.search(r'[a-z]{3}', x)]
+    t = (latin or parts or [title.lower()])[0]
     for n in area_names:
         t = re.sub(r'\b' + re.escape(n.lower()) + r'\b', ' ', t)
     t = re.sub(r'\b(restaurant|restaurants|cafe|café|branch|egypt|cairo)\b', ' ', t)
@@ -368,6 +372,12 @@ def main():
             rec['he'], rec['ha'] = en, ar
         if late:
             rec['late'] = 1
+        try:   # how many of the reviews are 5 stars, in percent
+            per = {int(k): int(v) for k, v in json.loads(r.get('reviews_per_rating') or '{}').items()}
+            if sum(per.values()) >= MIN_REVIEWS:
+                rec['s5'] = round(100 * per.get(5, 0) / sum(per.values()))
+        except (ValueError, TypeError, AttributeError):
+            pass
         if pid in app_by_gid:
             rec['app'] = app_by_gid[pid]
         for b in brands:

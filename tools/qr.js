@@ -1,5 +1,6 @@
 // QR codes for the Foodidu Business pages, made with static/js/qr.js (the same code the free QR tool runs in the browser).
 //   node tools/qr.js          -> static/img/biz/qr-en.svg and qr-ar.svg (the example stands; they open foodidu.com/business/ and /ar/business/)
+//                                and static/img/app-qr.svg (the app banner on computers; opens foodidu.com/get/)
 //   node tools/qr.js --test   -> checks the maths against published values from the QR spec
 const fs = require("fs");
 const QR = require("../static/js/qr.js");
@@ -31,4 +32,8 @@ if (process.argv.includes("--test")) {
     fs.writeFileSync(`static/img/biz/qr-${l}.svg`, svg(q, "#3A280D"));
     console.log(`static/img/biz/qr-${l}.svg`, url, `version ${q.ver}, mask ${q.mask}`);
   }
+  // the app banner's QR code (computers): /get/ sends a phone to its own store (static/js/site.js)
+  const app = QR.encode("https://foodidu.com/get/");
+  fs.writeFileSync("static/img/app-qr.svg", svg(app, "#3A280D", 2));
+  console.log("static/img/app-qr.svg", `version ${app.ver}, mask ${app.mask}`);
 }
