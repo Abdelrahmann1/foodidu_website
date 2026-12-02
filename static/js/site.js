@@ -538,9 +538,22 @@
   (function () {
     var ua = navigator.userAgent || "";
     var ios = /iPhone|iPad|iPod/.test(ua), android = /Android/.test(ua);
-    if (/^\/get\/?$/.test(location.pathname)) {   // the QR code's link
-      var store = document.querySelector('.store[data-store="' + (android ? "google_play" : "app_store") + '"]');
-      if ((ios || android) && store) location.replace(store.href + (android ? "&referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dqr_code" : ""));
+    if (/^\/get\/?$/.test(location.pathname)) {
+      // One link to the app for every campaign: /get/?c=instagram-bio. A phone goes straight to its own store with the
+      // campaign's name (App Store: ct, needs the account's pt from the page; Google Play: utm_campaign); a computer
+      // stays on the page, whose two buttons get the same links.
+      var c = "";
+      try { c = (new URLSearchParams(location.search).get("c") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40); } catch (e) {}
+      var box = document.querySelector(".get-stores");
+      var play = document.querySelector('.store[data-store="google_play"]'), apple = document.querySelector('.store[data-store="app_store"]');
+      if (!box || !play || !apple) return;
+      var pt = box.getAttribute("data-pt"), id = box.getAttribute("data-app-id");
+      var playUrl = play.href + "&referrer=" + encodeURIComponent("utm_source=" + (c || "foodidu.com") + "&utm_medium=link" + (c ? "&utm_campaign=" + c : ""));
+      var appleUrl = pt && c ? "https://apps.apple.com/app/apple-store/id" + id + "?pt=" + pt + "&ct=" + c + "&mt=8" : apple.href;
+      play.href = playUrl;
+      apple.href = appleUrl;
+      if (android) location.replace(playUrl);
+      else if (ios) location.replace(appleUrl);
       return;
     }
     var pop = document.getElementById("app-pop");

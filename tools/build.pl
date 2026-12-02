@@ -32,6 +32,9 @@ my ($WA) = map { $_->[2] } grep { $_->[0] eq 'whatsapp' } @SOCIAL;   # the Whats
 
 my $PLAY_URL = 'https://play.google.com/store/apps/details?id=com.fooddidu.app';
 my $APP_ID = '6818665166';
+# App Store campaign links: the provider token (pt) of the Apple developer account, from App Store Connect > Analytics >
+# Acquisition > Campaigns > +. Empty until it is known: iPhone links then go to the store without a campaign name.
+my $APP_PT = '';
 my $APPSTORE_URL = 'https://apps.apple.com/app/id6818665166';   # Apple sends each visitor to their own country's store
 my $YOUTUBE_URL = 'https://www.youtube.com/@Foodidu';
 my $LOGO = '/img/foodidu-logo.svg';   # the "welcome to Foodidu" brand logo, 767x304
@@ -1131,7 +1134,7 @@ $a{body}
 <p>@{[ T($l, 'cookie_text') ]} <a href="@{[ path_for($l, '/privacy-policy/') ]}">@{[ T($l, 'privacy') ]}</a></p>
 <div class="row"><button class="btn btn-ink" type="button" data-accept>@{[ T($l, 'accept') ]}</button><button class="btn btn-line" type="button" data-decline>@{[ T($l, 'decline') ]}</button></div>
 </div>
-@{[ $a{noindex} ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>} . ($l eq 'ar' ? 'تطبيق فوديدو' : 'Foodidu app') . '</b><span>' . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="$APPSTORE_URL" data-android="$PLAY_URL&amp;referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dinstall_banner" data-get="/get/" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><div class="app-pop-qr"><img src="/img/app-qr.svg" alt="} . ($l eq 'ar' ? 'كود QR لتحميل تطبيق فوديدو' : 'QR code to download the Foodidu app') . qq{" width="96" height="96" loading="lazy"><span>} . ($l eq 'ar' ? 'صوّر الكود بكاميرا موبايلك وحمّل التطبيق على طول.' : 'Point your phone camera at the code to get the app.') . qq{</span></div><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
+@{[ $a{noindex} ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>} . ($l eq 'ar' ? 'تطبيق فوديدو' : 'Foodidu app') . '</b><span>' . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="@{[ $APP_PT ? "https://apps.apple.com/app/apple-store/id$APP_ID?pt=$APP_PT&amp;ct=website-banner&amp;mt=8" : $APPSTORE_URL ]}" data-android="$PLAY_URL&amp;referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dinstall_banner%26utm_campaign%3Dwebsite-banner" data-get="/get/?c=website-banner-desktop" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><div class="app-pop-qr"><img src="/img/app-qr.svg" alt="} . ($l eq 'ar' ? 'كود QR لتحميل تطبيق فوديدو' : 'QR code to download the Foodidu app') . qq{" width="96" height="96" loading="lazy"><span>} . ($l eq 'ar' ? 'صوّر الكود بكاميرا موبايلك وحمّل التطبيق على طول.' : 'Point your phone camera at the code to get the app.') . qq{</span></div><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
 <script id="fd-data" type="application/json">$fd</script>
 </body>
 </html>
@@ -2780,11 +2783,12 @@ HTML
   }
 }
 
-# ---------- /get/ : the link behind the app banner's QR code. static/js/site.js sends a phone straight to its own store;
-# a computer sees both buttons. Not indexed, not in the sitemap.
+# ---------- /get/ : one link to the app for every campaign. static/js/site.js sends a phone straight to its own store;
+# a computer sees both buttons. /get/?c=instagram-bio names the campaign: the App Store gets it as ct (with $APP_PT),
+# Google Play as utm_campaign. The app banner's QR code is /get/?c=website-qr. Not indexed, not in the sitemap.
 {
   my $body = '<section class="page-hero"><div class="wrap"><h1>Get the Foodidu app</h1><p class="lede">Promo codes and places near you. Free, no sign-up.</p>'
-    . '<p class="lede" lang="ar" dir="rtl">حمّل تطبيق فوديدو: أكواد خصم وأماكن قريبة منك. مجاني وبدون تسجيل.</p><div class="get-stores">' . store_buttons('en') . '</div></div></section><div class="scallop" aria-hidden="true"></div>';
+    . '<p class="lede" lang="ar" dir="rtl">حمّل تطبيق فوديدو: أكواد خصم وأماكن قريبة منك. مجاني وبدون تسجيل.</p><div class="get-stores" data-app-id="' . $APP_ID . '" data-pt="' . $APP_PT . '">' . store_buttons('en') . '</div></div></section><div class="scallop" aria-hidden="true"></div>';
   layout(lang => 'en', key => '/get/', title => 'Get the Foodidu app | Foodidu', desc => 'Download Foodidu for iPhone and Android: promo codes and places near you.', body => $body, noindex => 1, nolang => 1);
 }
 
