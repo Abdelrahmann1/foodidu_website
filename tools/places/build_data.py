@@ -15,7 +15,8 @@ What it does, in order:
     weighs the rating by how many people gave it, one branch per brand;
   * a list becomes a page only with MIN_LIST places or more.
   * an area gets pages only once its own CSV exists (a neighbour's searches
-    return some of its places, but not enough to rank it).
+    return some of its places, but not enough to rank it), and a city with
+    several areas only once all of them are in.
 Only the places that appear on some page are written out.
 """
 import argparse
@@ -315,9 +316,15 @@ def main():
 
     # An area gets pages once its own searches are in: what spilled over from a neighbour's searches is only part of it.
     collected = {f.stem for f in files}
+    # A city with several areas (Cairo, Alexandria) appears once all of them are in: "best in Alexandria" from one
+    # district out of seven would be wrong.
+    members_of = collections.defaultdict(list)
+    for x in areas:
+        members_of[x['hub']].append(x['slug'])
+    waiting = {hub for hub, slugs in members_of.items() if len(slugs) > 1 and not all(s in collected for s in slugs)}
     out_areas, by_hub = [], collections.defaultdict(list)
     for x in areas:
-        if x['slug'] not in collected:
+        if x['slug'] not in collected or x['hub'] in waiting:
             continue
         group = [p for p in kept if p['area'] == x['slug']]
         if sum(1 for p in group if p['ok']) < MIN_AREA:
@@ -333,8 +340,8 @@ def main():
     for hub, members in by_hub.items():
         first = by_slug[members[0]]
         group = [p for p in kept if p['area'] in members]
-        rec = {'slug': hub, 'en': first['hub_en'], 'ar': first['hub_ar'], 'areas': members, 'places': len(group)}
-        if len(members) > 1:   # a town with one area is its own hub: no second set of lists
+        rec = {'slug': hub, 'en': first['hub_en'], 'ar': first['hub_ar'], 'areas': members, 'places': len(group), 'city': len(members_of[hub]) > 1}
+        if rec['city']:   # a town with one area is its own hub: no second set of lists
             rec['lists'], rec['numbers'] = lists_for(group, HUB_MAX)
         out_hubs.append(rec)
     country_lists, country_numbers = lists_for([p for p in kept if p['area'] in live], HUB_MAX)
@@ -396,6 +403,8 @@ def main():
     for k, v in stats.items():
         print(f'  {v:6}  {k}')
     print(f"  {len(out_areas):6}  areas with pages (of {len(areas)})")
+    if waiting:
+        print('          waiting for all their areas: ' + ', '.join(sorted(waiting)))
     print(f"  {len(out_places):6}  places shown on a page")
     print(f"  {pages:6}  pages per language")
 

@@ -2559,7 +2559,7 @@ HTML
     my @SCOPES = ($country);
     for my $h (@{ $PL->{hubs} }) {
       my @members = map { $PAREA{$_} } @{ $h->{areas} };
-      if (@members == 1) {   # a town is one area: a single set of pages at /best/<town>/
+      if (!$h->{city}) {   # a town is one area: a single set of pages at /best/<town>/
         my $a = $members[0];
         push @SCOPES, { kind => 'area', key => "/best/$h->{slug}/", en => $a->{en}, ar => $a->{ar}, full_en => $a->{en}, full_ar => $a->{ar},
           lists => $a->{lists}, numbers => $a->{numbers}, places => $a->{places}, up => [$country], parent => $country, area => $a };
