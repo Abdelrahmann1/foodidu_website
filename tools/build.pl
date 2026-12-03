@@ -33,8 +33,9 @@ my ($WA) = map { $_->[2] } grep { $_->[0] eq 'whatsapp' } @SOCIAL;   # the Whats
 my $PLAY_URL = 'https://play.google.com/store/apps/details?id=com.fooddidu.app';
 my $APP_ID = '6818665166';
 # App Store campaign links: the provider token (pt) of the Apple developer account, from App Store Connect > Analytics >
-# Acquisition > Campaigns > +. Empty until it is known: iPhone links then go to the store without a campaign name.
-my $APP_PT = '';
+# Acquisition > Campaigns > +. It is the same for every campaign of the account; only ct (the campaign name) changes.
+# Left empty, iPhone links go to the store without a campaign name.
+my $APP_PT = '129498078';
 my $APPSTORE_URL = 'https://apps.apple.com/app/id6818665166';   # Apple sends each visitor to their own country's store
 my $YOUTUBE_URL = 'https://www.youtube.com/@Foodidu';
 my $LOGO = '/img/foodidu-logo.svg';   # the "welcome to Foodidu" brand logo, 767x304
@@ -1062,7 +1063,7 @@ sub layout {
 @{[ $a{noindex} ? '' : qq{<link rel="canonical" href="$url">} ]}
 $alt_links
 <meta name="theme-color" content="#FFD15C">
-@{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<meta name="apple-itunes-app" content="app-id=$APP_ID">} ]}
+@{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<meta name="apple-itunes-app" content="app-id=$APP_ID@{[ $APP_PT ? ", affiliate-data=pt=$APP_PT&amp;ct=website-smart-banner" : '' ]}">} ]}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Foodidu">
 <meta property="og:title" content="$etitle">
