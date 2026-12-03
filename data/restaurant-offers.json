@@ -71,8 +71,7 @@
       "website": "https://bazookaegy.com/",
       "phone": "16455",
       "cuisine": ["Fried chicken", "Burgers"],
-      "lastChecked": "2026-10-20",
-      "validUntil": "2026-10-30",
+      "lastChecked": "2026-12-03",
       "about": {
         "en": "Bazooka is an Egyptian fried-chicken restaurant serving crispy chicken pieces, chicken and beef sandwiches, wraps and combo meals. Order from its website or call 16455.",
         "ar": "بازوكا مطعم فرايد تشيكن مصري يقدّم قطع الدجاج المقرمشة وساندويتشات التشيكن والبيف والراب ووجبات الكومبو. اطلب من موقعه أو اتصل على 16455."
@@ -80,25 +79,25 @@
       "seo": {
         "en": {
           "title": "Bazooka Offers: Fried Chicken Deals up to 50% Off",
-          "description": "Bazooka offers in Egypt: 21 fried chicken and combo deals, up to 50% off, like 7 pieces for 330 EGP instead of 660. Prices from the official menu."
+          "description": "Bazooka offers in Egypt: 22 fried chicken and combo deals, up to 50% off, like 7 pieces for 320 EGP instead of 640. Prices from the official menu."
         },
         "ar": {
-          "title": "عروض بازوكا: وجبات فرايد تشيكن بخصم حتى 50%",
-          "description": "عروض بازوكا في مصر: 21 عرض فرايد تشيكن وكومبو بخصم حتى 50%، مثل 7 قطع بـ 330 جنيه بدل 660. الأسعار من المنيو الرسمي."
+          "title": "عروض بازوكا اليوم: وجبات فرايد تشيكن بخصم حتى 50%",
+          "description": "عروض بازوكا اليوم في مصر: 22 عرض فرايد تشيكن وكومبو بخصم حتى 50%، مثل 7 قطع بـ 320 جنيه بدل 640. الأسعار من المنيو الرسمي."
         }
       },
       "offers": [
         {
           "name": { "en": "7 Pieces at Half Price", "ar": "7 قطع بنص السعر" },
           "items": { "en": "7 fried chicken pieces (no wings) + 2 breads", "ar": "7 قطع فرايد تشيكن بدون أجنحة + 2 عيش" },
-          "price": 330,
-          "was": 660
+          "price": 320,
+          "was": 640
         },
         {
           "name": { "en": "Big Crunchy", "ar": "كبير القرمشة" },
           "items": { "en": "10 fried chicken pieces (no wings) + 3 breads", "ar": "10 قطع فرايد تشيكن بدون أجنحة + 3 عيش" },
-          "price": 450,
-          "was": 900
+          "price": 480,
+          "was": 960
         },
         {
           "name": { "en": "Big Happiness", "ar": "كبير السعادة" },
@@ -109,56 +108,56 @@
         {
           "name": { "en": "Big Summer", "ar": "كبير الصيف" },
           "items": { "en": "4 sandwiches of your choice", "ar": "4 ساندويتشات من اختيارك" },
-          "price": 420,
-          "was": 840
+          "price": 430,
+          "was": 860
         },
         {
           "name": { "en": "Happiness Wrap", "ar": "راب السعادة" },
           "items": { "en": "4 wraps (2 chicken + 1 burger + 1 msahab)", "ar": "4 ساندويتشات راب (2 تشيكن + 1 برجر + 1 مسحب)" },
-          "price": 320,
-          "was": 640
+          "price": 330,
+          "was": 660
         },
         {
           "name": { "en": "Wazir Happiness", "ar": "وزير السعادة" },
           "items": { "en": "2 single sandwiches of your choice (chicken or beef) + 2 bags of chips", "ar": "2 ساندويتش سينجل من اختيارك (تشيكن أو بيف) + 2 شيبسي" },
-          "price": 240,
-          "was": 480
+          "price": 250,
+          "was": 500
+        },
+        {
+          "name": { "en": "Crazy Boom", "ar": "رجة السعادة" },
+          "items": { "en": "3 sliced chicken strips + lettuce + a sauce of your choice", "ar": "3 قطع استريبس متقطعة + خس + صوص من اختيارك" },
+          "price": 119,
+          "was": 238
         },
         {
           "name": { "en": "Hormone Elsaada (2 pieces)", "ar": "هرمون السعادة (قطعتين)" },
           "items": { "en": "2 chicken pieces + rice + medium coleslaw + bread", "ar": "قطعتين دجاج + أرز + كول سلو وسط + عيش" },
-          "price": 160,
-          "was": 260
+          "price": 165,
+          "was": 265
         },
         {
           "name": { "en": "Fire Supreme Combo", "ar": "فاير سوبريم كومبو" },
           "items": { "en": "Zinger super supreme sandwich + fries + drink", "ar": "ساندويتش زنجر سوبر سوبريم + فرايز + مشروب" },
-          "price": 155,
-          "was": 258
+          "price": 165,
+          "was": 268
         },
         {
           "name": { "en": "Single Combo", "ar": "كومبو سنجل" },
           "items": { "en": "Beef or chicken single sandwich + fries + drink", "ar": "ساندويتش بيف أو تشيكن سنجل + فرايز + مشروب" },
-          "price": 160,
-          "was": 267
+          "price": 170,
+          "was": 277
         },
         {
           "name": { "en": "BoomBox Single", "ar": "بوم بوكس سنجل" },
           "items": { "en": "1 chicken piece + chicken or beef burger + medium coleslaw + drink + rice", "ar": "قطعة دجاج + ساندويتش برجر تشيكن أو بيف + كول سلو وسط + مشروب + أرز" },
-          "price": 165,
-          "was": 275
+          "price": 175,
+          "was": 285
         },
         {
           "name": { "en": "Crunch Flash", "ar": "فلاش القرمشة" },
           "items": { "en": "3 chicken pieces + bread + coleslaw", "ar": "3 قطع + عيش + كول سلو" },
-          "price": 180,
-          "was": 300
-        },
-        {
-          "name": { "en": "Flash ElSaytara", "ar": "فلاش السيطرة" },
-          "items": { "en": "3 chicken pieces + rice + medium coleslaw + bread", "ar": "3 قطع دجاج + أرز + كول سلو وسط + عيش" },
-          "price": 199,
-          "was": 332
+          "price": 190,
+          "was": 310
         },
         {
           "name": { "en": "Share Combo Single", "ar": "شير كومبو سنجل" },
@@ -167,52 +166,58 @@
           "was": 333
         },
         {
-          "name": { "en": "Super Crunchy Combo", "ar": "كومبو سوبر كرانشي" },
-          "items": { "en": "Sandwich + fries + drink", "ar": "ساندويتش + فرايز + مشروب" },
+          "name": { "en": "Flash ElSaytara", "ar": "فلاش السيطرة" },
+          "items": { "en": "3 chicken pieces + rice + medium coleslaw + bread", "ar": "3 قطع دجاج + أرز + كول سلو وسط + عيش" },
           "price": 210,
-          "was": 350
+          "was": 343
         },
         {
-          "name": { "en": "Flash Secret", "ar": "فلاش سكريت" },
-          "items": { "en": "4 chicken pieces + bread", "ar": "4 قطع + عيش" },
+          "name": { "en": "Super Crunchy Combo", "ar": "كومبو سوبر كرانشي" },
+          "items": { "en": "Sandwich + fries + drink", "ar": "ساندويتش + فرايز + مشروب" },
           "price": 220,
-          "was": 367
+          "was": 360
         },
         {
           "name": { "en": "Combo Double", "ar": "كومبو دبل" },
           "items": { "en": "Double chicken or beef sandwich + medium fries + drink", "ar": "ساندويتش دبل تشيكن أو بيف + فرايز وسط + مشروب" },
-          "price": 230,
-          "was": 383
+          "price": 250,
+          "was": 403
         },
         {
           "name": { "en": "Happiness Flash Box", "ar": "بوكس فلاش السعادة" },
           "items": { "en": "2 single chicken or burger sandwiches + 2 fries, feeds two", "ar": "2 ساندويتش سنجل تشيكن أو برجر + 2 فرايز، يشبع فردين" },
-          "price": 270,
-          "was": 450
+          "price": 280,
+          "was": 460
         },
         {
           "name": { "en": "Molook Elsaada 1 (4 pieces)", "ar": "ملوك السعادة 1 (4 قطع)" },
           "items": { "en": "4 chicken pieces + rice + medium coleslaw + bread + drink", "ar": "4 قطع دجاج + أرز + كول سلو وسط + عيش + مشروب" },
-          "price": 275,
-          "was": 458
+          "price": 285,
+          "was": 468
         },
         {
           "name": { "en": "Flash Mix", "ar": "فلاش ميكس" },
           "items": { "en": "3 fried chicken pieces + single or wrap sandwich + coleslaw + fries", "ar": "3 قطع فرايد تشيكن + ساندويتش سنجل أو راب + كول سلو + فرايز" },
-          "price": 299,
-          "was": 499
+          "price": 310,
+          "was": 510
+        },
+        {
+          "name": { "en": "Duetto 2 (6 pieces)", "ar": "دويتو 2 (6 قطع)" },
+          "items": { "en": "6 chicken pieces + 2 breads + 2 coleslaw", "ar": "6 قطع دجاج + 2 عيش + 2 كول سلو" },
+          "price": 340,
+          "was": 560
         },
         {
           "name": { "en": "Double Crunch", "ar": "دبل القرمشة" },
           "items": { "en": "6 broast pieces + 2 coleslaw + 2 breads + 2 medium basmati rice", "ar": "6 قطع بروست + 2 كول سلو + 2 عيش + 2 أرز بسمتي وسط" },
-          "price": 380,
-          "was": 633
+          "price": 390,
+          "was": 643
         },
         {
-          "name": { "en": "Lamet El Sohab (9 pieces)", "ar": "لمة الصحاب (9 قطع)" },
-          "items": { "en": "9 chicken pieces + 3 medium coleslaw + 3 breads", "ar": "9 قطع دجاج + 3 كول سلو وسط + 3 عيش" },
-          "price": 520,
-          "was": 876
+          "name": { "en": "Super Elsaytara (9 pieces)", "ar": "سوبر سيطرة (9 قطع)" },
+          "items": { "en": "9 fried chicken pieces (no wings) + 3 coleslaw + 3 breads", "ar": "9 قطع بدون أجنحة + 3 كول سلو + 3 عيش" },
+          "price": 400,
+          "was": 760
         }
       ]
     },

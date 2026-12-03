@@ -1040,9 +1040,12 @@ sub layout {
   $nav .= '<div class="nav-extra"><p class="nav-label">' . T($l, 'menu_more') . '</p>'
     . ($a{nolang} ? '' : qq{<a class="nav-lang" href="} . path_for($other, $key) . qq{" hreflang="$other" lang="$other">} . icon('globe') . "<span>$other_label</span></a>")
     . store_buttons($l, 'stores-menu') . '</div>';
-  my $alt_links = $a{noindex} ? '' : join("\n", map { qq{<link rel="alternate" hreflang="$_->[0]" href="$_->[1]">} } alternates($key));
+  # hold: a real page for visitors that Google is asked to leave out for now (noindex, not in the sitemap), but it keeps
+  # the app banners that noindex pages (drafts, ad landings, 404) drop
+  my $unlisted = $a{noindex} || $a{hold};
+  my $alt_links = $unlisted ? '' : join("\n", map { qq{<link rel="alternate" hreflang="$_->[0]" href="$_->[1]">} } alternates($key));
   my $lang_link = $a{nolang} ? '' : qq{<a class="lang" href="} . path_for($other, $key) . qq{" hreflang="$other" lang="$other" aria-label="$other_label">} . icon('globe') . qq{<span class="lang-long">$other_label</span></a>};
-  my $robots = $a{noindex} ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1';
+  my $robots = $unlisted ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1';
   my $locale = $l eq 'ar' ? 'ar_EG' : 'en_US';
   my $olocale = $l eq 'ar' ? 'en_US' : 'ar_EG';
   my $css = asset('/css/site.css'); my $js = asset('/js/site.js');
@@ -1060,7 +1063,7 @@ sub layout {
 <title>$etitle</title>
 <meta name="description" content="$edesc">
 <meta name="robots" content="$robots">
-@{[ $a{noindex} ? '' : qq{<link rel="canonical" href="$url">} ]}
+@{[ $unlisted ? '' : qq{<link rel="canonical" href="$url">} ]}
 $alt_links
 <meta name="theme-color" content="#FFD15C">
 @{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<meta name="apple-itunes-app" content="app-id=$APP_ID@{[ $APP_PT ? ", affiliate-data=pt=$APP_PT&amp;ct=website-smart-banner" : '' ]}">} ]}
@@ -1162,7 +1165,7 @@ $sprite} or die "no <body> in $key
 ";
   my $file = $a{file} // "$OUT" . path_for($l, $key) . 'index.html';
   spit($file, $html);
-  push @PAGES, { key => $key, lang => $l, lastmod => ($a{lastmod} // $DATA_DATE) } unless $a{noindex};
+  push @PAGES, { key => $key, lang => $l, lastmod => ($a{lastmod} // $DATA_DATE) } unless $unlisted;
 }
 
 # A brand's codes: the main one first, then any "moreCodes" (each rendered as its own ticket).
@@ -2638,7 +2641,7 @@ HTML
         . '<div class="best-acts">' . join('', @acts) . '</div></div></li>';
     };
 
-    my $pages = 0;
+    my ($pages, $held) = (0, 0);
     for my $l (@LANGS) {
       for my $s (@SCOPES) {
         my @cats = grep { $s->{lists}{$_} } map { $_->{slug} } @PCATS;
@@ -2772,15 +2775,21 @@ $near
 </section>
 @{[ app_section($l) ]}
 HTML
+          # Google gets Egypt, the cities, the areas and the categories of Egypt and of a city. A category inside an area or a
+          # town ("Best sushi in Maadi", 560 pages per language on 3 Dec 2026) is held back: noindex and out of the sitemap, still
+          # linked for visitors. 1,380 near-identical pages at once on a young site would spread Google's crawl and could make
+          # it judge the whole site thin (scaled content). Open them in steps once the area pages are indexed and get impressions.
+          my $hold = $s->{kind} eq 'area' && $c ne $s->{main};
           my $pos = 0;
-          layout(lang => $l, key => $key, title => $title, desc => $desc, body => $body, crumbs => \@crumbs, pagetype => 'CollectionPage', lastmod => $PDATE,
+          layout(lang => $l, key => $key, title => $title, desc => $desc, body => $body, crumbs => \@crumbs, pagetype => 'CollectionPage', lastmod => $PDATE, hold => $hold,
             ld => [ { '@type' => 'ItemList', name => strip_tags($h1), numberOfItems => $n,
               itemListElement => [ map { { '@type' => 'ListItem', position => ++$pos, name => $P{$_}{n}, url => absu(path_for($l, $key)) . "#p-$_" } } @ids ] }, faq_ld(@qa) ]);
           $pages++;
+          $held++ if $hold;
         }
       }
     }
-    printf "Built %d best-places pages for %d areas (%d places)\n", $pages, scalar(grep { $_->{kind} eq 'area' } @SCOPES), scalar keys %P;
+    printf "Built %d best-places pages for %d areas (%d places), %d of them held out of Google\n", $pages, scalar(grep { $_->{kind} eq 'area' } @SCOPES), scalar keys %P, $held;
   }
 }
 

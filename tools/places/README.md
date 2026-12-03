@@ -43,7 +43,14 @@ food category, in English and Arabic. `tools/build.pl` makes them from
 - A list takes places with 4.0 stars or more from at least 30 reviews, ordered by
   a score that weighs the rating by the number of reviews, one branch per brand.
 - A list needs 5 places to become a page, and an area 8 to get pages at all, so
-  thin pages are never made. Area pages show up to 20 places, city and country
+  thin pages are never made.
+- Google sees Egypt, the cities, the areas, and the categories of Egypt and of a city.
+  A category inside an area or a town (`/best/cairo/maadi/sushi/`, `/best/luxor/seafood/`)
+  is built with `hold`: `noindex,follow`, no canonical, out of the sitemap, but still
+  linked and still showing the app banners (since 3 Dec 2026). Releasing all of them at
+  once would spread Google's crawl over a young site and risk a scaled-content verdict on
+  the whole site. Release them in steps (the `$hold` line in `tools/build.pl`) once the
+  area pages are indexed and get impressions in Search Console. Area pages show up to 20 places, city and country
   pages up to 30.
 - Only facts are used (name, category, rating, review count, address, hours,
   phone, website). No review texts and no photos.
