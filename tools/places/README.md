@@ -58,35 +58,77 @@ food category, in English and Arabic. `tools/build.pl` makes them from
   id) gets an "Open in the Foodidu app" link; a brand with a promo-code page
   gets a link to it.
 
-## Putting places into the app (`app_import.py`)
+## Putting places into the app (`app_*.py`)
 
 A place on a `/best/` page is not in the Foodidu app: the app reads its places
-from the dashboard's database, and these pages are a static list. `app_import.py`
-creates reviewed places of one area there, through the dashboard API, with every
-field of the dashboard's place form filled (logo, About with its 6 translations,
-search keywords, branch, hours, categories, links). No push notification is sent.
+from the dashboard's database, and these pages are a static list. The `app_*`
+tools create chosen places there, through the dashboard API (running on :3100),
+with every field of the dashboard's place form filled (logo, About with its 6
+translations, search keywords, branch, hours, categories, links). No push
+notification is sent.
 
-1. Pick the places from `data/places.json` into `.places-raw/app-import/<area>-candidates.json`.
-2. Scrape exactly those places again for their photo (the slim CSVs do not keep it):
-   one keyword per place, `"<name>, <address> #!#<place id>"`, `depth` 1, on a
-   scraper container started as in step 1 above → `<area>-fresh.csv`.
-3. Find each place's Instagram, Facebook, TikTok and menu and write them, with the
-   chosen place ids, into `<area>-links.json`. Take a link only from the place's
-   own website or from a result that names the place and its address; leave the
-   rest empty. Search engines block scripts; Bing answers `fetch('/search?q=…')`
-   from a bing.com tab of the in-app browser (see the dashboard's
-   `scripts/places-enrich/README.md`).
-4. Dashboard running on :3100, then a dry run and the real one:
+**The app shows 500 places at most.** Up to version 1.2.1 it reads all active
+places in one cached read capped at 500 (`PlaceRepositoryImpl.maxPlacesPerRead`);
+past that, places drop out at random, the owner's partner places included. So a
+whole city does not fit: `app_pick.py` takes the top 10 of each area, and
+`app_import.py` stops at `--max-total` (450). More needs an app update first.
+
+All working files are in `.places-raw/app-import/` (not in git). `TOKEN` below is
+the dashboard's `DASHBOARD_API_TOKEN`, read from its `.env` into the environment.
+
+1. **Pick** (`app_pick.py --hub cairo --per-area 10 --dashboard …`): 8 restaurants,
+   1 cafe, 1 dessert shop per area → `<area>-candidates.json`. A place that is
+   closed, has no hours, is in the app already, or belongs to a brand of the
+   owner's own places is left out (`<hub>-left-out.json` says why). A chain is
+   one card: its later listings become `branch` entries of the first one, when
+   they share a website, social page or phone. What the rules cannot see is
+   written by hand into `<hub>-review.json` after reading the first run
+   (`--keys` prints the brand keys): `same_brand`, `alike`, `area`, `drop`,
+   and for step 3 `name` and `links`. The file's keys are explained at the top
+   of `app_pick.py` and `app_links.py`.
+2. **Photos** (`app_photos.py --hub cairo --ports 8081,8082 --lang ar`): scrapes
+   exactly those places again, one keyword per place
+   (`"<name>, <address> #!#<place id>"`, depth 1) → `<area>-fresh.csv`. The slim
+   CSVs keep no photo. In Arabic the title is the place's Arabic name, which
+   becomes a search keyword, and the hours are read from it too (they are the
+   current ones). `--retry` scrapes again only what is still missing.
+3. **Links** (`app_links.py sites | search | merge`): `sites` reads each place's
+   own website; `search` writes the jobs for the places still lacking a link;
+   they run in a bing.com tab of the in-app browser with `app_links_search.js`
+   (Bing answers `fetch('/search?q=…&setlang=en&cc=EG')` there and blocks
+   scripts elsewhere), and the result is saved as `<hub>-search-results.json`;
+   `merge` writes `<area>-links.json`. A link is taken only when the account's
+   own page carries the place's name and names Egypt, Cairo, Giza or the area;
+   read the picked titles (`window.__fd.raw`) before saving, and put what is
+   wrong into the review file's `links` (`""` takes a link away). Empty stays
+   empty: `app_import.py` lists the empty fields per place.
+4. **Import**, one area at a time, in the hub's order so that a chain's first
+   listing exists before its branches:
    ```bash
-   DASHBOARD_API_TOKEN=… python3 tools/places/app_import.py --raw .places-raw --area zamalek \
+   DASHBOARD_API_TOKEN=… python3 tools/places/app_import.py --raw .places-raw --area maadi \
      --dashboard ~/Documents/GitHub/foodidu-mobile-dashbaord            # add --apply to create
    ```
-   It skips a place that is already in the app (Google place id or brand name),
-   has no opening hours or no photo, and can be run again after a failure.
-   `<area>-created.json` lists what it created (the ids to delete to undo it).
+   A day that Google lists in parts (a break, or open past midnight) becomes
+   one opening and one closing time, which is all a card holds.
+   The dry run prints each card (categories, links, empty fields) and writes
+   `<area>-plan.json`: read it, and look at the photos, before `--apply`. A
+   branch is added to its card's address list (`PATCH`), only on cards an import
+   created. It can be run again after a failure. `<area>-created.json` lists
+   what it created (the ids to delete to undo it).
 
-Done so far: Zamalek, 20 places (2026-12-03). A new area needs its names in
-`AREAS` and, for a cuisine not listed yet, an entry in `CUISINES`.
+   Every write tells the open apps to read the place list again. An app that
+   stays open through a long import spends its daily read budget (1,500 reads)
+   on that and shows its saved copy until midnight, so import a whole city when
+   few people use the app, not in the evening.
+5. **Website links** (`app_export.py --raw .places-raw --dashboard …`): writes
+   `app_places.json` again from the app's places, then steps 3 and 4 of
+   "Refreshing the data", so the `/best/` pages link the new cards ("Open in
+   the Foodidu app").
+
+Done so far (2026-12-03): Zamalek, 20 places; the other 30 Cairo areas, 10 per
+area: 249 places and 41 branches. The app has 397 places, so about 50 more fit
+before `--max-total`. A new city needs its areas' names in `AREAS` and, for a
+cuisine not listed yet, an entry in `CUISINES`.
 
 Adding an area: one entry in `areas.json` (`tier` `a` = a district searched with
 the long keyword list, `b` = a whole town), then steps 2 to 4. A new category:
