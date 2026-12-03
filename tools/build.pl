@@ -119,6 +119,15 @@ for my $p (@{ $PICKS->{items} }) {
   for my $k (qw(name note)) { die "data/amazon-picks.json: $p->{asin} needs \"$k\" in English and Arabic\n" unless $p->{$k}{en} && $p->{$k}{ar} }
   die "data/amazon-picks.json: $p->{asin} has an unknown icon \"$p->{icon}\"\n" if $p->{icon} && $p->{icon} !~ /^(?:coffee|milk|rice|oil|flour|drop|roll|bottle|kettle|fryer)$/;
 }
+# Live Amazon data for the picks (tools/amazon-live.js, run by the deploy just before this build): each product's image URL and price
+# from the Creators API. amazon.eg's IP License allows them for 24 hours at most, with the time they were fetched next to every price,
+# so older data is ignored here, and static/js/site.js hides them in the browser once that day is over, in case no later build ran.
+my $AL_FILE = "$ROOT/data/amazon-live.json";
+my $ALIVE = -f $AL_FILE ? JSON::PP->new->utf8->decode(slurp($AL_FILE, 1)) : {};
+my $AL_T = ($ALIVE->{fetched} // '') =~ /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)/ ? timegm($6, $5, $4, $3, $2 - 1, $1) : 0;
+$ALIVE = { items => {} } unless $AL_T && $NOW - $AL_T < 86400;
+my $AL_EXP = ($AL_T + 86400) * 1000;   # data-exp for site.js, in milliseconds
+my $AL_N = 0;                          # each list of picks gets its own disclaimer note id
 # Amazon deals (data/amazon-deals.json): a flash-sale card and one "See the deals" button per category, with the picks' affiliate
 # tag. A button opens Amazon's search with its discount filter (p_8). That filter is loose (many products it lists show a smaller
 # discount or none), so it only tilts the results toward deals: the page never names a percentage or promises a discount.
@@ -325,6 +334,8 @@ my %S = (
   b_tips => 'Ways to save more on {name}',
   pk_h2 => 'Foodidu picks on Amazon', pk_go => 'See it on Amazon', pk_eyebrow => 'Amazon Egypt', pk_all => 'All Amazon picks',
   pk_note => 'Products we picked on Amazon Egypt. These are affiliate links: Foodidu may earn a commission on qualifying purchases, at no extra cost to you. Prices change on Amazon, so check the price on the product page.',
+  pk_asof => 'as of {when}, Cairo time', pk_details => 'Details',
+  pk_live => 'Product prices and availability are accurate as of the date and time shown and are subject to change. Any price and availability information displayed on Amazon.eg at the time of purchase will apply to the purchase of the product. Some content on this site comes from Amazon: it is provided "as is" and may change or be removed at any time.',
   ad_eyebrow => 'Amazon Egypt deals', ad_h2 => "Today's Amazon deals: flash sales and discounts", ad_all => 'All Amazon deals',
   ad_sub => 'Open the deals on Amazon Egypt by category. Offers change all the time, and not every product you see there is discounted.',
   ad_kicker => 'Flash sale', ad_flash_h => "Lightning deals and today's offers", ad_flash_btn => 'Open the flash deals',
@@ -555,6 +566,8 @@ my %S = (
   b_tips => 'طرق توفّر بها أكثر على {name}',
   pk_h2 => 'اختيارات Foodidu من أمازون', pk_go => 'شاهده على أمازون', pk_eyebrow => 'أمازون مصر', pk_all => 'كل اختيارات أمازون',
   pk_note => 'منتجات اخترناها لك من أمازون مصر. هذه روابط أفلييت: قد يحصل Foodidu على عمولة من عمليات الشراء المؤهلة، بدون أي تكلفة إضافية عليك. الأسعار تتغير على أمازون، فراجع السعر في صفحة المنتج.',
+  pk_asof => 'بتاريخ {when} بتوقيت القاهرة', pk_details => 'التفاصيل',
+  pk_live => 'أسعار المنتجات وتوافرها صحيحة في التاريخ والوقت المذكورين وقابلة للتغيير، والسعر والتوافر الظاهران على Amazon.eg وقت الشراء هما ما يُطبَّق على شراء المنتج. وبعض المحتوى في هذا الموقع مصدره أمازون، ويُعرض كما هو وقد يتغير أو يُحذف في أي وقت.',
   ad_eyebrow => 'عروض أمازون مصر', ad_h2 => 'عروض أمازون النهارده: فلاش سيل وخصومات', ad_all => 'كل عروض أمازون',
   ad_sub => 'افتح العروض حسب القسم على أمازون مصر. العروض بتتغير طول الوقت، ومش كل المنتجات اللي هتظهر هناك عليها خصم.',
   ad_kicker => 'فلاش سيل', ad_flash_h => 'عروض البرق وعروض النهارده', ad_flash_btn => 'افتح عروض الفلاش',
@@ -1376,12 +1389,35 @@ sub rest_card {
     . qq{<span class="bcard-foot"><span class="bcard-deal">$deal</span>} . icon('arrow', 'flip go') . '</span></a></li>';
 }
 # Amazon picks (data/amazon-picks.json): the full list on the Amazon page, the first four on the home page under the featured banners.
+# A price from the Creators API: "EGP 1,299" / "1,299 جنيه", with piasters only when there are some
+sub al_price {
+  my ($l, $p) = @_;
+  my ($i, $d) = split /\./, sprintf('%.2f', $p->{amount});
+  my $n = fmt_n($i) . ($d eq '00' ? '' : ".$d");
+  return "$n $p->{currency}" if ($p->{currency} // 'EGP') ne 'EGP';
+  $l eq 'en' ? "EGP $n" : "$n جنيه";
+}
+# when the live data was fetched, in Cairo time: "3 December, 00:05"
+sub al_when { my $l = shift; my @t = localtime $AL_T; sprintf('%d %s%s %02d:%02d', $t[3], ($l eq 'en' ? ($MONTHS_EN[$t[4]], ',') : ($MONTHS_AR[$t[4]], '،')), $t[2], $t[1]) }
 sub pick_list {
   my ($l, $cls, @items) = @_;
   # badges are the owner's own words (star = "Foodidu recommends", tags = what it is for), never Amazon data like prices or ratings
   my $tags = sub { my $p = shift; my $t = join '', ($p->{star} ? '<span class="pill pill-leaf">' . icon('gift') . T($l, 'pk_star') . '</span>' : ()), map { '<span class="pill">' . esc($_) . '</span>' } @{ ($p->{tags} // {})->{$l} // [] }; $t ? qq{<p class="pick-tags">$t</p>} : '' };
-  '<ul class="picks' . ($cls ? " $cls" : '') . '">' . join('', map { '<li class="pick' . ($_->{star} ? ' star' : '') . '"><span class="pick-ic pk-' . ($_->{icon} // 'bag') . '" aria-hidden="true">' . icon($_->{icon} ? "pk_$_->{icon}" : 'bag') . '</span><div>' . $tags->($_) . '<b>' . esc($_->{name}{$l}) . '</b><span>' . esc($_->{note}{$l}) . '</span></div><a class="btn btn-sun" href="'
-    . esc("$PICKS->{store}/dp/$_->{asin}?tag=$PICKS->{tag}") . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$PICKS->{brand}">} . T($l, 'pk_go') . ' ' . icon('external') . '</a></li>' } @items) . '</ul>';
+  # Amazon's own image and price, while the live data is under a day old; every price says when it was fetched and links to the
+  # disclaimer under the list, as the IP License asks. data-exp lets site.js drop them once the day is over.
+  my $nid = 'amz-note-' . ++$AL_N;
+  my $live = 0;
+  my $card = sub {
+    my $p = shift;
+    my $a = $ALIVE->{items}{ $p->{asin} } // {};
+    my $img = $a->{img} ? '<img src="' . esc($a->{img}{url}) . '" width="' . ($a->{img}{w} || 160) . '" height="' . ($a->{img}{h} || 160) . qq{" alt="" loading="lazy" data-exp="$AL_EXP">} : '';   # the name is right next to it
+    my $price = $a->{price} ? qq{<p class="pick-price" data-exp="$AL_EXP"><b>} . al_price($l, $a->{price}) . '</b> <small>(' . T($l, 'pk_asof', when => al_when($l)) . qq{ · <a href="#$nid">} . T($l, 'pk_details') . '</a>)</small></p>' : '';
+    $live ||= $img || $price;
+    '<li class="pick' . ($p->{star} ? ' star' : '') . '"><span class="pick-ic pk-' . ($p->{icon} // 'bag') . ($img ? ' has-img' : '') . '" aria-hidden="true">' . icon($p->{icon} ? "pk_$p->{icon}" : 'bag') . $img . '</span><div>' . $tags->($p) . '<b>' . esc($p->{name}{$l}) . '</b><span>' . esc($p->{note}{$l}) . "</span>$price</div>"
+      . '<a class="btn btn-sun" href="' . esc("$PICKS->{store}/dp/$p->{asin}?tag=$PICKS->{tag}") . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$PICKS->{brand}">} . T($l, 'pk_go') . ' ' . icon('external') . '</a></li>';
+  };
+  my $list = '<ul class="picks' . ($cls ? " $cls" : '') . '">' . join('', map { $card->($_) } @items) . '</ul>';
+  $list . ($live ? qq{<p class="note pk-live" id="$nid" data-exp="$AL_EXP">} . T($l, 'pk_live') . '</p>' : '');
 }
 # The latest published articles on the home page (nothing until one is published).
 sub blog_home {

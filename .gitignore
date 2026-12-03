@@ -2,5 +2,6 @@
 banners/
 vendors/
 public/
+data/amazon-live.json
 .mcp.json
 .claude/settings.local.json

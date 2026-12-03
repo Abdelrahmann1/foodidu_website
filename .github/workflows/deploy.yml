@@ -4,7 +4,7 @@ name: Build and deploy
 on:
   push:
     branches: [main]
-    paths: ["data/**", "static/**", "content/**", "tools/build.pl", "tools/seo-audit.pl", "firebase.json", ".github/workflows/deploy.yml"]
+    paths: ["data/**", "static/**", "content/**", "tools/build.pl", "tools/seo-audit.pl", "tools/amazon-live.js", "firebase.json", ".github/workflows/deploy.yml"]
   workflow_dispatch:
   schedule:
     - cron: "5 22 * * *"   # every night after midnight in Cairo: offers and banners past their end date drop off
@@ -23,6 +23,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # page dates in the sitemap come from git history
+      - name: Amazon images and prices for the picks (Creators API; the site builds without them if this fails)
+        continue-on-error: true
+        env:
+          AMAZON_CREATORS_ID: ${{ secrets.AMAZON_CREATORS_ID }}
+          AMAZON_CREATORS_SECRET: ${{ secrets.AMAZON_CREATORS_SECRET }}
+        run: node tools/amazon-live.js
       - name: Build
         run: perl tools/build.pl
       - name: SEO audit (a failure stops the deploy)

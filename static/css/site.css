@@ -949,6 +949,13 @@ a.store:hover { background: #000; transform: translateY(-2px); }
 .pick > div { flex: 1; min-width: 0; }
 .pick-ic { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; border: 2px solid var(--line); background: var(--sun-4); color: var(--ink); }
 .pick-ic .icon { width: 30px; height: 30px; stroke-width: 1.8; }
+/* Amazon's own product image (Creators API) laid over the icon: if the browser drops it after a day, the icon shows again */
+.pick-ic.has-img { position: relative; width: 84px; height: 84px; background: #fff; overflow: hidden; }
+.pick-ic.has-img img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
+.pick .pick-price { margin: 6px 0 0; color: var(--ink-2); font-size: .8rem; }
+.pick .pick-price b { display: inline; margin-inline-end: 4px; color: var(--ink); font-size: 1.05rem; }
+.pick .pick-price a { color: inherit; }
+.pk-live { font-size: .8rem; }
 .pk-coffee { background: #F4E6D7; } .pk-milk { background: #E6F0FA; } .pk-rice { background: #FFF1CC; } .pk-oil { background: #FFF4C2; }
 .pk-flour { background: #F6EEDC; } .pk-drop { background: #E1F3FA; } .pk-roll { background: #F3EFE8; } .pk-bottle { background: #E5F4EA; }
 .pk-kettle { background: #EEF0F4; } .pk-fryer { background: #FBE7DC; }

@@ -13,6 +13,13 @@
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
 
+  /* ---------- Amazon images and prices ----------
+     They come from Amazon's Creators API on each build and may show for a day at most (amazon.eg IP License).
+     If no build has replaced the page since, drop them: the card falls back to its icon and the owner's text. */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-exp]"), function (el) {
+    if (+el.getAttribute("data-exp") < Date.now()) el.parentNode.removeChild(el);
+  });
+
   /* ---------- header: menu + scrolled state ---------- */
   var header = document.querySelector(".site-header");
   var menuBtn = document.querySelector(".menu-btn");
