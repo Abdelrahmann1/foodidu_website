@@ -51,6 +51,36 @@ food category, in English and Arabic. `tools/build.pl` makes them from
   id) gets an "Open in the Foodidu app" link; a brand with a promo-code page
   gets a link to it.
 
+## Putting places into the app (`app_import.py`)
+
+A place on a `/best/` page is not in the Foodidu app: the app reads its places
+from the dashboard's database, and these pages are a static list. `app_import.py`
+creates reviewed places of one area there, through the dashboard API, with every
+field of the dashboard's place form filled (logo, About with its 6 translations,
+search keywords, branch, hours, categories, links). No push notification is sent.
+
+1. Pick the places from `data/places.json` into `.places-raw/app-import/<area>-candidates.json`.
+2. Scrape exactly those places again for their photo (the slim CSVs do not keep it):
+   one keyword per place, `"<name>, <address> #!#<place id>"`, `depth` 1, on a
+   scraper container started as in step 1 above → `<area>-fresh.csv`.
+3. Find each place's Instagram, Facebook, TikTok and menu and write them, with the
+   chosen place ids, into `<area>-links.json`. Take a link only from the place's
+   own website or from a result that names the place and its address; leave the
+   rest empty. Search engines block scripts; Bing answers `fetch('/search?q=…')`
+   from a bing.com tab of the in-app browser (see the dashboard's
+   `scripts/places-enrich/README.md`).
+4. Dashboard running on :3100, then a dry run and the real one:
+   ```bash
+   DASHBOARD_API_TOKEN=… python3 tools/places/app_import.py --raw .places-raw --area zamalek \
+     --dashboard ~/Documents/GitHub/foodidu-mobile-dashbaord            # add --apply to create
+   ```
+   It skips a place that is already in the app (Google place id or brand name),
+   has no opening hours or no photo, and can be run again after a failure.
+   `<area>-created.json` lists what it created (the ids to delete to undo it).
+
+Done so far: Zamalek, 20 places (2026-12-03). A new area needs its names in
+`AREAS` and, for a cuisine not listed yet, an entry in `CUISINES`.
+
 Adding an area: one entry in `areas.json` (`tier` `a` = a district searched with
 the long keyword list, `b` = a whole town), then steps 2 to 4. A new category:
 one line in `CATEGORIES` plus its words; its slug must not be an area's slug.
