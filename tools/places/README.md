@@ -67,11 +67,12 @@ with every field of the dashboard's place form filled (logo, About with its 6
 translations, search keywords, branch, hours, categories, links). No push
 notification is sent.
 
-**The app shows 500 places at most.** Up to version 1.2.1 it reads all active
+**The app shows 500 places at most.** Up to version 1.2.2 it reads all active
 places in one cached read capped at 500 (`PlaceRepositoryImpl.maxPlacesPerRead`);
 past that, places drop out at random, the owner's partner places included. So a
 whole city does not fit: `app_pick.py` takes the top 10 of each area, and
-`app_import.py` stops at `--max-total` (450). More needs an app update first.
+`app_import.py` stops at `--max-total` (450). Version 1.2.3 has no cap, but more
+than 450 places needs every phone on it first (the forced update raised to 1.2.3).
 
 All working files are in `.places-raw/app-import/` (not in git). `TOKEN` below is
 the dashboard's `DASHBOARD_API_TOKEN`, read from its `.env` into the environment.
@@ -92,14 +93,18 @@ the dashboard's `DASHBOARD_API_TOKEN`, read from its `.env` into the environment
    CSVs keep no photo. In Arabic the title is the place's Arabic name, which
    becomes a search keyword, and the hours are read from it too (they are the
    current ones). `--retry` scrapes again only what is still missing.
+   `app_sheets.py --hub cairo` writes contact sheets of those photos
+   (`app-import/sheets/sheet-N.html`, 20 places each) to look through.
 3. **Links** (`app_links.py sites | search | merge`): `sites` reads each place's
    own website; `search` writes the jobs for the places still lacking a link;
    they run in a bing.com tab of the in-app browser with `app_links_search.js`
    (Bing answers `fetch('/search?q=…&setlang=en&cc=EG')` there and blocks
-   scripts elsewhere), and the result is saved as `<hub>-search-results.json`;
+   scripts elsewhere). `app_links_relay.py` carries the jobs into that tab and
+   the results back into `<hub>-search-results.json` (the one line to run in
+   the tab is in its header; a place takes 10 to 20 seconds);
    `merge` writes `<area>-links.json`. A link is taken only when the account's
    own page carries the place's name and names Egypt, Cairo, Giza or the area;
-   read the picked titles (`window.__fd.raw`) before saving, and put what is
+   read the picked titles (`<hub>-search-titles.json`) before the merge, and put what is
    wrong into the review file's `links` (`""` takes a link away). Empty stays
    empty: `app_import.py` lists the empty fields per place.
 4. **Import**, one area at a time, in the hub's order so that a chain's first
@@ -129,6 +134,18 @@ Done so far (2026-12-03): Zamalek, 20 places; the other 30 Cairo areas, 10 per
 area: 249 places and 41 branches. The app has 397 places, so about 50 more fit
 before `--max-total`. A new city needs its areas' names in `AREAS` and, for a
 cuisine not listed yet, an entry in `CUISINES`.
+
+A second batch takes the next places of the same lists. Move the first batch's
+`<area>-candidates.json`, `-fresh.csv`, `-links.json`, `-plan.json` and the
+hub's sites and search files into a folder of their own (`app-import/batch1/`),
+leave `*-created.json` and `<hub>-review.json` where they are, and start again
+at step 1: places already in the app are skipped.
+
+Paused on 2026-12-07: a second batch for Cairo (243 places and 25 branches
+picked, 16 areas scraped, 46 places searched) was stopped at the owner's word,
+who keeps the app at its 397 places for now. Nothing of it was written to the
+app. Its files are in `.places-raw/app-import/batch2-paused/`, with its own
+`cairo-review.json`; `app-import/` itself is as the first batch left it.
 
 Adding an area: one entry in `areas.json` (`tier` `a` = a district searched with
 the long keyword list, `b` = a whole town), then steps 2 to 4. A new category:
