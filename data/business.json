@@ -3,15 +3,15 @@
   "whatsapp": { "number": "201097874200", "display": "010 9787 4200" },
   "seo": {
     "en": {
-      "title": "QR Menu, Loyalty Program & Restaurant Website | Foodidu Business",
-      "description": "A QR menu, a loyalty program that brings customers back, your own ordering website and app, and visibility on Foodidu, all in one place. Start free."
+      "title": "Restaurant QR Menu, Loyalty & Website in Egypt | Foodidu Business",
+      "description": "For restaurants and cafés in Egypt: a QR menu, a loyalty program, your own ordering website and app, and visibility on Foodidu, all in one place. Start free."
     },
     "ar": {
-      "title": "منيو إلكتروني QR وبرنامج ولاء للمطاعم | Foodidu Business",
-      "description": "كل أدوات مطعمك في مكان واحد: منيو إلكتروني QR، وبرنامج ولاء العملاء، وموقع وتطبيق طلبات باسمك، وظهور على Foodidu. ابدأ مجاناً بكود خصم حصري."
+      "title": "منيو إلكتروني QR وبرنامج ولاء للمطاعم في مصر | Foodidu Business",
+      "description": "للمطاعم والكافيهات في مصر: منيو إلكتروني QR، وبرنامج ولاء العملاء، وموقع وتطبيق طلبات باسمك، وظهور على Foodidu، كله في مكان واحد. ابدأ مجاناً بكود خصم حصري."
     }
   },
-  "h1": { "en": "Everything your restaurant needs, in one place", "ar": "كل أدوات مطعمك في مكان واحد" },
+  "h1": { "en": "Everything your restaurant in Egypt needs, in one place", "ar": "كل اللي مطعمك في مصر محتاجه، في مكان واحد" },
   "lede": {
     "en": "We build what restaurants and cafés in Egypt need online: a QR menu, an ordering website under your name with its own dashboard, a loyalty program that brings customers back, and your Google Maps profile with real reviews. And we put your restaurant in front of people looking for deals on Foodidu. Start free with an exclusive promo code for Foodidu users.",
     "ar": "إحنا بنعمل للمطاعم والكافيهات في مصر كل اللي محتاجينه أونلاين: منيو QR، وموقع طلبات باسمك بلوحة تحكم، وبرنامج ولاء يرجّع عملاءك، وصفحتك على جوجل ماب بتقييمات حقيقية. وبنعرض مطعمك قدام الناس اللي بتدوّر على عروض على Foodidu. ابدأ مجاناً بكود خصم حصري لعملاء Foodidu."
@@ -51,14 +51,14 @@
       "seo": {
         "en": {
           "title": "Digital QR Menu for Restaurants & Cafés in Egypt",
-          "description": "A QR code menu for your restaurant or café: photos and prices in Arabic and English, suggestions that complete each order, and group orders with split bills."
+          "description": "A QR menu for your restaurant or café in Egypt: photos and prices in Arabic and English, suggestions that complete each order, and group orders with split bills."
         },
         "ar": {
-          "title": "منيو إلكتروني باركود QR مجاني للمطاعم والكافيهات",
-          "description": "اعمل منيو إلكتروني بباركود QR لمطعمك أو الكافيه: بالصور والأسعار بالعربي والإنجليزي، واقتراحات تكمّل الطلب، وطلب جماعي بتقسيم الحساب. وفيه منيو أساسي مجاني."
+          "title": "منيو إلكتروني باركود QR مجاني للمطاعم والكافيهات في مصر",
+          "description": "اعمل منيو إلكتروني بباركود QR لمطعمك أو الكافيه في مصر: بالصور والأسعار بالعربي والإنجليزي، واقتراحات تكمّل الطلب، وطلب جماعي بتقسيم الحساب. وفيه منيو أساسي مجاني."
         }
       },
-      "h1": { "en": "A QR code menu for your restaurant or café", "ar": "منيو إلكتروني بباركود QR لمطعمك أو الكافيه" },
+      "h1": { "en": "A QR code menu for your restaurant or café in Egypt", "ar": "منيو إلكتروني بباركود QR لمطعمك أو الكافيه في مصر" },
       "lede": {
         "en": "We make your menu online, with photos and prices, and it opens on any phone by scanning a code on the table. Update it any time, with no new printing every time a price changes. It suggests what goes with each dish, and friends at one table can order together and split the bill.",
         "ar": "بنعملك منيو إلكتروني بالصور والأسعار، بيفتح على أي موبايل بمسح كود على الترابيزة. حدّثه في أي وقت، من غير طباعة منيو جديد كل ما السعر يتغير. وبيقترح على الزبون اللي يكمّل طلبه، والشلة على ترابيزة واحدة تقدر تطلب مع بعض وتقسّم الحساب."
@@ -230,12 +230,12 @@
       },
       "seo": {
         "en": {
-          "title": "Restaurant Website & Online Ordering App Under Your Name",
-          "description": "We design and build an ordering website for your restaurant, on your domain, with a dashboard for orders, menu and branches. Customers order directly from you."
+          "title": "Online Ordering Website & App for Restaurants in Egypt",
+          "description": "We build an ordering website for your restaurant in Egypt, on your own domain, with a dashboard for orders, menu and branches. Customers order directly from you."
         },
         "ar": {
-          "title": "عمل موقع لمطعم وتطبيق طلبات أونلاين باسمك",
-          "description": "بنصمم ونبني موقع طلبات لمطعمك باسمك وعلى دومينك، ومعاه لوحة تحكم للطلبات والمنيو والفروع. العميل يطلب منك مباشرة، توصيل أو استلام."
+          "title": "عمل موقع لمطعم وتطبيق طلبات أونلاين باسمك في مصر",
+          "description": "بنصمم ونبني موقع طلبات لمطعمك في مصر، باسمك وعلى دومينك، ومعاه لوحة تحكم للطلبات والمنيو والفروع. العميل يطلب منك مباشرة، توصيل أو استلام."
         }
       },
       "h1": { "en": "We build your restaurant its own ordering website, and the dashboard to run it", "ar": "بنعمل لمطعمك موقع طلبات خاص بيه، ولوحة تحكم تديره منها" },
@@ -385,11 +385,11 @@
       "seo": {
         "en": {
           "title": "Add Your Restaurant to Google Maps & Get More Real Reviews",
-          "description": "We add your restaurant to Google Maps or complete your profile with photos, hours and menu, and give you a QR card that brings real reviews from customers."
+          "description": "We add your restaurant in Egypt to Google Maps or complete your profile with photos, hours and menu, and give you a QR card that brings real reviews from customers."
         },
         "ar": {
           "title": "إضافة مطعمك على جوجل ماب وزيادة تقييماتك الحقيقية",
-          "description": "نضيف مطعمك على جوجل ماب أو نكمّل صفحتك بالصور والمواعيد والمنيو، ونديك كارت QR يجيبلك تقييمات حقيقية من عملاءك."
+          "description": "نضيف مطعمك في مصر على جوجل ماب أو نكمّل صفحتك بالصور والمواعيد والمنيو، ونديك كارت QR يجيبلك تقييمات حقيقية من عملاءك."
         }
       },
       "h1": { "en": "Your restaurant on Google Maps, with real reviews", "ar": "مطعمك على جوجل ماب، بتقييمات حقيقية" },
@@ -548,15 +548,15 @@
       },
       "seo": {
         "en": {
-          "title": "List Your Restaurant on Foodidu: Free Page & Promo Code",
-          "description": "Get a free page for your restaurant on Foodidu in Arabic and English, with an exclusive promo code for our users, shared on our WhatsApp channel."
+          "title": "List Your Restaurant on Foodidu in Egypt: Free Page & Promo Code",
+          "description": "Get a free page for your restaurant in Egypt on Foodidu, in Arabic and English, with an exclusive promo code for our users, shared on our WhatsApp channel."
         },
         "ar": {
-          "title": "اعرض مطعمك على Foodidu: صفحة وكود خصم مجاناً",
-          "description": "صفحة مجانية لمطعمك على Foodidu بالعربي والإنجليزي، فيها كود خصم حصري لمستخدمينا، وبننشر عرضك في قناتنا على واتساب."
+          "title": "اعرض مطعمك في مصر على Foodidu: صفحة وكود خصم مجاناً",
+          "description": "صفحة مجانية لمطعمك في مصر على Foodidu بالعربي والإنجليزي، فيها كود خصم حصري لمستخدمينا، وبننشر عرضك في قناتنا على واتساب."
         }
       },
-      "h1": { "en": "Put your restaurant in front of people looking for deals", "ar": "خلّي مطعمك قدام الناس اللي بتدوّر على عروض" },
+      "h1": { "en": "Put your restaurant in front of people looking for food deals in Egypt", "ar": "خلّي مطعمك قدام الناس اللي بتدوّر على عروض الأكل في مصر" },
       "lede": {
         "en": "Foodidu is a website for food promo codes and deals in Egypt. We make a page for your restaurant with an exclusive code for our users, in Arabic and English, and share your offer on our WhatsApp channel. It is free in the Starter plan.",
         "ar": "Foodidu موقع لأكواد خصم وعروض الأكل في مصر. بنعمل صفحة لمطعمك فيها كود خصم حصري لمستخدمينا، بالعربي والإنجليزي، وبننشر عرضك في قناتنا على واتساب. ومجانية في الباقة الأساسية."
@@ -704,15 +704,15 @@
       },
       "seo": {
         "en": {
-          "title": "Customer Loyalty Program for Restaurants: Points & Stamp Cards",
-          "description": "A customer loyalty program for your restaurant or café: points or a digital stamp card that rewards returning customers and turns first-timers into regulars."
+          "title": "Loyalty Program for Restaurants & Cafés in Egypt: Points & Stamps",
+          "description": "A customer loyalty program for restaurants and cafés in Egypt: points or a digital stamp card that rewards returning customers and turns first-timers into regulars."
         },
         "ar": {
-          "title": "برنامج ولاء العملاء للمطاعم والكافيهات: نقاط وكارت ولاء",
-          "description": "برنامج ولاء العملاء لمطعمك أو الكافيه: نقاط أو كارت أختام إلكتروني يكافئ العملاء اللي بيرجعوا، ويحوّل اللي جه بكود خصم من Foodidu لزبون دائم."
+          "title": "برنامج ولاء العملاء للمطاعم والكافيهات في مصر: نقاط وكارت ولاء",
+          "description": "برنامج ولاء العملاء لمطعمك أو الكافيه في مصر: نقاط أو كارت أختام إلكتروني يكافئ العملاء اللي بيرجعوا، ويحوّل اللي جه بكود خصم من Foodidu لزبون دائم."
         }
       },
-      "h1": { "en": "A loyalty program that brings customers back", "ar": "برنامج ولاء يرجّع عملاءك" },
+      "h1": { "en": "A loyalty program that brings customers back to your restaurant or café in Egypt", "ar": "برنامج ولاء يرجّع عملاء مطعمك أو الكافيه في مصر" },
       "lede": {
         "en": "The customer who came once with a promo code should come back every time. We set up points or a digital stamp card on their phone, with rewards you choose.",
         "ar": "العميل اللي جه مرة بكود خصم، خليه يرجع كل مرة. بنجهّزلك نقاط أو كارت أختام إلكتروني على موبايل العميل، ومكافآت إنت اللي بتحددها."
@@ -877,10 +877,45 @@
   ],
   "faq": [
     {
+      "q": { "en": "What is Foodidu Business?", "ar": "يعني إيه Foodidu Business؟" },
+      "a": {
+        "en": "Foodidu Business is Foodidu's set of tools for restaurants and cafés in Egypt: a QR code menu, an ordering website and app under your own name, a customer loyalty program with points or a stamp card, your Google Maps profile, and a page with your promo code on Foodidu. It also suits bakeries, cloud kitchens and food trucks, and it starts with a free plan.",
+        "ar": "Foodidu Business هو أدوات Foodidu للمطاعم والكافيهات في مصر: منيو إلكتروني QR، وموقع وتطبيق طلبات باسمك، وبرنامج ولاء للعملاء بالنقاط أو كارت الأختام، وصفحتك على جوجل ماب، وصفحة بكود خصمك على Foodidu. وبيناسب كمان المخابز والمطابخ السحابية وعربيات الأكل، وبيبدأ بباقة مجانية."
+      }
+    },
+    {
+      "q": { "en": "How much does Foodidu Business cost?", "ar": "Foodidu Business بكام؟" },
+      "a": {
+        "en": "The Starter plan is free, in exchange for an exclusive promo code for Foodidu users. Growth is a monthly plan priced by your restaurant's size and number of branches. Pro is a custom quote for restaurants and chains that want everything under their name. Send the form and our team gets back to you with the price for your restaurant.",
+        "ar": "الباقة الأساسية مجانية مقابل كود خصم حصري لعملاء Foodidu. باقة النمو اشتراك شهري سعره حسب حجم مطعمك وعدد فروعه. والباقة الاحترافية بعرض سعر للمطاعم والسلاسل اللي عايزة كل حاجة باسمها. ابعت الفورم وفريقنا يرد عليك بالسعر المناسب لمطعمك."
+      }
+    },
+    {
       "q": { "en": "Is the Starter plan really free?", "ar": "هل الباقة الأساسية مجانية فعلاً؟" },
       "a": {
         "en": "Yes. All we need is an exclusive promo code for Foodidu users; you choose the discount and its terms, and we show it on your restaurant's page.",
         "ar": "أيوه. كل المطلوب كود خصم حصري لعملاء Foodidu، تحدد أنت نسبته وشروطه، ونعرضه على صفحة مطعمك."
+      }
+    },
+    {
+      "q": { "en": "What do I get in the free Starter plan?", "ar": "الباقة الأساسية المجانية فيها إيه؟" },
+      "a": {
+        "en": "A page for your restaurant with your promo code on Foodidu, in Arabic and English, a basic QR menu, a spot on the Foodidu WhatsApp channel, and the “Find our code on Foodidu” badge for your website and pages.",
+        "ar": "صفحة لمطعمك وكودك على Foodidu بالعربي والإنجليزي، ومنيو QR أساسي، وظهور في قناة Foodidu على واتساب، وشارة «كودنا على Foodidu» لموقعك وصفحاتك."
+      }
+    },
+    {
+      "q": { "en": "Do my customers need to download an app?", "ar": "العميل لازم ينزّل تطبيق؟" },
+      "a": {
+        "en": "No. The QR menu opens in the phone's browser when the customer scans the code, and the loyalty card opens from a link or a QR code, with nothing to download. A mobile app for your restaurant is an option in the Pro plan.",
+        "ar": "لا. منيو QR بيفتح في متصفح الموبايل لما العميل يمسح الكود، وكارت الولاء بيفتح من لينك أو كود QR من غير تنزيل أي حاجة. وتطبيق موبايل لمطعمك اختيار في الباقة الاحترافية."
+      }
+    },
+    {
+      "q": { "en": "Is it in Arabic and English?", "ar": "الأدوات بالعربي ولا بالإنجليزي؟" },
+      "a": {
+        "en": "Both. We build the QR menu and the ordering website in Arabic and English, and your restaurant's page on Foodidu is in both languages too.",
+        "ar": "الاتنين. بنعمل منيو QR وموقع الطلبات بالعربي والإنجليزي، وصفحة مطعمك على Foodidu باللغتين برضه."
       }
     },
     {
@@ -1054,15 +1089,15 @@
       "name": { "en": "For cafés", "ar": "للكافيهات" },
       "seo": {
         "en": {
-          "title": "Café Marketing Ideas: QR Menu & Loyalty Stamp Card",
+          "title": "Café Marketing Ideas in Egypt: QR Menu & Loyalty Stamp Card",
           "description": "Marketing tools for cafés in Egypt: a QR menu on every table, a stamp card that brings regulars back, Google Maps with real reviews, and your code on Foodidu."
         },
         "ar": {
-          "title": "تسويق الكافيهات: أفكار تسويقية ومنيو QR وبرنامج ولاء",
+          "title": "تسويق الكافيهات في مصر: أفكار تسويقية ومنيو QR وبرنامج ولاء",
           "description": "أدوات تسويق للكافيهات في مصر: منيو باركود QR على الترابيزات، وكارت أختام يرجّع الزبون كل يوم، وصفحة على جوجل ماب بتقييمات حقيقية، وظهور على Foodidu."
         }
       },
-      "h1": { "en": "Café marketing that turns today's customer into a regular", "ar": "تسويق الكافيه: زبون النهارده يبقى زبون كل يوم" },
+      "h1": { "en": "Café marketing in Egypt that turns today's customer into a regular", "ar": "تسويق الكافيهات في مصر: زبون النهارده يبقى زبون كل يوم" },
       "lede": {
         "en": "A café lives on customers who come back: the morning coffee, the evening hangout, the meeting with friends. Foodidu Business gives you the tools that turn a first visit into a habit.",
         "ar": "الكافيه بيعيش على الزبون اللي بيرجع: قهوة الصبح، وقعدة بالليل، ومقابلة مع الصحاب. وFoodidu Business بيديلك الأدوات اللي بتحوّل أول زيارة لعادة."
@@ -1195,7 +1230,7 @@
           "description": "أدوات للمطابخ السحابية في مصر: موقع وتطبيق طلبات باسمك، وبرنامج ولاء للطلبات المتكررة، وصفحة على جوجل ماب من غير عنوان ظاهر، وكود خصم على Foodidu."
         }
       },
-      "h1": { "en": "Tools for cloud kitchens: more orders under your own name", "ar": "أدوات للمطابخ السحابية: طلبات أكتر باسمك انت" },
+      "h1": { "en": "Tools for cloud kitchens in Egypt: more orders under your own name", "ar": "أدوات للمطابخ السحابية في مصر: طلبات أكتر باسمك انت" },
       "lede": {
         "en": "A cloud kitchen has no dining room and no sign, so customers only see you inside delivery apps. Foodidu Business helps you build your own name and get direct orders.",
         "ar": "المطبخ السحابي من غير صالة ولا يافطة، يعني العميل مش بيشوفك غير جوه تطبيقات التوصيل. وFoodidu Business بيساعدك تبني اسمك وتجيب طلبات مباشرة."

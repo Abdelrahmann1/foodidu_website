@@ -382,6 +382,7 @@ html[lang="en"] .biz h1, html[lang="en"] .biz h2 { letter-spacing: -.02em; }
 .bz-foot a, .bz-foot button { color: #E9DCC0; text-decoration: none; background: none; border: 0; padding: 0; font-size: .95rem; }
 .bz-foot a:hover, .bz-foot button:hover { color: #fff; text-decoration: underline; }
 .bz-foot-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 241, 204, .15); font-size: .88rem; }
+.bz-updated { display: block; margin-top: 4px; }   /* the page's own "last updated" date, on its own line: clear of the floating WhatsApp button */
 
 /* WhatsApp: next to the form, in the footer, a floating button, and under the QR tool's link field */
 .bz-waghost { background: #fff; color: var(--bz-leaf); border-color: var(--bz-leaf-2); }

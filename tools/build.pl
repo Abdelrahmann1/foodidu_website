@@ -241,7 +241,7 @@ my %S = (
   shot_home => 'Foodidu app home screen with search and food categories', shot_near => 'Foodidu app: restaurants and cafés near you',
   shot_deals => 'Foodidu app: restaurant deals and offers', shot_codes => 'Foodidu app: promo codes', shot_weekly => 'Foodidu app: weekly deals',
   ab_check_h => 'How we check codes',
-  ab_check_p => 'Codes come from the brands themselves and their official channels, and our team checks them by hand. A code page shows "Checked by Foodidu" with the date of the last check. Brands can change or end an offer at any time, so every code shows its conditions next to it.',
+  ab_check_p => 'Codes come from the brands themselves and their official channels, and our team checks them by hand. When a code was checked recently, its page shows "Checked by Foodidu" with the date of the check. Brands can change or end an offer at any time, so every code shows its conditions next to it.',
   ab_biz_h => 'Foodidu Business',
   ab_biz_p => 'For restaurants and cafés in Egypt, {link} offers a QR menu, a loyalty program, an ordering website, help on Google Maps and visibility on Foodidu.',
   ab_links_h => 'Official links', ab_links_p => "Foodidu's official website, apps and accounts:", ab_logo_p => 'The official Foodidu logo:', ab_logo_alt => 'Official Foodidu logo',
@@ -250,7 +250,7 @@ my %S = (
   ab_q2 => 'Is Foodidu free?', ab_a2 => "Yes. The website and the app are free, and you can copy any code on the website without an account.",
   ab_q3 => 'Does Foodidu have an app?', ab_a3 => 'Yes: for iPhone on the App Store and for Android on Google Play. Search for "Foodidu" or "فوديدو".',
   ab_q4 => 'Where does Foodidu work?', ab_a4 => "The promo codes cover Egypt and the GCC. The app's restaurants, cafés and deals are in Cairo.",
-  ab_q5 => 'How does Foodidu check its codes?', ab_a5 => 'Our team checks codes by hand. Every code shows its conditions, and a code page shows the date it was last checked.',
+  ab_q5 => 'How does Foodidu check its codes?', ab_a5 => 'Our team checks codes by hand. Every code shows its conditions, and a recently checked code shows the date of the check on its page.',
   ab_q6 => 'How can a restaurant work with Foodidu?', ab_a6 => 'Through {link}: send an exclusive promo code for Foodidu users, or ask for a QR menu, a loyalty program or an ordering website. It starts free.',
   dd_nav => 'Day deals', dd_eyebrow => 'Weekly day deals', dd_title => 'Deals that come back every week',
   dd_sub => "Some brands run a special offer on a fixed day of the week. Here's what's on and when.",
@@ -293,7 +293,7 @@ my %S = (
   ft_label => 'Featured offer', ft_sponsored => 'Sponsored', ft_until => 'until {date}',
   ft_rest_title => '{name} offers: save up to {p}%', ft_rest_text => '{n} on the menu from {min} EGP', ft_rest_cta => 'See the offers',
   ft_code_title => '{name} promo code', ft_code_cta => 'Get the code',
-  band_title => 'Own a restaurant or food brand?', band_text => 'A QR menu, a loyalty program, your own ordering website, your restaurant on Google Maps, and your promo code in front of people who are about to order. Start free.', band_btn => 'Discover Foodidu Business',
+  band_title => 'Own a restaurant or food brand?', band_text => 'Foodidu Business is for restaurants and cafés in Egypt: a QR menu, a loyalty program, your own ordering website, your restaurant on Google Maps, and your promo code in front of people who are about to order. The Starter plan is free: a page with your code on Foodidu and a basic QR menu, in exchange for an exclusive promo code for Foodidu users.', band_btn => 'Discover Foodidu Business',
   faq_eyebrow => 'FAQ', faq_title => 'Questions, answered',
   # codes page
   c_title => 'All Promo Codes: Restaurants, Groceries & Shopping',
@@ -420,6 +420,7 @@ my %S = (
   q3 => 'How do I use a promo code?', a3 => "Tap Copy on the code, open the brand's app or website, add your order to the cart and paste the code in the promo code field at checkout.",
   q4 => "Why didn't a code work?", a4 => 'Most codes have conditions, such as first order only or a minimum order amount, and brands can change or end offers at any time. Check the conditions on the code page and make sure you typed it exactly.',
   q5 => 'How can my restaurant appear on Foodidu?', a5 => 'Start free on <a href="{partners}">Foodidu Business</a>: send us an exclusive promo code for Foodidu users and our team will contact you.',
+  q6 => 'How does Foodidu check its codes?', a6 => 'Codes come from the brands themselves and their official channels, and our team checks them by hand. Every code shows its conditions next to it, and a recently checked code shows "Checked by Foodidu" with the date of the check.',
  },
  ar => {
   skip => 'تخطَّ إلى المحتوى', home => 'الرئيسية', menu => 'القائمة', mainnav => 'القائمة الرئيسية',
@@ -475,7 +476,7 @@ my %S = (
   shot_home => 'تطبيق Foodidu: الشاشة الرئيسية مع البحث وفئات الأكل', shot_near => 'تطبيق Foodidu: مطاعم وكافيهات قريبة منك',
   shot_deals => 'تطبيق Foodidu: عروض المطاعم', shot_codes => 'تطبيق Foodidu: أكواد الخصم', shot_weekly => 'تطبيق Foodidu: العروض الأسبوعية',
   ab_check_h => 'كيف نراجع الأكواد',
-  ab_check_p => 'تأتي الأكواد من العلامات التجارية نفسها ومن قنواتها الرسمية، ويراجعها فريقنا يدوياً. وتعرض صفحة الكود عبارة «تحقّق منه Foodidu» مع تاريخ آخر مراجعة. ويمكن للعلامات التجارية تغيير العرض أو إنهاؤه في أي وقت، لذلك يظهر بجانب كل كود شروطه.',
+  ab_check_p => 'تأتي الأكواد من العلامات التجارية نفسها ومن قنواتها الرسمية، ويراجعها فريقنا يدوياً. وعندما يكون الكود قد روجع مؤخراً، تعرض صفحته عبارة «تحقّق منه Foodidu» مع تاريخ المراجعة. ويمكن للعلامات التجارية تغيير العرض أو إنهاؤه في أي وقت، لذلك يظهر بجانب كل كود شروطه.',
   ab_biz_h => 'Foodidu Business',
   ab_biz_p => 'للمطاعم والكافيهات في مصر، يقدّم {link} منيو QR، وبرنامج ولاء، وموقع طلبات، ومساعدة على خرائط Google، وظهوراً على Foodidu.',
   ab_links_h => 'الروابط الرسمية', ab_links_p => 'موقع Foodidu وتطبيقاته وحساباته الرسمية:', ab_logo_p => 'الشعار الرسمي لـ Foodidu:', ab_logo_alt => 'الشعار الرسمي لـ Foodidu',
@@ -484,7 +485,7 @@ my %S = (
   ab_q2 => 'هل Foodidu مجاني؟', ab_a2 => 'نعم. الموقع والتطبيق مجانيان، ويمكنك نسخ أي كود من الموقع دون حساب.',
   ab_q3 => 'هل يوجد تطبيق لـ Foodidu؟', ab_a3 => 'نعم، لآيفون على App Store ولأندرويد على Google Play. ابحث عن «Foodidu» أو «فوديدو».',
   ab_q4 => 'أين يعمل Foodidu؟', ab_a4 => 'أكواد الخصم تغطي مصر والخليج، أما المطاعم والكافيهات والعروض في التطبيق ففي القاهرة.',
-  ab_q5 => 'كيف يراجع Foodidu الأكواد؟', ab_a5 => 'يراجع فريقنا الأكواد يدوياً. كل كود يظهر بشروطه، وتعرض صفحة الكود تاريخ آخر مراجعة له.',
+  ab_q5 => 'كيف يراجع Foodidu الأكواد؟', ab_a5 => 'يراجع فريقنا الأكواد يدوياً. كل كود يظهر بشروطه، والكود الذي روجع مؤخراً يظهر في صفحته تاريخ المراجعة.',
   ab_q6 => 'كيف يتعاون مطعم مع Foodidu؟', ab_a6 => 'من خلال {link}: أرسل كود خصم حصرياً لعملاء Foodidu، أو اطلب منيو QR أو برنامج ولاء أو موقع طلبات. البداية مجانية.',
   dd_nav => 'عروض الأيام', dd_eyebrow => 'عروض الأيام', dd_title => 'عروض تتكرر كل أسبوع',
   dd_sub => 'بعض العلامات التجارية تقدّم عرضاً خاصاً في يوم ثابت من الأسبوع. هنا تعرف العرض وموعده.',
@@ -527,7 +528,7 @@ my %S = (
   ft_label => 'عرض مميز', ft_sponsored => 'إعلان', ft_until => 'حتى {date}',
   ft_rest_title => 'عروض {name}: وفّر حتى <bdi>{p}%</bdi>', ft_rest_text => '{n} من المنيو تبدأ من {min} جنيه', ft_rest_cta => 'شوف العروض',
   ft_code_title => 'كود خصم {name}', ft_code_cta => 'خد الكود',
-  band_title => 'عندك مطعم أو براند أكل؟', band_text => 'منيو QR، وبرنامج ولاء، وموقع طلبات باسمك، ومطعمك على جوجل ماب، وكود خصمك أمام أشخاص على وشك الطلب. ابدأ مجاناً.', band_btn => 'اكتشف Foodidu Business',
+  band_title => 'عندك مطعم أو براند أكل؟', band_text => 'Foodidu Business للمطاعم والكافيهات في مصر: منيو QR، وبرنامج ولاء، وموقع طلبات باسمك، ومطعمك على جوجل ماب، وكود خصمك أمام أشخاص على وشك الطلب. الباقة الأساسية مجانية: صفحة بكودك على Foodidu ومنيو QR أساسي، مقابل كود خصم حصري لعملاء Foodidu.', band_btn => 'اكتشف Foodidu Business',
   faq_eyebrow => 'أسئلة شائعة', faq_title => 'عندك سؤال؟',
   c_title => 'كل أكواد الخصم والكوبونات: مطاعم وبقالة وتسوق أونلاين',
   c_desc => 'تصفّح كل أكواد خصم Foodidu في قائمة واحدة: مطاعم مثل كنتاكي وبيتزا هت، وتطبيقات بقالة مثل رابيت وبريدفاست، ونون للتسوق أونلاين.',
@@ -649,6 +650,7 @@ my %S = (
   q3 => 'كيف أستخدم كود الخصم؟', a3 => 'اضغط «انسخ» على الكود، وافتح تطبيق أو موقع العلامة التجارية، وأضف طلبك إلى السلة، ثم الصق الكود في خانة كود الخصم أو البرومو كود عند الدفع.',
   q4 => 'لماذا لم يعمل الكود؟', a4 => 'معظم الأكواد لها شروط مثل أول طلب فقط أو حد أدنى لقيمة الطلب، ويمكن للعلامات التجارية تغيير العروض أو إنهاؤها في أي وقت. راجع الشروط في صفحة الكود وتأكد أنك كتبته كما هو تماماً.',
   q5 => 'كيف يظهر مطعمي على Foodidu؟', a5 => 'ابدأ مجاناً عبر <a href="{partners}">Foodidu Business</a>: أرسل لنا كود خصم حصرياً لعملاء Foodidu وسيتواصل معك فريقنا.',
+  q6 => 'كيف يراجع Foodidu الأكواد؟', a6 => 'تأتي الأكواد من العلامات التجارية نفسها ومن قنواتها الرسمية، ويراجعها فريقنا يدوياً. يظهر بجانب كل كود شروطه، والكود الذي روجع مؤخراً تظهر عليه عبارة «تحقّق منه Foodidu» مع تاريخ المراجعة.',
  },
 );
 my @MONTHS_EN = qw(January February March April May June July August September October November December);
@@ -972,7 +974,7 @@ sub biz_org {
 }
 # Header and footer of the Foodidu Business pages (they replace the Foodidu ones in layout())
 sub biz_chrome {
-  my ($l, $key, $lang_link) = @_;
+  my ($l, $key, $lang_link, $lastmod) = @_;
   my $b = path_for($l, '/business/');
   my @svc = grep { $_->{page} // 1 } @{ $BIZ->{services} };
   my $maps = grep { $_->{key} eq 'google-maps' } @svc;
@@ -996,7 +998,7 @@ sub biz_chrome {
     . qq{<li><a href="$b#plans">} . T($l, 'biz_nav_plans') . '</a></li></ul></nav>'
     . '<nav aria-label="Foodidu"><h2>Foodidu</h2><ul><li><a href="' . path_for($l, '/') . '">' . T($l, 'biz_foot_main') . '</a></li><li><a href="' . path_for($l, '/privacy-policy/') . '">' . T($l, 'privacy') . '</a></li>'
     . '<li><a href="' . path_for($l, '/terms-and-conditions/') . '">' . T($l, 'terms') . '</a></li><li><button type="button" data-cookie-settings>' . T($l, 'cookie_settings') . '</button></li></ul></nav>'
-    . qq{</div><p class="bz-foot-bottom">© $YEAR Foodidu Business</p></div></footer>}
+    . qq{</div><p class="bz-foot-bottom">© $YEAR Foodidu Business} . ($lastmod ? '<span class="bz-updated">' . T($l, 'updated', date => qq{<time datetime="$lastmod">} . fmt_date($l, $lastmod) . '</time>') . '</span>' : '') . '</p></div></footer>'
     . ($BIZ->{whatsapp} ? '<a class="bz-float-wa" href="' . biz_wa($l, 'info') . '" target="_blank" rel="noopener" data-track="business_whatsapp_click" aria-label="' . T($l, 'biz_wa_float') . '">' . icon('whatsapp') . '</a>' : '');
   ($header, $footer);
 }
@@ -1011,7 +1013,7 @@ sub crumbs_html {
 }
 
 # ------------------------------------------------------------------ layout
-my @PAGES;   # for sitemap: { key, lastmod }
+my @PAGES;   # for the sitemap and llms.txt: { key, lang, lastmod, title, desc }
 sub layout {
   my (%a) = @_;
   my $l = $a{lang}; my $key = $a{key};
@@ -1158,7 +1160,7 @@ $a{body}
 HTML
   $html =~ s/\n{2,}/\n/g;
   if (($a{skin} // '') eq 'biz') {   # Foodidu Business: its own header, footer, colours and fonts (static/css/biz.css)
-    my ($bh, $bf) = $a{bare} ? ('', '') : biz_chrome($l, $key, $lang_link);   # bare: the page brings its own top (the demo menu)
+    my ($bh, $bf) = $a{bare} ? ('', '') : biz_chrome($l, $key, $lang_link, $a{lastmod});   # bare: the page brings its own top (the demo menu)
     $html =~ s{<header class="site-header is-home">.*?</header>}{$bh}s or die "biz header\n";
     $html =~ s{<footer class="site-footer">.*?</footer>}{$bf}s or die "biz footer\n";
     $html =~ s{<body>}{'<body class="biz' . ($a{bare} ? ' bare' : ' bz-bold') . ($a{bodyclass} ? " $a{bodyclass}" : '') . '">'}e;   # bz-bold: the bold look in biz.css
@@ -1178,7 +1180,7 @@ $sprite} or die "no <body> in $key
 ";
   my $file = $a{file} // "$OUT" . path_for($l, $key) . 'index.html';
   spit($file, $html);
-  push @PAGES, { key => $key, lang => $l, lastmod => ($a{lastmod} // $DATA_DATE) } unless $unlisted;
+  push @PAGES, { key => $key, lang => $l, lastmod => ($a{lastmod} // $DATA_DATE), title => $title, desc => $a{desc} } unless $unlisted;
 }
 
 # A brand's codes: the main one first, then any "moreCodes" (each rendered as its own ticket).
@@ -1528,7 +1530,7 @@ for my $l (@LANGS) {
     push @facts, [shield => T($l, $NCHECKED < $NCODES ? 'h_fact_checked_n' : 'h_fact_checked', n => $NCHECKED, date => month_year($l, $VERIFIED[0]))] if $ALL_FRESH && @VERIFIED;
     push @facts, [gift => T($l, 'h_fact_free')];
     my $facts = join '', map { '<li>' . icon($_->[0]) . "<span>$_->[1]</span></li>" } @facts;
-    my @qa = map { [T($l, "q$_"), T($l, "a$_", partners => path_for($l, '/business/'))] } 1 .. 5;
+    my @qa = map { [T($l, "q$_"), T($l, "a$_", partners => path_for($l, '/business/'))] } 1 .. 4, 6, 5;   # 6: how codes are checked, before the restaurants' question
     my $body = <<"HTML";
 <section class="hero">
 <div class="wrap hero-grid">
@@ -2255,7 +2257,12 @@ $plans
 HTML
       layout(lang => $l, key => '/business/', title => $BIZ->{seo}{$l}{title}, desc => $BIZ->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => mdate($BIZ_FILE), scripts => [asset('/js/biz-anim.js')], bodyclass => 'bz-home',
         crumbs => $crumbs, og => "/img/og/biz-home-$l.png", fd => { formUrl => $FORM_URL, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
-        ld => [ { '@type' => 'ItemList', name => 'Foodidu Business', itemListElement => [ map { my $i = $_; { '@type' => 'ListItem', position => $i + 1, name => $svc[$i]{name}{$l}, ($has_page->($svc[$i]) ? (url => absu($surl->($svc[$i]))) : ()) } } 0 .. $#svc ] }, faq_ld(@qa) ]);
+        ld => [ { '@type' => 'ItemList', name => 'Foodidu Business', itemListElement => [ map { my $i = $_; { '@type' => 'ListItem', position => $i + 1, name => $svc[$i]{name}{$l}, ($has_page->($svc[$i]) ? (url => absu($surl->($svc[$i]))) : ()) } } 0 .. $#svc ] },
+          { '@type' => 'OfferCatalog', '@id' => absu($burl) . '#plans', name => 'Foodidu Business: ' . T($l, 'biz_plans_eyebrow'), itemListElement => [ map { my $p = $_;
+            +{ '@type' => 'Offer', name => $p->{name}{$l}, description => "$p->{price}{$l}. $p->{note}{$l}", ($p->{price}{en} =~ /^free$/i ? (price => '0', priceCurrency => 'EGP') : ()),
+              seller => { '@id' => "$SITE/business/#org" }, areaServed => { '@type' => 'Country', name => 'Egypt' },
+              itemOffered => { '@type' => 'Service', name => "Foodidu Business $p->{name}{en}", description => join('; ', map { $_->{$l} } @{ $p->{features} }) } } } @{ $BIZ->{plans} } ] },
+          faq_ld(@qa) ]);
     }
 
     # one page per service
@@ -2916,9 +2923,23 @@ HTML
   # llms.txt (llmstxt.org): a plain summary for AI assistants, built from the same data as the pages, so it never goes stale.
   {
     my $u = sub { absu(path_for('en', $_[0])) };
+    my $sect = sub { my $re = shift; grep { $_->{lang} eq 'en' && $_->{key} =~ $re } sort { $a->{key} cmp $b->{key} } @PAGES };   # a section's English pages, the hub first
+    my @best = $sect->(qr{^/best/});
+    my @bizp = $BIZ ? $sect->(qr{^/business/}) : ();
+    my $biz_txt = @bizp ? "\n## Foodidu Business (for restaurant and café owners in Egypt)\n\n"
+      . "Foodidu Business is Foodidu's set of tools for restaurants and cafés in Egypt. Plans: "
+      . join('; ', map { "$_->{name}{en}: $_->{price}{en} (" . lcfirst($_->{note}{en}) . ")" } @{ $BIZ->{plans} }) . ". "
+      . ($BIZ->{whatsapp} ? "WhatsApp: +$BIZ->{whatsapp}{number}. " : '') . "Every page below has an Arabic version at the same address after /ar.\n\n"
+      . join('', map { "- [" . ($_->{title} =~ s/ \| Foodidu(?: Business)?$//r) . "](" . absu($_->{key}) . "): $_->{desc}\n" } @bizp) : '';
+    my $best_txt = @best ? "\n## Best places to eat in Egypt\n\n"
+      . "Lists of restaurants and cafés ranked by their Google Maps rating and number of reviews: for Egypt, its cities and their areas, and by category (cafés, burgers, sushi and more) for Egypt and each city. "
+      . "Foodidu did not rate these places and no place paid to appear. Every list has an Arabic version at the same address after /ar.\n\n"
+      . join('', map { "- [" . ($_->{title} =~ s/ \| Foodidu$//r) . "](" . absu($_->{key}) . ")\n" } @best) : '';
     my $t = "# Foodidu (فوديدو)\n\n> " . strip_tags(T('en', 'a1')) . "\n\n"
       . "Foodidu lists promo codes and discounts for " . nbrands('en', scalar @BRANDS) . " in restaurants, groceries and online shopping. "
-      . "Every code shows its conditions, and codes are checked by hand. The website and the app are free.\n\n"
+      . "Every code shows its conditions, and codes are checked by hand. The website and the app are free."
+      . (@best ? " The website also lists the best restaurants and cafés in Egypt by Google rating." : '')
+      . ($BIZ ? " Foodidu Business is the part of Foodidu for restaurant and café owners in Egypt." : '') . "\n\n"
       . "- Official logo: $SITE/img/foodidu-logo-512.png\n- iPhone app (App Store): $APPSTORE_URL\n- Android app (Google Play): $PLAY_URL\n"
       . "- Arabic version of the website: " . absu(path_for('ar', '/')) . "\n\n## Main pages\n\n"
       . "- [About Foodidu](" . $u->('/about/') . "): what Foodidu is, the website and the app, how codes are checked, official links\n"
@@ -2927,10 +2948,13 @@ HTML
       . (@DDEALS ? "- [Weekly day deals](" . $u->('/day-deals/') . "): offers that come back on the same weekday\n" : '')
       . "- [Code finder](" . $u->('/code-finder/') . "): paste a product link and get that store's codes\n"
       . (@PUB ? "- [Blog](" . $u->('/blog/') . "): saving guides and sale dates\n" : '')
+      . (@best ? "- [Best restaurants in Egypt](" . $u->('/best/') . "): restaurants and cafés ranked by Google rating, by city, area and category\n" : '')
       . "- [Foodidu Business](" . $u->('/business/') . "): QR menu, loyalty program, ordering website and visibility for restaurants and cafés in Egypt\n"
+      . $biz_txt
       . "\n## Promo codes by brand\n\n"
       . join('', map { "- [" . strip_tags(T('en', 'foot_code_link', name => $_->{name}{en})) . "](" . absu(brand_url($_, 'en')) . "): " . strip_tags(offers_text($_, 'en')) . "\n" } @BRANDS)
       . (@RESTS ? "\n## Restaurant offers\n\n" . join('', map { "- [" . strip_tags(T('en', 'ro_h1', name => $_->{name}{en})) . "](" . absu(rest_url($_, 'en')) . ")\n" } @RESTS) : '')
+      . $best_txt
       . "\n## Official profiles\n\n" . join('', map { "- $_->[1]: $_->[2]\n" } @SOCIAL) . "- YouTube: $YOUTUBE_URL\n";
     spit("$OUT/llms.txt", $t);
   }
