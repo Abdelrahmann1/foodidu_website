@@ -290,12 +290,26 @@ ul, ol { margin: 0; padding: 0; }
 .hero-facts .icon { color: var(--leaf-deep); width: 1.15em; height: 1.15em; }
 .hero-facts b { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; line-height: 1; }
 
-/* hero ticket stack: three tickets fanned from side to side */
+/* hero ticket stack: a neat deck. The front ticket shows in full; the two behind it show only their top strip (logo and
+   name), so no text sits on other text. Hovering a ticket brings it to the front. Phones keep the side scroller below. */
 .stack { position: relative; min-height: 500px; }
 .stack .mini { position: absolute; width: min(320px, 72%); }
 .stack .mini:nth-child(1) { inset-inline-start: 0; top: 0; --rot: -6deg; z-index: 1; }
 .stack .mini:nth-child(2) { inset-inline-end: 0; top: 112px; --rot: 5deg; z-index: 2; }
 .stack .mini:nth-child(3) { inset-inline-start: 6%; top: 232px; --rot: -2deg; z-index: 3; }
+@media (min-width: 901px) {
+  .hero-art .stack-label { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font: 700 1.02rem/1.3 var(--font-body); color: var(--ink); }
+  .stack-label .icon { width: 18px; height: 18px; }
+  .stack { min-height: 480px; margin-top: 14px; }
+  .stack .mini { inset-inline: 0 !important; margin-inline: auto; width: min(410px, 100%); transform-origin: 50% 0; }
+  .stack .mini:nth-child(1) { top: 0; --rot: -2.5deg; transform: rotate(calc(var(--rot) * var(--flip, 1))) scale(.86); }
+  .stack .mini:nth-child(2) { top: 62px; --rot: 2deg; transform: rotate(calc(var(--rot) * var(--flip, 1))) scale(.93); }
+  .stack .mini:nth-child(3) { top: 128px; --rot: -1deg; }
+  .stack .mini:nth-child(-n+2) .mini-wrap { filter: drop-shadow(0 2px 0 rgba(84, 58, 20, .18)) brightness(.97); }
+  .stack:hover .mini:nth-child(3):not(:hover) { transform: rotate(calc(var(--rot) * var(--flip, 1))) translateY(14px); }
+  .stack .mini:hover { z-index: 6; transform: rotate(0) translateY(-10px) scale(1.02); }
+  .sticker { top: -34px; bottom: auto; inset-inline-end: -56px; width: 120px; height: 120px; z-index: 0; }
+}
 [dir="rtl"] .stack .mini { --flip: -1; }
 /* The deal-in animation fills "backwards" only: a fill that stays on after it ends ("both") owns the transform, so the hover
    below would jump instead of easing. The ticket rises in front at once and goes back behind only after it has settled. */
