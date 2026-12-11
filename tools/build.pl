@@ -666,7 +666,8 @@ sub T {                                 # T(lang, key, var => value ...) ; value
 sub url_enc { my $s = shift; utf8::encode($s); $s =~ s/([^A-Za-z0-9\-_.~])/sprintf('%%%02X', ord $1)/ge; $s }
 sub Te { my ($l, $k, %v) = @_; T($l, $k, map { ($_ => esc($v{$_})) } keys %v) }   # escaped values
 sub strip_tags { my $s = shift; $s =~ s/<[^>]+>//g; $s =~ s/&amp;/&/g; $s }
-sub path_for { my ($l, $p) = @_; $l eq 'ar' ? ($p eq '/' ? '/ar/' : "/ar$p") : $p }
+# /meet/ (the app's landing page) is Arabic by default; its English is /en/meet/.
+sub path_for { my ($l, $p) = @_; return $l eq 'ar' ? '/meet/' : '/en/meet/' if $p eq '/meet/'; $l eq 'ar' ? ($p eq '/' ? '/ar/' : "/ar$p") : $p }
 sub absu { $SITE . $_[0] }
 sub nbrands { my ($l, $n) = @_; return $l eq 'en' ? "$n brands" : ($n <= 10 ? "$n علامات تجارية" : "$n علامة تجارية") }
 sub ncodes  { my ($l, $n) = @_; return $n == 1 ? '1 code' : "$n codes" if $l eq 'en'; return $n == 1 ? 'كود واحد' : $n == 2 ? 'كودان' : $n <= 10 ? "$n أكواد" : "$n كوداً" }
@@ -1221,7 +1222,7 @@ for my $b (grep { $_->{regionalTwin} } @BRANDS) {
 sub alternates {   # [hreflang, absolute url] for a page key, used by the page head and the sitemap
   my $key = shift;
   my $t = $TWINS{$key};
-  return ((map { [$_, absu(path_for($_, $key))] } @LANGS), ['x-default', absu(path_for('en', $key))]) unless $t;
+  return ((map { [$_, absu(path_for($_, $key))] } @LANGS), ['x-default', absu(path_for($key eq '/meet/' ? 'ar' : 'en', $key))]) unless $t;
   my ($main, $reg) = @$t;
   my @out;
   for my $b ($main, $reg) {
@@ -2906,7 +2907,7 @@ HTML
   print 'Built ' . path_for($l, "/offer/$p->{slug}/") . " (ad landing, noindex)\n";
 }
 
-# ---------- /meet/ and /ar/meet/: the app's landing page (what Foodidu does, every feature, real screens, Didu). Hand-made
+# ---------- /meet/ (Arabic) and /en/meet/ (English): the app's landing page (what Foodidu does, every feature, real screens, Didu). Hand-made
 # pages in static/ (copied as they are), so only their sitemap entries come from here: title, description and date are read
 # from each page itself (its JSON-LD dateModified), and alternates() pairs the two languages.
 for my $l (@LANGS) {
