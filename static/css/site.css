@@ -1352,6 +1352,8 @@ html.menu-open .cookie { display: none; }
 .app-pop.show { transform: none; }
 .app-pop[hidden] { display: none; }
 html.menu-open .app-pop { display: none; }
+/* the app banner slides away while brand search suggestions are open, so it never covers them */
+html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(160%); pointer-events: none; }
 .app-pop img { width: 48px; height: 48px; flex: none; border-radius: 12px; }
 .app-pop-t { flex: 1; min-width: 0; line-height: 1.25; }
 .app-pop-t b { display: block; font-size: 1rem; }
