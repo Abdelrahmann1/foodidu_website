@@ -90,14 +90,9 @@ html[lang="en"] .biz h1, html[lang="en"] .biz h2 { letter-spacing: -.02em; }
 .bz-stage .mock-stand { position: absolute; z-index: 1; width: 170px; top: 26px; inset-inline-end: 0; transform: rotate(5deg); }
 [dir="rtl"] .bz-stage .mock-stand { transform: rotate(-5deg); }
 .bz-stage .bz-didu { width: 130px; bottom: -8px; inset-inline-end: 10px; }
-/* the landing hero: the 30 s services explainer (static/js/biz-anim.js) */
-.bz-anim { position: relative; width: 100%; max-width: 560px; }
-.bz-anim canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-.anim-btn { position: absolute; bottom: 6%; inset-inline-start: 2%; width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--bz-pri); color: var(--bz-sun); box-shadow: 0 8px 18px -8px rgba(58, 40, 13, .7); opacity: .85; }
-.anim-btn:hover, .anim-btn:focus-visible { opacity: 1; }
-.anim-btn .icon { width: 20px; height: 20px; }
-.anim-btn .i-pause, .anim-btn[aria-pressed="true"] .i-play { display: none; }
-.anim-btn[aria-pressed="true"] .i-pause { display: block; }
+/* the landing hero: a real ordering site we built (the first case study) */
+.bz-shot { position: relative; display: block; width: 100%; max-width: 580px; }
+.bz-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 /* a service page: one example, or the phone with the table stand */
 .bz-duo { position: relative; width: 100%; max-width: 480px; display: grid; place-items: center; }
 .bz-duo.n2 { min-height: 520px; }
@@ -485,17 +480,6 @@ html[lang="en"] .biz h1, html[lang="en"] .biz h2 { letter-spacing: -.02em; }
 
 /* titles break into even lines */
 .bz-hero h1, .bz-head h2, .bz-join-copy h2, .bz-row-copy h3, .bz-cta h2 { text-wrap: balance; }
-/* the animation's scene title as text under it, on phones (static/js/biz-anim.js fills it) */
-.anim-cap { display: none; }
-@media (max-width: 700px) {
-  .anim-cap { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; margin: 4px 16px 0; padding: 10px 16px; border-radius: 16px;
-    background: #fff; border: 1px solid var(--bz-line); box-shadow: 0 10px 24px -18px rgba(58, 40, 13, .5); font-weight: 700; font-size: 1.15rem; line-height: 1.35; color: var(--bz-pri-2); text-align: center; }
-  .anim-cap .n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--bz-pri); color: var(--bz-sun); font-size: .95rem; }
-  .anim-cap.final { background: var(--bz-leaf); border-color: var(--bz-leaf); color: #fff; }
-  .anim-cap.swap { animation: capIn .45s var(--ease); }
-  .bz-anim .anim-btn { top: 6px; bottom: auto; }   /* the top of the picture is free on phones (no title there) */
-}
-@keyframes capIn { from { opacity: 0; transform: translateY(8px); } }
 /* phones: title, then the picture, then the text and buttons */
 @media (max-width: 900px) {
   .bz-hero-in { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
@@ -738,11 +722,11 @@ body.bz-bold .bz-hero .crumbs, body.bz-bold .bz-hero .crumbs a { color: var(--v2
 body.bz-bold .bz-pill { background: var(--v2-ink); color: var(--v2-sun); border: 0; box-shadow: var(--v2-sh-sm); font-weight: 700; letter-spacing: .02em; }
 body.bz-bold .bz-pill .dot { background: var(--v2-sun); }
 body.bz-bold .bz-lede { color: var(--v2-ink); font-weight: 500; }
-body.bz-bold .bz-anim { border: 3px solid var(--v2-ink); border-radius: 30px; box-shadow: 9px 9px 0 var(--v2-ink); overflow: hidden; background: #fff; transform: rotate(1.2deg); }
+body.bz-bold .bz-shot { border: 3px solid var(--v2-ink); border-radius: 30px; box-shadow: 9px 9px 0 var(--v2-ink); overflow: hidden; background: #fff; transform: rotate(1.2deg); }
 body.bz-bold .bz-visual { position: relative; }
 body.bz-bold .bz-ticks li { color: var(--v2-ink); font-weight: 600; }
 
-/* the turning sticker on the video: "start free" */
+/* the turning sticker on the picture: "start free" */
 .v2-ring { position: absolute; z-index: 4; inset-inline-start: -30px; bottom: -36px; width: clamp(112px, 11vw, 150px); aspect-ratio: 1; transition: transform .45s var(--v2-bounce); }
 .v2-ring svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(4px 5px 0 var(--v2-ink)); }
 .v2-ring .r-bg { fill: var(--v2-pink); stroke: var(--v2-ink); stroke-width: 4; }
@@ -818,8 +802,8 @@ body.bz-bold .bz-alt::after { background: radial-gradient(circle at 12px 0, var(
 
 /* ---------- phones ---------- */
 @media (max-width: 900px) {
-  body.bz-bold .bz-anim { transform: none; box-shadow: 6px 6px 0 var(--v2-ink); }
-  .v2-ring { width: 100px; inset-inline-start: auto; inset-inline-end: -6px; top: -30px; bottom: auto; }   /* phones: the top corner, clear of the caption and the pause button */
+  body.bz-bold .bz-shot { transform: none; box-shadow: 6px 6px 0 var(--v2-ink); }
+  .v2-ring { width: 100px; inset-inline-start: auto; inset-inline-end: -6px; top: -30px; bottom: auto; }   /* phones: the top corner, on the picture's corner */
   body.bz-bold .bz-row:nth-child(n) .bz-row-visual { transform: none; }
   body.bz-bold .bz-plan-main { transform: none; }
 }
@@ -880,14 +864,14 @@ body.bz-bold .qr-form, body.bz-bold .qr-preview { border: 2.5px solid var(--v2-i
   body.bz-bold .bz-pill { margin-top: 4px; }
   body.bz-bold .bz-hero h1 { margin-top: 14px; }
   body.bz-bold .bz-visual { margin-top: 26px; }
-  body.bz-bold .bz-anim { width: min(100%, 330px); margin-inline: auto; border-radius: 26px; box-shadow: 6px 6px 0 var(--v2-ink); }
+  body.bz-bold .bz-shot { width: min(100%, 330px); margin-inline: auto; border-radius: 26px; box-shadow: 6px 6px 0 var(--v2-ink); }
   .v2-ring { width: 84px; top: -24px; inset-inline-end: max(-4px, calc(50% - 165px - 26px)); }
   body.bz-bold .bz-lede { margin-top: 26px; font-size: 1rem; line-height: 1.75; }
   body.bz-bold .bz-quick { margin-top: 22px; }
   body.bz-bold .bz-ticks { margin-top: 18px; }
 }
 @media (max-width: 380px) {
-  body.bz-bold .bz-anim { width: 100%; }
+  body.bz-bold .bz-shot { width: 100%; }
   .v2-ring { width: 74px; inset-inline-end: -4px; }
 }
 
@@ -924,7 +908,7 @@ body.bz-bold .bz-join-copy img { width: clamp(150px, 16vw, 200px); height: auto;
 .bz-foot-didu { display: block; width: 110px; height: auto; margin-top: 18px; transform-origin: 50% 100%; animation: diduSway 3.4s ease-in-out infinite; }
 @media (max-width: 900px) {
   .v2-didu { width: 86px; top: auto; bottom: -50px; inset-inline-end: auto; inset-inline-start: max(-8px, calc(50% - 165px - 40px)); }
-  body.bz-home .bz-visual { margin-bottom: 44px; }   /* room for Didu under the video, clear of the text below */
+  body.bz-home .bz-visual { margin-bottom: 44px; }   /* room for Didu under the picture, clear of the text below */
   body.bz-home :is(#services, #work, #plans, #faq) > .wrap::before { position: static; display: block; width: 92px; margin: 0 auto 8px; }
 }
 @media (max-width: 700px) { .bz-foot-didu { margin-inline: auto; } }

@@ -2170,8 +2170,9 @@ HTML
     # the landing page
     {
       my $crumbs = [[T($l, 'home'), path_for($l, '/')], ['Foodidu Business', $burl]];
-      my $stage = qq{<div class="bz-anim"><canvas class="biz-anim" data-lang="$l" width="1080" height="1080" role="img" aria-label="} . T($l, 'anim_alt') . '"></canvas>'
-        . '<button class="anim-btn" type="button" aria-pressed="false" data-play="' . T($l, 'anim_play') . '" data-pause="' . T($l, 'anim_pause') . '" aria-label="' . T($l, 'anim_play') . '">' . icon('play', 'i-play') . icon('pause', 'i-pause') . '</button><p class="anim-cap" aria-hidden="true"></p></div>';   # the 30 s services explainer (static/js/biz-anim.js); the caption shows the scene title on phones
+      # the hero picture: a real ordering site we built (the first case study), framed like the cards below; it links to the case
+      my $w0 = $work[0];
+      my $stage = $w0 ? '<a class="bz-shot" href="' . $w0->{url}{$l} . '"><img src="' . $w0->{img} . '" alt="' . esc($w0->{alt}{$l}) . qq{" width="$w0->{w}" height="$w0->{h}" fetchpriority="high" decoding="async"></a>} : '';
       # all the services at a glance first (icon beside the name), each opening its own page (or its details below when it has none)
       my $glance = '<ul class="bz-glance">' . join('', map { my $s = $_; '<li' . ($s->{featured} ? ' class="main"' : '') . '><a href="' . ($has_page->($s) ? $surl->($s) : '#svc-' . $s->{key}) . '"><span class="bz-ic">' . icon($s->{icon}) . '</span>'
         . '<span class="t"><b>' . esc($s->{name}{$l}) . '</b><small>' . esc($s->{short}{$l}) . '</small></span>' . icon('arrow', 'go flip') . '</a></li>' } @svc) . '</ul>';
@@ -2255,7 +2256,7 @@ $plans
 </div></section>
 @{[ $faq->('bfaq-title', $num->(6), @qa) ]}
 HTML
-      layout(lang => $l, key => '/business/', title => $BIZ->{seo}{$l}{title}, desc => $BIZ->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => mdate($BIZ_FILE), scripts => [asset('/js/biz-anim.js')], bodyclass => 'bz-home',
+      layout(lang => $l, key => '/business/', title => $BIZ->{seo}{$l}{title}, desc => $BIZ->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => mdate($BIZ_FILE), bodyclass => 'bz-home',
         crumbs => $crumbs, og => "/img/og/biz-home-$l.png", fd => { formUrl => $FORM_URL, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
         ld => [ { '@type' => 'ItemList', name => 'Foodidu Business', itemListElement => [ map { my $i = $_; { '@type' => 'ListItem', position => $i + 1, name => $svc[$i]{name}{$l}, ($has_page->($svc[$i]) ? (url => absu($surl->($svc[$i]))) : ()) } } 0 .. $#svc ] },
           { '@type' => 'OfferCatalog', '@id' => absu($burl) . '#plans', name => 'Foodidu Business: ' . T($l, 'biz_plans_eyebrow'), itemListElement => [ map { my $p = $_;
