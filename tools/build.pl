@@ -206,7 +206,7 @@ my %S = (
   h_desc => 'Promo codes for KFC, Pizza Hut, noon, Rabbit, Breadfast and more, all in one place and in Arabic and English. Copy a code, check the conditions and save.',
   h_display => 'Every bite,<br> <em>a better price</em>',
   h_lede => 'Copy promo codes for KFC, Pizza Hut, Rabbit, noon and more, with the conditions spelled out before you order. Free, no sign-up.',
-  h_fact_region => 'Egypt & GCC', h_fact_free => 'Free, no sign-up', h_top => 'Picked for you', h_swipe => 'Swipe',
+  h_fact_region => 'Egypt & GCC', h_fact_free => 'Free, no sign-up', h_top => 'Picked for you', h_orbit => 'Popular brands on Foodidu', h_swipe => 'Swipe',
   h_cat_eyebrow => 'Browse by category', h_cat_title => 'What are you ordering?',
   h_feat_eyebrow => 'Featured codes', h_feat_title => 'Our top codes', h_feat_sub => 'Tap a code to copy it, then paste it at checkout.', h_see_all => 'See all {n} codes',
   h_brands_eyebrow => 'Brands', h_brands_title => 'Every brand on Foodidu', h_brands_sub => 'Tap a brand to see its codes and how to use them.',
@@ -441,7 +441,7 @@ my %S = (
   h_desc => 'أكواد خصم كنتاكي وبيتزا هت ونون ورابيت وبريدفاست وغيرها في مكان واحد وباللغتين. انسخ الكود واعرف الشروط ووفّر على طلبك القادم.',
   h_display => 'كل أكلة<br> <em>بسعر أحلى</em>',
   h_lede => 'انسخ أكواد خصم كنتاكي وبيتزا هت ورابيت ونون وغيرها، مع توضيح الشروط قبل أن تطلب. مجاناً وبدون تسجيل.',
-  h_fact_region => 'مصر والخليج', h_fact_free => 'مجاني وبدون تسجيل', h_top => 'اخترناها لك', h_swipe => 'اسحب',
+  h_fact_region => 'مصر والخليج', h_fact_free => 'مجاني وبدون تسجيل', h_top => 'اخترناها لك', h_orbit => 'براندات مشهورة على Foodidu', h_swipe => 'اسحب',
   h_cat_eyebrow => 'تصفّح حسب الفئة', h_cat_title => 'ماذا ستطلب اليوم؟',
   h_feat_eyebrow => 'أكواد مختارة', h_feat_title => 'أقوى الأكواد عندنا', h_feat_sub => 'اضغط على الكود لنسخه، ثم الصقه عند الدفع.', h_see_all => 'عرض كل الأكواد ({n})',
   h_brands_eyebrow => 'العلامات التجارية', h_brands_title => 'كل العلامات على Foodidu', h_brands_sub => 'اضغط على أي علامة لتشوف أكوادها وطريقة استخدامها.',
@@ -1518,6 +1518,10 @@ for my $l (@LANGS) {
     my @stack = grep { $_ } map { $BYKEY{$_} } @{ $HOME->{heroCodes} || [qw(noon rabbit waffarha)] };   # data/home.json
     @stack = @stack[0 .. 2] if @stack > 3;
     my $stack = join '', map { qq{<div class="mini"><div class="mini-wrap">} . ticket($_, $l, mini => 1, eager => 1) . '</div></div>' } @stack;
+    my %instack = map { $_->{key} => 1 } @stack;   # brand logos around the hero deck: each opens its codes (data/home.json heroOrbit, else these)
+    my @orbit = grep { $_ && !$instack{$_->{key}} } map { $BYKEY{$_} } @{ $HOME->{heroOrbit} || [qw(kfc pizza-hut talabat-mart breadfast instashop abu-auf butchers-burger)] };
+    @orbit = @orbit[0 .. 6] if @orbit > 7;   # seven: the bottom left of the ring is Didu's
+    my $orbit = join '', map { '<li><a href="' . brand_url($_, $l) . '" title="' . esc($_->{name}{$l}) . '">' . logo_img($_, $l, 56) . '</a></li>' } @orbit;
     my $cats = join '', map {
       my $c = $_;
       qq{<a class="cat" href="$codes#$c"><span class="ic">} . icon($CATICON{$c}) . '</span><span><b>' . esc($CATN{$c}{$l}) . '</b><small>' . ncodes($l, count_cat($c)) . '</small></span>' . icon('arrow', 'go flip') . '</a>'
@@ -1544,7 +1548,8 @@ for my $l (@LANGS) {
 <div class="hero-art">
 <p class="stack-label" aria-hidden="true"><span>@{[ T($l, 'h_top') ]}</span>@{[ icon('arrow', 'flip') ]}</p>
 <div class="stack" role="group" aria-label="@{[ T($l, 'h_top') ]}">$stack</div>
-<img class="sticker" src="/img/mascot/didu.svg" alt="" width="170" height="170">
+<img class="sticker" src="/img/mascot/didu-party.svg" alt="" width="170" height="170">
+<ul class="orbit" aria-label="@{[ T($l, 'h_orbit') ]}">$orbit</ul>
 </div>
 </div>
 </section>

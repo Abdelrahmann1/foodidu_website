@@ -297,18 +297,43 @@ ul, ol { margin: 0; padding: 0; }
 .stack .mini:nth-child(1) { inset-inline-start: 0; top: 0; --rot: -6deg; z-index: 1; }
 .stack .mini:nth-child(2) { inset-inline-end: 0; top: 112px; --rot: 5deg; z-index: 2; }
 .stack .mini:nth-child(3) { inset-inline-start: 6%; top: 232px; --rot: -2deg; z-index: 3; }
-@media (min-width: 901px) {
-  .hero-art .stack-label { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font: 700 1.02rem/1.3 var(--font-body); color: var(--ink); }
+@media (min-width: 901px) {   /* the hero scene: a sun disc ringed by brand logos, the deck of picked codes in its middle, Didu cheering */
+  .hero-art { --R: clamp(205px, 21vw, 268px); min-height: calc(var(--R) * 2 + 40px); display: flex; flex-direction: column; justify-content: center; }
+  .hero-art::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(var(--R) * 2); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 249, 235, .95), rgba(255, 241, 204, .85) 70%, rgba(255, 241, 204, .55));
+    box-shadow: 0 0 0 14px rgba(255, 255, 255, .22), 0 0 0 30px rgba(255, 255, 255, .12); }
+  .hero-art .stack-label { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font: 700 1.02rem/1.3 var(--font-body); color: var(--ink); }
   .stack-label .icon { width: 18px; height: 18px; }
-  .stack { min-height: 480px; margin-top: 14px; }
-  .stack .mini { inset-inline: 0 !important; margin-inline: auto; width: min(410px, 100%); transform-origin: 50% 0; }
+  .stack { min-height: calc(var(--R) * 1.45); margin-top: 12px; z-index: 3; }
+  .stack .mini { inset-inline: 0 !important; margin-inline: auto; width: calc(var(--R) * 1.25); transform-origin: 50% 0; }
   .stack .mini:nth-child(1) { top: 0; --rot: -2.5deg; transform: rotate(calc(var(--rot) * var(--flip, 1))) scale(.86); }
-  .stack .mini:nth-child(2) { top: 62px; --rot: 2deg; transform: rotate(calc(var(--rot) * var(--flip, 1))) scale(.93); }
-  .stack .mini:nth-child(3) { top: 128px; --rot: -1deg; }
+  .stack .mini:nth-child(2) { top: 56px; --rot: 2deg; transform: rotate(calc(var(--rot) * var(--flip, 1))) scale(.93); }
+  .stack .mini:nth-child(3) { top: 114px; --rot: -1deg; }
   .stack .mini:nth-child(-n+2) .mini-wrap { filter: drop-shadow(0 2px 0 rgba(84, 58, 20, .18)) brightness(.97); }
   .stack:hover .mini:nth-child(3):not(:hover) { transform: rotate(calc(var(--rot) * var(--flip, 1))) translateY(14px); }
   .stack .mini:hover { z-index: 6; transform: rotate(0) translateY(-10px) scale(1.02); }
-  .sticker { top: -34px; bottom: auto; inset-inline-end: -56px; width: 120px; height: 120px; z-index: 0; }
+  .sticker { top: auto; bottom: -26px; inset-inline: auto; left: calc(50% - var(--R) - 20px); width: 150px; height: 150px; z-index: 7; }   /* bottom left in both languages: the logos leave that corner free */
+  .orbit { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .orbit li { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; pointer-events: auto;
+    transform: rotate(var(--a)) translateX(var(--R)) rotate(calc(-1 * var(--a))); animation: orbitIn .5s var(--ease) backwards; }
+  @keyframes orbitIn { from { opacity: 0; } }
+  .orbit a { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #fff; border: 2.5px solid var(--ink);
+    box-shadow: 0 4px 0 var(--ink); transition: transform .25s var(--ease); overflow: hidden; }
+  .orbit a:hover, .orbit a:focus-visible { transform: translateY(-4px) scale(1.08); }
+  .orbit img { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; }
+  .orbit li:nth-child(1) { --a: -40deg; animation-delay: .35s; } .orbit li:nth-child(2) { --a: -14deg; animation-delay: .4s; }
+  .orbit li:nth-child(3) { --a: 12deg; animation-delay: .45s; }  .orbit li:nth-child(4) { --a: 38deg; animation-delay: .5s; }
+  .orbit li:nth-child(5) { --a: 172deg; animation-delay: .55s; } .orbit li:nth-child(6) { --a: 198deg; animation-delay: .6s; }
+  .orbit li:nth-child(7) { --a: 224deg; animation-delay: .65s; } .orbit li:nth-child(n+8) { display: none; }
+}
+@media (max-width: 900px) { .orbit { display: none; } }
+@media (min-width: 901px) and (max-width: 1099px) {   /* narrow desktops: the column is too thin for the ring, so a smaller disc, no logos, Didu on top */
+  .hero-art { --R: 185px; }
+  .orbit { display: none; }
+  .stack .mini { width: 300px; }
+  .sticker { left: auto; right: -14px; top: -24px; bottom: auto; width: 100px; height: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { .orbit li { animation: none; } .orbit a { transition: none; } }
 }
 [dir="rtl"] .stack .mini { --flip: -1; }
 /* The deal-in animation fills "backwards" only: a fill that stays on after it ends ("both") owns the transform, so the hover
