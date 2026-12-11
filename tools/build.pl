@@ -2906,6 +2906,17 @@ HTML
   print 'Built ' . path_for($l, "/offer/$p->{slug}/") . " (ad landing, noindex)\n";
 }
 
+# ---------- /meet/ and /ar/meet/: the app's landing page (what Foodidu does, every feature, real screens, Didu). Hand-made
+# pages in static/ (copied as they are), so only their sitemap entries come from here: title, description and date are read
+# from each page itself (its JSON-LD dateModified), and alternates() pairs the two languages.
+for my $l (@LANGS) {
+  my $f = "$ROOT/static" . path_for($l, '/meet/') . 'index.html';
+  next unless -f $f;
+  my $h = slurp($f);
+  my ($t) = $h =~ /<title>(.*?)<\/title>/s; my ($d) = $h =~ /<meta name="description" content="([^"]*)"/; my ($m) = $h =~ /"dateModified":\s*"(\d{4}-\d\d-\d\d)"/;
+  push @PAGES, { key => '/meet/', lang => $l, lastmod => ($m // $DATA_DATE), title => $t, desc => $d };
+}
+
 # ------------------------------------------------------------------ sitemap, robots, manifest
 {
   my %by;
