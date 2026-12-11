@@ -194,6 +194,8 @@ ul, ol { margin: 0; padding: 0; }
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
   mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
 }
+/* the hero sits above its scallop edge, so the search suggestions that drop out of it stay on top */
+.hero, .page-hero { z-index: 2; }
 .scallop {
   height: 16px; position: relative; z-index: 1;
   background: radial-gradient(circle at 12px 0, var(--sun) 11px, transparent 11.5px) 0 0 / 24px 16px repeat-x;
