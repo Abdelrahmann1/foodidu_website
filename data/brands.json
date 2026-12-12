@@ -145,10 +145,14 @@
       "badge": { "en": ["10%", "cashback"], "ar": ["10%", "كاش باك"] },
       "offer": { "en": "10% cashback on your noon orders, up to 75 SAR", "ar": "كاش باك 10% على طلباتك من نون، بحد أقصى 75 ريال" },
       "terms": {
-        "en": "10% cashback on noon orders, up to 75 SAR. Valid until 31 December 2026. noon's terms apply.",
-        "ar": "كاش باك 10% على طلبات نون، بحد أقصى 75 ريال. صالح حتى 31 ديسمبر 2026. تطبق شروط نون."
+        "en": "10% cashback on noon.com shopping orders, up to 75 SAR. Not valid on noon Food or noon Minutes. Valid until 31 December 2026. noon's terms apply.",
+        "ar": "كاش باك 10% على طلبات التسوق من نون، بحد أقصى 75 ريال. لا يشمل نون فود ولا نون مينتس. صالح حتى 31 ديسمبر 2026. تطبق شروط نون."
       },
       "where": { "en": "the noon app or noon.com", "ar": "تطبيق نون أو موقع noon.com" },
+      "faq": [
+        { "q": { "en": "Does the noon code NROH work on noon Food or noon Minutes?", "ar": "هل كود نون NROH يعمل على نون فود أو نون مينتس؟" },
+          "a": { "en": "No. NROH works on shopping orders on noon.com and the noon app only. It does not apply to noon Food restaurant orders or noon Minutes grocery delivery.", "ar": "لا. كود NROH يعمل على طلبات التسوق من موقع noon.com وتطبيق نون فقط، ولا يشمل طلبات المطاعم من نون فود ولا توصيل البقالة من نون مينتس." } }
+      ],
       "about": {
         "en": "noon is one of the largest online shopping platforms in the Middle East, selling electronics, fashion, beauty, home goods and groceries. Use code NROH for 10% cashback on your noon orders, up to 75 SAR.",
         "ar": "نون من أكبر منصات التسوق أونلاين في الشرق الأوسط، وتبيع الإلكترونيات والأزياء ومنتجات التجميل والمنزل والبقالة. استخدم كود NROH للحصول على كاش باك 10% على طلباتك من نون، بحد أقصى 75 ريال."

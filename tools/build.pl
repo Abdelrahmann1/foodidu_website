@@ -2007,6 +2007,7 @@ HTML
       [Te($l, 'b_q4', name => $name), Te($l, 'b_a4', name => $name)],
     );
     my @bdd = grep { ($_->{brand} // '') eq $b->{key} } @DDEALS;
+    push @qa, map { [esc($_->{q}{$l}), esc($_->{a}{$l})] } @{ $b->{faq} // [] };   # the brand's own questions (brands.json "faq": [{q, a}])
     push @qa, dd_qa($l, @bdd);
     my $bdd = @bdd ? qq{<section aria-labelledby="bdd-title"><h2 id="bdd-title">} . Te($l, 'dd_brand_h2', brand => $name, day => dd_when($bdd[0], $l)) . '</h2>'
       . dday_list($l, @bdd) . '<p class="dd-more"><a href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a></p></section>' : '';
