@@ -918,7 +918,7 @@ details.terms p { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; back
 /* brand page hero: the brand's profile (logo, name, facts) beside the code ticket */
 .bp {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: clamp(28px, 5vw, 64px); row-gap: 20px;
-  grid-template-areas: "id coupons" "lede coupons" "facts coupons"; align-items: start;
+  grid-template-areas: "id coupons" "lede coupons" "facts coupons"; grid-template-rows: auto auto 1fr; align-items: start;
 }
 .bp-id { grid-area: id; display: flex; align-items: center; gap: 22px; }
 .bp-lede { grid-area: lede; margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.2rem); max-width: 36em; }
@@ -956,7 +956,7 @@ details.terms p { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; back
 .bp-facts b { display: block; font-size: .96rem; line-height: 1.35; overflow-wrap: anywhere; }
 .bp-facts b::first-letter { text-transform: uppercase; }
 @media (max-width: 900px) {
-  .bp { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "coupons" "lede" "facts"; }
+  .bp { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "coupons" "lede" "facts"; grid-template-rows: none; }
 }
 @media (max-width: 520px) {
   .bp { row-gap: 16px; }
@@ -1425,3 +1425,30 @@ html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(16
 .app-pop-qr span { font-size: .9rem; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
 .get-stores { margin-top: 24px; }
 @media print { .app-pop { display: none; } }
+
+/* /promo-codes/ on phones: the codes start on the first screen. A short hero, the filters in one row that scrolls
+   sideways, and compact tickets (the category is already in the group's title, the date is on the brand's page) */
+@media (max-width: 640px) {
+  .codes-hero { padding-block: 14px 34px; }
+  .codes-hero h1 { font-size: 2rem; }
+  .codes-hero .lede { display: none; }
+  .codes-hero .lede-link { margin-top: 8px; }
+  .codes-hero .lede-link a { padding: 6px 12px; font-size: .9rem; }
+  .codes-hero .search { margin-top: 12px; }
+  .codes-hero .search-hint { font-size: .85rem; margin-top: 8px; }
+  .codes-all { padding-top: 14px; }
+  .codes-all .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; margin: 0 calc(-1 * var(--gutter)) 18px; padding: 2px var(--gutter); }
+  .codes-all .filters::-webkit-scrollbar { display: none; }
+  .codes-all .chip { flex: none; }
+  .codes-all .group-head { margin-bottom: 12px; gap: 10px; }
+  .codes-all .group-head .ic { width: 38px; height: 38px; border-radius: 11px; }
+  .codes-all .group-head h2 { font-size: 1.45rem; }
+  .codes-all .group-head .n { white-space: nowrap; font-size: .9rem; }
+  .codes-all .ticket-list { gap: 14px; }
+  .codes-all .ticket { --stub: 66px; }
+  .codes-all .ticket-main { padding: 14px 16px 12px; gap: 6px; }
+  .codes-all .ticket-meta, .codes-all .ticket-check { display: none; }
+  .codes-all .deal b { font-size: 2.3rem; }
+  .codes-all .deal span { font-size: 1.2rem; }
+  .codes-all .ticket-offer { font-size: .92rem; }
+}

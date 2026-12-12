@@ -1620,7 +1620,7 @@ HTML
     } @CATS;
     my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'c_h1'), $codes]];
     my $body = <<"HTML";
-<section class="page-hero">
+<section class="page-hero codes-hero">
 <div class="wrap">
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ T($l, 'c_h1') ]}</h1>
@@ -1630,7 +1630,7 @@ HTML
 </div>
 </section>
 <div class="scallop" aria-hidden="true"></div>
-<section class="wrap section-tight">
+<section class="wrap section-tight codes-all">
 <div class="filters" role="group" aria-label="@{[ T($l, 'c_filters') ]}">$chips</div>
 <div id="codes" data-filterable>$groups</div>
 <p class="empty" data-empty hidden><img class="didu" src="/img/mascot/didu-search.svg" alt="" width="120" height="120" loading="lazy">@{[ T($l, 'c_empty') ]}</p>
