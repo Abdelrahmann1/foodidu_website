@@ -1991,7 +1991,9 @@ HTML
     push @facts, [shield => T($l, 'b_f_checked'), fmt_date($l, $b->{lastVerified})] if $is_fresh;
     push @facts, [gift => T($l, 'b_f_cost'), T($l, 'h_fact_free')];
     my $facts = join '', map { '<li>' . icon($_->[0]) . "<span><small>$_->[1]</small><b>$_->[2]</b></span></li>" } @facts;
-    my $go = $b->{url} ? qq{<a class="btn btn-leaf" href="} . esc($b->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}">} . ($b->{urlLabel} ? esc($b->{urlLabel}{$l}) : Te($l, 'b_go', name => $name)) . ' ' . icon('external') . '</a>' : '';
+    # "links" in brands.json ([{url, label {en, ar}}]): the store's own buttons, one per country (affiliate links), in place of url
+    my $go = $b->{links} ? join('', map { qq{<a class="btn btn-leaf" href="} . esc($_->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}">} . esc($_->{label}{$l}) . ' ' . icon('external') . '</a>' } @{ $b->{links} })
+      : $b->{url} ? qq{<a class="btn btn-leaf" href="} . esc($b->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}">} . ($b->{urlLabel} ? esc($b->{urlLabel}{$l}) : Te($l, 'b_go', name => $name)) . ' ' . icon('external') . '</a>' : '';
     my $a1 = $multi
       ? T($l, $mixed ? 'b_a1_mixed' : 'b_a1_multi', name => $en, list => join($l eq 'ar' ? '، و' : ' and ', map { $_->{noCode} ? T($l, 'nocode_item', offer => esc($_->{offer}{$l})) : ($l eq 'ar' ? 'كود ' : '') . $strong->($_) . ' (' . esc($_->{offer}{$l}) . ')' } @offers))
       : T($l, 'b_a1', name => $en, code => qq{<strong dir="ltr">$code</strong>}, offer => $offer);

@@ -141,6 +141,10 @@
       "priority": "top",
       "url": "https://www.noon.com/",
       "hosts": ["noon.com"],
+      "links": [
+        { "url": "https://s.noon.com/1npE6xTavXY", "label": { "en": "Shop on noon Saudi Arabia", "ar": "تسوّق من نون السعودية" } },
+        { "url": "https://s.noon.com/wnSQdnM5Y2Y", "label": { "en": "Shop on noon UAE", "ar": "تسوّق من نون الإمارات" } }
+      ],
       "lastVerified": "2026-10-11",
       "badge": { "en": ["10%", "cashback"], "ar": ["10%", "كاش باك"] },
       "offer": { "en": "10% cashback on your noon orders, up to 75 SAR", "ar": "كاش باك 10% على طلباتك من نون، بحد أقصى 75 ريال" },
