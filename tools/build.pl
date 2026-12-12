@@ -1992,7 +1992,6 @@ HTML
     push @facts, [gift => T($l, 'b_f_cost'), T($l, 'h_fact_free')];
     my $facts = join '', map { '<li>' . icon($_->[0]) . "<span><small>$_->[1]</small><b>$_->[2]</b></span></li>" } @facts;
     my $go = $b->{url} ? qq{<a class="btn btn-leaf" href="} . esc($b->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}">} . ($b->{urlLabel} ? esc($b->{urlLabel}{$l}) : Te($l, 'b_go', name => $name)) . ' ' . icon('external') . '</a>' : '';
-    my $lede = $multi ? $nn->($l, scalar @offers) . ': ' . join($l eq 'ar' ? '، أو ' : ', or ', map { esc($_->{offer}{$l}) } @offers) : $offer;
     my $a1 = $multi
       ? T($l, $mixed ? 'b_a1_mixed' : 'b_a1_multi', name => $en, list => join($l eq 'ar' ? '، و' : ' and ', map { $_->{noCode} ? T($l, 'nocode_item', offer => esc($_->{offer}{$l})) : ($l eq 'ar' ? 'كود ' : '') . $strong->($_) . ' (' . esc($_->{offer}{$l}) . ')' } @offers))
       : T($l, 'b_a1', name => $en, code => qq{<strong dir="ltr">$code</strong>}, offer => $offer);
@@ -2012,9 +2011,11 @@ HTML
     my $bdd = @bdd ? qq{<section aria-labelledby="bdd-title"><h2 id="bdd-title">} . Te($l, 'dd_brand_h2', brand => $name, day => dd_when($bdd[0], $l)) . '</h2>'
       . dday_list($l, @bdd) . '<p class="dd-more"><a href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a></p></section>' : '';
     my $coupons = join '', map {
+      # the code first: the ticket holds only the discount and the code; its conditions fold open under it
       qq{<div class="coupon-card"><div class="ticket"><div class="ticket-main">} . deal_html($_, $l)
-      . '<p class="terms">' . icon('info') . '<span><strong>' . T($l, 'b_terms') . ':</strong> ' . esc($_->{terms}{$l}) . '</span></p>'
-      . '</div><div class="ticket-stub">' . code_btn($_, $l, 1) . '</div></div></div>'
+      . '<p class="ticket-offer">' . esc($_->{offer}{$l}) . '</p>'
+      . '</div><div class="ticket-stub">' . code_btn($_, $l, 1) . '</div></div>'
+      . '<details class="terms"><summary>' . icon('info') . '<strong>' . T($l, 'b_terms') . '</strong>' . icon('plus', 'terms-x') . '</summary><p>' . esc($_->{terms}{$l}) . '</p></details></div>'
     } @offers;
     my $side_codes = join '', map { code_btn($_, $l, 1) } @offers;
     my @picks = ($PICKS->{brand} // '') eq $b->{key} ? @{ $PICKS->{items} } : ();
@@ -2062,7 +2063,7 @@ HTML
 <div class="bp-id"><span class="bp-logo"><span class="logo-tile">@{[ logo_img($b, $l, 104, 1) ]}</span>$verified</span>
 <div class="bp-head"><div class="pill-row"><span class="pill">@{[ icon($CATICON{$b->{category}}) ]}@{[ esc($CATN{$b->{category}}{$l}) ]}</span>$flag$count</div>
 <h1>@{[ Te($l, $nc ? 'b_h1_nocode' : @coded > 1 ? 'b_h1_multi' : 'b_h1', name => $name) ]}</h1></div></div>
-<div class="bp-lede"><p class="lede">$lede</p>@{[ $b->{note} && $b->{note}{$l} ? '<p class="bp-note">' . icon('info') . '<span>' . esc($b->{note}{$l}) . '</span></p>' : '' ]}</div>
+@{[ $b->{note} && $b->{note}{$l} ? '<div class="bp-lede"><p class="bp-note">' . icon('info') . '<span>' . esc($b->{note}{$l}) . '</span></p></div>' : '' ]}
 <div class="coupons bp-coupons@{[ $multi ? ' multi' : '' ]}">
 $coupons
 @{[ $go ? qq{<div class="coupon-actions">$go</div>} : '' ]}

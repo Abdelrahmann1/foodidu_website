@@ -896,6 +896,17 @@ a.store:hover { background: #000; transform: translateY(-2px); }
 .terms { display: flex; gap: 10px; align-items: flex-start; font-size: .96rem; color: var(--ink-2); }
 .terms .icon { color: var(--leaf-deep); margin-top: 3px; }
 .coupon-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+/* brand page: a coupon's conditions fold open under its ticket, so the code is the first thing after the brand's name */
+.bp-coupons .coupon-card { display: flex; flex-direction: column; }
+.bp-coupons .coupon-card .ticket { height: auto; }
+.bp-coupons .bp-note { margin-top: 0; }
+details.terms { display: block; margin: 10px 4px 0; font-size: .92rem; }
+details.terms summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .6); color: var(--ink); }
+details.terms summary::-webkit-details-marker { display: none; }
+details.terms summary .icon { width: 1.1em; height: 1.1em; margin: 0; }
+details.terms .terms-x { transition: transform .2s; }
+details.terms[open] .terms-x { transform: rotate(45deg); }
+details.terms p { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .7); line-height: 1.6; }
 .coupons { display: grid; gap: 18px; }
 .coupons .coupon-actions { margin-top: 0; }
 .coupons.multi .coupon-card .ticket { --stub: 88px; }
@@ -945,7 +956,7 @@ a.store:hover { background: #000; transform: translateY(-2px); }
 .bp-facts b { display: block; font-size: .96rem; line-height: 1.35; overflow-wrap: anywhere; }
 .bp-facts b::first-letter { text-transform: uppercase; }
 @media (max-width: 900px) {
-  .bp { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "lede" "coupons" "facts"; }
+  .bp { grid-template-columns: minmax(0, 1fr); grid-template-areas: "id" "coupons" "lede" "facts"; }
 }
 @media (max-width: 520px) {
   .bp { row-gap: 16px; }
@@ -954,7 +965,14 @@ a.store:hover { background: #000; transform: translateY(-2px); }
   .bp-check { width: 28px; height: 28px; inset-inline-end: -7px; }
   .bp-check .icon { width: 14px; height: 14px; }
   .bp-head { gap: 8px; }
-  .bp-head h1 { font-size: 2.05rem; }
+  .bp-head h1 { font-size: 1.7rem; }
+  .bp-id { gap: 14px; }
+  .bp-logo .logo-tile { width: 64px; height: 64px; border-radius: 18px; }
+  .bp-head .pill-row .pill { font-size: .78rem; padding: 4px 10px; }
+  .bp-lede { font-size: 1rem; }
+  .coupon-card .ticket { --stub: 84px; }
+  .coupon-card .ticket-main { padding: 20px 20px 14px; }
+  .coupon-card .deal b { font-size: 3.2rem; }
   /* phones: one fact per line, label on one side and value on the other, like a receipt */
   .bp-facts { grid-template-columns: minmax(0, 1fr); }
   .bp-facts li { padding: 10px 14px; gap: 10px; border: 0 !important; }
