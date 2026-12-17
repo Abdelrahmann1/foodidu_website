@@ -205,6 +205,7 @@ my %S = (
   h_title => 'Foodidu – Promo Codes & Discounts in Egypt and the GCC',
   h_desc => 'Promo codes for KFC, Pizza Hut, noon, Rabbit, Breadfast and more, all in one place and in Arabic and English. Copy a code, check the conditions and save.',
   h_display => 'Every bite,<br> <em>a better price</em>',
+  h_kw => 'Promo codes and food deals in Egypt and the GCC',
   h_lede => 'Copy promo codes for KFC, Pizza Hut, Rabbit, noon and more, with the conditions spelled out before you order. Free, no sign-up.',
   h_fact_region => 'Egypt & GCC', h_fact_free => 'Free, no sign-up', h_top => 'Picked for you', h_orbit => 'Popular brands on Foodidu', h_swipe => 'Swipe',
   h_cat_eyebrow => 'Browse by category', h_cat_title => 'What are you ordering?',
@@ -229,6 +230,17 @@ my %S = (
   gp_small => 'Get it on', gp_big => 'Google Play', as_small => 'Download on the', as_big => 'App Store', foot_app => 'Get the app',
   org_desc => 'Free website and app for promo codes, restaurant deals and places to eat in Egypt and the GCC.',
   foot_about => 'About Foodidu',
+  foot_contact => 'Contact us',
+  ct_seo => 'Contact Foodidu: WhatsApp, Facebook and Instagram',
+  ct_desc => 'How to reach Foodidu: chat on WhatsApp, message us on Facebook or Instagram, report a code that did not work, or ask about Foodidu Business.',
+  ct_h1 => 'Contact Foodidu',
+  ct_lead => 'Questions, a code that did not work, or an idea? Message us and our team will reply.',
+  ct_wa_h => 'WhatsApp', ct_wa_p => 'Chat with our team on WhatsApp:', ct_wa_btn => 'Chat on WhatsApp',
+  ct_wa_msg => 'Hi Foodidu, ',
+  ct_social_h => 'Facebook, Instagram and more', ct_social_p => 'Send us a message on our official accounts:',
+  ct_code_h => 'A code did not work?', ct_code_p => 'Tell us the brand and the code, and when you used it. We check it by hand and fix or remove it from the site.',
+  ct_biz_h => 'Restaurants and brands', ct_biz_p => 'To list an exclusive code on Foodidu or ask about a QR menu, a loyalty program or an ordering website, see {link} or message us on WhatsApp.',
+  ct_news_h => 'News and new codes', ct_news_p => 'Follow our WhatsApp channel for new codes. It sends updates only; to talk to us, use the chat above.',
   ab_seo => 'About Foodidu: promo codes and food deals in Egypt',
   ab_desc => 'Foodidu (فوديدو) is a free website and app for promo codes, restaurant deals and places to eat in Egypt and the GCC. What it offers and how codes are checked.',
   ab_h1 => 'About Foodidu',
@@ -440,6 +452,7 @@ my %S = (
   h_title => 'Foodidu – أكواد وكوبونات خصم في مصر والخليج',
   h_desc => 'أكواد خصم كنتاكي وبيتزا هت ونون ورابيت وبريدفاست وغيرها في مكان واحد وباللغتين. انسخ الكود واعرف الشروط ووفّر على طلبك القادم.',
   h_display => 'كل أكلة<br> <em>بسعر أحلى</em>',
+  h_kw => 'أكواد خصم وعروض أكل في مصر والخليج',
   h_lede => 'انسخ أكواد خصم كنتاكي وبيتزا هت ورابيت ونون وغيرها، مع توضيح الشروط قبل أن تطلب. مجاناً وبدون تسجيل.',
   h_fact_region => 'مصر والخليج', h_fact_free => 'مجاني وبدون تسجيل', h_top => 'اخترناها لك', h_orbit => 'براندات مشهورة على Foodidu', h_swipe => 'اسحب',
   h_cat_eyebrow => 'تصفّح حسب الفئة', h_cat_title => 'ماذا ستطلب اليوم؟',
@@ -464,6 +477,17 @@ my %S = (
   gp_small => 'احصل عليه من', gp_big => 'Google Play', as_small => 'حمّله من', as_big => 'App Store', foot_app => 'حمّل التطبيق',
   org_desc => 'موقع وتطبيق مجانيان لأكواد الخصم وعروض المطاعم وأماكن الأكل في مصر والخليج.',
   foot_about => 'عن Foodidu',
+  foot_contact => 'تواصل معنا',
+  ct_seo => 'تواصل مع Foodidu (فوديدو): واتساب وفيسبوك وإنستجرام',
+  ct_desc => 'طرق التواصل مع Foodidu: كلّمنا على واتساب، أو ابعت رسالة على فيسبوك أو إنستجرام، أو بلّغنا عن كود ما اشتغلش، أو اسأل عن Foodidu Business لمطعمك.',
+  ct_h1 => 'تواصل مع Foodidu',
+  ct_lead => 'عندك سؤال، أو كود ما اشتغلش، أو فكرة؟ ابعتلنا وفريقنا هيرد عليك.',
+  ct_wa_h => 'واتساب', ct_wa_p => 'كلّم فريقنا على واتساب:', ct_wa_btn => 'كلّمنا على واتساب',
+  ct_wa_msg => 'أهلاً Foodidu، ',
+  ct_social_h => 'فيسبوك وإنستجرام وغيرهم', ct_social_p => 'ابعتلنا رسالة على حساباتنا الرسمية:',
+  ct_code_h => 'كود ما اشتغلش؟', ct_code_p => 'قولّنا اسم البراند والكود وإمتى استخدمته. بنراجعه بإيدينا ونصلّحه أو نشيله من الموقع.',
+  ct_biz_h => 'للمطاعم والبراندات', ct_biz_p => 'لو عايز تضيف كود حصري على Foodidu، أو تسأل عن منيو QR أو برنامج ولاء أو موقع طلبات، شوف {link} أو كلّمنا على واتساب.',
+  ct_news_h => 'الأخبار والأكواد الجديدة', ct_news_p => 'تابع قناتنا على واتساب عشان توصلك الأكواد الجديدة. القناة للتحديثات بس؛ عشان تكلمنا استخدم الشات اللي فوق.',
   ab_seo => 'عن Foodidu (فوديدو): أكواد خصم وعروض أكل في مصر',
   ab_desc => 'Foodidu (فوديدو) موقع وتطبيق مجانيان لأكواد الخصم وعروض المطاعم وأماكن الأكل في مصر والخليج. تعرّف على ما يقدّمه وكيف نراجع الأكواد.',
   ab_h1 => 'عن Foodidu',
@@ -1130,6 +1154,7 @@ $a{body}
 <nav aria-label="@{[ T($l, 'foot_codes') ]}"><h2>@{[ T($l, 'foot_codes') ]}</h2><ul class="foot-links cols">$foot_codes</ul></nav>
 <nav aria-label="Foodidu"><h2>Foodidu</h2><ul class="foot-links">
 <li><a href="@{[ path_for($l, '/about/') ]}">@{[ T($l, 'foot_about') ]}</a></li>
+<li><a href="@{[ path_for($l, '/contact/') ]}">@{[ T($l, 'foot_contact') ]}</a></li>
 <li><a href="$codes">@{[ T($l, 'foot_all') ]}</a></li>
 @{[ @FO ? '<li><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . T($l, 'fo_h1') . '</a></li>' : '' ]}
 <li><a href="@{[ path_for($l, '/code-finder/') ]}">@{[ T($l, 'cf_nav') ]}</a></li>
@@ -1540,7 +1565,7 @@ for my $l (@LANGS) {
 <section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<h1><span class="display">@{[ T($l, 'h_display') ]}</span></h1>
+<h1><span class="h1-kw">@{[ T($l, 'h_kw') ]}</span> <span class="display">@{[ T($l, 'h_display') ]}</span></h1>
 <p class="lede">@{[ T($l, 'h_lede') ]}</p>
 @{[ search_form($l) ]}
 <ul class="hero-facts">$facts</ul>
@@ -2559,6 +2584,29 @@ HTML
     layout(lang => $l, key => $key, title => T($l, 'ab_seo'), desc => T($l, 'ab_desc'), body => $body, crumbs => $crumbs, pagetype => 'AboutPage',
       about => { '@id' => "$SITE/#org" }, lastmod => '2026-11-27', ld => [ app_ld($l), faq_ld(@qa) ]);
   }
+}
+
+# ---------- contact (/contact/, /ar/contact/): the ways to reach Foodidu that exist today, nothing more: the WhatsApp
+# number from business.json (a chat), the official accounts, and the WhatsApp channel (updates only).
+for my $l (@LANGS) {
+  my $key = '/contact/';
+  my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'ct_h1'), path_for($l, $key)]];
+  my $biz = '<a href="' . path_for($l, '/business/') . '">Foodidu Business</a>';
+  my $wa = $BIZ && $BIZ->{whatsapp} ? $BIZ->{whatsapp} : undef;
+  my $chat = $wa ? '<h2>' . T($l, 'ct_wa_h') . '</h2><p>' . T($l, 'ct_wa_p') . ' <bdi dir="ltr">' . esc($wa->{display}) . '</bdi></p>'
+    . qq{<p><a class="btn btn-leaf" href="https://wa.me/$wa->{number}?text=} . url_enc(T($l, 'ct_wa_msg')) . qq{" target="_blank" rel="noopener" data-track="contact_whatsapp_click">} . icon('whatsapp') . ' ' . T($l, 'ct_wa_btn') . '</a></p>' : '';
+  my $social = '<ul class="about-links">' . join('', map { my $u = $_->[2]; my $s = $u =~ s{^https?://(?:www\.)?}{}r =~ s{/$}{}r;
+    '<li>' . $_->[1] . ': <a href="' . esc($u) . '" rel="noopener" target="_blank"><bdi dir="ltr">' . esc($s) . '</bdi></a></li>' } grep { $_->[0] ne 'whatsapp' } @SOCIAL) . '</ul>';
+  my $body = qq{<section class="page-hero"><div class="wrap">} . crumbs_html($l, $crumbs) . '<h1>' . T($l, 'ct_h1') . '</h1><p class="lede">' . T($l, 'ct_lead') . '</p></div></section>'
+    . '<div class="scallop" aria-hidden="true"></div><div class="wrap legal about">'
+    . $chat
+    . '<h2>' . T($l, 'ct_social_h') . '</h2><p>' . T($l, 'ct_social_p') . "</p>$social"
+    . '<h2>' . T($l, 'ct_code_h') . '</h2><p>' . T($l, 'ct_code_p') . '</p>'
+    . '<h2>' . T($l, 'ct_biz_h') . '</h2><p>' . T($l, 'ct_biz_p', link => $biz) . '</p>'
+    . ($WA ? '<h2>' . T($l, 'ct_news_h') . '</h2><p>' . T($l, 'ct_news_p') . qq{</p><p><a class="btn btn-line" href="$WA" rel="noopener" target="_blank" data-track="whatsapp_channel_click">} . icon('whatsapp') . ' ' . T($l, 'wa_btn') . '</a></p>' : '')
+    . '</div>';
+  layout(lang => $l, key => $key, title => T($l, 'ct_seo'), desc => T($l, 'ct_desc'), body => $body, crumbs => $crumbs, pagetype => 'ContactPage',
+    about => { '@id' => "$SITE/#org" }, lastmod => '2026-12-17');
 }
 
 # ------------------------------------------------------------------ best places by area and category (data/places.json)
