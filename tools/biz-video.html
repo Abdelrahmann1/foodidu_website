@@ -268,7 +268,7 @@ function mp4({ width, height, fps, avcC, samples }) {   // samples: [{ data: Uin
 }
 async function makeMp4() {
   const N = Math.round(TOTAL * FPS);
-  const config = { codec: "avc1.420028", width: W, height: H, bitrate: 9e6, framerate: FPS, avc: { format: "avc" } };   // Baseline 4.0: no B-frames
+  const config = { codec: "avc1.420028", width: W, height: H, bitrate: 6e6, framerate: FPS, avc: { format: "avc" } };   // Baseline 4.0: no B-frames; 6 Mbit/s keeps the file under the 16 MB that WhatsApp takes
   const ok = await VideoEncoder.isConfigSupported(config);
   if (!ok.supported) { log("ERROR H.264 encoding is not supported in this browser"); return; }
   const samples = []; let avcC = null, failed = "";
