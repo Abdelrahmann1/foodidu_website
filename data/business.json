@@ -1,24 +1,82 @@
 {
-  "_help": "Foodidu Business (foodidu.com/business/ and /ar/business/): the landing page and one page per service, built by tools/build.pl. Keep every promise here something we can deliver; no prices are written (plans say 'monthly plan' or 'quote'). The application form saves the chosen services and plan inside the description. \"org.gbp\": the Google Business Profile link of Foodidu Business (empty until it is verified); it goes into the structured data as sameAs. \"audiences\": one page per kind of place (/business/<key>/), each tool names a service key.",
+  "_help": "Foodidu Business (foodidu.com/business/ and /ar/business/): the landing page and one page per service, built by tools/build.pl. Keep every promise here something we can deliver; no prices are written (plans say 'monthly plan' or 'quote'). The application form saves the chosen services and plan inside the description. \"org.gbp\": the Google Business Profile link of Foodidu Business (empty until it is verified); it goes into the structured data as sameAs. \"audiences\": one page per kind of place (/business/<key>/), each tool names a service key. A service with \"page\": false has no page of its own: it shows on the landing page only (the marketing services, marked \"agency\": true, each with the WhatsApp message \"wa\" its button sends). Photos: \"img\" is a file name in static/img/biz/ph/ without .webp, with its real \"w\" and \"h\" and an \"alt\" in both languages: \"photo\" on a service (a marketing service's panel on the landing page; a tool's picture behind the example on its own page, like an audience's) and \"gallery.items\" (the photo gallery; \"cat\" is one of \"gallery.cats\", the filter buttons). \"hero.wall\" is 20 names from static/img/biz/ph/wall/ (small 360x480 copies, five columns of four, drifting behind the headline), and \"manifesto\" is the big sentence under the hero, where {name} puts one of those small photos between the words. They are free stock photos (README, Photos): never caption them as our own work or as a client. In \"h1\", *stars* mark the words shown in yellow.",
   "whatsapp": { "number": "201097874200", "display": "010 9787 4200" },
   "seo": {
     "en": {
       "title": "Restaurant QR Menu, Loyalty & Website in Egypt | Foodidu Business",
-      "description": "For restaurants and cafés in Egypt: a QR menu, a loyalty program, your own ordering website and app, and visibility on Foodidu, all in one place. Start free."
+      "description": "For restaurants and cafés in Egypt: social media, ads and video, plus a QR menu, a loyalty program, your own ordering website and visibility on Foodidu. Start free."
     },
     "ar": {
       "title": "منيو إلكتروني QR وبرنامج ولاء للمطاعم في مصر | Foodidu Business",
-      "description": "للمطاعم والكافيهات في مصر: منيو إلكتروني QR، وبرنامج ولاء العملاء، وموقع وتطبيق طلبات باسمك، وظهور على Foodidu، كله في مكان واحد. ابدأ مجاناً بكود خصم حصري."
+      "description": "للمطاعم والكافيهات في مصر: سوشيال ميديا وإعلانات وتصوير فيديو، ومعاهم منيو QR، وبرنامج ولاء، وموقع طلبات باسمك، وظهور على Foodidu. ابدأ مجاناً بكود خصم حصري."
     }
   },
-  "h1": { "en": "Everything your restaurant in Egypt needs, in one place", "ar": "كل اللي مطعمك في مصر محتاجه، في مكان واحد" },
+  "h1": { "en": "Marketing that makes Egypt *hungry* for your restaurant", "ar": "تسويق يفتح *نِفس مصر* على مطعمك" },
   "lede": {
-    "en": "A QR menu, an ordering website with its own dashboard, a loyalty program and your Google Maps profile, built for restaurants and cafés in Egypt. Start free, and get seen by people looking for deals on Foodidu.",
-    "ar": "منيو QR، وموقع طلبات باسمك بلوحة تحكم، وبرنامج ولاء، وصفحتك على جوجل ماب، معمولين للمطاعم والكافيهات في مصر. ابدأ مجاناً، وخلّي مطعمك يظهر للناس اللي بتدوّر على عروض على Foodidu."
+    "en": "We are a marketing agency for restaurants and cafés in Egypt: social media, ads and video that get you noticed, and the tools that turn it into orders. Start free on Foodidu.",
+    "ar": "إحنا وكالة تسويق للمطاعم والكافيهات في مصر: سوشيال ميديا وإعلانات وفيديو تخلّي الناس تشوفك، وأدوات تحوّل المشاهدة لطلبات. ابدأ مجاناً على Foodidu."
+  },
+  "hero": {
+    "wall": [
+      "bite-sandwich", "chicken-sauce", "friends-tacos", "desserts-overhead",
+      "friends-pizza", "noodles-yellow", "burger-hands", "cafe-cake",
+      "bite-burger", "mezze-platter", "bowl-curly", "burger-cheers",
+      "burrito-orange", "pizza-slice", "friends-table", "burger-stack",
+      "snack-blue", "wrap-hand", "chef-serving", "icecream-cheers"
+    ]
+  },
+  "manifesto": {
+    "en": "We are a media team for restaurants in Egypt. We shoot {bite-burger} your food, run {friends-tacos} your pages and your ads, and build the tools that turn {burger-cheers} the hunger into orders.",
+    "ar": "إحنا فريق ميديا للمطاعم في مصر. بنصوّر {bite-burger} أكلك، وبندير {friends-tacos} صفحاتك وإعلاناتك، وبنبني الأدوات اللي تحوّل {burger-cheers} الجوع لطلبات."
+  },
+  "gallery": {
+    "title": { "en": "Food that stops the scroll", "ar": "أكل يوقّف السكرول" },
+    "text": {
+      "en": "Real people enjoying real food: that is the feeling we go for in every post, ad and video.",
+      "ar": "ناس حقيقية مبسوطة بأكل حقيقي: ده الإحساس اللي بندوّر عليه في كل بوست وإعلان وفيديو."
+    },
+    "note": { "en": "These photos show the style we aim for.", "ar": "الصور دي بتوضّح الستايل اللي بنشتغل عليه." },
+    "cats": [
+      { "key": "people", "name": { "en": "People", "ar": "ناس بتاكل" } },
+      { "key": "food", "name": { "en": "Food", "ar": "أكل" } },
+      { "key": "scenes", "name": { "en": "Behind the scenes", "ar": "الكواليس" } }
+    ],
+    "items": [
+      { "img": "bite-sandwich", "w": 729, "h": 1100, "cat": "people", "alt": { "en": "A man laughing as he bites into a big sandwich", "ar": "شاب بيضحك وهو بياكل ساندوتش كبير" } },
+      { "img": "burger-cheers", "w": 1100, "h": 733, "cat": "food", "alt": { "en": "Friends raising their burgers over a tray of fries", "ar": "صحاب رافعين البرجر فوق صينية بطاطس" } },
+      { "img": "friends-pizza", "w": 714, "h": 1000, "cat": "people", "alt": { "en": "Friends sharing slices of pizza", "ar": "صحاب بياكلوا بيتزا مع بعض" } },
+      { "img": "noodles-yellow", "w": 960, "h": 640, "cat": "people", "alt": { "en": "A woman lifting noodles with chopsticks", "ar": "بنت رافعة نودلز بالعصيان" } },
+      { "img": "chicken-sauce", "w": 427, "h": 640, "cat": "food", "alt": { "en": "Sauce poured over fried chicken wings", "ar": "صوص بيتصب على أجنحة دجاج مقرمشة" } },
+      { "img": "filming-kitchen", "w": 667, "h": 1000, "cat": "scenes", "alt": { "en": "A videographer filming in a kitchen", "ar": "مصوّر فيديو بيصوّر في مطبخ" } },
+      { "img": "friends-tacos", "w": 960, "h": 640, "cat": "people", "alt": { "en": "Two friends laughing as they eat", "ar": "اتنين صحاب بيضحكوا وهما بياكلوا" } },
+      { "img": "bite-burger", "w": 427, "h": 640, "cat": "people", "alt": { "en": "A woman biting into a burger at a restaurant", "ar": "بنت بتاكل برجر في مطعم" } },
+      { "img": "mezze-platter", "w": 879, "h": 586, "cat": "food", "alt": { "en": "A platter of hummus, tabbouleh, falafel and grills", "ar": "طبق مزة: حمص وتبولة وفلافل ومشويات" } },
+      { "img": "cafe-cake", "w": 663, "h": 1000, "cat": "people", "alt": { "en": "A smiling woman at a café with cake and an iced coffee", "ar": "بنت مبتسمة في كافيه قدامها كيك وقهوة مثلجة" } },
+      { "img": "burger-hands", "w": 960, "h": 640, "cat": "food", "alt": { "en": "Two hands holding a cheeseburger", "ar": "إيدين ماسكين تشيز برجر" } },
+      { "img": "barista", "w": 512, "h": 640, "cat": "scenes", "alt": { "en": "A barista pouring milk into a coffee", "ar": "باريستا بيصب اللبن على القهوة" } },
+      { "img": "bowl-curly", "w": 427, "h": 640, "cat": "people", "alt": { "en": "A woman enjoying a bite from a bowl", "ar": "بنت مستمتعة بأكلة من طبق" } },
+      { "img": "desserts-overhead", "w": 879, "h": 586, "cat": "food", "alt": { "en": "A table of desserts from above", "ar": "ترابيزة حلويات من فوق" } },
+      { "img": "burrito-orange", "w": 427, "h": 640, "cat": "people", "alt": { "en": "A woman enjoying a wrap against an orange wall", "ar": "بنت بتاكل راب قدام حيطة برتقاني" } },
+      { "img": "waiter-order", "w": 1000, "h": 750, "cat": "scenes", "alt": { "en": "A waiter taking an order from two guests", "ar": "جرسون بياخد الطلب من ضيفين" } },
+      { "img": "burger-stack", "w": 427, "h": 640, "cat": "people", "alt": { "en": "A stack of burgers next to a big smile", "ar": "برجر فوق بعضه وجنبه ضحكة كبيرة" } },
+      { "img": "pizza-slice", "w": 427, "h": 640, "cat": "food", "alt": { "en": "A hand lifting a slice of margherita pizza", "ar": "إيد بتاخد حتة بيتزا مارجريتا" } },
+      { "img": "friends-table", "w": 563, "h": 1000, "cat": "people", "alt": { "en": "Friends at a café looking at a phone together", "ar": "صحاب في كافيه بيبصّوا على الموبايل" } },
+      { "img": "chef-serving", "w": 1000, "h": 724, "cat": "scenes", "alt": { "en": "A chef serving a table of friends", "ar": "شيف بيقدّم الأكل لترابيزة صحاب" } },
+      { "img": "icecream-cheers", "w": 427, "h": 640, "cat": "people", "alt": { "en": "Three hands holding ice cream cones together", "ar": "تلات إيدين رافعين آيس كريم" } },
+      { "img": "wrap-hand", "w": 714, "h": 1100, "cat": "food", "alt": { "en": "A hand holding a grilled wrap in foil", "ar": "إيد ماسكة ساندوتش راب في ورق فويل" } },
+      { "img": "snack-blue", "w": 464, "h": 640, "cat": "people", "alt": { "en": "A woman eating a snack outdoors", "ar": "بنت بتاكل سناك في الهوا" } }
+    ]
   },
   "journey": {
-    "title": { "en": "From a first order to a regular customer", "ar": "من أول طلب لحد ما يبقى زبون دائم" },
+    "title": { "en": "From the first look to a regular customer", "ar": "من أول نظرة لحد ما يبقى زبون دائم" },
     "steps": [
+      {
+        "title": { "en": "Your content makes them hungry", "ar": "المحتوى يفتح نِفسهم" },
+        "text": {
+          "en": "Posts, videos and ads put your dishes in front of people near your branches.",
+          "ar": "بوستات وفيديوهات وإعلانات تحط أكلك قدام الناس القريبة من فروعك."
+        }
+      },
       {
         "title": { "en": "Foodidu brings the customer", "ar": "Foodidu يجيب العميل" },
         "text": {
@@ -41,8 +99,92 @@
   },
   "services": [
     {
+      "key": "social-media",
+      "icon": "instagram",
+      "page": false,
+      "agency": true,
+      "photo": {
+        "img": "phone-food-photo",
+        "w": 733,
+        "h": 1100,
+        "alt": { "en": "A phone taking a photo of dishes on a table", "ar": "موبايل بيصوّر أطباق على الترابيزة" }
+      },
+      "name": { "en": "Social media", "ar": "سوشيال ميديا" },
+      "short": {
+        "en": "We plan your content, design your posts and stories, and run your pages on Facebook, Instagram and TikTok, so your food keeps showing up in people's feeds.",
+        "ar": "بنخطط المحتوى، ونصمم البوستات والستوريز، وندير صفحاتك على فيسبوك وإنستجرام وتيك توك، عشان أكلك يفضل قدام الناس."
+      },
+      "features": [
+        { "title": { "en": "A content plan for every month", "ar": "خطة محتوى لكل شهر" } },
+        { "title": { "en": "Posts and stories in your brand's look", "ar": "بوستات وستوريز بشكل البراند بتاعك" } },
+        { "title": { "en": "Facebook, Instagram and TikTok", "ar": "فيسبوك وإنستجرام وتيك توك" } }
+      ],
+      "wa": {
+        "en": "Hi Foodidu Business, I would like to ask about social media for my restaurant.",
+        "ar": "أهلاً Foodidu Business، عايز أسأل عن إدارة السوشيال ميديا لمطعمي."
+      }
+    },
+    {
+      "key": "ads",
+      "icon": "megaphone",
+      "page": false,
+      "agency": true,
+      "photo": {
+        "img": "burger-floating",
+        "w": 733,
+        "h": 1100,
+        "alt": { "en": "A burger's layers floating between two hands on a black background", "ar": "طبقات برجر طايرة بين إيدين على خلفية سودا" }
+      },
+      "name": { "en": "Paid ads", "ar": "إعلانات ممولة" },
+      "short": {
+        "en": "We run your ads on Facebook, Instagram, TikTok and Google, aimed at people near your branches, and tell you plainly what was spent and what it brought.",
+        "ar": "بندير إعلاناتك على فيسبوك وإنستجرام وتيك توك وجوجل، موجّهة للناس القريبة من فروعك، ونقولّك بوضوح اتصرف كام وجاب إيه."
+      },
+      "features": [
+        { "title": { "en": "Facebook, Instagram, TikTok and Google", "ar": "فيسبوك وإنستجرام وتيك توك وجوجل" } },
+        { "title": { "en": "Aimed at people near your branches", "ar": "موجّهة للناس القريبة من فروعك" } },
+        { "title": { "en": "A clear report of spend and results", "ar": "تقرير واضح بالمصروف والنتيجة" } }
+      ],
+      "wa": {
+        "en": "Hi Foodidu Business, I would like to ask about ads for my restaurant.",
+        "ar": "أهلاً Foodidu Business، عايز أسأل عن الإعلانات الممولة لمطعمي."
+      }
+    },
+    {
+      "key": "video",
+      "icon": "video",
+      "page": false,
+      "agency": true,
+      "photo": {
+        "img": "filming-chef",
+        "w": 825,
+        "h": 1100,
+        "alt": { "en": "A cameraman filming a chef plating a dish", "ar": "مصوّر بيصوّر شيف وهو بيجهّز طبق" }
+      },
+      "name": { "en": "Video shoots", "ar": "تصوير فيديو" },
+      "short": {
+        "en": "We film your dishes and your place, and edit short videos ready for Reels, TikTok and your ads.",
+        "ar": "بنصوّر أصنافك ومكانك، ونمنتج فيديوهات قصيرة جاهزة للريلز وتيك توك وإعلاناتك."
+      },
+      "features": [
+        { "title": { "en": "Filmed at your restaurant", "ar": "تصوير في مطعمك" } },
+        { "title": { "en": "Reels and TikToks, edited and ready", "ar": "ريلز وتيك توك متمنتجة وجاهزة" } },
+        { "title": { "en": "Footage for your ads and your menu", "ar": "لقطات لإعلاناتك وللمنيو" } }
+      ],
+      "wa": {
+        "en": "Hi Foodidu Business, I would like to ask about a video shoot for my restaurant.",
+        "ar": "أهلاً Foodidu Business، عايز أسأل عن تصوير فيديو لمطعمي."
+      }
+    },
+    {
       "key": "qr-menu",
       "icon": "qr",
+      "photo": {
+        "img": "waiter-order",
+        "w": 1000,
+        "h": 750,
+        "alt": { "en": "A waiter taking an order from two guests", "ar": "جرسون بياخد الطلب من ضيفين" }
+      },
       "name": { "en": "QR code menu", "ar": "منيو إلكتروني QR" },
       "short": {
         "en": "We make you a QR menu with photos and prices for every table, that suggests what completes each order, with group orders and split bills.",
@@ -223,6 +365,12 @@
     {
       "key": "restaurant-website",
       "icon": "phone",
+      "photo": {
+        "img": "wrap-hand",
+        "w": 714,
+        "h": 1100,
+        "alt": { "en": "A hand holding a grilled wrap in foil", "ar": "إيد ماسكة ساندوتش راب في ورق فويل" }
+      },
       "name": { "en": "Ordering website & app", "ar": "موقع وتطبيق طلبات" },
       "short": {
         "en": "We design and build an ordering website under your restaurant's name, from scratch, with a dashboard where you take the orders and run your menu and branches.",
@@ -377,6 +525,12 @@
     {
       "key": "google-maps",
       "icon": "pin",
+      "photo": {
+        "img": "chef-serving",
+        "w": 1000,
+        "h": 724,
+        "alt": { "en": "A chef serving a table of friends", "ar": "شيف بيقدّم الأكل لترابيزة صحاب" }
+      },
       "name": { "en": "Google Maps & reviews", "ar": "جوجل ماب والتقييمات" },
       "short": {
         "en": "We add your restaurant to Google Maps or complete its profile with photos, hours and menu, and give you a “Rate us” card that brings real reviews.",
@@ -541,6 +695,12 @@
     {
       "key": "visibility",
       "icon": "target",
+      "photo": {
+        "img": "friends-table",
+        "w": 563,
+        "h": 1000,
+        "alt": { "en": "Friends at a café looking at a phone together", "ar": "صحاب في كافيه بيبصّوا على الموبايل" }
+      },
       "name": { "en": "Visibility on Foodidu", "ar": "ظهور على Foodidu" },
       "short": {
         "en": "We make your restaurant a page on Foodidu with your promo code, shown in Google, on our WhatsApp channel and our social pages.",
@@ -697,6 +857,12 @@
       "key": "loyalty-program",
       "icon": "gift",
       "featured": true,
+      "photo": {
+        "img": "cafe-cake",
+        "w": 663,
+        "h": 1000,
+        "alt": { "en": "A smiling woman at a café with cake and an iced coffee", "ar": "بنت مبتسمة في كافيه قدامها كيك وقهوة مثلجة" }
+      },
       "name": { "en": "Loyalty program", "ar": "برنامج الولاء" },
       "short": {
         "en": "We set up points or a digital stamp card that rewards the customers who come back, and shows you who your regulars are.",
@@ -875,19 +1041,33 @@
       ]
     }
   ],
+  "plansNote": {
+    "en": "Social media, ads and video are quoted for each restaurant: tell us what you need and we will send you a price.",
+    "ar": "السوشيال ميديا والإعلانات وتصوير الفيديو بعرض سعر لكل مطعم: قولّنا محتاج إيه ونبعتلك السعر."
+  },
   "faq": [
     {
       "q": { "en": "What is Foodidu Business?", "ar": "يعني إيه Foodidu Business؟" },
       "a": {
-        "en": "Foodidu Business is Foodidu's set of tools for restaurants and cafés in Egypt: a QR code menu, an ordering website and app under your own name, a customer loyalty program with points or a stamp card, your Google Maps profile, and a page with your promo code on Foodidu. It also suits bakeries, cloud kitchens and food trucks, and it starts with a free plan.",
-        "ar": "Foodidu Business هو أدوات Foodidu للمطاعم والكافيهات في مصر: منيو إلكتروني QR، وموقع وتطبيق طلبات باسمك، وبرنامج ولاء للعملاء بالنقاط أو كارت الأختام، وصفحتك على جوجل ماب، وصفحة بكود خصمك على Foodidu. وبيناسب كمان المخابز والمطابخ السحابية وعربيات الأكل، وبيبدأ بباقة مجانية."
+        "en": "Foodidu Business is Foodidu's marketing agency and set of tools for restaurants and cafés in Egypt: social media, paid ads and video shoots, a QR code menu, an ordering website and app under your own name, a customer loyalty program with points or a stamp card, your Google Maps profile, and a page with your promo code on Foodidu. It also suits bakeries, cloud kitchens and food trucks, and it starts with a free plan.",
+        "ar": "Foodidu Business هو وكالة التسويق والأدوات من Foodidu للمطاعم والكافيهات في مصر: سوشيال ميديا، وإعلانات ممولة، وتصوير فيديو، ومنيو إلكتروني QR، وموقع وتطبيق طلبات باسمك، وبرنامج ولاء للعملاء بالنقاط أو كارت الأختام، وصفحتك على جوجل ماب، وصفحة بكود خصمك على Foodidu. وبيناسب كمان المخابز والمطابخ السحابية وعربيات الأكل، وبيبدأ بباقة مجانية."
+      }
+    },
+    {
+      "q": {
+        "en": "Do you run social media, ads and video for restaurants?",
+        "ar": "هل بتمسكوا السوشيال ميديا والإعلانات وتصوير الفيديو للمطاعم؟"
+      },
+      "a": {
+        "en": "Yes. We plan and design your content and run your pages on Facebook, Instagram and TikTok, run your paid ads, and film short videos of your dishes and your place. Take one of them alone or all three together.",
+        "ar": "أيوه. بنخطط ونصمم المحتوى وندير صفحاتك على فيسبوك وإنستجرام وتيك توك، وندير إعلاناتك الممولة، ونصوّر فيديوهات قصيرة لأصنافك ولمكانك. تقدر تاخد خدمة واحدة منهم أو التلاتة مع بعض."
       }
     },
     {
       "q": { "en": "How much does Foodidu Business cost?", "ar": "Foodidu Business بكام؟" },
       "a": {
-        "en": "The Starter plan is free, in exchange for an exclusive promo code for Foodidu users. Growth is a monthly plan priced by your restaurant's size and number of branches. Pro is a custom quote for restaurants and chains that want everything under their name. Send the form and our team gets back to you with the price for your restaurant.",
-        "ar": "الباقة الأساسية مجانية مقابل كود خصم حصري لعملاء Foodidu. باقة النمو اشتراك شهري سعره حسب حجم مطعمك وعدد فروعه. والباقة الاحترافية بعرض سعر للمطاعم والسلاسل اللي عايزة كل حاجة باسمها. ابعت الفورم وفريقنا يرد عليك بالسعر المناسب لمطعمك."
+        "en": "The Starter plan is free, in exchange for an exclusive promo code for Foodidu users. Growth is a monthly plan priced by your restaurant's size and number of branches. Pro is a custom quote for restaurants and chains that want everything under their name. Social media, ads and video are quoted for each restaurant. Send the form and our team gets back to you with the price for your restaurant.",
+        "ar": "الباقة الأساسية مجانية مقابل كود خصم حصري لعملاء Foodidu. باقة النمو اشتراك شهري سعره حسب حجم مطعمك وعدد فروعه. والباقة الاحترافية بعرض سعر للمطاعم والسلاسل اللي عايزة كل حاجة باسمها. والسوشيال ميديا والإعلانات وتصوير الفيديو بعرض سعر لكل مطعم. ابعت الفورم وفريقنا يرد عليك بالسعر المناسب لمطعمك."
       }
     },
     {
@@ -1085,6 +1265,7 @@
     {
       "key": "cafes",
       "icon": "pk_coffee",
+      "photo": { "img": "barista", "w": 512, "h": 640, "alt": { "en": "A barista pouring milk into a coffee", "ar": "باريستا بيصب اللبن على القهوة" } },
       "visual": ["phone", "stand"],
       "name": { "en": "For cafés", "ar": "للكافيهات" },
       "seo": {
@@ -1218,6 +1399,7 @@
     {
       "key": "cloud-kitchens",
       "icon": "fork",
+      "photo": { "img": "wrap-hand", "w": 714, "h": 1100, "alt": { "en": "A hand holding a grilled wrap in foil", "ar": "إيد ماسكة ساندوتش راب في ورق فويل" } },
       "visual": ["web"],
       "name": { "en": "For cloud kitchens", "ar": "للمطابخ السحابية" },
       "seo": {

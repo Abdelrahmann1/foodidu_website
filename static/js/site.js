@@ -46,7 +46,8 @@
     window.addEventListener("resize", function () { if (window.innerWidth > 1060 && nav.classList.contains("open")) setMenu(false); });
   }
   if (header) {
-    var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+    // .at-top: the page is at its very top (the Foodidu Business landing page lets its hero show through the header then)
+    var onScroll = function () { var down = window.scrollY > 8; header.classList.toggle("scrolled", down); header.classList.toggle("at-top", !down); };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
@@ -394,6 +395,24 @@
       window.addEventListener("beforeprint", function () { document.querySelectorAll(".bz-sec, .bz-row").forEach(function (el) { el.classList.add("in"); }); });
       document.querySelectorAll(".bz-sec, .bz-row").forEach(function (el) { rise.observe(el); });
     }
+  }
+
+  /* ---------- Foodidu Business: the photo gallery. The buttons show one kind of photo; the gallery starts with its first
+     photos and "show all" brings the rest (the build marks them .ag-late; without scripts every photo shows) ---------- */
+  var gal = document.querySelector("[data-gallery]");
+  if (gal) {
+    var galMore = document.querySelector("[data-gal-more]");
+    var galKinds = document.querySelectorAll("[data-gal-filter]");
+    var galOpen = function () { gal.classList.remove("clip"); if (galMore) galMore.hidden = true; };
+    if (galMore && gal.querySelector(".ag-late")) { gal.classList.add("clip"); galMore.hidden = false; galMore.addEventListener("click", galOpen); }
+    galKinds.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-gal-filter");
+        galKinds.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        gal.querySelectorAll("[data-cat]").forEach(function (li) { li.hidden = !!kind && li.getAttribute("data-cat") !== kind; });
+        galOpen();   // a kind shows all of its photos
+      });
+    });
   }
 
   /* ---------- analytics: Clarity always (deferred), Google Analytics only after consent ---------- */
