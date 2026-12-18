@@ -386,12 +386,12 @@ my %S = (
   biz_svc_eyebrow => 'Our services', biz_svc_title => 'We get your food seen',
   biz_svc_sub => 'Three things a restaurant needs to be noticed, done by one team.', biz_ag_cta => 'Ask about it on WhatsApp', biz_fr_reel => 'Reel', biz_fr_post => 'Post', biz_fr_ad => 'Sponsored',
   biz_gal_eyebrow => 'Gallery', biz_gal_all => 'All', biz_gal_more => 'Show all the photos', biz_nav_gallery => 'Gallery', biz_nav_work => 'Our work',
-  biz_tools_eyebrow => 'The tools', biz_tools_title => 'Then we turn the attention into orders', biz_tools_sub => 'Tools we build and run for your restaurant. Each one has its own page.', biz_plan_more => 'What is included',
+  biz_soft => 'Software', biz_tools_eyebrow => 'Software & tools', biz_tools_title => 'Then we turn the attention into orders', biz_tools_sub => 'Tools we build and run for your restaurant. Each one has its own page.', biz_plan_more => 'What is included',
   biz_plans_eyebrow => 'Plans', biz_plans_title => 'Start free, grow when you are ready',
   biz_plans_sub => 'Choose a plan below, send the form, and our team will get back to you with the details and the right price for your restaurant.', biz_plan_tag => 'Includes loyalty', biz_plan_cta => 'Choose this plan',
   biz_form_title => 'Tell us about your restaurant', biz_feats_title => 'What you get', biz_new => 'New', biz_how_title => 'How we start', biz_other_title => 'More for your restaurant',
   biz_cta_title => 'Ready to grow your restaurant?', biz_cta_text => 'Start free with an exclusive promo code for Foodidu users, and add the tools you need when you need them.',
-  biz_pill => 'Media agency for restaurants in Egypt', biz_tick1 => 'Start free', biz_tick2 => 'Arabic and English', biz_tick3 => 'Nothing for customers to download',
+  biz_tick1 => 'Start free', biz_tick2 => 'Arabic and English', biz_tick3 => 'Nothing for customers to download',
   biz_more => 'Learn more', biz_nav_plans => 'Plans', biz_nav_services => 'Services', biz_form_text => 'Tell us what your restaurant needs. Our team reviews every request and gets back to you with the next steps.',
   biz_form_t1 => 'No commitment', biz_form_t2 => 'Start with one service', biz_form_t3 => 'Add more whenever you like',
   biz_foot_blurb => 'Marketing and tools for restaurants and cafés in Egypt: social media, ads and video, a QR menu, a loyalty program, an ordering website and visibility on Foodidu.', biz_foot_svc => 'Services', biz_foot_main => 'Promo codes on Foodidu',
@@ -633,12 +633,12 @@ my %S = (
   biz_svc_eyebrow => 'خدماتنا', biz_svc_title => 'بنخلّي أكلك يتشاف',
   biz_svc_sub => 'تلات حاجات أي مطعم محتاجها عشان الناس تشوفه، وفريق واحد بيعملها.', biz_ag_cta => 'اسأل عنها على واتساب', biz_fr_reel => 'ريل', biz_fr_post => 'بوست', biz_fr_ad => 'إعلان ممول',
   biz_gal_eyebrow => 'المعرض', biz_gal_all => 'الكل', biz_gal_more => 'شوف كل الصور', biz_nav_gallery => 'المعرض', biz_nav_work => 'شغلنا',
-  biz_tools_eyebrow => 'الأدوات', biz_tools_title => 'وبعدها نحوّل المشاهدة لطلبات', biz_tools_sub => 'أدوات بنبنيها ونشغّلها لمطعمك، وكل أداة ليها صفحتها.', biz_plan_more => 'الباقة فيها إيه',
+  biz_soft => 'سوفت وير', biz_tools_eyebrow => 'سوفت وير وأدوات', biz_tools_title => 'وبعدها نحوّل المشاهدة لطلبات', biz_tools_sub => 'أدوات بنبنيها ونشغّلها لمطعمك، وكل أداة ليها صفحتها.', biz_plan_more => 'الباقة فيها إيه',
   biz_plans_eyebrow => 'الباقات', biz_plans_title => 'ابدأ مجاناً، وكبّر لما تكون جاهز',
   biz_plans_sub => 'اختار الباقة اللي تناسبك وابعت الفورم، وفريقنا يتواصل معاك بالتفاصيل والسعر المناسب لمطعمك.', biz_plan_tag => 'فيها برنامج الولاء', biz_plan_cta => 'اختار الباقة دي',
   biz_form_title => 'احكيلنا عن مطعمك', biz_feats_title => 'هتاخد إيه', biz_new => 'جديد', biz_how_title => 'إزاي بنبدأ', biz_other_title => 'خدمات تانية لمطعمك',
   biz_cta_title => 'جاهز تكبّر مطعمك؟', biz_cta_text => 'ابدأ مجاناً بكود خصم حصري لعملاء Foodidu، وزوّد الأدوات اللي محتاجها وقت ما تحتاجها.',
-  biz_pill => 'وكالة ميديا للمطاعم في مصر', biz_tick1 => 'ابدأ مجاناً', biz_tick2 => 'بالعربي والإنجليزي', biz_tick3 => 'من غير تطبيق للعميل',
+  biz_tick1 => 'ابدأ مجاناً', biz_tick2 => 'بالعربي والإنجليزي', biz_tick3 => 'من غير تطبيق للعميل',
   biz_more => 'اعرف أكتر', biz_nav_plans => 'الباقات', biz_nav_services => 'الخدمات', biz_form_text => 'قولّنا مطعمك محتاج إيه. فريقنا بيراجع كل طلب ويرجعلك بالخطوات الجاية.',
   biz_form_t1 => 'من غير أي التزام', biz_form_t2 => 'ابدأ بخدمة واحدة', biz_form_t3 => 'وزوّد الباقي وقت ما تحب',
   biz_foot_blurb => 'تسويق وأدوات للمطاعم والكافيهات في مصر: سوشيال ميديا وإعلانات وفيديو، ومنيو QR، وبرنامج ولاء، وموقع طلبات، وظهور على Foodidu (فوديدو).', biz_foot_svc => 'الخدمات', biz_foot_main => 'أكواد الخصم على Foodidu',
@@ -2233,9 +2233,10 @@ HTML
         . qq{<g class="spin"><text class="r-t"><textPath href="#agrp">$ring</textPath></text></g><circle r="46" class="r-in"/><path class="r-ar" d="M-18 0H18M4 -15L19 0 4 15"/></svg></a>};
       (my $h1 = esc($BIZ->{h1}{$l})) =~ s{\*([^*<]+)\*}{<em>$1</em>};   # the *starred* words of "h1" are the ones in yellow
       my $top = '<section class="bz-hero ag-hero" aria-labelledby="biz-h1">' . $wall . '<div class="wrap ag-hero-in">' . crumbs_html($l, $crumbs)
-        . '<p class="bz-pill"><span class="dot" aria-hidden="true"></span>' . T($l, 'biz_pill') . qq{</p><h1 id="biz-h1">$h1</h1><p class="bz-lede">} . esc($BIZ->{lede}{$l}) . '</p>'
+        . qq{<h1 id="biz-h1">$h1</h1><p class="bz-lede">} . esc($BIZ->{lede}{$l}) . '</p>'
         . '<div class="bz-btns"><a class="bz-btn bz-pri" href="#join">' . T($l, 'biz_start') . ' ' . icon('arrow', 'flip') . '</a>' . biz_wa_link($l, 'info', 'bz-btn bz-waghost', T($l, 'biz_wa_btn')) . '</div>'
-        . '<ul class="ag-hero-tags">' . join('', map { qq{<li><a href="#svc-$_->{key}">} . icon($_->{icon}) . '<span>' . esc($_->{name}{$l}) . '</span></a></li>' } @ag) . '</ul>'
+        . '<ul class="ag-hero-tags">' . join('', map { qq{<li><a href="#svc-$_->{key}">} . icon($_->{icon}) . '<span>' . esc($_->{name}{$l}) . '</span></a></li>' } @ag)
+        . '<li><a href="#tools">' . icon('layers') . '<span>' . T($l, 'biz_soft') . '</span></a></li></ul>'   # the software we build: the tools section
         . "</div>$sticker</section>";
       {   # a marquee of the services across the hero's lower edge
         my $mq = join '', map { '<span>' . esc($_) . '<i></i></span>' } (map { $_->{name}{$l} } @svc), ($BIZ->{tool} ? $BIZ->{tool}{name}{$l} : ());
@@ -2342,7 +2343,7 @@ $plans_note
 @{[ $faq->('bfaq-title', $num->(7), @qa) ]}
 HTML
       layout(lang => $l, key => '/business/', title => $BIZ->{seo}{$l}{title}, desc => $BIZ->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => mdate($BIZ_FILE), bodyclass => 'bz-home',
-        crumbs => $crumbs, og => "/img/og/biz-home-$l.png", fd => { formUrl => $FORM_URL },
+        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL },
         ld => [ { '@type' => 'ItemList', name => 'Foodidu Business', itemListElement => [ map { my $i = $_; { '@type' => 'ListItem', position => $i + 1, name => $svc[$i]{name}{$l}, ($has_page->($svc[$i]) ? (url => absu($surl->($svc[$i]))) : ()) } } 0 .. $#svc ] },
           { '@type' => 'OfferCatalog', '@id' => absu($burl) . '#plans', name => 'Foodidu Business: ' . T($l, 'biz_plans_eyebrow'), itemListElement => [ map { my $p = $_;
             +{ '@type' => 'Offer', name => $p->{name}{$l}, description => "$p->{price}{$l}. $p->{note}{$l}", ($p->{price}{en} =~ /^free$/i ? (price => '0', priceCurrency => 'EGP') : ()),
@@ -2406,7 +2407,7 @@ $others
 HTML
       my $t = $s->{seo}{$l}{title};
       layout(lang => $l, key => "/business/$s->{key}/", title => (length($t) + 10 <= 65 ? "$t | Foodidu" : $t), desc => $s->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => biz_date($l, "services:$s->{key}", ($s->{highlight} ? "demo" : ())),
-        crumbs => $crumbs, og => "/img/og/biz-$s->{key}-$l.png",
+        crumbs => $crumbs, og => "/img/og/biz-$s->{key}-$l.jpg",
         ld => [ { '@type' => 'Service', name => $s->{name}{$l}, serviceType => $s->{name}{en}, description => $s->{seo}{$l}{description}, url => absu($url),
           provider => { '@id' => "$SITE/business/#org" }, areaServed => { '@type' => 'Country', name => 'Egypt' } }, faq_ld(@qa) ]);
     }
@@ -2445,7 +2446,7 @@ $more
 @{[ $faq->('afaq-title', @qa) ]}
 HTML2
       layout(lang => $l, key => "/business/$au->{key}/", title => $au->{seo}{$l}{title}, desc => $au->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => biz_date($l, "audiences:$au->{key}"),
-        crumbs => $crumbs, og => "/img/og/biz-home-$l.png", fd => { formUrl => $FORM_URL, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
+        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
         ld => [ { '@type' => 'Service', name => "Foodidu Business " . ($l eq 'en' ? lcfirst $au->{name}{$l} : $au->{name}{$l}), serviceType => 'Restaurant marketing', description => $au->{seo}{$l}{description}, url => absu($url),
           audience => { '@type' => 'BusinessAudience', audienceType => $au->{name}{en} =~ s/^For //r }, provider => { '@id' => "$SITE/business/#org" }, areaServed => { '@type' => 'Country', name => 'Egypt' } }, faq_ld(@qa) ]);
     }
@@ -2491,9 +2492,9 @@ HTML2
       my $body = $hero->($crumbs, $g->{pill}{$l}, $g->{h1}{$l}, $g->{lede}{$l}, $visual, undef, $quick->()) . "$parts\n$types\n$more\n$cta\n" . $faq->('gfaq-title', $num->(@secs + 1), @qa);
       my $t = $g->{seo}{$l}{title};
       layout(lang => $l, key => "/business/$g->{key}/", title => (length($t) + 10 <= 65 ? "$t | Foodidu" : $t), desc => $g->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => (sort $g->{published}, biz_date($l, "guides:$g->{key}"))[-1],
-        crumbs => $crumbs, og => "/img/og/biz-home-$l.png", fd => { formUrl => $FORM_URL, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
+        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
         ld => [ { '@type' => 'Article', headline => $g->{h1}{$l}, description => $g->{seo}{$l}{description}, inLanguage => $l, datePublished => $g->{published}, dateModified => (sort $g->{published}, biz_date($l, "guides:$g->{key}"))[-1],
-          author => { '@id' => "$SITE/business/#org" }, publisher => { '@id' => "$SITE/business/#org" }, mainEntityOfPage => { '@id' => absu($url) . '#webpage' }, image => absu("/img/og/biz-home-$l.png") }, faq_ld(@qa) ]);
+          author => { '@id' => "$SITE/business/#org" }, publisher => { '@id' => "$SITE/business/#org" }, mainEntityOfPage => { '@id' => absu($url) . '#webpage' }, image => absu("/img/og/biz-home-$l.jpg") }, faq_ld(@qa) ]);
     }
 
     # the demo QR menu (data/menu-demo.json): a made-up restaurant with every QR menu feature, run by static/js/menu-demo.js.
@@ -2543,7 +2544,7 @@ $cats
 <div class="md-sheet" role="dialog" aria-modal="true" aria-labelledby="md-sheet-t" hidden></div>
 <p class="md-toast" role="status" aria-live="polite"></p>};
       layout(lang => $l, key => '/business/menu-demo/', title => $M->{seo}{$l}{title}, desc => $M->{seo}{$l}{description}, body => $body, skin => 'biz', bare => 1, noindex => 1, lastmod => mdate("$ROOT/data/menu-demo.json"),
-        og => "/img/og/biz-qr-menu-$l.png", styles => [asset('/css/menu-demo.css')], scripts => [asset('/js/qr.js'), asset('/js/menu-demo.js')],
+        og => "/img/og/biz-qr-menu-$l.jpg", styles => [asset('/css/menu-demo.css')], scripts => [asset('/js/qr.js'), asset('/js/menu-demo.js')],
         fd => { md => { items => \%items, suggestions => { map { my $k = $_; ($k => { add => $M->{suggestions}{$k}{add}, t => $M->{suggestions}{$k}{title}{$l}, x => $M->{suggestions}{$k}{text}{$l} }) } keys %{ $M->{suggestions} } },
           ui => { map { ($_ => $M->{ui}{$_}{$l}) } grep { $_ ne 'tags' } keys %{ $M->{ui} } }, stamps => $lo->{stamps}, start => $lo->{start} + 0, lang => $l } });
     }
@@ -2595,7 +2596,7 @@ $tips
 HTML
       my %qrt = map { ($_ => T($l, "qr_js_$_")) } qw(word table bad long sample ready credit);
       layout(lang => $l, key => '/business/qr-menu-generator/', title => $tl->{seo}{$l}{title}, desc => $tl->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => biz_date($l, "tool"),
-        crumbs => $crumbs, og => "/img/og/biz-qr-menu-generator-$l.png", fd => { qr => { %qrt, namePh => T($l, 'qr_name_ph') } }, scripts => [asset('/js/qr.js'), asset('/js/qr-tool.js')],
+        crumbs => $crumbs, og => "/img/og/biz-qr-menu-generator-$l.jpg", fd => { qr => { %qrt, namePh => T($l, 'qr_name_ph') } }, scripts => [asset('/js/qr.js'), asset('/js/qr-tool.js')],
         ld => [ { '@type' => 'WebApplication', name => $tl->{name}{$l}, url => absu($turl), description => $tl->{seo}{$l}{description}, applicationCategory => 'BusinessApplication', operatingSystem => 'Any',
           browserRequirements => 'Requires JavaScript', isAccessibleForFree => JSON::PP::true, offers => { '@type' => 'Offer', price => '0', priceCurrency => 'EGP' }, provider => { '@id' => "$SITE/business/#org" } }, faq_ld(@qa) ]);
     }

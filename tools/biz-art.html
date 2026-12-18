@@ -12,7 +12,7 @@
 </head>
 <body>
 <!-- Dev-only: open http://localhost:5000/__tools/biz-art.html and press the button.
-     Writes the Foodidu Business share images (static/img/og/biz-*.png, used by tools/build.pl) and the social post + story
+     Writes the Foodidu Business share images (static/img/og/biz-*.jpg, used by tools/build.pl: night, photos and Lalezar, like the pages) and the social post + story
      for the free QR tool (banners/business/, not in git). The QR codes in them are real and open the free tool.
      "Google Business Profile images": logo 720x720 (safe inside the round crop), cover 1080x608 (the message stays in the
      middle, which every crop keeps), and a post picture 1200x900 for each service, in banners/business/gbp/. -->
@@ -27,7 +27,7 @@ const DEEP = "#3A280D", BROWN = "#543A14", LEAF2 = "#7EB143";
 const TOOL = { en: "https://foodidu.com/business/qr-menu-generator/", ar: "https://foodidu.com/ar/business/qr-menu-generator/" };
 const COPY = {
   en: {
-    home: ["Tools that grow your restaurant", "A QR menu, a loyalty program and your own ordering website. Start free."],
+    home: ["Marketing that makes Egypt *hungry* for your restaurant", "Social media, ads and video for restaurants, and the tools that turn it into orders."],
     "qr-menu-generator": ["Free QR code for your menu", "Paste your menu link and print a table card in seconds. No sign-up."],
     "qr-menu": ["A digital QR menu for your restaurant", "Photos and prices in Arabic and English. Update it with no reprinting."],
     "loyalty-program": ["A loyalty program that brings customers back", "Points or a digital stamp card on your customers' phones."],
@@ -43,7 +43,7 @@ const COPY = {
     real: "Real reviews", review: "Great food and fast service!", place: "Restaurant · Open now"
   },
   ar: {
-    home: ["أدوات تكبّر مطعمك", "منيو QR، وبرنامج ولاء، وموقع طلبات باسمك. ابدأ مجاناً."],
+    home: ["تسويق يفتح *نِفس مصر* على مطعمك", "سوشيال ميديا وإعلانات وفيديو للمطاعم، وأدوات تحوّل المشاهدة لطلبات."],
     "qr-menu-generator": ["اعمل كود QR لمنيو مطعمك مجاناً", "حط لينك المنيو واطبع كارت الترابيزة في ثواني، من غير تسجيل."],
     "qr-menu": ["منيو إلكتروني QR لمطعمك", "بالصور والأسعار بالعربي والإنجليزي، وتعدّله من غير طباعة."],
     "loyalty-program": ["برنامج ولاء يرجّع عملاءك", "نقاط أو كارت أختام إلكتروني على موبايل عميلك."],
@@ -175,49 +175,90 @@ function brandRow(x, l, logo, bx, by, lw, align) {   // the Foodidu logo + a "Bu
 let QRS = {};
 const QR = (l) => QRS[l] || (QRS[l] = FoodiduQR.encode(TOOL[l]));
 
-// ---------- 1200 x 630 share images ----------
+// ---------- 1200 x 630 share images: the agency look of the business pages (night, photos, Lalezar) ----------
+const NIGHT = "#17100A", ON_NIGHT = "#FFF3D9", ON_NIGHT2 = "#D8C6A4";
+// the photo behind each page's drawn example (static/img/biz/ph/, the same one as on its page), and the wall of the landing page
+const OG_PHOTO = { "qr-menu": "waiter-order", "qr-menu-generator": "waiter-order", "loyalty-program": "cafe-cake", "restaurant-website": "wrap-hand", "google-maps": "chef-serving", visibility: "friends-table" };
+const OG_WALL = ["bite-sandwich", "chicken-sauce", "friends-tacos", "friends-pizza", "noodles-yellow", "burger-hands", "cafe-cake", "bite-burger", "mezze-platter", "bowl-curly", "burger-cheers", "burrito-orange", "pizza-slice", "friends-table", "burger-stack", "snack-blue"];
+function nightGlow(x, W, H, vx) {   // over the night: a sun glow behind the picture and an ember in the far corner
+  let g = x.createRadialGradient(vx, 140, 20, vx, 140, 600); g.addColorStop(0, "rgba(255,209,92,.26)"); g.addColorStop(1, "rgba(255,209,92,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  g = x.createRadialGradient(W - vx, H, 20, W - vx, H, 520); g.addColorStop(0, "rgba(229,67,43,.24)"); g.addColorStop(1, "rgba(229,67,43,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+}
+function photoFrame(x, img, cx, cy, w, h, rot) {   // a photo with a paper edge, tilted
+  const r = 26, e = 7;
+  x.save(); x.translate(cx, cy); x.rotate(rot);
+  x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 50; x.shadowOffsetY = 24; x.fillStyle = "#FFF8E8"; rr(x, -w / 2, -h / 2, w, h, r); x.fill(); noShadow(x);
+  x.save(); rr(x, -w / 2 + e, -h / 2 + e, w - 2 * e, h - 2 * e, r - e); x.clip(); fit(x, img, -w / 2 + e, -h / 2 + e, w - 2 * e, h - 2 * e, true); x.restore();
+  x.restore();
+}
+function photoWall(x, imgs, W, H, rtl) {   // a corner of the landing page's wall: tilted columns of photos that fade into the night on the text side
+  const ww = W * .56, x0 = rtl ? 0 : W - ww, tw = 196, th = tw * 4 / 3, gap = 14, cols = 4, rows = 4;
+  x.save(); x.beginPath(); x.rect(x0, 0, ww, H); x.clip();
+  x.translate(x0 + ww / 2, H / 2); x.rotate(rtl ? .12 : -.12);
+  let i = 0;
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+    const tx = (c - cols / 2) * (tw + gap), ty = (r - rows / 2) * (th + gap) + (c % 2 ? th * .34 : -th * .1);
+    x.save(); rr(x, tx, ty, tw, th, 18); x.clip(); fit(x, imgs[i++ % imgs.length], tx, ty, tw, th, true); x.restore();
+  }
+  x.restore();
+  const inner = rtl ? ww : x0, g = x.createLinearGradient(inner, 0, inner + (rtl ? -300 : 300), 0);
+  g.addColorStop(0, NIGHT); g.addColorStop(1, "rgba(23,16,10,0)"); x.fillStyle = g; x.fillRect(x0, 0, ww, H);
+  x.fillStyle = "rgba(23,16,10,.16)"; x.fillRect(x0, 0, ww, H);
+}
+function brandRowNight(x, logo, bx, by, lw, rtl) {   // the logo on its yellow tile, "Business" in a yellow outline
+  const lh = lw * 304 / 767, pad = 10, tileW = lw + pad * 2, tileH = lh + pad * 1.5, tagW = lw * .52, tagH = lw * .2, gap = 14, total = tileW + gap + tagW;
+  const x0 = rtl ? bx - total : bx, tileX = rtl ? x0 + tagW + gap : x0, tagX = rtl ? x0 : x0 + tileW + gap;
+  x.fillStyle = SUN; rr(x, tileX, by, tileW, tileH, 14); x.fill();
+  x.drawImage(logo, tileX + pad, by + pad * .75, lw, lh);
+  x.strokeStyle = "rgba(255,209,92,.75)"; x.lineWidth = 2; rr(x, tagX, by + (tileH - tagH) / 2, tagW, tagH, tagH * .3); x.stroke();
+  x.fillStyle = SUN; x.font = font(700, tagH * .52); x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "ltr";
+  x.fillText("Business", tagX + tagW / 2, by + tileH / 2 + 1); x.textBaseline = "alphabetic";
+}
+// A headline in Lalezar whose *starred* words are yellow; it shrinks until it fits in maxLines and in maxH. Returns the y under it
+function headline(x, text, colX, y0, maxW, size, maxLines, min, rtl, maxH) {
+  const words = []; let hot = false;
+  for (let w of text.split(" ")) { if (w.startsWith("*")) { hot = true; w = w.slice(1); } const end = w.endsWith("*"); if (end) w = w.slice(0, -1); words.push({ w, hot }); if (end) hot = false; }
+  let s = size, L, sp;
+  for (;;) {
+    x.font = font(400, s, "Lalezar"); sp = x.measureText(" ").width; L = [[]]; let cur = 0;
+    for (const o of words) { const ww = x.measureText(o.w).width, row = L[L.length - 1]; if (row.length && cur + sp + ww > maxW) { L.push([o]); cur = ww; } else { cur += (row.length ? sp : 0) + ww; row.push(o); } }
+    if ((L.length <= maxLines && L.length * s * (rtl ? 1.28 : 1.02) <= maxH) || s <= min) break; s -= 4;
+  }
+  const lh = s * (rtl ? 1.28 : 1.02); let y = y0 + s * .84;
+  x.direction = rtl ? "rtl" : "ltr"; x.textAlign = rtl ? "right" : "left"; x.textBaseline = "alphabetic";
+  for (const row of L) { let px = colX; for (const o of row) { x.fillStyle = o.hot ? SUN : ON_NIGHT; x.fillText(o.w, px, y); px += (rtl ? -1 : 1) * (x.measureText(o.w).width + sp); } y += lh; }
+  return y - s * .84 + (rtl ? 0 : s * .12);
+}
 function og(kind, l, A) {
   const W = 1200, H = 630, c = canvas(W, H), x = c.getContext("2d"), rtl = l === "ar", T = COPY[l];
-  x.fillStyle = CREAM; x.fillRect(0, 0, W, H);
-  const vx = rtl ? 320 : 880;
-  const glow = x.createRadialGradient(vx, 300, 20, vx, 300, 420); glow.addColorStop(0, "rgba(255,209,92,.7)"); glow.addColorStop(1, "rgba(255,209,92,0)");
-  x.fillStyle = glow; x.fillRect(0, 0, W, H);
-  x.strokeStyle = "rgba(228,207,158,.45)"; x.lineWidth = 1;
-  for (let gx = 0; gx <= W; gx += 44) { x.beginPath(); x.moveTo(gx + .5, 0); x.lineTo(gx + .5, H); x.stroke(); }
-  for (let gy = 0; gy <= H; gy += 44) { x.beginPath(); x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); x.stroke(); }
-  // text side
-  const colX = rtl ? W - 64 : 64, colW = 560;
-  brandRow(x, l, A.logo, colX, 52, 190, rtl ? "right" : "left");
-  x.direction = rtl ? "rtl" : "ltr"; x.textAlign = rtl ? "right" : "left"; x.fillStyle = DEEP;
-  const t = lines(x, T[kind][0], colW, 68, "'Readex Pro'", 700, 3, 48), lh = t.s * (rtl ? 1.4 : 1.12);
-  let y = 200 + t.s * .9;
-  x.font = font(700, t.s); for (const ln of t.L) { x.fillText(ln, colX, y); y += lh; }
-  x.fillStyle = "#6B522C"; x.font = font(400, 30);
-  y += 8; for (const ln of wrap(x, T[kind][1], colW).slice(0, 3)) { x.fillText(ln, colX, y); y += 44; }
-  x.fillStyle = BROWN; x.font = font(700, 24); x.direction = "ltr"; x.textAlign = rtl ? "right" : "left"; x.fillText(T.site, colX, H - 48);
-  // picture side; Didu stands on the outer edge, pointing in
-  const outer = rtl ? -1 : 1, flipDidu = !rtl;   // didu-point points right in the file
-  if (kind === "home") {
-    stamps(x, l, vx + outer * 40, 400, 360, outer * .06);
-    stand(x, l, vx - outer * 70, 270, 230, -outer * .07);
-    didu(x, A.point, vx + outer * 210, 230, 170, flipDidu);
-  } else if (kind === "loyalty-program") {
-    stamps(x, l, vx - outer * 20, 300, 450, -outer * .05);
-    didu(x, A.party, vx + outer * 190, 500, 180, false);
-  } else if (kind === "restaurant-website") {
-    browser(x, l, vx - outer * 20, 300, 470, -outer * .03);
-    didu(x, A.point, vx + outer * 215, 500, 170, flipDidu);
-  } else if (kind === "visibility") {
-    codeCard(x, l, vx - outer * 20, 330, 470, -outer * .03);
-    didu(x, A.point, vx + outer * 215, 520, 160, flipDidu);
-  } else if (kind === "google-maps") {
-    stand(x, l, vx - outer * 30, 315, 300, -outer * .05, "white", true);
-    didu(x, A.point, vx + outer * 190, 480, 180, flipDidu);
-  } else {   // the QR tool and the QR menu
-    stand(x, l, vx - outer * 30, 315, 300, -outer * .05);
-    didu(x, A.point, vx + outer * 190, 480, 180, flipDidu);
-    if (kind === "qr-menu-generator") badge(x, T.free, vx + outer * 150, 110, 62, outer * .15);
+  const vx = rtl ? 300 : 900, outer = rtl ? -1 : 1;
+  x.fillStyle = NIGHT; x.fillRect(0, 0, W, H);
+  // picture side: the landing page shows its wall of photos (the glows go over it, so no edge shows where it fades);
+  // the others their photo with the drawn example in front
+  if (kind === "home") { photoWall(x, A.wall, W, H, rtl); nightGlow(x, W, H, vx); }
+  else {
+    nightGlow(x, W, H, vx);
+    photoFrame(x, A.photo[OG_PHOTO[kind]], vx + outer * 80, 300, 380, 480, outer * .07);
+    if (kind === "loyalty-program") stamps(x, l, vx - outer * 70, 440, 400, -outer * .05);
+    else if (kind === "restaurant-website") browser(x, l, vx - outer * 80, 420, 400, -outer * .03);
+    else if (kind === "visibility") codeCard(x, l, vx - outer * 70, 470, 400, -outer * .03);
+    else if (kind === "google-maps") mapCard(x, l, vx - outer * 100, 400, 310, -outer * .04);
+    else {   // the QR menu and the free QR tool
+      stand(x, l, vx - outer * 120, 380, 240, -outer * .06, kind === "qr-menu-generator" ? "white" : "sun");
+      if (kind === "qr-menu-generator") badge(x, T.free, vx + outer * 220, 110, 62, outer * .15);
+    }
   }
+  // text side
+  const colX = rtl ? W - 64 : 64, colW = 520;
+  brandRowNight(x, A.logo, colX, 50, 170, rtl);
+  const home = kind === "home", title = home && !rtl ? T[kind][0].toUpperCase() : T[kind][0], y0 = home ? 168 : 178;
+  x.direction = rtl ? "rtl" : "ltr"; x.font = font(400, 27);
+  const sub = wrap(x, T[kind][1], colW).slice(0, 3);   // the headline leaves room for these lines above the address
+  let y = headline(x, title, colX, y0, colW, home ? (rtl ? 88 : 80) : 68, home ? 4 : 3, 44, rtl, H - 130 - (sub.length - 1) * 40 - y0);
+  x.direction = rtl ? "rtl" : "ltr"; x.textAlign = rtl ? "right" : "left";
+  x.fillStyle = ON_NIGHT2; x.font = font(400, 27);
+  y += 34; for (const ln of sub) { x.fillText(ln, colX, y); y += 40; }
+  x.fillStyle = SUN; x.font = font(700, 24); x.direction = "ltr"; x.textAlign = rtl ? "right" : "left"; x.fillText(T.site, colX, H - 44);
   return c;
 }
 
@@ -375,9 +416,11 @@ document.getElementById("gbp").onclick = async () => {
 document.getElementById("go").onclick = async () => {
   try {
     for (const f of ["400 92px Lalezar", "700 40px 'Readex Pro'", "400 30px 'Readex Pro'", "600 30px 'Readex Pro'"]) { await document.fonts.load(f); await document.fonts.load(f, "منيو كود"); }
-    const A = { logo: await load("/__static/img/foodidu-logo.svg"), point: await load("/__static/img/mascot/didu-point.svg"), party: await load("/__static/img/mascot/didu-party.svg"), pattern: await load("/__static/img/pattern.svg") };
+    const A = { logo: await load("/__static/img/foodidu-logo.svg"), point: await load("/__static/img/mascot/didu-point.svg"), party: await load("/__static/img/mascot/didu-party.svg"), pattern: await load("/__static/img/pattern.svg"), photo: {}, wall: [] };
+    for (const n of new Set(Object.values(OG_PHOTO))) A.photo[n] = await load(`/__static/img/biz/ph/${n}.webp`);
+    for (const n of OG_WALL) A.wall.push(await load(`/__static/img/biz/ph/wall/${n}.webp`));
     for (const l of ["en", "ar"]) {
-      for (const k of ["home", "qr-menu-generator", "qr-menu", "loyalty-program", "restaurant-website", "google-maps", "visibility"]) await save(`static/img/og/biz-${k}-${l}.png`, og(k, l, A), "image/png");
+      for (const k of ["home", "qr-menu-generator", "qr-menu", "loyalty-program", "restaurant-website", "google-maps", "visibility"]) await save(`static/img/og/biz-${k}-${l}.jpg`, og(k, l, A), "image/jpeg", .88);   // JPEG: there are photos in them
       await save(`banners/business/qr-tool-post-${l}.png`, social(l, A, false), "image/png");
       await save(`banners/business/qr-tool-story-${l}.png`, social(l, A, true), "image/png");
     }

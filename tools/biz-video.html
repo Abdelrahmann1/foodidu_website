@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Foodidu Business video for social media</title>
+<link rel="stylesheet" href="/__static/css/site.css">
+<style>
+  body { padding: 20px; background: #fff; font-family: "Readex Pro", system-ui, sans-serif; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  canvas { width: 270px; max-width: 100%; height: auto; border: 1px solid #ddd; }
+  #log { white-space: pre-wrap; font: 12px/1.5 monospace; }
+</style>
+</head>
+<body>
+<!-- Dev-only: http://localhost:5000/__tools/biz-video.html
+     The Foodidu Business promo for social media (Reels, TikTok, Stories, Shorts): 1080 x 1920, 22 seconds, no sound, in the
+     agency look of the business pages. Six scenes that slide up like a feed: the photo wall with the headline, the three
+     marketing services over a full photo each, the software (the tools) as a list, and "start free" with the address and WhatsApp.
+     The words come from data/business.json (h1, the services and their first features, the tools, the WhatsApp number), so run it
+     again after changing them; the few words of its own are in COPY below. Stories and Reels cover the top 250 px and the
+     bottom 330 px, so nothing to read is drawn there.
+     Every frame is drawn and encoded to H.264 with WebCodecs (frame by frame: a busy or hidden tab can't drop frames) and written
+     into an MP4 here (no libraries): banners/business/foodidu-agency-<lang>.mp4 (banners/ is not in git and not deployed).
+     "Contact sheet" saves eight frames as one picture, to check the layout: banners/business/_agency-sheet-<lang>.png.
+     Each service's full-screen photo is banners/business/video-src/<its photo name>.jpg when that file is there (1080 x 1920,
+     from the photo's Unsplash page: ...?w=1080&h=1920&fit=crop&q=82&fm=jpg), else the smaller one from static/img/biz/ph/.
+     ?lang=ar|en picks the language, &do=sheet or &do=mp4 starts the work without a click. -->
+<h1>Foodidu Business video</h1>
+<div class="row">
+  <label>Language <select id="lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+  <input id="seek" type="range" min="0" max="22" step="0.05" value="0" style="width:420px"> <span id="tval">0.0 s</span>
+  <button id="sheet">Contact sheet</button> <button id="mp4">Make the MP4</button>
+</div>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<pre id="log"></pre>
+<div id="out" hidden></div>
+<script src="/__static/js/art.js"></script>
+<script>
+const W = 1080, H = 1920, FPS = 30;
+const NIGHT = "#17100A", ON = "#FFF3D9", ON2 = "#D8C6A4", HOT = "#E5432B", PAPER = "#FFFDF8", INKD = "#24170A";
+const COPY = {
+  en: { soft: "And the *software* that turns it into orders", cta: "Start *free*", site: "foodidu.com/business", wa: "WhatsApp", labels: ["Post", "Sponsored", "Reel"] },
+  ar: { soft: "وكمان *سوفت وير* يحوّل المشاهدة لطلبات", cta: "ابدأ *مجاناً*", site: "foodidu.com/business", wa: "واتساب", labels: ["بوست", "إعلان ممول", "ريل"] }
+};
+const D = [3.9, 3.6, 3.6, 3.6, 3.6, 3.7], TOTAL = D.reduce((a, b) => a + b, 0), TR = .5;   // seconds per scene; a scene takes TR to slide in
+const cv = document.getElementById("cv"), x = cv.getContext("2d");
+let L = "ar", RTL = true, B = null, A = null, T = null;   // language, the data file, the pictures, this language's words
+
+// ---------- small helpers ----------
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const out3 = (p) => 1 - Math.pow(1 - clamp(p), 3);
+const inOut = (p) => { p = clamp(p); return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; };
+const LZ = (s) => `400 ${s}px Lalezar`, RX = (w, s) => `${w} ${s}px 'Readex Pro'`;
+const num = (n) => { const s = "0" + n; return RTL ? s.replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]) : s; };
+function appear(u, t0, fn, rise = 46, dur = .5) {   // draws fn once its time has come: it fades in and rises
+  const p = out3((u - t0) / dur); if (p <= 0) return;
+  x.save(); x.globalAlpha *= p; x.translate(0, (1 - p) * rise); fn(); x.restore();
+}
+function fitFont(text, mk, size, maxW, min) { let s = size; for (;;) { x.font = mk(s); if (x.measureText(text).width <= maxW || s <= min) return s; s -= 2; } }
+// words in lines, where *starred* words are yellow; the size shrinks until the lines fit
+function rich(text, maxW, size, maxLines, min) {
+  const words = []; let hot = false;
+  for (let w of text.split(" ")) { if (w.startsWith("*")) { hot = true; w = w.slice(1); } const end = w.endsWith("*"); if (end) w = w.slice(0, -1); words.push({ w, hot }); if (end) hot = false; }
+  let s = size;
+  for (;;) {
+    x.font = LZ(s); const sp = x.measureText(" ").width, lines = [[]]; let cur = 0;
+    for (const o of words) { o.width = x.measureText(o.w).width; const row = lines[lines.length - 1]; if (row.length && cur + sp + o.width > maxW) { lines.push([o]); cur = o.width; } else { cur += (row.length ? sp : 0) + o.width; row.push(o); } }
+    if (lines.length <= maxLines || s <= min) return { lines: lines.map((r) => r.map((o) => ({ ...o }))), s, sp };
+    s -= 4;
+  }
+}
+// draws them centred on cx from yTop; each word arrives a little after the one before it. Returns the y under them
+function drawRich(R, cx, yTop, u, t0, step = .07) {
+  const lh = R.s * (RTL ? 1.26 : 1.0); let y = yTop + R.s * .84, k = 0;
+  x.font = LZ(R.s); x.direction = RTL ? "rtl" : "ltr"; x.textAlign = RTL ? "right" : "left"; x.textBaseline = "alphabetic";
+  for (const row of R.lines) {
+    const lw = row.reduce((a, o) => a + o.width, 0) + R.sp * (row.length - 1); let px = RTL ? cx + lw / 2 : cx - lw / 2;
+    for (const o of row) {
+      const p = out3((u - t0 - k++ * step) / .45);
+      if (p > 0) { x.save(); x.globalAlpha *= p; x.fillStyle = o.hot ? SUN : ON; x.shadowColor = "rgba(15,9,4,.7)"; x.shadowBlur = 28; x.fillText(o.w, px, y + (1 - p) * 50); x.restore(); }
+      px += (RTL ? -1 : 1) * (o.width + R.sp);
+    }
+    y += lh;
+  }
+  return y - R.s * .84;
+}
+function brand(cy, lw = 230) {   // the logo on its yellow tile and "Business" in a yellow outline, centred
+  const lh = lw * 304 / 767, pad = 14, tileW = lw + pad * 2, tileH = lh + pad * 1.6, tagW = lw * .56, tagH = lw * .22, gap = 18, total = tileW + gap + tagW;
+  const x0 = W / 2 - total / 2, tileX = RTL ? x0 + tagW + gap : x0, tagX = RTL ? x0 : x0 + tileW + gap, y = cy - tileH / 2;
+  x.fillStyle = SUN; rr(x, tileX, y, tileW, tileH, 20); x.fill();
+  x.drawImage(A.logo, tileX + pad, y + pad * .8, lw, lh);
+  x.strokeStyle = "rgba(255,209,92,.8)"; x.lineWidth = 3; rr(x, tagX, cy - tagH / 2, tagW, tagH, tagH * .3); x.stroke();
+  x.fillStyle = SUN; x.font = RX(700, tagH * .52); x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "ltr";
+  x.fillText("Business", tagX + tagW / 2, cy + 2); x.textBaseline = "alphabetic";
+}
+function check(cx, cy, r) {   // a yellow tick
+  x.strokeStyle = SUN; x.lineWidth = r * .32; x.lineCap = "round"; x.lineJoin = "round";
+  x.beginPath(); x.moveTo(cx - r * .5, cy); x.lineTo(cx - r * .12, cy + r * .4); x.lineTo(cx + r * .55, cy - r * .38); x.stroke();
+}
+function photoFull(img, u, dur, focusY = .5) {   // a full-screen photo that comes slowly closer
+  const z = 1.05 + .09 * clamp(u / dur);
+  x.save(); x.translate(W / 2, H * focusY); x.scale(z, z); x.translate(-W / 2, -H * focusY); fit(x, img, 0, 0, W, H, true); x.restore();
+}
+
+// ---------- the scenes (u: seconds since the scene began) ----------
+// 1. the wall of photos drifting behind the headline
+function wall(u) {
+  x.fillStyle = NIGHT; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, H / 2); x.rotate(RTL ? .12 : -.12);
+  const cols = 4, tw = 330, th = 440, gap = 18, n = A.wall.length, period = th + gap;
+  for (let c = 0; c < cols; c++) {
+    const shift = (40 + u * (30 + c * 8)) * (c % 2 ? 1 : -1), base = Math.floor(shift / period), off = shift - base * period;
+    for (let r = -1; r < 7; r++) {
+      const img = A.wall[(((c * 5 + r - base) % n) + n) % n], tx = (c - cols / 2) * (tw + gap) + gap / 2, ty = (r - 3) * period + off + (c % 2 ? th * .4 : 0);
+      x.save(); rr(x, tx, ty, tw, th, 26); x.clip(); fit(x, img, tx, ty, tw, th, true); x.restore();
+    }
+  }
+  x.restore();
+}
+function intro(u) {
+  wall(u);
+  let g = x.createRadialGradient(W / 2, H * .5, 60, W / 2, H * .5, H * .6); g.addColorStop(0, "rgba(23,16,10,.94)"); g.addColorStop(.5, "rgba(23,16,10,.82)"); g.addColorStop(1, "rgba(23,16,10,.42)");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  appear(u, .1, () => brand(340), 30);
+  const R = rich(RTL ? B.h1.ar : B.h1.en.toUpperCase(), W - 150, RTL ? 168 : 140, RTL ? 4 : 5, 90), hh = R.lines.length * R.s * (RTL ? 1.26 : 1.0);
+  const y = drawRich(R, W / 2, 900 - hh / 2, u, .35);
+  appear(u, 1.5, () => {   // what we do, in one line under it
+    x.font = RX(600, 40); x.fillStyle = ON2; x.textAlign = "center"; x.direction = RTL ? "rtl" : "ltr";
+    const names = T.services.map((s) => s.name).join("  ·  "); let yy = y + 70;
+    for (const ln of wrap(x, names, W - 160)) { x.fillText(ln, W / 2, yy); yy += 60; }
+  });
+}
+// 2 to 4. a marketing service over its photo: its label, its number, its name and three things it holds
+function service(k) {
+  return (u) => {
+    const s = T.services[k], m = 84, sx = RTL ? W - m : m;
+    photoFull(A.still[k], u, D[k + 1]);
+    let g = x.createLinearGradient(0, H * .28, 0, H); g.addColorStop(0, "rgba(15,9,4,0)"); g.addColorStop(.42, "rgba(15,9,4,.74)"); g.addColorStop(1, "rgba(15,9,4,.97)");
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    g = x.createLinearGradient(0, 0, 0, 460); g.addColorStop(0, "rgba(15,9,4,.6)"); g.addColorStop(1, "rgba(15,9,4,0)"); x.fillStyle = g; x.fillRect(0, 0, W, 460);
+    appear(u, .15, () => {   // the label of the frame: a post, an ad, a reel
+      x.font = RX(700, 38); x.direction = RTL ? "rtl" : "ltr"; const tw = x.measureText(T.labels[k]).width + 64, ch = 74, cx0 = RTL ? W - m - tw : m;
+      x.fillStyle = k === 1 ? HOT : "rgba(23,16,10,.74)"; rr(x, cx0, 280, tw, ch, ch / 2); x.fill();
+      x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(T.labels[k], cx0 + tw / 2, 280 + ch / 2 + 2); x.textBaseline = "alphabetic";
+    }, 24);
+    x.direction = RTL ? "rtl" : "ltr"; x.textAlign = RTL ? "right" : "left";
+    appear(u, .3, () => { x.font = LZ(92); x.fillStyle = SUN; x.direction = "ltr"; x.fillText(num(k + 1), sx, 1010); });
+    appear(u, .42, () => { const fs = fitFont(s.name, LZ, RTL ? 176 : 158, W - 2 * m, 100); x.font = LZ(fs); x.fillStyle = "#fff"; x.direction = RTL ? "rtl" : "ltr"; x.fillText(s.name, sx, 1010 + fs * (RTL ? 1.06 : .98)); }, 60);
+    s.features.forEach((f, i) => appear(u, .8 + i * .22, () => {
+      const y = 1300 + i * 88, fs = fitFont(f, (z) => RX(600, z), 46, W - 2 * m - 76, 34);
+      check(RTL ? sx - 24 : sx + 24, y - fs * .32, 26);
+      x.font = RX(600, fs); x.fillStyle = ON; x.direction = RTL ? "rtl" : "ltr"; x.textAlign = RTL ? "right" : "left"; x.fillText(f, RTL ? sx - 76 : sx + 76, y);
+    }, 36));
+  };
+}
+// 5. the software: the tools as a list of cards that come in one after another
+function software(u) {
+  x.fillStyle = NIGHT; x.fillRect(0, 0, W, H);
+  let g = x.createRadialGradient(W * .85, 260, 40, W * .85, 260, 900); g.addColorStop(0, "rgba(255,209,92,.24)"); g.addColorStop(1, "rgba(255,209,92,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  g = x.createRadialGradient(W * .1, H * .9, 40, W * .1, H * .9, 900); g.addColorStop(0, "rgba(229,67,43,.22)"); g.addColorStop(1, "rgba(229,67,43,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const R = rich(T.soft, W - 170, RTL ? 112 : 104, 3, 70);
+  const y0 = drawRich(R, W / 2, 300, u, .15, .05) + 70, ch = 136, step = Math.min(160, (1560 - y0 - ch) / Math.max(1, T.tools.length - 1));
+  T.tools.forEach((t, i) => {
+    const p = out3((u - .7 - i * .14) / .5); if (p <= 0) return;
+    const y = y0 + i * step, cw = W - 168, cx0 = 84 + (1 - p) * (RTL ? 160 : -160);
+    x.save(); x.globalAlpha *= p;
+    x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 40; x.shadowOffsetY = 18; x.fillStyle = t.main ? SUN : PAPER; rr(x, cx0, y, cw, ch, 36); x.fill(); x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    const tile = 88, tx = RTL ? cx0 + cw - 24 - tile : cx0 + 24;
+    x.fillStyle = t.main ? NIGHT : SUN; rr(x, tx, y + (ch - tile) / 2, tile, tile, 24); x.fill();
+    x.fillStyle = t.main ? SUN : NIGHT; x.font = LZ(46); x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "ltr"; x.fillText(num(i + 1), tx + tile / 2, y + ch / 2 + 4);
+    const fs = fitFont(t.name, (z) => RX(700, z), 46, cw - tile - 110, 32);
+    x.font = RX(700, fs); x.fillStyle = INKD; x.direction = RTL ? "rtl" : "ltr"; x.textAlign = RTL ? "right" : "left"; x.fillText(t.name, RTL ? tx - 28 : tx + tile + 28, y + ch / 2 + 2);
+    x.textBaseline = "alphabetic"; x.restore();
+  });
+}
+// 6. start free: the address and the WhatsApp number
+function cta(u) {
+  photoFull(A.end, u, D[5], .4);
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(15,9,4,.72)"); g.addColorStop(.3, "rgba(15,9,4,.34)"); g.addColorStop(.56, "rgba(15,9,4,.82)"); g.addColorStop(1, "rgba(15,9,4,.97)");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  appear(u, .1, () => brand(330), 30);
+  const R = rich(T.cta, W - 160, RTL ? 230 : 220, 2, 120), y = drawRich(R, W / 2, 1000, u, .3, .12);
+  appear(u, .85, () => {   // the address on a yellow button
+    const bw = 800, bh = 128, by = y + 60; x.shadowColor = "rgba(0,0,0,.5)"; x.shadowBlur = 40; x.shadowOffsetY = 18; x.fillStyle = SUN; rr(x, (W - bw) / 2, by, bw, bh, bh / 2); x.fill(); x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    x.fillStyle = NIGHT; x.font = RX(700, 54); x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "ltr"; x.fillText(T.site, W / 2, by + bh / 2 + 3); x.textBaseline = "alphabetic";
+  });
+  appear(u, 1.15, () => {
+    const by = y + 60 + 128 + 96; x.font = RX(600, 46); x.direction = "ltr"; x.textAlign = "center"; x.fillStyle = ON;
+    const txt = (RTL ? "" : T.wa + "  ") + B.whatsapp.display, tw = x.measureText(txt).width;
+    x.fillStyle = "#3F7A1C"; x.beginPath(); x.arc(W / 2 - tw / 2 - 44, by - 16, 22, 0, Math.PI * 2); x.fill();
+    x.fillStyle = ON; x.fillText(txt, W / 2 + 4, by);
+    if (RTL) { x.font = RX(600, 40); x.fillStyle = ON2; x.direction = "rtl"; x.fillText(T.wa, W / 2, by + 68); }
+  });
+}
+const SCENES = [intro, service(0), service(1), service(2), software, cta];
+function draw(t) {
+  t = Math.max(0, Math.min(TOTAL - 1e-6, t));
+  let acc = 0, i = 0; while (i < D.length - 1 && t >= acc + D[i]) { acc += D[i]; i++; }
+  const u = t - acc, p = i > 0 ? inOut(u / TR) : 1;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0;
+  if (p < 1) {   // the scene slides up over the one before it, like the next video in a feed
+    x.save(); x.translate(0, -H * .16 * p); SCENES[i - 1](D[i - 1] + u); x.restore();
+    x.fillStyle = `rgba(23,16,10,${.55 * p})`; x.fillRect(0, 0, W, H);
+    x.save(); x.translate(0, H * (1 - p)); x.beginPath(); x.rect(0, 0, W, H); x.clip(); SCENES[i](u); x.restore();
+  } else SCENES[i](u);
+}
+
+// ---------- loading: the data, this language's words, the pictures ----------
+async function setLang(l) {
+  L = l; RTL = l === "ar";
+  if (!B) B = await (await fetch("/__data/business.json")).json();
+  const ag = B.services.filter((s) => s.agency), tools = B.services.filter((s) => !s.agency);
+  T = { ...COPY[l], services: ag.map((s) => ({ name: s.name[l], features: s.features.slice(0, 3).map((f) => f.title[l]) })), tools: tools.map((s) => ({ name: s.name[l], main: !!s.featured })) };
+  if (!A) {
+    const still = async (n) => { try { return await load(`/__banners/business/video-src/${n}.jpg`); } catch (e) { return await load(`/__static/img/biz/ph/${n}.webp`); } };
+    A = { logo: await load("/__static/img/foodidu-logo.svg"), wall: [], still: [], end: await still("bite-sandwich") };
+    for (const n of B.hero.wall) A.wall.push(await load(`/__static/img/biz/ph/wall/${n}.webp`));
+    for (const s of ag) A.still.push(await still(s.photo.img));
+  }
+  for (const f of [LZ(120), RX(700, 40), RX(600, 40), RX(500, 40)]) { await document.fonts.load(f, "Foodidu 0123"); await document.fonts.load(f, "منيو كود ٠١٢٣"); }
+}
+const seek = document.getElementById("seek"), langSel = document.getElementById("lang");
+const show = () => { draw(+seek.value); document.getElementById("tval").textContent = (+seek.value).toFixed(1) + " s"; };
+seek.oninput = show;
+langSel.onchange = async () => { await setLang(langSel.value); show(); };
+
+// eight frames on one picture, to check the layout
+async function sheet() {
+  const ts = [1.0, 3.3, 5.6, 9.2, 12.8, 14.75, 16.9, 21.2], sw = 360, sh = 640, c = canvas(sw * 4, sh * 2), sx = c.getContext("2d");
+  ts.forEach((t, i) => { draw(t); sx.drawImage(cv, (i % 4) * sw, Math.floor(i / 4) * sh, sw, sh); });
+  await save(`banners/business/_agency-sheet-${L}.png`, c, "image/png");
+  show();
+}
+document.getElementById("sheet").onclick = sheet;
+
+// ---------- a small MP4 writer: one H.264 video track, all samples in one chunk, moov before mdat ----------
+const enc = new TextEncoder();
+function cat(parts) { const n = parts.reduce((s, p) => s + p.length, 0), o = new Uint8Array(n); let i = 0; for (const p of parts) { o.set(p, i); i += p.length; } return o; }
+function u8(...v) { return new Uint8Array(v); }
+function u16(v) { return u8(v >> 8 & 255, v & 255); }
+function u32(v) { return u8(v >>> 24 & 255, v >>> 16 & 255, v >>> 8 & 255, v & 255); }
+function box(type, ...parts) { const body = cat(parts); return cat([u32(body.length + 8), enc.encode(type), body]); }
+function full(type, version, flags, ...parts) { return box(type, u8(version, flags >> 16 & 255, flags >> 8 & 255, flags & 255), ...parts); }
+const MATRIX = cat([u32(0x10000), u32(0), u32(0), u32(0), u32(0x10000), u32(0), u32(0), u32(0), u32(0x40000000)]);
+function mp4({ width, height, fps, avcC, samples }) {   // samples: [{ data: Uint8Array, key: bool }]
+  const n = samples.length, durMs = Math.round(n * 1000 / fps);
+  const moov = (offset) => box("moov",
+    full("mvhd", 0, 0, u32(0), u32(0), u32(1000), u32(durMs), u32(0x10000), u16(0x100), u16(0), u32(0), u32(0), MATRIX, new Uint8Array(24), u32(2)),
+    box("trak",
+      full("tkhd", 0, 3, u32(0), u32(0), u32(1), u32(0), u32(durMs), u32(0), u32(0), u16(0), u16(0), u16(0), u16(0), MATRIX, u32(width << 16), u32(height << 16)),
+      box("mdia",
+        full("mdhd", 0, 0, u32(0), u32(0), u32(fps), u32(n), u16(0x55c4), u16(0)),
+        full("hdlr", 0, 0, u32(0), enc.encode("vide"), new Uint8Array(12), enc.encode("Foodidu video\0")),
+        box("minf",
+          full("vmhd", 0, 1, u16(0), u16(0), u16(0), u16(0)),
+          box("dinf", full("dref", 0, 0, u32(1), full("url ", 0, 1))),
+          box("stbl",
+            full("stsd", 0, 0, u32(1), box("avc1", new Uint8Array(6), u16(1), u16(0), u16(0), new Uint8Array(12), u16(width), u16(height),
+              u32(0x480000), u32(0x480000), u32(0), u16(1), new Uint8Array(32), u16(0x18), u16(0xffff), box("avcC", avcC))),
+            full("stts", 0, 0, u32(1), u32(n), u32(1)),
+            full("stss", 0, 0, u32(samples.filter((s) => s.key).length), ...samples.map((s, i) => s.key ? u32(i + 1) : null).filter(Boolean)),
+            full("stsc", 0, 0, u32(1), u32(1), u32(n), u32(1)),
+            full("stsz", 0, 0, u32(0), u32(n), ...samples.map((s) => u32(s.data.length))),
+            full("stco", 0, 0, u32(1), u32(offset)))))));
+  const ftyp = box("ftyp", enc.encode("isom"), u32(0x200), enc.encode("isomiso2avc1mp41"));
+  const size = moov(0).length, data = cat(samples.map((s) => s.data));
+  return cat([ftyp, moov(ftyp.length + size + 8), u32(data.length + 8), enc.encode("mdat"), data]);
+}
+async function makeMp4() {
+  const N = Math.round(TOTAL * FPS);
+  const config = { codec: "avc1.420028", width: W, height: H, bitrate: 9e6, framerate: FPS, avc: { format: "avc" } };   // Baseline 4.0: no B-frames
+  const ok = await VideoEncoder.isConfigSupported(config);
+  if (!ok.supported) { log("ERROR H.264 encoding is not supported in this browser"); return; }
+  const samples = []; let avcC = null, failed = "";
+  const encoder = new VideoEncoder({
+    output: (chunk, meta) => {
+      if (meta && meta.decoderConfig && meta.decoderConfig.description) avcC = new Uint8Array(meta.decoderConfig.description);
+      const d = new Uint8Array(chunk.byteLength); chunk.copyTo(d); samples.push({ data: d, key: chunk.type === "key" });
+    },
+    error: (e) => { failed = e.message; log("ERROR encoder: " + e.message); }
+  });
+  encoder.configure(config);
+  log(`encoding ${L}: ${N} frames…`);
+  for (let i = 0; i < N && !failed; i++) {
+    draw(i / FPS);
+    const frame = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    encoder.encode(frame, { keyFrame: i % (FPS * 2) === 0 });
+    frame.close();
+    while (encoder.encodeQueueSize > 8) await new Promise((r) => setTimeout(r, 5));
+    if (i % 150 === 0) log(`  frame ${i}`);
+  }
+  if (failed) return;
+  await encoder.flush(); encoder.close();
+  if (!avcC) { log("ERROR no avcC from the encoder"); return; }
+  const file = mp4({ width: W, height: H, fps: FPS, avcC, samples });
+  const path = `banners/business/foodidu-agency-${L}.mp4`;
+  const r = await fetch("/__save?path=" + encodeURIComponent(path), { method: "POST", body: file });
+  log(await r.text() + ` (${samples.length} frames, ${samples.filter((s) => s.key).length} key frames)`);
+  show();
+}
+document.getElementById("mp4").onclick = makeMp4;
+
+(async () => {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get("lang") === "en") langSel.value = "en";
+    await setLang(langSel.value); show();
+    if (q.get("do") === "sheet") await sheet();
+    if (q.get("do") === "mp4") await makeMp4();
+    log("READY");
+  } catch (e) { log("ERROR " + e.message); console.error(e); }
+})();
+</script>
+</body>
+</html>

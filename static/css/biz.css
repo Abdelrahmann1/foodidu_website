@@ -968,7 +968,6 @@ body.bz-home .ag-hero::before {   /* the night gathers behind the words and at t
 body.bz-home .ag-hero-in > * { order: 0; }   /* the order they are written in, on phones too */
 body.bz-home .ag-hero .crumbs { margin-bottom: 14px; font-size: .84rem; }
 body.bz-home .ag-hero .crumbs ol { justify-content: center; }
-body.bz-home .ag-hero .bz-pill { border-color: rgba(255, 243, 217, .3); background: rgba(23, 16, 10, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 body.bz-home .ag-hero h1 { max-width: 20ch; margin-top: 20px; font-size: clamp(2.7rem, 6.9vw, 6.2rem); line-height: .98; text-shadow: 0 2px 30px rgba(23, 16, 10, .8); }
 html[lang="en"] body.bz-home .ag-hero h1 { text-transform: uppercase; }
 [dir="rtl"] body.bz-home .ag-hero h1 { max-width: 14ch; font-size: clamp(2.8rem, 7.4vw, 6.4rem); line-height: 1.24; }
@@ -1128,7 +1127,6 @@ body.bz-ag .ag-contact .form-card { border: 0; box-shadow: 0 40px 80px -30px rgb
   /* the landing page */
   body.bz-home .ag-hero { padding-top: calc(var(--head) + 16px); }
   body.bz-home .ag-hero .crumbs { display: none; }
-  body.bz-home .ag-hero .bz-pill { align-self: auto !important; }
   body.bz-home .ag-hero .bz-lede { margin-top: 18px; }
   .ag-wall { inset: -14% -22%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ag-wall-col:nth-child(n+4) { display: none; }
