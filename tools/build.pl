@@ -264,6 +264,7 @@ my %S = (
   ab_q4 => 'Where does Foodidu work?', ab_a4 => "The promo codes cover Egypt and the GCC. The app's restaurants, cafés and deals are in Cairo.",
   ab_q5 => 'How does Foodidu check its codes?', ab_a5 => 'Our team checks codes by hand. Every code shows its conditions, and a recently checked code shows the date of the check on its page.',
   ab_q6 => 'How can a restaurant work with Foodidu?', ab_a6 => 'Through {link}: send an exclusive promo code for Foodidu users, or ask for a QR menu, a loyalty program or an ordering website. It starts free.',
+  nav_best => 'Best restaurants',
   dd_nav => 'Day deals', dd_eyebrow => 'Weekly day deals', dd_title => 'Deals that come back every week',
   dd_sub => "Some brands run a special offer on a fixed day of the week. Here's what's on and when.",
   dd_all => 'All day deals', dd_every => 'Every', dd_today => 'Today!', dd_source => 'Source',
@@ -514,6 +515,7 @@ my %S = (
   ab_q4 => 'أين يعمل Foodidu؟', ab_a4 => 'أكواد الخصم تغطي مصر والخليج، أما المطاعم والكافيهات والعروض في التطبيق ففي القاهرة.',
   ab_q5 => 'كيف يراجع Foodidu الأكواد؟', ab_a5 => 'يراجع فريقنا الأكواد يدوياً. كل كود يظهر بشروطه، والكود الذي روجع مؤخراً يظهر في صفحته تاريخ المراجعة.',
   ab_q6 => 'كيف يتعاون مطعم مع Foodidu؟', ab_a6 => 'من خلال {link}: أرسل كود خصم حصرياً لعملاء Foodidu، أو اطلب منيو QR أو برنامج ولاء أو موقع طلبات. البداية مجانية.',
+  nav_best => 'أفضل المطاعم',
   dd_nav => 'عروض الأيام', dd_eyebrow => 'عروض الأيام', dd_title => 'عروض تتكرر كل أسبوع',
   dd_sub => 'بعض العلامات التجارية تقدّم عرضاً خاصاً في يوم ثابت من الأسبوع. هنا تعرف العرض وموعده.',
   dd_all => 'كل عروض الأيام', dd_every => 'كل', dd_today => 'اليوم!', dd_source => 'المصدر',
@@ -1081,7 +1083,7 @@ sub layout {
   my @nav = (
     [T($l, 'nav_codes'), $codes, 'codes', 'tag'], (@DDEALS ? [T($l, 'dd_nav'), path_for($l, '/day-deals/'), 'daydeals', 'calendar'] : ()),
     [T($l, 'nav_rest'), "$codes#restaurants", '', 'fork'], [T($l, 'nav_groc'), "$codes#groceries", '', 'basket'],
-    [T($l, 'nav_shop'), "$codes#shopping", '', 'bag'], (@PUB ? [T($l, 'blog_nav'), path_for($l, '/blog/'), 'blog', 'menubook'] : ()), [T($l, 'nav_partner'), path_for($l, '/business/'), 'business', 'store'],
+    [T($l, 'nav_shop'), "$codes#shopping", '', 'bag'], (-f "$ROOT/data/places.json" ? [T($l, 'nav_best'), path_for($l, '/best/'), 'best', 'pin'] : ()), (@PUB ? [T($l, 'blog_nav'), path_for($l, '/blog/'), 'blog', 'menubook'] : ()), [T($l, 'nav_partner'), path_for($l, '/business/'), 'business', 'store'],
   );
   my $nav = join '', map { qq{<a href="$_->[1]"} . ($_->[2] && ($a{nav} // '') eq $_->[2] ? ' aria-current="page"' : '') . '><span class="nav-ic">' . icon($_->[3]) . "</span><span>$_->[0]</span>" . icon('arrow', 'nav-go flip') . '</a>' } @nav;
   my $other_label = $other eq 'ar' ? 'العربية' : 'English';
@@ -2940,7 +2942,7 @@ HTML
           # it judge the whole site thin (scaled content). Open them in steps once the area pages are indexed and get impressions.
           my $hold = $s->{kind} eq 'area' && $c ne $s->{main};
           my $pos = 0;
-          layout(lang => $l, key => $key, title => $title, desc => $desc, body => $body, crumbs => \@crumbs, pagetype => 'CollectionPage', lastmod => $PDATE, hold => $hold,
+          layout(lang => $l, key => $key, title => $title, desc => $desc, body => $body, crumbs => \@crumbs, pagetype => 'CollectionPage', lastmod => $PDATE, hold => $hold, nav => 'best',
             ld => [ { '@type' => 'ItemList', name => strip_tags($h1), numberOfItems => $n,
               itemListElement => [ map { { '@type' => 'ListItem', position => ++$pos, name => $P{$_}{n}, url => absu(path_for($l, $key)) . "#p-$_" } } @ids ] }, faq_ld(@qa) ]);
           $pages++;
