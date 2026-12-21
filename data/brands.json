@@ -41,6 +41,31 @@
           }
         }
       ],
+      "next": {
+        "_help": "From this day the fields below replace the ones above (the nightly build switches them). Rabbit sent Rabbit20 on 2026-12-21, valid 2027-01-01 to 2027-12-31, for new customers.",
+        "from": "2027-01-01",
+        "code": "Rabbit20",
+        "badge": { "en": ["20%", "off"], "ar": ["20%", "خصم"] },
+        "offer": { "en": "20% off your first order, up to 100 EGP", "ar": "خصم 20% على أول طلب بحد أقصى 100 جنيه" },
+        "terms": {
+          "en": "For new Rabbit customers, on the first order. The maximum discount is 100 EGP. Valid until 31 December 2027.",
+          "ar": "للعملاء الجدد على رابيت، على أول طلب. أقصى قيمة للخصم 100 جنيه. صالح حتى 31 ديسمبر 2027."
+        },
+        "about": {
+          "en": "Rabbit is a quick-commerce app in Egypt that delivers groceries and everyday essentials to your door in minutes. New customers can use this code to take 20% off their first basket, up to 100 EGP.",
+          "ar": "رابيت تطبيق توصيل سريع في مصر يوصّل البقالة واحتياجات البيت اليومية إلى باب منزلك في دقائق. يمكن للعملاء الجدد استخدام هذا الكود للحصول على خصم 20% على أول طلب بحد أقصى 100 جنيه."
+        },
+        "seo": {
+          "en": {
+            "title": "Rabbit Promo Code: 20% Off Your First Order in Egypt",
+            "description": "Rabbit promo code Rabbit20: 20% off your first order on Rabbit, up to 100 EGP, valid all of 2027. Copy the code and save on fast grocery delivery in Egypt."
+          },
+          "ar": {
+            "title": "كود خصم وبرومو كود رابيت: خصم 20% على أول طلب",
+            "description": "كود خصم رابيت Rabbit20: خصم 20% على أول طلب من رابيت بحد أقصى 100 جنيه، صالح طوال 2027. انسخ الكود ووفّر على توصيل البقالة السريع في مصر."
+          }
+        }
+      },
       "about": {
         "en": "Rabbit is a quick-commerce app in Egypt that delivers groceries and everyday essentials to your door in minutes. New customers can use this code to take 30% off their first basket.",
         "ar": "رابيت تطبيق توصيل سريع في مصر يوصّل البقالة واحتياجات البيت اليومية إلى باب منزلك في دقائق. يمكن للعملاء الجدد استخدام هذا الكود للحصول على خصم 30% على أول طلب."

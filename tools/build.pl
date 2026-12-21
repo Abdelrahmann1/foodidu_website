@@ -179,6 +179,9 @@ my $BLOG_FILE = "$ROOT/data/blog.json";
 my @POSTS = -f $BLOG_FILE ? @{ JSON::PP->new->utf8->decode(slurp($BLOG_FILE, 1))->{posts} // [] } : ();
 my @PUB = sort { $b->{published} cmp $a->{published} } grep { ($_->{status} // '') eq 'published' } @POSTS;   # published articles, newest first
 my $TODAY = strftime('%Y-%m-%d', localtime $NOW);
+# A brand can carry its next code in "next" (with "from": YYYY-MM-DD): from that day its fields replace the current ones.
+# The nightly build makes the switch, so a partner's new code goes live on its first valid day.
+for my $b (@BRANDS) { my $n = $b->{next} or next; next unless ($n->{from} // "9999") le $TODAY; $b->{$_} = $n->{$_} for grep { !/^(_help|from)$/ } keys %$n; delete $b->{next}; }
 my %DAYC = (   # calendar block: "Every Tuesday" / "كل ثلاثاء" (Arabic without the article)
   en => $DAYN{en},
   ar => { sat => 'سبت', sun => 'أحد', mon => 'اثنين', tue => 'ثلاثاء', wed => 'أربعاء', thu => 'خميس', fri => 'جمعة' },
