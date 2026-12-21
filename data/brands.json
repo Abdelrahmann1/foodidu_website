@@ -272,18 +272,7 @@
           "title": "كود خصم أمازون مصر SAVE10: خصم 10% وعروض يومية",
           "description": "كود خصم أمازون مصر SAVE10: خصم 10% على مستلزمات يومية مختارة في أسبوع Super Saver من يوم 25 كل شهر، بحد أقصى 150 جنيه، مع عروض اليوم والكوبونات."
         }
-      },
-      "moreCodes": [
-        {
-          "noCode": true,
-          "badge": { "en": ["Daily", "deals"], "ar": ["عروض", "يومية"] },
-          "offer": { "en": "Today's Deals and coupons on Amazon Egypt, no code needed", "ar": "عروض اليوم والكوبونات على أمازون مصر، بدون كود" },
-          "terms": {
-            "en": "Deals change every day and apply by themselves at checkout. A coupon applies once you clip it on the product page. Amazon's terms apply.",
-            "ar": "العروض تتغير كل يوم وتُطبَّق تلقائياً عند الدفع، والكوبون يُطبَّق بعد تفعيله من صفحة المنتج. تطبق شروط أمازون."
-          }
-        }
-      ]
+      }
     },
     {
       "key": "iherb",

@@ -2057,9 +2057,6 @@ HTML
       . '<details class="terms"><summary>' . icon('info') . '<strong>' . T($l, 'b_terms') . '</strong>' . icon('plus', 'terms-x') . '</summary><p>' . esc($_->{terms}{$l}) . '</p></details></div>'
     } @offers;
     my $side_codes = join '', map { code_btn($_, $l, 1) } @offers;
-    my @picks = ($PICKS->{brand} // '') eq $b->{key} ? @{ $PICKS->{items} } : ();
-    my $adeals = ($PICKS->{brand} // '') eq $b->{key} ? amazon_deals($l) : '';
-    my $picks = @picks ? '<section aria-labelledby="picks-title"><h2 id="picks-title">' . T($l, 'pk_h2') . '</h2><p class="note pk-note">' . T($l, 'pk_note') . '</p>' . pick_list($l, '', @picks) . '</section>' : '';
     # seasons [{post, icon, ends "MM-DD", name, when}]: the brand's big sales with last year's dates; the next one by today's date is marked
     my %postby = map { $_->{key} => $_ } @PUB;
     my $seasons = '';
@@ -2114,8 +2111,6 @@ $coupons
 <div class="scallop" aria-hidden="true"></div>
 <div class="wrap brand-body">
 <article class="prose">
-$adeals
-$picks
 $seasons
 $tips
 <section aria-labelledby="how-title"><h2 id="how-title">@{[ Te($l, $nc ? 'b_how_nocode' : 'b_how', name => $name) ]}</h2>
