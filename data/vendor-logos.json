@@ -1,5 +1,5 @@
 {
-  "_help": "Logos for the offer cards (/offers/ and the home page), shown next to Foodidu's. Key = the restaurant's English name in data/offers.json; img = a square picture under static/img/ (192x192 WebP); from = the restaurant's own site or app it was taken from. A place that is not here gets a tile with its first letter. Two restaurants can share a name: compare a new logo with the one on the coupon page before adding it (JOE'S and ElDahan are left out because the sites found under those names are other places).",
+  "_help": "Logos for the offer cards (/offers/, the home page and the weekly day deals), shown next to Foodidu's. Key = the restaurant's English name in data/offers.json or data/day-deals.json; img = a square picture under static/img/ (192x192 WebP); from = the restaurant's own site or app it was taken from. A place that is not here gets a tile with its first letter. Two restaurants can share a name: compare a new logo with the one on the coupon page before adding it (JOE'S and ElDahan are left out because the sites found under those names are other places).",
   "logos": {
     "AMA Sushi": {"img": "logos/ama-sushi.webp", "from": "amasushiegy.com"},
     "Andiamo": {"img": "logos/andiamo.webp", "from": "andiamooa.com"},
@@ -19,6 +19,7 @@
     "Crinkle": {"img": "logos/crinkle.webp", "from": "crinkleeg.com"},
     "Daddy's Burger": {"img": "logos/daddys-burger.webp", "from": "daddysburger.net"},
     "Debonairs Pizza": {"img": "logos/debonairs-pizza.webp", "from": "debonairspizza.eg"},
+    "Domino's Pizza": {"img": "logos/dominos.webp", "from": "App Store, Domino's MENA (Alamar Foods)"},
     "Duck Donuts": {"img": "logos/duck-donuts.webp", "from": "App Store, Duck Donuts Egypt"},
     "Dukes": {"img": "logos/dukes.webp", "from": "dukesegypt.com"},
     "Espressolab": {"img": "logos/espressolab.webp", "from": "App Store, Espressolab"},
@@ -43,6 +44,7 @@
     "Pizza King": {"img": "brands/pizza-king-192.webp"},
     "Pizza Station": {"img": "logos/pizza-station.webp", "from": "pizzastationeg.com"},
     "Rockets": {"img": "logos/rockets.webp", "from": "rockets-eg.com"},
+    "Roma Pizza": {"img": "logos/roma-pizza.webp", "from": "order.roma2go.com"},
     "Shawermar": {"img": "logos/shawarmer.webp", "from": "order.shawarmer.eg"},
     "Shima Japanese": {"img": "logos/shima.webp", "from": "shima-sushi.com"},
     "Sultan Ayub": {"img": "logos/sultan-ayub.webp", "from": "sultanayub.com"},

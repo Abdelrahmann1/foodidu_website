@@ -33,12 +33,14 @@ While designing, `QUICK=1 perl tools/build.pl` builds everything but the best-pl
 
 ### The home page: codes first, then offers
 
-The website's main focus is codes and offers (the owner's choice, December 2026), so the home page is in this order: the headline with the search box, links to the codes and offers with how many each holds, and the three code cards (`heroCodes` in `data/home.json`); the featured partner, if any; the top codes; the season's banner; the offers, with a link per kind of food; the day deals; every brand; WhatsApp; how it works; the app; the blog; the FAQ; and the note to restaurants. Keep anything else below the offers.
+The website's main focus is codes and offers (the owner's choice, December 2026), so the home page is in this order: the headline with the search box, links to the codes and offers with how many each holds, and the three code cards (`heroCodes` in `data/home.json`); the featured partner, if any; the top codes; the season's banner; the offers, with a link per kind of food; the day deals; every brand; WhatsApp; the best places by area; the app; the blog, when it has an article about food; the FAQ; and the note to restaurants. Keep anything else below the offers.
 
-- **Top codes** are the brands marked `featured` in `brands.json`, filled up with the next codes in the list to at least 8 and to whole rows of four. On phones and tablets the three hero cards are right above them, so the list leaves those out and shows the codes that follow.
-- **Search** finds the codes (in the page) and the offers: `/js/offers-<language>.<hash>.json`, written by the build from `data/offers.json` and fetched when someone uses the search box. "All results" opens `/offers/?q=…`.
+- **Top codes** are the brands marked `featured` in `brands.json` and as many restaurants, in turns, so the list is not all shopping: 12 on a computer, 8 on a phone. On phones and tablets the three hero cards are right above them, so the list leaves those out and shows the codes that follow.
+- **Search** finds the codes (in the page), the offers and the best-places pages ("pizza maadi"): `/js/offers-<language>.<hash>.json`, written by the build from `data/offers.json` and `data/places.json` and fetched when someone uses the search box. "All results" opens `/offers/?q=…`.
 - **The message after copying a code** has a button to the brand's site when the brand has a `url` in `brands.json`. The card about the app waits until 9 seconds after a copied code, or 20 seconds on the page.
-- A blog post with `seasonEnd` in the past stays on the site but leaves the home page.
+- **The blog** is on the home page only while it has articles about a restaurant or grocery brand, because the page is about food; the ones about shopping stay on `/blog/`. A post with `seasonEnd` in the past also leaves the home page.
+- **The best places** (`guide_home` in `tools/build.pl`) are eight areas, each with the first place of its list, and links to ten kinds of food, all from `data/places.json`.
+- **The app** (`app_section`, also on the `/best/` pages) says what only the app does: places near you, sorted by distance, with the open ones marked. The app has places in Cairo only, and the section says so; change `app_get_p` when that changes.
 - **The offers** are the best saving of each kind of food, one per place, places whose logo we have first. The biggest savings of all are at the top of `/offers/`.
 
 ### Change or add a code
@@ -50,7 +52,7 @@ The website's main focus is codes and offers (the owner's choice, December 2026)
 
 ### Add a day deal (an offer that repeats on a weekday)
 
-Add an entry to `data/day-deals.json`: `days` (`sat sun mon tue wed thu fri`), `brand` (a key from `brands.json`, or `name`/`logo` for a brand without a page), `title`, `details`, the official `source` link and `lastChecked`. The deal shows on the home page, on `/day-deals/` (grouped by day, with FAQ) and on the brand's page, and is highlighted automatically on its day (Cairo time). Only add deals you can link to an official source.
+Add an entry to `data/day-deals.json`: `days` (`sat sun mon tue wed thu fri`), `brand` (a key from `brands.json`, or `name`/`logo` for a brand without a page), `title`, `details`, the official `source` link and `lastChecked`. The deal shows on the home page, on `/day-deals/` (grouped by day, with FAQ) and on the brand's page, and is highlighted automatically on its day (Cairo time). Only add deals you can link to an official source. The card is the offer card described below, with the day in a small calendar; the logo of a brand without a page comes from `data/vendor-logos.json`.
 
 ### Offers collected from the internet (`/offers/`)
 
@@ -61,6 +63,40 @@ Add an entry to `data/day-deals.json`: `days` (`sat sun mon tue wed thu fri`), `
 - Before adding a logo, compare it with the one on the restaurant's coupon page: places share names (JOE'S in Cairo is not joestwist.com, and "Mo'men" in the App Store is another app). Take the file from the restaurant's own website or app, not from Waffarha, whose terms don't allow copying.
 - The card says "Picked by Foodidu" in the short lists and "On Foodidu" in the full ones. It claims no partnership, because no agreement with the restaurants is known. If there is one, change `of_pick` in `tools/build.pl`.
 - The short lists (home page, top of `/offers/`) also have a food photo: the free Unsplash photos of the Business page and the menu demo, cut to 576x300 in `static/img/of/`. `@OFPH` in `tools/build.pl` picks one by the words of the offer, then by the kind of food. They are not the restaurant's own dishes, and a line under the list says so.
+- **The codes pages** (`/promo-codes/`, `/first-order-promo-codes/`) use the same card. `%BRPH` in `tools/build.pl` gives each brand its photos, one per code in the order of the codes, and `%CATPH` the photo of a new brand by its category.
+- When the last row of a list has room, `of_add` fills it with a card that leads on: to Foodidu Business, the first-order codes or the code finder.
+
+The photos in `static/img/of/` that are not in the Business page's table (Unsplash License, chosen without brand logos):
+
+| File | Photo on images.unsplash.com |
+|---|---|
+| `pizza-board` | photo-1724734333243-17c38ef0cdfd |
+| `pizza-family` | photo-1595708684082-a173bb3a06c5 |
+| `pizza-slice` | photo-1617002125368-64d671e9a4cc |
+| `pizza-olive` | photo-1604382353954-7d61d1db1f9e |
+| `seafood` | photo-1654095221806-4340755b9922 |
+| `salad-bowl` | photo-1547496502-affa22d38842 |
+| `croissant-latte` | photo-1763647872237-c76e660cf38b |
+| `mezze` | photo-1777891257688-cdf5c386bbb2 |
+| `delivery-rider` | photo-1727890193720-c1f19c60e966 |
+| `groceries-bags` | photo-1652262968340-b735524f9ae4 |
+| `groceries-box` | photo-1588964895597-cfccd6e2dbf9 |
+| `groceries-basket` | photo-1418669112725-fb499fb61127 |
+| `market-aisle` | photo-1578916171728-46686eac8d58 |
+| `bread-milk` | photo-1595275522477-c3ce3ca9714b |
+| `nuts-mix` | photo-1543158181-1274e5362710 |
+| `cheese-board` | photo-1677476155176-d2595a4eb9e2 |
+| `spices` | photo-1716816211590-c15a328a5ff0 |
+| `coffee-roast` | photo-1607681034540-2c46cc71896d |
+| `fruit-market` | photo-1488459716781-31db52582fe9 |
+| `veg-fresh` | photo-1591586116988-62fe65164f8d |
+| `shop-bags` | photo-1760565030346-4b947220fe3a |
+| `phone-shop` | photo-1698128255721-f9a9ad2da830 |
+| `parcel` | photo-1772546553887-acf215214154 |
+| `capsules` | photo-1664956618021-73c47736845e |
+| `protein` | photo-1693996046865-19217d179161 |
+| `chicken-crispy` | photo-1569058242253-92a9c755a0ec |
+| `chicken-pile` | photo-1742936401708-dd1b132f06db |
 
 ### Best places pages (`/best/…`)
 

@@ -307,7 +307,6 @@ ul, ol { margin: 0; padding: 0; }
     background: radial-gradient(closest-side, rgba(255, 249, 235, .95), rgba(255, 241, 204, .85) 70%, rgba(255, 241, 204, .55));
     box-shadow: 0 0 0 14px rgba(255, 255, 255, .22), 0 0 0 30px rgba(255, 255, 255, .12); }
   .hero-art .stack-label { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; font: 700 1.02rem/1.3 var(--font-body); color: var(--ink); }
-  .stack-label .icon { display: none; }   /* the arrow says "swipe": phones only */
   .stack { min-height: calc(var(--R) * 1.45); margin-top: 12px; z-index: 3; }
   .stack .mini { inset-inline: 0 !important; margin-inline: auto; width: calc(var(--R) * 1.25); transform-origin: 50% 0; }
   .stack .mini:nth-child(1) { top: 0; --rot: -2.5deg; transform: rotate(calc(var(--rot) * var(--flip, 1))) scale(.86); }
@@ -367,7 +366,6 @@ ul, ol { margin: 0; padding: 0; }
   .hero .search { margin-inline: auto; }
   .hero-chips { justify-content: center; }
   .stack-label { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; font: 700 1.02rem/1.3 var(--font-body); color: var(--ink); }
-  .stack-label .icon { width: 18px; height: 18px; }
   .sticker { top: -30px; bottom: auto; inset-inline-end: 0; width: 80px; height: 80px; }
   .stack { min-height: 0; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 4px 22px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
   .stack::-webkit-scrollbar { display: none; }
@@ -453,7 +451,7 @@ ul, ol { margin: 0; padding: 0; }
 .code-btn.nocode { text-decoration: none; }
 .code-btn.static, .code-btn.static:hover { transform: none; cursor: default; }
 .code-btn.static .code { flex: 1; justify-content: center; }
-.code-btn.nocode .code { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+.code-btn.nocode .code { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; line-height: 1.25; text-align: center; white-space: normal; }
 .code-btn .code {
   display: inline-flex; align-items: center; padding: 0 12px; min-width: 0;
   font: 700 1rem/1 var(--font-code); letter-spacing: .06em; color: var(--ink);
@@ -564,10 +562,10 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 520px) { .band .band-wa { margin-inline-start: 0; margin-top: 10px; } }
 @media (max-width: 700px) { .band { grid-template-columns: minmax(0, 1fr); } .band .face { width: 150px; grid-row: 1; } }
 
-/* app section: the words and the store buttons beside three real screens, cut off by the band's edge */
+/* app section: what the app does, the stores and a QR code beside three real screens, cut off by the band's edge */
 .app-band {
-  position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 20px clamp(20px, 4vw, 48px); align-items: center;
-  padding-inline: clamp(18px, 5vw, 56px); border-radius: var(--r-lg); background: var(--leaf); color: var(--ink-deep);
+  position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 20px clamp(20px, 3.4vw, 44px); align-items: center;
+  padding-inline: clamp(18px, 4.4vw, 52px); border-radius: var(--r-lg); background: var(--leaf); color: var(--ink-deep);
 }
 .app-band::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35; mix-blend-mode: soft-light;
@@ -575,28 +573,75 @@ ul, ol { margin: 0; padding: 0; }
 }
 .app-copy { padding-block: clamp(28px, 4vw, 48px); }
 .app-band .eyebrow, .app-band .h2 { color: var(--ink-deep); }
-.app-sub { margin-top: 10px; max-width: 34em; font-size: 1.05rem; font-weight: 500; }
-.app-feats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.app-feats li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: rgba(255, 249, 235, .86); font-weight: 700; font-size: .9rem; }
-.app-feats .icon { width: 1.15em; height: 1.15em; }
-.app-art { align-self: end; display: flex; justify-content: center; align-items: flex-end; gap: 14px; height: 330px; margin-top: 34px; }
-.app-art img { flex: 0 1 172px; width: 172px; min-width: 0; height: auto; align-self: flex-start; margin-top: 34px; border-radius: 20px; border: 3px solid var(--ink-deep); }
-.app-art img:nth-child(2) { margin-top: 0; }
-@media (max-width: 860px) {
-  .app-band { grid-template-columns: minmax(0, 1fr); gap: 0; text-align: center; }
+.app-sub { margin-top: 10px; max-width: 36em; font-size: 1.05rem; font-weight: 500; }
+.app-feats { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; margin-top: 24px; }
+.app-feats li { display: flex; align-items: flex-start; gap: 12px; }
+.app-feats .ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--ink-deep); color: var(--sun); }
+.app-feats .icon { width: 22px; height: 22px; }
+.app-feats h3 { font: 700 1.04rem/1.4 var(--font-body); }
+.app-feats p { margin-top: 2px; font-size: .93rem; font-weight: 500; line-height: 1.55; }
+.app-get { display: flex; align-items: center; gap: 18px; margin-top: 26px; padding: 16px 18px; border-radius: var(--r); background: rgba(255, 249, 235, .92); }
+.app-qr { flex: none; width: 112px; height: 112px; border-radius: 12px; }
+.app-get-t { font: 400 1.45rem/1.3 var(--font-display); }
+.app-get-t + p { font-size: .92rem; font-weight: 500; line-height: 1.55; }
+.app-get .stores { margin-top: 12px; }
+.app-get .store { min-height: 48px; padding-block: 6px; }
+/* one phone in front of two: the widths are shares of the column, so together they always fill it */
+.app-art { align-self: stretch; display: flex; justify-content: center; align-items: flex-start; width: 100%; max-width: 480px; height: 0; min-height: 100%; margin-inline: auto; padding-top: 48px; }
+.app-art img { flex: none; width: 50%; height: auto; margin-top: 17%; border-radius: 26px; border: 4px solid var(--ink-deep); }
+.app-art img:nth-child(1) { margin-inline-end: -31.5%; }
+.app-art img:nth-child(3) { margin-inline-start: -31.5%; }
+.app-art img:nth-child(2) { width: 63%; margin-top: 0; z-index: 1; border-radius: 32px; box-shadow: 0 10px 34px rgba(58, 40, 13, .35); }
+@media (max-width: 1099px) {
+  .app-band { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .app-copy { padding-bottom: 0; }
-  .app-sub { margin-inline: auto; }
-  .app-feats, .app-copy .stores { justify-content: center; }
-  .app-art { height: 250px; margin-top: 26px; gap: 10px; }
+  .app-art { height: 400px; min-height: 0; padding-top: 30px; }
+}
+@media (max-width: 760px) {
+  .app-qr { display: none; }   /* this is the phone it would be scanned with */
+  .app-get { padding: 14px; text-align: center; }
+  .app-get > div { flex: 1; min-width: 0; }
+  .app-get .stores { justify-content: center; }
 }
 @media (max-width: 520px) {
-  .app-copy .stores { flex-wrap: nowrap; gap: 8px; }
-  .app-copy .store { flex: 0 1 auto; min-width: 0; gap: 7px; min-height: 48px; padding: 6px 12px 6px 10px; border-radius: 12px; }
-  [dir="rtl"] .app-copy .store { padding: 6px 10px 6px 12px; }
-  .app-copy .store .icon { width: 20px; height: 20px; }
-  .app-copy .store small { font-size: .64rem; }
-  .app-copy .store b { font-size: .9rem; }
-  .app-feats li { padding: 5px 11px; font-size: .84rem; }
+  .app-sub { font-size: 1rem; }
+  .app-feats { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
+  .app-feats .ic { width: 40px; height: 40px; border-radius: 12px; }
+  .app-feats h3 { font-size: 1rem; }
+  .app-feats p { margin-top: 0; font-size: .9rem; }
+  .app-get { margin-top: 20px; }
+  .app-get .stores { flex-wrap: nowrap; gap: 8px; }
+  .app-get .store { flex: 0 1 auto; min-width: 0; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 12px; }
+  [dir="rtl"] .app-get .store { padding: 6px 10px 6px 12px; }
+  .app-get .store .icon { width: 20px; height: 20px; }
+  .app-get .store small { font-size: .64rem; }
+  .app-get .store b { font-size: .9rem; }
+  .app-art { height: 330px; padding-top: 24px; }
+  .app-art img, .app-art img:nth-child(2) { border-width: 3px; border-radius: 24px; }
+}
+
+/* the guide on the home page: kinds of food, then the areas with the place at the top of each list */
+.home-guide .best-nav { margin-bottom: 14px; }
+@media (min-width: 1100px) {   /* ten kinds of food: two full rows of five */
+  .home-guide .best-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .home-guide .best-nav a { justify-content: center; padding-inline: 8px; font-size: .95rem; white-space: nowrap; }
+}
+.gd-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.gd-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 6px 10px; height: 100%; padding: 16px 18px 14px; border: 2px solid var(--line); border-radius: var(--r); background: var(--paper); text-decoration: none; transition: border-color .2s, transform .2s var(--ease); }
+.gd-list a:hover { border-color: var(--ink); transform: translateY(-2px); }
+.gd-list b { font: 400 1.4rem/1.35 var(--font-display); }
+.gd-list small { align-self: center; padding: 3px 10px; border-radius: 99px; font-size: .8rem; font-weight: 700; white-space: nowrap; background: var(--sun-4); }
+.gd-top { grid-column: 1 / -1; padding-top: 8px; border-top: 2px dashed var(--line); font-size: .9rem; line-height: 1.55; overflow-wrap: anywhere; }
+.gd-top em { font-style: normal; color: var(--ink-2); }
+.gd-top bdi { font-weight: 700; }
+.gd-r { white-space: nowrap; font-weight: 700; color: var(--leaf-deep); }
+@media (max-width: 1099px) { .gd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .gd-list { gap: 10px; }
+  .gd-list a { grid-template-columns: minmax(0, 1fr); gap: 5px; padding: 12px 13px; border-radius: 16px; }
+  .gd-list b { font-size: 1.2rem; }
+  .gd-list small { justify-self: start; font-size: .74rem; }
+  .gd-top { padding-top: 6px; font-size: .82rem; }
 }
 
 /* store buttons */
@@ -623,40 +668,36 @@ a.store:hover { background: #000; transform: translateY(-2px); }
 .stores-foot .store.soon .icon { color: #EADFC6; }
 .site-footer .foot-app { margin-top: 22px; margin-bottom: 0; }
 
-/* day deals: calendar-page badge + offer card */
-.dday-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 18px; }
-.dday {
-  position: relative; display: flex; gap: 18px; align-items: flex-start; height: 100%;
-  padding: 20px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--r);
-  transition: border-color .2s, box-shadow .2s;
-}
-.dday:hover { border-color: var(--ink); }
+/* weekly day deals: an offer card (.ofc, below) with the day on a calendar page */
+.dday-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 372px)); gap: 18px; }
+.dday { height: 100%; }
 .dday.is-today { border-color: var(--leaf-deep); box-shadow: 0 0 0 4px rgba(74, 122, 30, .16); }
-.dday-cal {
-  flex: none; width: 96px; border-radius: 16px; overflow: hidden; text-align: center; background: var(--cream);
-  border: 2.5px solid var(--ink-deep); box-shadow: 0 4px 0 var(--ink-deep);
-}
-.dday-cal span { display: block; background: var(--ink-deep); color: var(--sun); font-weight: 700; font-size: .82rem; padding: 4px 0 6px; }
-.dday-cal b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; line-height: 1.2; padding: 12px 4px 14px; color: var(--ink-deep); }
-[dir="rtl"] .dday-cal b { font-size: 1.5rem; line-height: 1.5; padding: 8px 4px 10px; }
-.dday.is-today .dday-cal span { background: var(--leaf-deep); color: #fff; }
-.dday-cal.multi b { font-size: 1.05rem; padding: 12px 4px 14px; }
-[dir="rtl"] .dday-cal.multi b { font-size: 1.1rem; padding: 8px 4px 10px; }
-.dday-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.dday-brand { display: flex; align-items: center; gap: 12px; }
-.dday-brand .logo-tile { width: 44px; height: 44px; border-radius: 12px; }
-.dday-brand .logo-tile .icon { width: 22px; height: 22px; }
-.dday-name { font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
-.dday-name a { text-decoration: none; }
-.dday-name a:hover { text-decoration: underline; }
-.today-tag { margin-inline-start: auto; align-self: flex-start; flex: none; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--leaf-deep); color: #fff; }
+.dday-cal { position: absolute; top: 10px; inset-inline-end: 10px; min-width: 62px; overflow: hidden; border-radius: 13px; text-align: center; color: var(--ink-deep); background: var(--paper); box-shadow: 0 3px 0 rgba(58, 40, 13, .5), 0 8px 18px rgba(58, 40, 13, .28); transform: rotate(3deg); }
+.dday-cal span { display: block; padding: 2px 8px 3px; font-size: .74rem; font-weight: 700; line-height: 1.35; color: var(--sun); background: var(--ink-deep); }
+.dday-cal b { display: block; padding: 5px 8px 7px; font: 400 1.15rem/1.15 var(--font-display); }
+[dir="rtl"] .dday-cal b { padding: 3px 8px 6px; font-size: 1.22rem; line-height: 1.35; }
+.dday.is-today .dday-cal span { color: #fff; background: var(--leaf-deep); }
+.today-tag { position: absolute; top: 12px; inset-inline-start: 12px; padding: 4px 12px; border-radius: 999px; font-size: .84rem; font-weight: 700; line-height: 1.5; color: #fff; background: var(--leaf-deep); box-shadow: 0 3px 10px rgba(58, 40, 13, .3); }
 .today-tag[hidden] { display: none; }
-.dday-title { font-family: var(--font-display); font-size: 1.55rem; line-height: 1.2; color: var(--ink); }
+.dday-name a { position: relative; z-index: 1; text-decoration: none; }   /* above the card's own link */
+.dday-name a:hover { text-decoration: underline; }
+.dday-title { margin: 2px 16px 0; font: 400 1.36rem/1.25 var(--font-display); color: var(--ink); }
 [dir="rtl"] .dday-title { line-height: 1.5; }
-.dday-text { color: var(--ink-2); font-size: .95rem; }
-.dday-src { display: flex; align-items: flex-start; gap: 6px; font-size: .84rem; color: var(--ink-2); }
-.dday-src .icon { width: 1em; height: 1em; margin-top: .25em; flex: none; }
-.dday-src a { font-weight: 700; color: var(--ink); }
+.dday-text { margin: 6px 16px 0; font-size: .92rem; line-height: 1.6; color: var(--ink-2); }
+.dday-src { flex-basis: 100%; }
+/* a brand's own page: its one, two or three deals fill the row; one alone lies on its side */
+.bdd .dday-list { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+@media (min-width: 700px) {
+  .bdd li:only-child .dday { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-content: start; }
+  .bdd li:only-child .dday > * { grid-column: 2; }
+  .bdd li:only-child .ofc-top { grid-column: 1; grid-row: 1 / span 8; height: auto; min-height: 100%; }
+  .bdd li:only-child .duo { margin: 14px 14px 0; justify-self: start; }
+  .bdd li:only-child .ofc-buy { align-self: end; }
+}
+/* the day-deals page: a day is as wide as its deals, so short days share a row */
+.dd-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 18px; }
+.dd-days .group { grid-column: span var(--n, 3); margin: 0; }
+.dd-days .dday-list { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
 .dd-more { margin-top: 12px; }
 .dd-more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .dd-more .icon { width: 1em; height: 1em; }
@@ -707,9 +748,12 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
 .home-feat .ticket-more .more-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .home-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 22px; }
 .home-kinds .chip { min-height: 42px; padding: 0 13px; font-size: .92rem; white-space: nowrap; }
-.home-dd .dday-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.home-dd .dday-list > li:nth-child(n+4) { display: none; }   /* today's deals come first (site.js); the rest are on the day-deals page */
-.brand-tiles { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; }
+@media (min-width: 1000px) { [dir="ltr"] .home-kinds { gap: 7px; } [dir="ltr"] .home-kinds .chip { gap: 6px; padding: 0 9px; font-size: .84rem; } }
+.home-dd .dday-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.home-dd .dday-list > li:nth-child(n+5) { display: none; }   /* today's deals come first (site.js); the rest are on the day-deals page */
+.brand-tiles { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; --in-row: 9; }   /* a short last row sits in the middle */
+.brand-tiles > li { flex: 0 0 calc((100% - (var(--in-row) - 1) * 12px) / var(--in-row)); min-width: 0; }
+@media (max-width: 1180px) { .brand-tiles { --in-row: 7; } }
 .btile {
   position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 14px 6px 12px; text-align: center;
   background: var(--paper); border: 2px solid var(--line); border-radius: 18px; text-decoration: none; transition: transform .2s var(--ease), border-color .15s;
@@ -719,18 +763,12 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
 .btile-deal { font-size: .84rem; font-weight: 700; line-height: 1.4; color: var(--leaf-deep); }
 .btile-flag { position: absolute; top: -2px; inset-inline-end: -2px; padding: 3px 8px; border-radius: 0 16px 0 12px; background: var(--leaf-soft); color: #2F5310; font-size: .7rem; font-weight: 700; line-height: 1.3; }
 [dir="rtl"] .btile-flag { border-radius: 16px 0 12px 0; }
-.home-how .step { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; padding: 18px; }
-.home-how .step .num { grid-row: span 2; width: 52px; height: 52px; margin: 0; border-radius: 16px; font-size: 1.8rem; }
-.home-how .step h3 { font-size: 1.3rem; margin: 0; }
-.home-how .step p { font-size: .95rem; }
 .home-blog .post-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
 @media (max-width: 900px) {
-  .home-feat .in-hero { display: none; }      /* these three are in the hero, right above, all in full view */
+  .home-feat .in-hero, .home-feat .wide-only { display: none; }      /* three are in the hero, right above, all in full view; eight more are enough here */
   .home-feat .phone-only { display: block; }
 }
 @media (max-width: 1099px) {
-  .home-dd .dday-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-dd .dday-list > li:nth-child(n+3) { display: none; }
   /* a code as a strip: logo, name and offer, then the code with its copy button under it. Many codes fit on one screen. */
   .home-feat .ticket-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .home-feat .ticket {
@@ -758,7 +796,7 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
   .home-feat .code-btn.tight .code { font-size: .76rem; letter-spacing: 0; }
 }
 @media (max-width: 700px) {
-  .home-feat .ticket-list, .home-dd .dday-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .home-feat .ticket-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   /* the first code to copy comes up sooner: the headline on one line, less air, no intro texts */
   .hero .lede, .home-of .section-sub, .home-dd .section-sub, .home-brands .section-sub { display: none; }
   .hero .display { font-size: clamp(2rem, 11vw, 3.6rem); }
@@ -770,7 +808,6 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
   .hero-chips { margin-top: 14px; }
   .hero-grid { gap: 12px; }
   .hero .stack { padding-top: 6px; }
-  .home-dd .dday-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }   /* in full on the day-deals page */
   .home-feat .ticket { --stub: 112px; }
   .section-tight:has(> .more-mobile) .section-head > .btn { display: none; }   /* the button under the list is enough */
   .more-mobile { display: block; }
@@ -779,7 +816,7 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
   .hero-chips::-webkit-scrollbar, .home-kinds::-webkit-scrollbar { display: none; }
   .hero-chips .chip, .home-kinds .chip { flex: none; }
   .home-kinds { margin-block: 0 14px; }
-  .brand-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .brand-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .brand-tiles > li:nth-child(n+17) { display: none; }   /* four rows; the button opens the rest */
   .btile { padding: 10px 3px 8px; border-radius: 14px; }
   .btile .logo-tile { width: 44px; height: 44px; border-radius: 12px; }
@@ -816,13 +853,7 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
   .wa-cta:not(.side-wa) .wa-text { flex: 1 1 0; min-width: 0; }
   .wa-cta:not(.side-wa) h2 { font-size: 1.3rem; }
   .wa-cta:not(.side-wa) .btn { width: 100%; justify-content: center; }
-  .dday { gap: 12px; padding: 14px; }
-  .dday-cal { width: 68px; border-radius: 13px; }
-  .dday-cal span { font-size: .72rem; padding: 3px 0 4px; }
-  .dday-cal b { font-size: 1.05rem; padding: 8px 2px 10px; }
-  [dir="rtl"] .dday-cal b { font-size: 1.15rem; padding: 4px 2px 6px; }
-  .dday-brand .logo-tile { width: 38px; height: 38px; }
-  .dday-title { font-size: 1.3rem; }
+}
 }
 
 /* featured partner slot under the home hero (data/featured.json) */
@@ -890,7 +921,8 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
 .moffer-was s { text-decoration-thickness: 1.5px; }
 /* offers collected from the internet: /offers/ */
 .ofr-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
-.ofr-after { margin-top: 16px; }
+.ofr-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .ofr-three { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ofr-three .ofr { padding: 14px; } }
 .ofr { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--r); }
 .ofr[hidden] { display: none; }
 .ofr:target { border-color: var(--ink); box-shadow: 0 0 0 4px var(--sun); }
@@ -978,7 +1010,92 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
   .ofc .btn { flex: none; min-height: 40px; margin: 0; padding: 0 6px; font-size: .84rem; box-shadow: none; }
 }
 @media (max-width: 699px) { .ofc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
-@media (max-width: 349px) { .ofc .ofr-pct { inset-inline-end: 5px; padding: 4px 6px; font-size: .66rem; white-space: nowrap; } .ofc .ofr-code bdi { padding: 1px 4px; } }
+@media (max-width: 349px) {
+  .ofc .ofr-pct { inset-inline-end: 5px; padding: 4px 6px; font-size: .66rem; white-space: nowrap; }
+  .ofc .ofr-code bdi { padding: 1px 4px; }
+}
+.home-dd .dday-text, .home-dd .dday-src { display: none; }   /* in full on the day-deals page */
+@media (max-width: 1099px) {
+  .dday-list { gap: 12px; }
+  .dday-cal { top: 8px; inset-inline-end: 8px; min-width: 52px; border-radius: 11px; }
+  .dday-cal span { font-size: .66rem; padding: 1px 6px 2px; }
+  .dday-cal b, [dir="rtl"] .dday-cal b { font-size: 1rem; padding: 3px 6px 5px; }
+  .today-tag { top: 8px; inset-inline-start: 8px; padding: 2px 9px; font-size: .74rem; }
+  .dday-title { margin: 1px 11px 0; font-size: 1.12rem; }
+  .dday-text { margin: 4px 11px 0; font-size: .82rem; line-height: 1.55; }
+}
+@media (max-width: 699px) {
+  .dday-list, .home-dd .dday-list, .dd-days .dday-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dd-days { display: block; }
+  .dd-days .group + .group { margin-top: 32px; }
+  /* a card left alone on its row lies on its side: the photo next to the text */
+  .dday-list > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dday-list > li:last-child:nth-child(odd) .dday { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-content: start; }
+  .dday-list > li:last-child:nth-child(odd) .dday > * { grid-column: 2; }
+  .dday-list > li:last-child:nth-child(odd) .ofc-top { grid-column: 1; grid-row: 1 / span 8; height: auto; min-height: 100%; }
+  .dday-list > li:last-child:nth-child(odd) .duo { margin: 8px 8px 0; justify-self: start; }
+  .dday-list > li:last-child:nth-child(odd) .ofc-buy { align-self: end; }
+}
+/* a code as a card (.cc): the same family, with the discount on the photo and the code on the stub */
+.cc .ofr-pct { padding: 6px 13px 7px; font-weight: 700; font-size: 1.02rem; }
+.cc .ofr-pct bdi { font-size: 1.95rem; }
+.cc .ofr-pct.long bdi { font-size: 1.5rem; }
+.cc h3 a { text-decoration: none; }
+.cc h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }   /* the whole card opens the brand's page */
+.cc .ofr-meta .ok { color: var(--leaf-deep); font-weight: 700; }
+.cc .code-btn { position: relative; z-index: 1; flex: 1; min-width: 0; }
+.cc .code-btn .code { flex: 1; justify-content: center; }
+.cc-more { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(84, 58, 20, .08); }
+.cc-more .icon { width: 1em; height: 1em; }
+.cc .code-btn.tighter .code { font-size: .8rem; padding-inline: 5px; }
+.cc .code-btn.tighter + .cc-more { display: none; }
+.cc .btn { position: relative; z-index: 1; }
+.cc .btn::after { content: none; }   /* only the button leaves the site */
+.cc .btn .icon { width: 1em; height: 1em; }
+.cc-no { font-weight: 700; }
+@media (max-width: 1099px) {
+  .cc .ofr-pct { padding: 4px 9px 5px; font-size: .84rem; }
+  .cc .ofr-pct bdi { font-size: 1.5rem; }
+  .cc .ofr-pct.long bdi { font-size: 1.15rem; }
+  .cc-more { display: none; }
+  .cc .code-btn { flex-direction: column; }
+  .cc .code-btn .code { padding: 9px 4px; font-size: .92rem; letter-spacing: .02em; }
+  .cc .code-btn .act { justify-content: center; padding: 7px 6px; font-size: .88rem; }
+  .cc .code-btn .act-label { display: inline; }
+  .cc .code-btn.tight .code { font-size: .8rem; letter-spacing: 0; }
+  .cc .code-btn.tighter .code { font-size: .7rem; padding-inline: 3px; }
+  .cc-no { text-align: center; }
+}
+/* the last cell of a list of cards: a card that leads on, as wide as the gap the cards leave (--span of four) */
+[data-filterable].narrowed .ofc-add { display: none; }   /* with a filter on, the gap is another one */
+.ofc-add { grid-column: span var(--span, 1); display: flex; align-items: center; justify-content: center; gap: 22px; padding: 22px; border: 2px dashed var(--line-2); border-radius: 20px; background: var(--sun-4); }
+.ofc-add > div { min-width: 0; }
+.ofc-add .didu { flex: none; width: 96px; height: 96px; }
+.ofc-add h3 { font: 400 1.5rem/1.35 var(--font-display); }
+.ofc-add p { max-width: 30em; margin-top: 2px; color: var(--ink-2); line-height: 1.6; }
+.ofc-add .btn { margin-top: 12px; }
+@media (max-width: 1099px) {
+  .ofc-add { gap: 14px; padding: 14px; }
+  .ofc-add .didu { width: 72px; height: 72px; }
+  .ofc-add .btn { max-width: 100%; padding-inline: 1em; line-height: 1.35; white-space: normal; text-align: center; }
+  .ofc-add[style="--span:1"] { flex-direction: column; gap: 8px; text-align: center; }
+}
+@media (max-width: 699px) {
+  .ofc-add { grid-column: span 1; flex-direction: column; gap: 6px; padding: 14px 12px; text-align: center; }
+  .ofc-add.wide { display: none; }   /* no gap to fill */
+  .ofc-add > div { width: 100%; }
+  .ofc-add .didu { width: 72px; height: 72px; }
+  .ofc-add h3 { font-size: 1.14rem; overflow-wrap: anywhere; }
+  .ofc-add p { font-size: .86rem; line-height: 1.5; }
+  .ofc-add .btn { max-width: 100%; padding: .5em .8em; font-size: .86rem; line-height: 1.35; white-space: normal; text-align: center; }
+}
+@media (max-width: 359px) {
+  .cc .ofr-pct, .cc .ofr-pct.long { max-width: calc(100% - 10px); font-size: .68rem; }
+  .cc .ofr-pct.long bdi { font-size: .95rem; }
+  .today-tag { padding: 1px 7px; font-size: .64rem; }
+  .dday-cal { min-width: 44px; }
+  .dday-cal b, [dir="rtl"] .dday-cal b { padding-inline: 5px; font-size: .82rem; }
+}
 .ofr-src { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--ink); }
 .ofr-note { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; padding: 14px 16px; background: var(--sun-4); border-radius: 16px; }
 .ofr-note .icon { flex: none; width: 1.25em; height: 1.25em; margin-top: .2em; }
@@ -1250,6 +1367,9 @@ details.terms p { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; back
 /* home: every brand as a small coupon card (logo, name, offer, then the discount under a perforated line) */
 .brand-cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 212px), 1fr)); gap: 14px; }
 .brand-cards > li { min-width: 0; }
+@media (min-width: 761px) { .brand-cards.row4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .brand-cards.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 999px) { .brand-cards.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brand-cards.row5 > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .bcard {
   position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden;
   padding: 16px 16px 0; background: var(--paper); border: 2px solid var(--line); border-radius: 20px;
@@ -1315,7 +1435,7 @@ details.terms p { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; back
 .group-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
 .group-head .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--sun); }
 .group-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
-.group-head .n { color: var(--ink-2); font-weight: 500; }
+.group-head .n { color: var(--ink-2); font-weight: 500; white-space: nowrap; }
 .group[hidden] { display: none; }
 
 /* partners */
@@ -1391,16 +1511,24 @@ details.terms p { margin: 8px 0 0; padding: 12px 14px; border-radius: 14px; back
 .social a:hover { background: var(--sun); color: var(--ink); }
 .social .icon { width: 20px; height: 20px; }
 .site-footer h2 { font-family: var(--font-body); font-weight: 700; font-size: .95rem; color: var(--sun); margin-bottom: 12px; }
+.foot-d summary { list-style: none; cursor: default; pointer-events: none; }   /* folds on a phone only (site.js) */
+.foot-d summary::-webkit-details-marker { display: none; }
 .foot-links { list-style: none; display: grid; gap: 2px; }
 .foot-links.cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
 .foot-links a, .foot-links button { display: inline-block; padding: 6px 0; text-decoration: none; font-size: .95rem; background: none; border: 0; text-align: start; }
 .foot-links a:hover, .foot-links button:hover { color: var(--sun); text-decoration: underline; }
 .foot-bottom { border-top: 1px solid rgba(255, 255, 255, .12); padding-block: 20px 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: .88rem; color: #CDBE9C; }
 @media (max-width: 860px) { .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .foot-brand { grid-column: 1 / -1; } }
-@media (max-width: 520px) {
-  .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-block: 40px 24px; }
-  .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-items: start; }
+@media (max-width: 640px) {
+  .foot-grid { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 40px 20px; }
+  .foot-brand { margin-bottom: 24px; }
+  .foot-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; align-items: start; padding-bottom: 16px; }
   .foot-links a { padding: 5px 0; font-size: .88rem; line-height: 1.45; }
+  .foot-d { border-top: 1px solid rgba(234, 223, 198, .28); }
+  .foot-d summary { display: flex; align-items: center; justify-content: space-between; min-height: 54px; cursor: pointer; pointer-events: auto; }
+  .site-footer .foot-d h2 { margin: 0; }
+  .foot-d summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-inline-end: 5px; border: solid var(--sun); border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s; }
+  .foot-d[open] summary::after { transform: translateY(2px) rotate(225deg); }
 }
 
 /* ---------- toast ---------- */
@@ -1570,7 +1698,7 @@ html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(16
 @media print { .app-pop { display: none; } }
 
 /* /promo-codes/ on phones: the codes start on the first screen. A short hero, the filters in one row that scrolls
-   sideways, and compact tickets (the category is already in the group's title, the date is on the brand's page) */
+   sideways, and two cards in a row */
 @media (max-width: 640px) {
   .codes-hero { padding-block: 14px 34px; }
   .codes-hero h1 { font-size: 2rem; }
@@ -1586,14 +1714,7 @@ html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(16
   .codes-all .group-head { margin-bottom: 12px; gap: 10px; }
   .codes-all .group-head .ic { width: 38px; height: 38px; border-radius: 11px; }
   .codes-all .group-head h2 { font-size: 1.45rem; }
-  .codes-all .group-head .n { white-space: nowrap; font-size: .9rem; }
-  .codes-all .ticket-list { gap: 14px; }
-  .codes-all .ticket { --stub: 66px; }
-  .codes-all .ticket-main { padding: 14px 16px 12px; gap: 6px; }
-  .codes-all .ticket-meta, .codes-all .ticket-check { display: none; }
-  .codes-all .deal b { font-size: 2.3rem; }
-  .codes-all .deal span { font-size: 1.2rem; }
-  .codes-all .ticket-offer { font-size: .92rem; }
+  .codes-all .group-head .n { font-size: .9rem; }
 }
 
 /* ------------------------------------------------------------------ holiday look of the home page (data/season.json) */

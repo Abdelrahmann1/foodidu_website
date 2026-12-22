@@ -6,14 +6,14 @@
       "brand": "kfc",
       "featured": true,
       "days": ["tue"],
-      "title": { "en": "6 crispy chicken pieces for 219 EGP", "ar": "6 قطع دجاج كرسبي بـ 219 جنيه" },
+      "title": { "en": "6 crispy chicken pieces for 234 EGP", "ar": "6 قطع دجاج كرسبي بـ 234 جنيه" },
       "details": {
-        "en": "KFC Egypt's Tuesday offer: 6 crispy chicken pieces for 219 EGP instead of 450 EGP, according to its latest official post.",
-        "ar": "عرض كنتاكي مصر يوم الثلاثاء: 6 قطع دجاج كرسبي بـ 219 جنيه بدلاً من 450 جنيه، حسب آخر إعلان رسمي لها."
+        "en": "KFC Egypt's Tuesday offer: 6 crispy chicken pieces for 234 EGP, according to KFC's official post of November 2026.",
+        "ar": "عرض كنتاكي مصر يوم الثلاثاء: 6 قطع دجاج كرسبي بـ 234 جنيه، حسب إعلانها الرسمي في نوفمبر 2026."
       },
-      "source": "https://www.facebook.com/KFCegypt/videos/50-off-this-tuesday/4075630192655026/",
+      "source": "https://www.facebook.com/photo.php?fbid=1111047568351899",
       "sourceLabel": { "en": "KFC Egypt on Facebook", "ar": "صفحة كنتاكي مصر على فيسبوك" },
-      "lastChecked": "2026-09-29"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "kfc-thursday",
@@ -37,7 +37,7 @@
       "title": { "en": "All-you-can-eat fried chicken for 249 EGP", "ar": "فرايد تشيكن وحبشتكنات لحد ما تشبع بـ 249 جنيه" },
       "details": {
         "en": "Labash's Monday and Tuesday offer: eat as much fried chicken and sides as you like for 249 EGP per person, all day. The price does not include tax.",
-        "ar": "عرض لبش يوم الاتنين والتلات: كُل فرايد تشيكن وحبشتكنات لحد ما تشبع بـ 249 جنيه للفرد طول اليوم. السعر غير شامل الضريبة."
+        "ar": "عرض لبش يومي الاثنين والثلاثاء: فرايد تشيكن وحبشتكنات بلا حدود بـ 249 جنيه للفرد طوال اليوم. السعر غير شامل الضريبة."
       },
       "source": "https://www.instagram.com/labash.eg/",
       "sourceLabel": { "en": "Labash on Instagram", "ar": "حساب لبش على إنستجرام" },
@@ -49,14 +49,14 @@
       "icon": "pizza",
       "region": "eg",
       "days": ["mon"],
-      "title": { "en": "2 pizzas for the price of 1", "ar": "2 بيتزا بسعر واحدة" },
+      "title": { "en": "Buy a pizza, get another one free", "ar": "اشترِ بيتزا والثانية مجاناً" },
       "details": {
-        "en": "Domino's Egypt \"Monday Madness\": order 2 pizzas and pay for 1, from the Domino's website, the Domino's app or 19223. From its latest official post (June 2025).",
-        "ar": "عرض «مادنيس الإتنين» من دومينوز مصر: اطلب 2 بيتزا وادفع ثمن واحدة، من موقع دومينوز أو التطبيق أو رقم 19223. حسب آخر إعلان رسمي (يونيو 2025)."
+        "en": "Domino's Egypt \"Monday Madness\": buy a pizza and get another one free every Monday, from Dominos.com, the Domino's app or 19223.",
+        "ar": "عرض «مادنيس الاتنين» من دومينوز مصر: اشترِ بيتزا واحصل على الثانية مجاناً كل يوم اثنين، من Dominos.com أو تطبيق دومينوز أو رقم 19223."
       },
-      "source": "https://www.instagram.com/p/DK9WbU6sJIz/",
-      "sourceLabel": { "en": "Domino's Egypt on Instagram (June 2025)", "ar": "حساب دومينوز مصر على إنستجرام (يونيو 2025)" },
-      "lastChecked": "2026-09-30"
+      "source": "https://www.instagram.com/p/DhK3gM3tDKA/",
+      "sourceLabel": { "en": "Domino's Egypt on Instagram", "ar": "حساب دومينوز مصر على إنستجرام" },
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "roma-pizza-sunday",
@@ -66,12 +66,12 @@
       "days": ["sun"],
       "title": { "en": "Medium pizza + V-Cola for 185 EGP", "ar": "بيتزا وسط + في كولا بـ 185 جنيه" },
       "details": {
-        "en": "Roma Pizza's \"Roma Sunday\" offer: any medium pizza you choose plus a V-Cola for 185 EGP instead of 320 EGP, every Sunday, from the Roma Pizza website, the app, the hotline 15667 or any branch.",
-        "ar": "عرض «روما صنداي» من روما بيتزا: بيتزا وسط من اختيارك + في كولا بـ 185 جنيه بدل 320 جنيه، كل يوم أحد، من موقع روما بيتزا أو الأبلكيشن أو الخط الساخن 15667 أو أي فرع."
+        "en": "Roma Pizza's Sunday offer: any medium pizza you choose plus a V-Cola for 185 EGP, every Sunday, from the Roma Pizza website, the app, the hotline 15667 or any branch.",
+        "ar": "عرض يوم الأحد من روما بيتزا: بيتزا وسط من اختيارك + في كولا بـ 185 جنيه، كل يوم أحد، من موقع روما بيتزا أو التطبيق أو الخط الساخن 15667 أو أي فرع."
       },
       "source": "https://order.roma2go.com/ar/product/sunday-offer",
       "sourceLabel": { "en": "Roma Pizza's Sunday offer page", "ar": "صفحة عرض الأحد على موقع روما بيتزا" },
-      "lastChecked": "2026-10-04"
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "caribou-wednesday",
@@ -79,10 +79,10 @@
       "icon": "tag",
       "region": "eg",
       "days": ["wed"],
-      "title": { "en": "Buy one Classic Coffee, get one free", "ar": "اشتري قهوة كلاسيك والتانية مجاناً" },
+      "title": { "en": "Buy one Classic Coffee, get one free", "ar": "اشترِ قهوة كلاسيك والثانية مجاناً" },
       "details": {
         "en": "Caribou Coffee Egypt's Wednesday offer on talabat: buy one Classic Coffee and get a second one free.",
-        "ar": "عرض كاريبو كوفي مصر يوم الأربع على طلبات: اشتري قهوة كلاسيك واحصل على التانية مجاناً."
+        "ar": "عرض كاريبو كوفي مصر يوم الأربعاء على طلبات: اشترِ قهوة كلاسيك واحصل على الثانية مجاناً."
       },
       "source": "https://www.facebook.com/100066818760280/posts/pfbid0JpmBUAMfPnv9WsaoEdkDih3YynNb95Pv2Dq3YFq9XjeLQ33rwJbCz2w9h91ACRx8l/",
       "sourceLabel": { "en": "Caribou Coffee Egypt's post on Facebook", "ar": "بوست كاريبو كوفي مصر على فيسبوك" },
@@ -94,12 +94,12 @@
       "days": ["sun"],
       "title": { "en": "3 medium pizzas + a free 1L Pepsi for 375 EGP", "ar": "3 بيتزا وسط + لتر بيبسي هدية بـ 375 جنيه" },
       "details": {
-        "en": "Pizza King's Sunday offer: 3 medium pizzas of your choice for 375 EGP, with a free 1-litre Pepsi, every Sunday, from the Pizza King app or website.",
-        "ar": "عرض الأحد من بيتزا كينج: 3 بيتزا وسط من اختيارك بـ 375 جنيه مع لتر بيبسي هدية، كل يوم أحد، من تطبيق أو موقع بيتزا كينج."
+        "en": "Pizza King's Sunday offer: 3 medium pizzas of your choice for 375 EGP, with a free 1-litre Pepsi. On Sundays only, in every branch, for takeaway or delivery, and on the Pizza King app or website.",
+        "ar": "عرض الأحد من بيتزا كينج: 3 بيتزا وسط من اختيارك بـ 375 جنيه مع لتر بيبسي هدية. متاح يوم الأحد فقط في كل الفروع والتيك أواي والتوصيل، ومن تطبيق أو موقع بيتزا كينج."
       },
-      "source": "https://pizzaking-eg.com/",
-      "sourceLabel": { "en": "Pizza King's website", "ar": "موقع بيتزا كينج" },
-      "lastChecked": "2026-10-18"
+      "source": "https://www.instagram.com/p/DhLFGC1DSsj/",
+      "sourceLabel": { "en": "Pizza King on Instagram", "ar": "حساب بيتزا كينج على إنستجرام" },
+      "lastChecked": "2026-12-22"
     },
     {
       "id": "8back-sun-mon",
@@ -116,6 +116,34 @@
       "source": "tel:01222227646",
       "sourceLabel": { "en": "8Back's delivery line, 01222227646", "ar": "خط توصيل 8Back الرسمي 01222227646" },
       "lastChecked": "2026-10-18"
+    },
+    {
+      "id": "pizza-king-tuesday",
+      "brand": "pizza-king",
+      "days": ["tue"],
+      "title": { "en": "Large pizza + medium pizza + 1L Pepsi for 499 EGP", "ar": "بيتزا لارج + بيتزا وسط + لتر بيبسي بـ 499 جنيه" },
+      "details": {
+        "en": "Pizza King's Tuesday offer: a large pizza, a medium pizza and a 1-litre Pepsi for 499 EGP, from the Pizza King website or app.",
+        "ar": "عرض الثلاثاء من بيتزا كينج: بيتزا لارج وبيتزا وسط ولتر بيبسي بـ 499 جنيه، من موقع أو تطبيق بيتزا كينج."
+      },
+      "source": "https://pizzaking-eg.com/ar/product/tuesday-offer",
+      "sourceLabel": { "en": "Pizza King's Tuesday offer page", "ar": "صفحة عرض الثلاثاء على موقع بيتزا كينج" },
+      "lastChecked": "2026-12-22"
+    },
+    {
+      "id": "dominos-thursday",
+      "name": { "en": "Domino's Pizza", "ar": "دومينوز بيتزا" },
+      "icon": "pizza",
+      "region": "eg",
+      "days": ["thu"],
+      "title": { "en": "3 large pizzas for the price of 2", "ar": "3 بيتزا كبيرة بسعر 2" },
+      "details": {
+        "en": "Domino's Egypt's Thursday offer: order 3 large pizzas and pay for 2, from Dominos.com, the Domino's app or 19223.",
+        "ar": "عرض الخميس من دومينوز مصر: اطلب 3 بيتزا كبيرة وادفع ثمن 2 فقط، من Dominos.com أو تطبيق دومينوز أو رقم 19223."
+      },
+      "source": "https://www.instagram.com/p/DgfBG2lI7G8/",
+      "sourceLabel": { "en": "Domino's Egypt on Instagram", "ar": "حساب دومينوز مصر على إنستجرام" },
+      "lastChecked": "2026-12-22"
     }
   ]
 }

@@ -208,7 +208,7 @@
   var offersFile;
   function loadOffers(url) {
     return offersFile || (offersFile = fetch(url).then(function (r) { if (!r.ok) throw new Error("offers " + r.status); return r.json(); }).then(function (rows) {
-      return rows.map(function (r) {   // [name, what it is, link, saving in % (-1: a whole kind of food), other words that find it]
+      return rows.map(function (r) {   // [name, what it is, link, saving in % (-1: a whole kind of food, -2: a list of the guide), other words that find it]
         var name = norm(r[0]), text = name + " " + norm(r[1]);
         return { n: r[0], o: r[1], u: r[2], pct: r[3], in: [name, text, text + " " + norm(r[4])] };
       });
@@ -218,10 +218,15 @@
     var ws = words(q), out = [[], [], [], []];
     if (norm(q).trim().length < 2) return [];
     rows.forEach(function (r) {
+      if (r.pct === -2) return;
       if (r.pct < 0) { if (has(r.in[2], ws)) out[0].push(r); return; }
       for (var i = 0; i < 3; i++) if (has(r.in[i], ws)) { out[i + 1].push(r); return; }
     });
     return out[0].concat(out[1], out[2], out[3]);
+  }
+  function findGuide(rows, q) {   // the lists of the guide to the best places: the country first, then the cities, then the areas
+    var ws = words(q);
+    return norm(q).trim().length < 2 ? [] : rows.filter(function (r) { return r.pct === -2 && has(r.in[2], ws); });
   }
 
   /* ---------- filters (chips) + query ---------- */
@@ -247,6 +252,7 @@
         if (ok) shown++;
       });
       groups.forEach(function (g) { g.hidden = !g.querySelector("[data-cat]:not([hidden])"); });
+      list.classList.toggle("narrowed", state.region !== "all" || !!state.q);
       if (empty) empty.hidden = shown !== 0;
     };
     document.querySelectorAll("[data-filter]").forEach(function (chip) {
@@ -276,7 +282,16 @@
     }
   }
 
-  /* ---------- search with suggestions: the brands with codes (in the page), then the offers (loadOffers) ---------- */
+  /* ---------- the footer's long lists: folded on a phone, always open on a wider screen ---------- */
+  var folds = document.querySelectorAll(".foot-d");
+  if (folds.length && window.matchMedia) {
+    var narrow = window.matchMedia("(max-width: 640px)");
+    var fold = function () { folds.forEach(function (d) { d.open = !narrow.matches; d.firstElementChild.tabIndex = narrow.matches ? 0 : -1; }); };
+    fold();
+    if (narrow.addEventListener) narrow.addEventListener("change", fold);
+  }
+
+  /* ---------- search with suggestions: the brands with codes (in the page), then the offers and the guide (loadOffers) ---------- */
   var form = document.querySelector("form.search");
   if (form && DATA.brands) {
     var input = form.querySelector("input");
@@ -302,11 +317,11 @@
       return a;
     };
     var logo = function (src) { var img = document.createElement("img"); img.src = src; img.alt = ""; img.width = img.height = 38; return img; };
-    var badge = function (pct) {   // an offer has no picture: its saving, or a fork for a kind of food
+    var badge = function (pct) {   // an offer has no picture: its saving, a fork for a kind of food, a pin for a list of the guide
       var s = document.createElement("span");
       s.className = "r-pct";
       if (pct > 0) s.textContent = pct + "%";
-      else s.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + box.getAttribute("data-icon") + '"/></svg>';
+      else s.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + (pct === -2 ? "#ic-pin" : box.getAttribute("data-icon")) + '"/></svg>';
       return s;
     };
     var render = function () {
@@ -314,9 +329,10 @@
       active = -1;
       clearTimeout(missTimer);
       if (!norm(q)) { hide(); return; }
-      var hits = findBrands(q), more = offers ? findOffers(offers, q) : [];
+      var hits = findBrands(q), more = offers ? findOffers(offers, q) : [], best = offers ? findGuide(offers, q) : [];
+      var some = best.length ? 5 : 8;   // offers in the list
       box.innerHTML = "";
-      if (!hits.length && !more.length) {
+      if (!hits.length && !more.length && !best.length) {
         if (!offers) { hide(); return; }   // the offers are on their way: render() runs again when they arrive
         var li = document.createElement("li");
         li.className = "r-empty";
@@ -328,13 +344,17 @@
         if (q.length >= 3) missTimer = setTimeout(function () { if (missed.indexOf(q) === -1) { missed.push(q); track("search_no_results", { search_term: q.slice(0, 80) }); } }, 1500);
       }
       if (hits.length) {
-        if (more.length) head(T.srCodes || "Promo codes");
-        hits.slice(0, more.length ? 4 : 6).forEach(function (b) { row(b.u, logo(b.l), b.n, b.o); });
+        if (more.length || best.length) head(T.srCodes || "Promo codes");
+        hits.slice(0, more.length || best.length ? 4 : 6).forEach(function (b) { row(b.u, logo(b.l), b.n, b.o); });
       }
       if (more.length) {
         head(T.srOffers || "Offers");
-        more.slice(0, 8).forEach(function (r) { row(r.u, badge(r.pct), r.n, r.o); });
-        if (more.length > 8) row(offersPage + "?q=" + encodeURIComponent(q), null, (T.srAll || "All results ({n})").replace("{n}", more.length)).className = "r-all";
+        more.slice(0, some).forEach(function (r) { row(r.u, badge(r.pct), r.n, r.o); });
+        if (more.length > some) row(offersPage + "?q=" + encodeURIComponent(q), null, (T.srAll || "All results ({n})").replace("{n}", more.length)).className = "r-all";
+      }
+      if (best.length) {
+        head(T.srGuide || "Best places");
+        best.slice(0, 4).forEach(function (r) { row(r.u, badge(r.pct), r.n, r.o); });
       }
       box.scrollTop = 0;
       box.hidden = false;
@@ -367,7 +387,12 @@
       if (hits.length === 1) { e.preventDefault(); location.href = hits[0].u; }
       else if (!hits.length && q && offersPage) {   // no code: the offers, when they have it; else the codes page says so
         e.preventDefault();
-        getOffers().then(function (rows) { if (findOffers(rows, q).length) location.href = offersPage + "?q=" + encodeURIComponent(q); else form.submit(); });
+        getOffers().then(function (rows) {
+          var best = findGuide(rows, q);
+          if (findOffers(rows, q).length) location.href = offersPage + "?q=" + encodeURIComponent(q);
+          else if (best.length) location.href = best[0].u;   // an area or a kind of food that only the guide has
+          else form.submit();
+        });
       }
     });
   }
@@ -557,7 +582,7 @@
     ["cookieConsent", "visitorId", "userData"].forEach(LS.del);
     document.cookie.split("; ").forEach(function (c) {
       var name = c.split("=")[0];
-      if (!/^_ga(_|$)/.test(name)) return;
+      if (!/^_(ga(_.*)?|clck|clsk)$/.test(name)) return;   // Google Analytics' and Clarity's
       ["", "; domain=" + location.hostname.replace(/^www\./, "")].forEach(function (d) { document.cookie = name + "=; Max-Age=0; path=/" + d; });
     });
   })();
