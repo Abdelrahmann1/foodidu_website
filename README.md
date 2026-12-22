@@ -42,6 +42,10 @@ While designing, `QUICK=1 perl tools/build.pl` builds everything but the best-pl
 
 Add an entry to `data/day-deals.json`: `days` (`sat sun mon tue wed thu fri`), `brand` (a key from `brands.json`, or `name`/`logo` for a brand without a page), `title`, `details`, the official `source` link and `lastChecked`. The deal shows on the home page, on `/day-deals/` (grouped by day, with FAQ) and on the brand's page, and is highlighted automatically on its day (Cairo time). Only add deals you can link to an official source.
 
+### Offers collected from the internet (`/offers/`)
+
+`data/offers.json` drives `/offers/`, one page per kind of food (`/offers/burgers-chicken/` …) and `/offers/bank-cards/`, plus a short section on the home page. `coupons` are bought from Waffarha before they are used, and the pages say so; `banks` need that bank's card; `events` are dated dinners. Each offer has its source link. An offer with `until` (or `date`) leaves the site by itself the day after. Change `lastChecked` only after checking the sources again: the pages show it as the day the prices were checked. The kinds of food (`cat`) and areas are listed at the top of `tools/build.pl`.
+
 ### Best places pages (`/best/…`)
 
 `data/places.json` drives the "Best sushi in Maadi" pages: Egypt, each city, each area, and every food category in each of them, in English and Arabic. The file is generated, not edited by hand: `tools/places/` collects the places from Google Maps and builds it (steps and rules in `tools/places/README.md`). Without the file the site builds as before, with no `/best/` pages.

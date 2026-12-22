@@ -12,33 +12,27 @@
       "website": "https://willys-kitchen.com/",
       "phone": "19256",
       "cuisine": ["Burgers", "Fried chicken"],
-      "lastChecked": "2026-09-30",
+      "lastChecked": "2026-12-22",
       "about": {
         "en": "Willy's Kitchen is a restaurant in Egypt serving beef burgers on brioche buns, fried-chicken sandwiches and nachos. Order online from its website or call 19256.",
         "ar": "ويليز كيتشن مطعم في مصر يقدّم برجر اللحم بخبز البريوش وساندويتشات الفراخ المقلية والناتشوز. اطلب أونلاين من موقعه أو اتصل على 19256."
       },
       "seo": {
         "en": {
-          "title": "Willy's Kitchen Offers: Burger Deals from 189 EGP",
-          "description": "Willy's Kitchen offers in Egypt: 5 burger deals from 189 EGP, saving up to 48%, like Max 200G for 199 EGP instead of 319. Prices from the official menu."
+          "title": "Willy's Kitchen Offers: Burger Deals from 199 EGP",
+          "description": "Willy's Kitchen offers in Egypt: 4 burger deals from 199 EGP, saving up to 49%, like Max 200G for 199 EGP instead of 362. Prices from the official menu."
         },
         "ar": {
-          "title": "عروض ويليز كيتشن: وجبات برجر تبدأ من 189 جنيه",
-          "description": "عروض ويليز كيتشن في مصر: 5 عروض برجر تبدأ من 189 جنيه ووفّر حتى 48%، مثل Max 200G بـ 199 جنيه بدل 319. الأسعار من المنيو الرسمي."
+          "title": "عروض ويليز كيتشن: وجبات برجر تبدأ من 199 جنيه",
+          "description": "عروض ويليز كيتشن في مصر: 4 عروض برجر تبدأ من 199 جنيه ووفّر حتى 49%، مثل Max 200G بـ 199 جنيه بدل 362. الأسعار من المنيو الرسمي."
         }
       },
       "offers": [
         {
-          "name": "Real Tasty Offer",
-          "items": { "en": "Real Tasty sandwich + fries + cola", "ar": "ساندويتش Real Tasty + بطاطس + كولا" },
-          "price": 189,
-          "was": 259
-        },
-        {
           "name": "Max 200G",
           "items": { "en": "200g sandwich + fries + cola", "ar": "ساندويتش 200 جرام + بطاطس + كولا" },
           "price": 199,
-          "was": 319
+          "was": 362
         },
         {
           "name": "Double Double",
@@ -49,14 +43,14 @@
         {
           "name": "Triple Flash",
           "items": { "en": "3 sandwiches (140g) + 3 fries or colas", "ar": "3 ساندويتش 140 جرام + 3 بطاطس أو كولا" },
-          "price": 393,
+          "price": 399,
           "was": 762
         },
         {
           "name": "The 4X Bucket",
           "items": { "en": "4 sandwiches (140g) + 4 fries + 4 colas + a chips bucket with a cup of cheese", "ar": "4 ساندويتش 140 جرام + 4 بطاطس + 4 كولا + باكت شيبس مع كوب جبنة" },
-          "price": 797,
-          "was": 1385
+          "price": 799,
+          "was": 1557
         }
       ]
     },

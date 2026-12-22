@@ -19,6 +19,7 @@ my $OUT   = "$ROOT/public";
 my $SITE  = 'https://foodidu.com';
 my @LANGS = ('en', 'ar');
 my $NOW   = time;
+my $TODAY = strftime('%Y-%m-%d', localtime $NOW);
 my $YEAR  = strftime('%Y', gmtime $NOW);
 my $FORM_URL = 'https://script.google.com/macros/s/AKfycbyxKza22srkcMWv5bFGp4ZzQ0ulZaVc29RV_8brZ6l_Zih_rxz0tdMCHrM_CDvQ84-d/exec';
 my @SOCIAL = (
@@ -161,6 +162,41 @@ my $RO_FILE = "$ROOT/data/restaurant-offers.json";
 my @RESTS = -f $RO_FILE ? @{ JSON::PP->new->utf8->decode(slurp($RO_FILE, 1))->{restaurants} // [] } : ();
 my $RO_DATE = -f $RO_FILE ? mdate($RO_FILE) : $DATA_DATE;
 my %RO_DATES = -f $RO_FILE ? %{ part_dates($RO_FILE, sub { +{ map { (($_->{key} // '') => $_) } @{ $_[0]{restaurants} } } }) } : ();
+# Offers collected from the internet (data/offers.json): coupons bought from Waffarha, bank card offers, New Year events. An
+# offer past its end date is dropped here at every build (the deploy runs every night) and by data-until in site.js in between.
+my $OF_FILE = "$ROOT/data/offers.json";
+my $OF = -f $OF_FILE ? JSON::PP->new->utf8->decode(slurp($OF_FILE, 1)) : undef;
+my $OF_DATE = $OF ? mdate($OF_FILE) : $DATA_DATE;
+my @OFCATS = qw(burgers pizza grills sushi breakfast sweets coffee);
+my %OFCAT = (
+  burgers   => { slug => 'burgers-chicken', icon => 'fork', en => 'Burgers, chicken & sandwiches', ar => 'برجر وفراخ وساندوتشات' },
+  pizza     => { slug => 'pizza-pasta', icon => 'pizza', en => 'Pizza, pasta & crepes', ar => 'بيتزا وباستا وكريب' },
+  grills    => { slug => 'grills-oriental', icon => 'store', en => 'Grills, seafood & Egyptian food', ar => 'مشاوي وأسماك وأكل شرقي' },
+  sushi     => { slug => 'sushi-asian', icon => 'pk_rice', en => 'Sushi & Asian food', ar => 'سوشي وأكل آسيوي' },
+  breakfast => { slug => 'breakfast', icon => 'clock', en => 'Breakfast', ar => 'فطار مطاعم وكافيهات' },
+  sweets    => { slug => 'desserts', icon => 'gift', en => 'Desserts & bakery', ar => 'حلويات ومخبوزات' },
+  coffee    => { slug => 'coffee-drinks', icon => 'pk_coffee', en => 'Coffee & drinks', ar => 'قهوة ومشروبات' },
+);
+my @OFAREAS = (   # key, English, Arabic
+  ['new-cairo', 'New Cairo', 'التجمع والقاهرة الجديدة'], ['nasr-city', 'Nasr City', 'مدينة نصر'], ['heliopolis', 'Heliopolis', 'مصر الجديدة وشيراتون'], ['maadi', 'Maadi', 'المعادي'],
+  ['zayed-october', 'Zayed & October', 'زايد وأكتوبر'], ['dokki', 'Dokki, Mohandiseen & Zamalek', 'الدقي والمهندسين والزمالك'], ['giza', 'Haram, Faisal & Giza', 'الهرم وفيصل والجيزة'], ['alex', 'Alexandria', 'الإسكندرية'], ['online', 'Online', 'أونلاين'],
+);
+my %OFAREA = map { ($_->[0] => { en => $_->[1], ar => $_->[2] }) } @OFAREAS;
+if ($OF) {
+  for my $c (@{ $OF->{coupons} }) {
+    my $id = $c->{id} // '';
+    die "data/offers.json: coupon $id has an unknown cat\n" unless $OFCAT{ $c->{cat} // '' };
+    die "data/offers.json: coupon $id has an unknown area\n" if grep { !$OFAREA{$_} } @{ $c->{areas} };
+    die "data/offers.json: coupon $id needs \"until\" as YYYY-MM-DD\n" unless ($c->{until} // '') =~ /^\d{4}-\d\d-\d\d$/;
+    die "data/offers.json: coupon $id: \"price\" must be lower than \"was\"\n" unless $c->{price} > 0 && $c->{price} < $c->{was};
+  }
+  my $live = sub { my $k = shift; [ grep { ($_->{$k} // '9999') ge $TODAY } @{ $_[0] } ] };
+  $OF->{coupons} = $live->('until', $OF->{coupons});
+  $_->{items} = $live->('until', $_->{items}) for @{ $OF->{banks} };
+  $OF->{banks} = [ grep { @{ $_->{items} } } @{ $OF->{banks} } ];
+  $OF->{direct} = $live->('until', $OF->{direct} // []);
+  $OF->{events} = $live->('date', $OF->{events} // []);
+}
 my $LP_FILE = "$ROOT/data/landings.json";   # landing pages for paid ads: noindex, one language each (see its _help)
 my @LANDINGS = -f $LP_FILE ? @{ JSON::PP->new->utf8->decode(slurp($LP_FILE, 1))->{landings} // [] } : ();
 my $FT_FILE = "$ROOT/data/featured.json";
@@ -178,7 +214,6 @@ sub biz_date { my $l = shift; (sort grep { $_ } map { $BIZ_DATES{"$_/$l"} } 'com
 my $BLOG_FILE = "$ROOT/data/blog.json";
 my @POSTS = -f $BLOG_FILE ? @{ JSON::PP->new->utf8->decode(slurp($BLOG_FILE, 1))->{posts} // [] } : ();
 my @PUB = sort { $b->{published} cmp $a->{published} } grep { ($_->{status} // '') eq 'published' } @POSTS;   # published articles, newest first
-my $TODAY = strftime('%Y-%m-%d', localtime $NOW);
 # A brand can carry its next code in "next" (with "from": YYYY-MM-DD): from that day its fields replace the current ones.
 # The nightly build makes the switch, so a partner's new code goes live on its first valid day.
 for my $b (@BRANDS) { my $n = $b->{next} or next; next unless ($n->{from} // "9999") le $TODAY; $b->{$_} = $n->{$_} for grep { !/^(_help|from)$/ } keys %$n; delete $b->{next}; }
@@ -271,6 +306,22 @@ my %S = (
   ab_q5 => 'How does Foodidu check its codes?', ab_a5 => 'Our team checks codes by hand. Every code shows its conditions, and a recently checked code shows the date of the check on its page.',
   ab_q6 => 'How can a restaurant work with Foodidu?', ab_a6 => 'Through {link}: send an exclusive promo code for Foodidu users, or ask for a QR menu, a loyalty program or an ordering website. It starts free.',
   nav_best => 'Best restaurants',
+  of_nav => 'Restaurant offers today', of_h1 => 'Restaurant offers in Egypt', of_title => 'Restaurant Offers in Egypt: Coupons & Bank Deals',
+  of_desc => '{n} restaurant and café offers in Egypt in one place, up to {max}% off: discount coupons, bank card deals and weekly offers, each with its source and end date.',
+  of_lede => '{n} offers from restaurants, coupon sites and banks, up to {max}% off. Every offer has a link to its source, and expired ones are removed.',
+  of_checked => 'Prices checked on {date}', of_eyebrow => 'Offers', of_kinds => 'What are you in the mood for?',
+  of_top => 'The biggest savings', of_top_sub => 'The highest discounts right now, from different places.', of_all => 'All offers',
+  of_buy_note => '<b>How it works:</b> buy the coupon from Waffarha first, then show it at the place. Waffarha sells the coupon, not Foodidu.',
+  of_buy => 'Buy from Waffarha', of_until => 'Until {date}', of_save => '{p}% off', of_more => '+{n} more on the coupon page', of_branches => 'Cairo and other cities',
+  of_one => 'One per customer', of_etisalat => 'Etisalat money wallet only', of_all_areas => 'All areas', of_areas => 'Filter by area', of_empty => 'No offers here right now. New ones are on the way.', of_none_area => 'No offers in this area right now. Try another one.',
+  of_cat_title => '{cat}: offers in Egypt', of_cat_desc => '{n} on {cat} in Egypt, up to {max}% off. See the price before and after, the areas, the end date and where to buy each coupon.',
+  of_cat_lede => '{n}, up to {max}% off. Pick your area to see what is near you.',
+  of_bank_h1 => 'Bank card restaurant offers', of_bank_title => 'Bank Card Restaurant Offers in Egypt', of_bank_desc => 'Restaurant discounts in Egypt with NBK, ABK, Banque Misr, NBE and QNB cards, up to {max}% off, with each offer\'s conditions, end date and source.',
+  of_bank_lede => 'Discounts of up to {max}% when you pay with your bank card. Check the card type before you order.', of_bank_sub => 'Have an NBK, ABK or Banque Misr card? Look here first.', of_bank_all => 'All bank offers', of_source => "Bank's page", of_nodate => 'No end date given', of_check => 'Confirm with the bank',
+  of_ny => "New Year's Eve", of_ny_sub => 'Dinners and brunch, price per person.', of_person => 'per person', of_details => 'Details', of_direct => 'Straight from the restaurant', of_direct_sub => 'Offers on the restaurant\'s own menu, with no coupon to buy.',
+  of_q1 => 'How do Waffarha coupons work?', of_a1 => 'You buy the coupon on Waffarha at the price shown, then use it at the restaurant before its end date. Read the conditions on the coupon page before you pay: some coupons are for dine-in only or for certain branches.',
+  of_q2 => 'Are the prices up to date?', of_a2 => 'We checked them on {date}. Prices can change, so the price on the source page is the one that counts.',
+  of_q3 => 'What happens when an offer ends?', of_a3 => 'It leaves this page by itself the day after its end date.',
   dd_nav => 'Day deals', dd_eyebrow => 'Weekly day deals', dd_title => 'Deals that come back every week',
   dd_sub => "Some brands run a special offer on a fixed day of the week. Here's what's on and when.",
   dd_all => 'All day deals', dd_every => 'Every', dd_today => 'Today!', dd_source => 'Source',
@@ -522,6 +573,22 @@ my %S = (
   ab_q5 => 'كيف يراجع Foodidu الأكواد؟', ab_a5 => 'يراجع فريقنا الأكواد يدوياً. كل كود يظهر بشروطه، والكود الذي روجع مؤخراً يظهر في صفحته تاريخ المراجعة.',
   ab_q6 => 'كيف يتعاون مطعم مع Foodidu؟', ab_a6 => 'من خلال {link}: أرسل كود خصم حصرياً لعملاء Foodidu، أو اطلب منيو QR أو برنامج ولاء أو موقع طلبات. البداية مجانية.',
   nav_best => 'أفضل المطاعم',
+  of_nav => 'عروض المطاعم', of_h1 => 'عروض المطاعم في مصر', of_title => 'عروض المطاعم في مصر: كوبونات وعروض البنوك',
+  of_desc => '{n} من مطاعم وكافيهات مصر في مكان واحد بخصم يصل إلى {max}%: كوبونات خصم وعروض كروت البنوك وعروض أسبوعية، مع مصدر كل عرض وتاريخ انتهائه.',
+  of_lede => '{n} من المطاعم ومواقع الكوبونات والبنوك، بخصم يصل إلى <bdi>{max}%</bdi>. مع كل عرض رابط مصدره، والعرض المنتهي يُحذف.',
+  of_checked => 'راجعنا الأسعار يوم {date}', of_eyebrow => 'العروض', of_kinds => 'نفسك في إيه؟',
+  of_top => 'أكبر توفير', of_top_sub => 'أعلى الخصومات الموجودة الآن من أماكن مختلفة.', of_all => 'كل العروض',
+  of_buy_note => '<b>طريقة الاستخدام:</b> اشترِ الكوبون من وفرها أولاً، ثم استخدمه في المكان. الكوبون تبيعه وفرها وليس فوديدو.',
+  of_buy => 'اشترِ من وفرها', of_until => 'حتى {date}', of_save => 'خصم <bdi>{p}%</bdi>', of_more => '+{n} في صفحة الكوبون', of_branches => 'القاهرة ومدن أخرى',
+  of_one => 'كوبون واحد لكل عميل', of_etisalat => 'الدفع بمحفظة Etisalat money فقط', of_all_areas => 'كل المناطق', of_areas => 'اختر المنطقة', of_empty => 'لا توجد عروض هنا حالياً، وسنضيف الجديد قريباً.', of_none_area => 'لا توجد عروض في هذه المنطقة حالياً. جرّب منطقة أخرى.',
+  of_cat_title => 'عروض {cat} في مصر', of_cat_desc => '{n} على {cat} في مصر بخصم يصل إلى {max}%. اعرف السعر قبل وبعد الخصم والمناطق وتاريخ الانتهاء ومكان شراء كل كوبون.',
+  of_cat_lede => '{n} بخصم يصل إلى <bdi>{max}%</bdi>. اختر منطقتك لترى القريب منك.',
+  of_bank_h1 => 'عروض البنوك على المطاعم', of_bank_title => 'عروض البنوك على المطاعم في مصر', of_bank_desc => 'خصومات المطاعم في مصر بكروت بنك NBK وABK وبنك مصر والبنك الأهلي وQNB حتى {max}%، مع شروط كل عرض وتاريخ انتهائه ومصدره.',
+  of_bank_lede => 'خصم يصل إلى <bdi>{max}%</bdi> عند الدفع بكارت البنك. تأكد من نوع الكارت قبل الطلب.', of_bank_sub => 'معك كارت NBK أو ABK أو بنك مصر؟ ابدأ من هنا.', of_bank_all => 'كل عروض البنوك', of_source => 'صفحة البنك', of_nodate => 'بدون تاريخ انتهاء معلن', of_check => 'تأكد من البنك',
+  of_ny => 'ليلة رأس السنة', of_ny_sub => 'عشاء وبرانش، والسعر للفرد.', of_person => 'للفرد', of_details => 'التفاصيل', of_direct => 'من المطعم مباشرة', of_direct_sub => 'عروض من منيو المطعم نفسه، بدون شراء كوبون.',
+  of_q1 => 'كيف تعمل كوبونات وفرها؟', of_a1 => 'تشتري الكوبون من موقع وفرها بالسعر المكتوب، ثم تستخدمه في المطعم قبل تاريخ انتهائه. اقرأ الشروط في صفحة الكوبون قبل الدفع، فبعض الكوبونات للأكل داخل المطعم فقط أو لفروع محددة.',
+  of_q2 => 'هل الأسعار محدّثة؟', of_a2 => 'راجعناها يوم {date}. قد تتغير الأسعار، والسعر الموجود في صفحة المصدر هو المعتمد.',
+  of_q3 => 'ماذا يحدث عندما ينتهي العرض؟', of_a3 => 'يُحذف من الصفحة تلقائياً في اليوم التالي لتاريخ انتهائه.',
   dd_nav => 'عروض الأيام', dd_eyebrow => 'عروض الأيام', dd_title => 'عروض تتكرر كل أسبوع',
   dd_sub => 'بعض العلامات التجارية تقدّم عرضاً خاصاً في يوم ثابت من الأسبوع. هنا تعرف العرض وموعده.',
   dd_all => 'كل عروض الأيام', dd_every => 'كل', dd_today => 'اليوم!', dd_source => 'المصدر',
@@ -1174,6 +1241,7 @@ $a{body}
 <li><a href="$codes">@{[ T($l, 'foot_all') ]}</a></li>
 @{[ @FO ? '<li><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . T($l, 'fo_h1') . '</a></li>' : '' ]}
 <li><a href="@{[ path_for($l, '/code-finder/') ]}">@{[ T($l, 'cf_nav') ]}</a></li>
+@{[ $OF ? '<li><a href="' . path_for($l, '/offers/') . '">' . T($l, 'of_nav') . '</a></li>' : '' ]}
 @{[ @DDEALS ? '<li><a href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_nav') . '</a></li>' : '' ]}
 @{[ @PUB ? '<li><a href="' . path_for($l, '/blog/') . '">' . T($l, 'blog_h1') . '</a></li>' : '' ]}
 @{[ -f "$ROOT/data/places.json" ? '<li><a href="' . path_for($l, '/best/') . '">' . ($l eq 'ar' ? 'أفضل المطاعم في مصر' : 'Best restaurants in Egypt') . '</a></li>' : '' ]}
@@ -1403,6 +1471,37 @@ sub dday_card {
 }
 sub by_weekday { sort { $DAYI{ $a->{days}[0] } <=> $DAYI{ $b->{days}[0] } } @_ }   # Saturday first; JS moves today's deal to the top
 sub dday_list { my ($l, @ds) = @_; '<ul class="dday-list">' . join('', map { '<li>' . dday_card($_, $l) . '</li>' } by_weekday(@ds)) . '</ul>' }
+# ---------- offers collected from the internet (data/offers.json)
+sub of_cat_url { my ($c, $l) = @_; path_for($l, "/offers/$OFCAT{$c}{slug}/") }
+sub of_all_n { $OF ? @{ $OF->{coupons} } + @{ $OF->{direct} } + @{ $OF->{events} } + (map { my $n = 0; $n += @{ $_->{items} } for @{ $OF->{banks} }; $n } 1)[0] : 0 }
+sub of_max { my $m = 0; for (@_) { my $p = $_->{pct} // save_pct($_); $m = $p if $p > $m } $m }
+sub of_until { my ($l, $d) = @_; '<span>' . icon('calendar') . ($d ? T($l, 'of_until', date => fmt_date($l, $d)) : T($l, 'of_nodate')) . '</span>' }
+sub of_row {   # one Waffarha coupon
+  my ($o, $l, $h) = @_;
+  my @a = map { $OFAREA{$_}{$l} } @{ $o->{areas} };
+  my $where = !@a ? T($l, 'of_branches') : esc(join($l eq 'ar' ? '، ' : ', ', @a[0 .. ($#a > 1 ? 1 : $#a)])) . (@a > 2 ? ' <bdi>+' . (@a - 2) . '</bdi>' : '');
+  (my $url = $o->{url}) =~ s{/ar/}{/en/} if $l eq 'en'; $url //= $o->{url};
+  '<li class="ofr" data-cat="' . $o->{cat} . '" data-region="' . join(' ', @{ $o->{areas} }) . qq{" data-until="$o->{until}"><span class="ofr-pct">} . T($l, 'of_save', p => save_pct($o)) . '</span>'
+  . qq{<$h dir="auto">} . esc($o->{name}{$l}) . qq{</$h><p class="ofr-what" dir="auto">} . esc($o->{offer}{$l}) . '</p>'
+  . '<p class="ofr-price"><b>' . fmt_n($o->{price}) . '</b> ' . T($l, 'egp') . ' <s>' . fmt_n($o->{was}) . '</s></p>'
+  . '<p class="ofr-meta"><span>' . icon('pin') . "<span>$where</span></span>" . of_until($l, $o->{until}) . join('', map { '<span>' . icon('info') . T($l, "of_$_") . '</span>' } @{ $o->{flags} // [] }) . ($o->{more} ? '<span>' . T($l, 'of_more', n => $o->{more}) . '</span>' : '') . '</p>'
+  . '<a class="btn btn-line" href="' . esc($url) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click" data-deal="waffarha-' . $o->{id} . '">' . T($l, 'of_buy') . '</a></li>';
+}
+sub of_card_row {   # an offer without a price: bank cards and the restaurant's own
+  my ($o, $l, $h, $url, $label) = @_;
+  '<li class="ofr"' . ($o->{until} ? qq{ data-until="$o->{until}"} : '') . '><span class="ofr-pct">' . T($l, 'of_save', p => $o->{pct}) . qq{</span><$h dir="auto">} . esc($o->{name}{$l}) . "</$h>"
+  . ($o->{offer} ? '<p class="ofr-what">' . esc($o->{offer}{$l}) . '</p>' : '') . ($o->{note} ? '<p class="ofr-what">' . esc($o->{note}{$l}) . '</p>' : '')
+  . '<p class="ofr-meta">' . of_until($l, $o->{until}) . ($o->{check} ? '<span>' . icon('info') . T($l, 'of_check') . '</span>' : '') . '</p>'
+  . '<a class="ofr-src" href="' . esc($o->{url} // $url) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . $label . ' ' . icon('external') . '</a></li>';
+}
+sub of_cats {   # links to the kinds of food, with how many offers each has
+  my ($l, $not) = @_;
+  join '', map { my $c = $_; my @o = grep { $_->{cat} eq $c } @{ $OF->{coupons} };
+    @o && $c ne ($not // '') ? '<a class="cat" href="' . of_cat_url($c, $l) . '"><span class="ic">' . icon($OFCAT{$c}{icon}) . '</span><span><b>' . esc($OFCAT{$c}{$l}) . '</b><small>' . noffers($l, scalar @o) . '</small></span>' . icon('arrow', 'go flip') . '</a>' : '' } @OFCATS;
+}
+sub of_top {   # the biggest savings, one per place
+  my %s; my @o = grep { !$s{ $_->{name}{en} }++ } sort { save_pct($b) <=> save_pct($a) } @{ $OF->{coupons} }; my $n = shift; @o > $n ? @o[0 .. $n - 1] : @o;
+}
 # ---------- restaurant menu offers (no code; price vs. menu price)
 sub noffers  { my ($l, $n) = @_; return $n == 1 ? '1 offer' : "$n offers" if $l eq 'en'; return $n == 1 ? 'عرض واحد' : $n == 2 ? 'عرضان' : $n <= 10 ? "$n عروض" : "$n عرضاً" }
 sub fmt_n    { my $n = shift; 1 while $n =~ s/^(\d+)(\d{3})/$1,$2/; $n }
@@ -1619,6 +1718,7 @@ for my $l (@LANGS) {
 <ul class="ticket-list">$featured</ul>
 @{[ $nfeat > 6 ? qq{<p class="more-mobile"><a class="btn btn-ink" href="$codes">} . T($l, 'h_see_all', n => $NCODES) . ' ' . icon('arrow', 'flip') . '</a></p>' : '' ]}
 </section>
+@{[ $OF && @{ $OF->{coupons} } ? qq{<section class="wrap section-tight home-of" aria-labelledby="hof-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'of_eyebrow') . qq{</p><h2 class="h2" id="hof-title">} . T($l, 'of_h1') . '</h2><p class="section-sub">' . T($l, 'of_lede', n => noffers($l, of_all_n()), max => of_max(@{ $OF->{coupons} })) . qq{</p></div><a class="btn btn-ink" href="} . path_for($l, '/offers/') . '">' . T($l, 'of_all') . ' ' . icon('arrow', 'flip') . '</a></div><ul class="ofr-list">' . join('', map { of_row($_, $l, 'h3') } of_top(4)) . '</ul></section>' : '' ]}
 @{[ @DDEALS ? qq{<section class="wrap section-tight home-dd" aria-labelledby="dd-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'dd_eyebrow') . qq{</p><h2 class="h2" id="dd-title">} . T($l, 'dd_title') . '</h2><p class="section-sub">' . T($l, 'dd_sub') . qq{</p></div><a class="btn btn-ink" href="} . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a></div>' . dday_list($l, @DDEALS) . (@DDEALS > 3 ? '<p class="more-dd"><a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' (' . scalar(@DDEALS) . ') ' . icon('arrow', 'flip') . '</a></p>' : '') . '</section>' : '' ]}
 @{[ wa_cta($l) ]}
 <section class="wrap section-tight home-brands" aria-labelledby="brands-title">
@@ -1898,6 +1998,62 @@ HTML
       pagetype => 'CollectionPage', og => "/img/og/codes-$l.png", lastmod => (sort map { $_->{updated} // $_->{published} } @PUB)[-1],
       ld => [ { '@type' => 'ItemList', name => T($l, 'blog_h1'), numberOfItems => scalar @PUB,
         itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->{h1}{$l}, url => absu(post_url($_, $l)) } } @PUB ] } ]);
+  }
+
+  # ---------- offers collected from the internet: /offers/, one page per kind of food, and the bank cards
+  if ($OF) {
+    my $hub = path_for($l, '/offers/');
+    my $root = [[T($l, 'home'), path_for($l, '/')], [T($l, 'of_h1'), $hub]];
+    my $date = fmt_date($l, $OF->{lastChecked});
+    my $hero = sub { my ($crumbs, $h1, $lede) = @_;
+      '<section class="page-hero"><div class="wrap">' . crumbs_html($l, $crumbs) . "<h1>$h1</h1><p class=\"lede\">$lede</p><p class=\"checked\">" . icon('shield') . T($l, 'of_checked', date => $date) . '</p></div></section><div class="scallop" aria-hidden="true"></div>' };
+    my $head = sub { my ($id, $t, $sub, $btn) = @_; qq{<div class="section-head"><div><h2 class="h2" id="$id">$t</h2>} . ($sub ? qq{<p class="section-sub">$sub</p>} : '') . '</div>' . ($btn // '') . '</div>' };
+    my $note = '<p class="ofr-note">' . icon('info') . '<span>' . T($l, 'of_buy_note') . '</span></p>';
+    my $og = "/img/og/codes-$l.png";
+    my $page = sub { my (%p) = @_; my $t = $p{title};
+      layout(lang => $l, key => $p{key}, title => (length($t) + 10 <= 65 ? "$t | Foodidu" : $t), desc => $p{desc}, body => $p{body}, nav => 'offers', crumbs => $p{crumbs}, pagetype => 'CollectionPage', og => $og, lastmod => $OF_DATE, ld => $p{ld} // [], hold => $p{hold}) };
+    my @cp = @{ $OF->{coupons} };
+    my @bi = map { @{ $_->{items} } } @{ $OF->{banks} };
+
+    # the hub
+    my %v = (n => noffers($l, of_all_n()), max => of_max(@cp, @bi));
+    my @qa = map { [T($l, "of_q$_"), T($l, "of_a$_", date => $date)] } 1 .. 3;
+    my $cats = of_cats($l);
+    $cats .= '<a class="cat" href="' . path_for($l, '/offers/bank-cards/') . '"><span class="ic">' . icon('shield') . '</span><span><b>' . T($l, 'of_bank_h1') . '</b><small>' . noffers($l, scalar @bi) . '</small></span>' . icon('arrow', 'go flip') . '</a>' if @bi;
+    my $body = $hero->($root, T($l, 'of_h1'), T($l, 'of_lede', %v))
+      . '<section class="wrap section-tight" aria-labelledby="of-k">' . $head->('of-k', T($l, 'of_kinds')) . "<div class=\"cats\">$cats</div></section>"
+      . (@cp ? '<section class="wrap section-tight" aria-labelledby="of-t">' . $head->('of-t', T($l, 'of_top'), T($l, 'of_top_sub')) . $note . '<ul class="ofr-list">' . join('', map { of_row($_, $l, 'h3') } of_top(12)) . '</ul></section>' : '')
+      . (@{ $OF->{events} } ? '<section class="wrap section-tight" aria-labelledby="of-n">' . $head->('of-n', T($l, 'of_ny'), T($l, 'of_ny_sub')) . '<ul class="ofr-list">' . join('', map { my $e = $_;
+          qq{<li class="ofr" data-until="$e->{date}"><h3 dir="auto">} . esc($e->{name}{$l}) . '</h3><p class="ofr-what">' . esc($e->{title}{$l}) . '</p><p class="ofr-price"><b>' . fmt_n($e->{price}) . '</b> ' . T($l, 'egp') . ' ' . T($l, 'of_person') . '</p><p class="ofr-meta"><span>' . icon('calendar') . fmt_date($l, $e->{date}) . '</span></p><a class="ofr-src" href="' . esc($e->{url}) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . T($l, 'of_details') . ' ' . icon('external') . '</a></li>' } @{ $OF->{events} }) . '</ul></section>' : '')
+      . '<section class="wrap section-tight" aria-labelledby="of-d">' . $head->('of-d', T($l, 'of_direct'), T($l, 'of_direct_sub'), '<a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a>') . '<ul class="brand-cards">' . join('', map { rest_card($_, $l) } @RESTS) . '</ul>'
+      . (@{ $OF->{direct} } ? '<ul class="ofr-list ofr-after">' . join('', map { of_card_row($_, $l, 'h3', $_->{url}, T($l, 'of_details')) } @{ $OF->{direct} }) . '</ul>' : '') . '</section>'
+      . '<section class="wrap section-tight two-col" aria-labelledby="of-f"><div><p class="eyebrow">' . T($l, 'faq_eyebrow') . '</p><h2 class="h2" id="of-f">' . T($l, 'faq_title') . '</h2></div>' . faq_html(@qa) . '</section>' . wa_cta($l);
+    $page->(key => '/offers/', title => T($l, 'of_title'), desc => strip_tags(T($l, 'of_desc', %v)), body => $body, crumbs => $root, ld => [ faq_ld(@qa) ]);
+
+    # one page per kind of food; a kind with nothing left keeps its address, out of Google until it has offers again
+    for my $c (@OFCATS) {
+      my @o = grep { $_->{cat} eq $c } @cp;
+      my $cn = $OFCAT{$c}{$l};
+      my %cv = (n => noffers($l, scalar @o), max => of_max(@o), cat => $cn);
+      my %in; $in{$_}++ for map { @{ $_->{areas} } } @o;
+      my $chips = qq{<button type="button" class="chip" data-filter="region" data-value="all" aria-pressed="true">} . T($l, 'of_all_areas') . ' <span class="n">' . @o . '</span></button>'
+        . join('', map { qq{<button type="button" class="chip" data-filter="region" data-value="$_->[0]" aria-pressed="false">} . esc($_->[$l eq 'ar' ? 2 : 1]) . qq{ <span class="n">$in{$_->[0]}</span></button>} } grep { $in{ $_->[0] } } @OFAREAS);
+      my $t = Te($l, 'of_cat_title', cat => $l eq 'en' ? ucfirst $cn : $cn);
+      my $crumbs = [@$root, [$cn, of_cat_url($c, $l)]];
+      my $cb = $hero->($crumbs, $t, @o ? T($l, 'of_cat_lede', %cv) : T($l, 'of_empty'));
+      $cb .= '<section class="wrap section-tight"><div class="filters ofr-areas" role="group" aria-label="' . T($l, 'of_areas') . qq{">$chips</div>$note<ul class="ofr-list" data-filterable>} . join('', map { of_row($_, $l, 'h2') } @o) . '</ul><p class="empty" data-empty hidden>' . T($l, 'of_none_area') . '</p></section>' if @o;
+      $cb .= '<section class="wrap section-tight" aria-labelledby="of-o">' . $head->('of-o', T($l, 'of_kinds')) . '<div class="cats">' . of_cats($l, $c) . '</div></section>' . wa_cta($l);
+      $page->(key => "/offers/$OFCAT{$c}{slug}/", title => T($l, 'of_cat_title', cat => $cn), desc => T($l, 'of_cat_desc', %cv, ($l eq 'en' ? (cat => lcfirst $cn) : ())), body => $cb, crumbs => $crumbs, hold => !@o);
+    }
+
+    # bank cards
+    my %bv = (max => of_max(@bi));
+    my $crumbs = [@$root, [T($l, 'of_bank_h1'), path_for($l, '/offers/bank-cards/')]];
+    my $bb = $hero->($crumbs, T($l, 'of_bank_h1'), @bi ? T($l, 'of_bank_lede', %bv) : T($l, 'of_empty'))
+      . '<div class="wrap section-tight">' . join('', map { my $b = $_; qq{<section class="group" aria-labelledby="b-$b->{key}"><div class="group-head"><h2 id="b-$b->{key}">} . esc($b->{name}{$l}) . '</h2><span class="n">' . noffers($l, scalar @{ $b->{items} }) . '</span></div><p class="ofr-note">' . icon('info') . '<span>' . esc($b->{note}{$l}) . '</span></p><ul class="ofr-list">'
+        . join('', map { of_card_row($_, $l, 'h3', $b->{url}, T($l, $_->{check} ? 'dd_source' : 'of_source')) } @{ $b->{items} }) . '</ul></section>' } @{ $OF->{banks} }) . '</div>'
+      . '<section class="wrap section-tight" aria-labelledby="of-o">' . $head->('of-o', T($l, 'of_kinds')) . '<div class="cats">' . of_cats($l) . '</div></section>' . wa_cta($l);
+    $page->(key => '/offers/bank-cards/', title => T($l, 'of_bank_title'), desc => T($l, 'of_bank_desc', %bv), body => $bb, crumbs => $crumbs, hold => !@bi);
   }
 
   # ---------- day deals page
@@ -3086,6 +3242,7 @@ for my $l (@LANGS) {
       . "- [About Foodidu](" . $u->('/about/') . "): what Foodidu is, the website and the app, how codes are checked, official links\n"
       . "- [All promo codes](" . $u->('/promo-codes/') . "): every code on Foodidu, by category\n"
       . (@FO ? "- [First order promo codes](" . $u->('/first-order-promo-codes/') . "): codes for a first order on an app or website\n" : '')
+      . ($OF ? "- [Restaurant offers in Egypt](" . $u->('/offers/') . "): coupons and bank card offers with their source and end date\n" : '')
       . (@DDEALS ? "- [Weekly day deals](" . $u->('/day-deals/') . "): offers that come back on the same weekday\n" : '')
       . "- [Code finder](" . $u->('/code-finder/') . "): paste a product link and get that store's codes\n"
       . (@PUB ? "- [Blog](" . $u->('/blog/') . "): saving guides and sale dates\n" : '')
