@@ -237,7 +237,7 @@ One-time setup:
 AI assistants describe Foodidu from what they find on the web. Three things on the site give them the facts first-hand:
 
 - **`/about/` and `/ar/about/`**: what Foodidu is (the website and the iPhone/Android app), how codes are checked, Foodidu Business, every official link, the official logo, a row of real app screens and an FAQ. JSON-LD: `AboutPage` about the `Organization`, the app (`MobileApplication`) and the FAQ. Texts are the `ab_*` strings in `tools/build.pl`.
-- **The app in JSON-LD** (`app_ld` in `tools/build.pl`, on the home page and `/about/`): both stores, the logo, and the screens in `static/img/app/<lang>/` as `screenshot`. These come from the App Store screenshots (`store_assets/screenshots/` in the app repo), resized to 540 px WebP; replace them when the app looks different. The `Organization` lists the stores and YouTube in `sameAs`.
+- **The app in JSON-LD** (`app_ld` in `tools/build.pl`, on the home page and `/about/`): both stores, the logo, and the screens in `static/img/app/<lang>/` as `screenshot`. These come from the App Store screenshots (`store_assets/screenshots/` in the app repo), resized to 540 px WebP; replace them when the app looks different (their address in the pages changes with the picture, so visitors get the new one at once). The `Organization` lists the stores and YouTube in `sameAs`.
 - **`/llms.txt`**: a plain-text summary with the main pages, every Foodidu Business page (with the plans in one line), every brand's code page and every indexable best-places list, rebuilt from the data and the pages on every build (the business and best-places lines come from the titles and descriptions of the pages just built, kept in `@PAGES`).
 
 Keep the same logo, name and description everywhere else too (App Store, Google Play, social profiles): assistants trust facts that agree across sources.
@@ -249,6 +249,7 @@ Keep the same logo, name and description everywhere else too (App Store, Google 
 - JSON-LD: Organization, WebSite, WebPage, BreadcrumbList, FAQPage, ItemList.
 - Open Graph + Twitter images (1200×630) for every page in both languages.
 - `sitemap.xml` with language alternates, `robots.txt`, real 404 page (no more "every URL returns the home page").
+- Visitors always get the newest version of a page: `firebase.json` tells browsers to ask again each time (`max-age=0`), with one rule for `*.html` and one (`regex`) for addresses that end in `/`, which is every page. CSS and JS have a hash in their name and are kept for a year; images for 30 days, so give a replaced image a new name.
 - 301 redirects from the old URLs (`/KFC-PromoCode/index.html`, `/pages/...`) in `firebase.json`.
 - Fast: ~20 KB (gzipped) of HTML+CSS+JS on the home page, fingerprinted assets cached for a year, analytics loaded after the page.
 

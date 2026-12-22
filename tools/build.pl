@@ -892,6 +892,12 @@ File::Find::find({ no_chdir => 1, wanted => sub {
   spit("$OUT/$dest", $bytes, 1);
 }}, "$ROOT/static");
 sub asset { $ASSET{$_[0]} // $_[0] }
+my %SHOT;
+sub app_shot {   # a screen of the app. Browsers keep /img/ for 30 days, so its address changes with the picture
+  my ($l, $n) = @_;
+  my $u = "/img/app/$l/$n.webp";
+  $SHOT{$u} //= do { open my $fh, '<:raw', "$ROOT/static$u" or die "$u: $!"; local $/; $u . '?v=' . substr(md5_hex(scalar <$fh>), 0, 8) };
+}
 # Logo tiles are 384 px; a 192 px copy (name-192.webp, made by tools/assets.html and the dashboard) covers the small tiles.
 sub small_logo { my $f = shift; (my $s = $f) =~ s/\.(\w+)$/-192.$1/; -f "$ROOT/static/img/brands/$s" ? $s : undef }
 sub logo_src { my $f = $_[0]{logo}; '/img/brands/' . (small_logo($f) // $f) }   # small copy: search results, 44-64 px tiles
@@ -1057,13 +1063,13 @@ sub app_ld {
 }
 sub app_shots {   # a scrolling row of the real app screens
   my ($l) = @_;
-  '<ul class="app-shots">' . join('', map { qq{<li><img src="/img/app/$l/$_->[0].webp" alt="} . T($l, $_->[1]) . qq{" width="540" height="1174" loading="lazy" decoding="async"></li>} } @APP_SHOTS) . '</ul>';
+  '<ul class="app-shots">' . join('', map { qq{<li><img src="} . app_shot($l, $_->[0]) . qq{" alt="} . T($l, $_->[1]) . qq{" width="540" height="1174" loading="lazy" decoding="async"></li>} } @APP_SHOTS) . '</ul>';
 }
 sub app_section {   # what only the app can do, finding places near you, so why it is worth the download; a computer gets the QR code too
   my ($l) = @_;
   my %shot = map { ($_->[0] => $_) } @APP_SHOTS;
   my $feats = join '', map { '<li><span class="ic">' . icon($_->[0]) . '</span><div><h3>' . T($l, "app_d$_->[1]") . '</h3><p>' . T($l, "app_d$_->[1]p") . '</p></div></li>' } (['pin', 1], ['heart', 2], ['menubook', 3], ['megaphone', 4]);
-  my $shots = join '', map { qq{<img src="/img/app/$l/$_->[0].webp" alt="} . T($l, $_->[1]) . qq{" width="540" height="1173" loading="lazy" decoding="async">} } @shot{qw(01_home 02_near_you 06_place)};
+  my $shots = join '', map { qq{<img src="} . app_shot($l, $_->[0]) . qq{" alt="} . T($l, $_->[1]) . qq{" width="540" height="1173" loading="lazy" decoding="async">} } @shot{qw(01_home 02_near_you 06_place)};
   qq{<section class="wrap section-tight" id="app" aria-labelledby="app-title"><div class="app-band"><div class="app-copy">}
   . '<p class="eyebrow">' . T($l, 'app_eyebrow') . qq{</p><h2 class="h2" id="app-title">} . T($l, 'app_title') . '</h2><p class="app-sub">' . T($l, 'app_sub') . '</p>'
   . qq{<ul class="app-feats">$feats</ul><div class="app-get"><img class="app-qr" src="/img/app-qr.svg" alt="} . T($l, 'app_qr') . '" width="112" height="112" loading="lazy"><div><p class="app-get-t">' . T($l, 'app_get') . '</p><p>' . T($l, 'app_get_p') . '</p>'
