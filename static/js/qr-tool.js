@@ -145,7 +145,7 @@
     var n = $("qr-name").value.trim().toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, "-").replace(/^-+|-+$/g, "");
     return (n ? n + "-" : "") + "menu-qr" + (kind === "card" ? "-card" : "") + ".png";
   }
-  function track(kind) { try { if (typeof window.gtag === "function") window.gtag("event", "qr_tool_download", { kind: kind }); } catch (e) {} }
+  function track(kind) { if (window.FoodiduCore) window.FoodiduCore.track("qr_tool_download", { kind: kind }); }
 
   function cardPng() {
     var svg = box.querySelector("svg"), copy = svg.cloneNode(true);

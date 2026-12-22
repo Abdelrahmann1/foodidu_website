@@ -173,10 +173,11 @@ my %OFCAT = (
   pizza     => { slug => 'pizza-pasta', icon => 'pizza', en => 'Pizza, pasta & crepes', ar => 'بيتزا وباستا وكريب' },
   grills    => { slug => 'grills-oriental', icon => 'store', en => 'Grills, seafood & Egyptian food', ar => 'مشاوي وأسماك وأكل شرقي' },
   sushi     => { slug => 'sushi-asian', icon => 'pk_rice', en => 'Sushi & Asian food', ar => 'سوشي وأكل آسيوي' },
-  breakfast => { slug => 'breakfast', icon => 'clock', en => 'Breakfast', ar => 'فطار مطاعم وكافيهات' },
-  sweets    => { slug => 'desserts', icon => 'gift', en => 'Desserts & bakery', ar => 'حلويات ومخبوزات' },
-  coffee    => { slug => 'coffee-drinks', icon => 'pk_coffee', en => 'Coffee & drinks', ar => 'قهوة ومشروبات' },
+  breakfast => { slug => 'breakfast', icon => 'clock', en => 'Breakfast', ar => 'فطار مطاعم وكافيهات', find => 'افطار فطور brunch برانش' },
+  sweets    => { slug => 'desserts', icon => 'gift', en => 'Desserts & bakery', ar => 'حلويات ومخبوزات', find => 'حلو sweets' },
+  coffee    => { slug => 'coffee-drinks', icon => 'pk_coffee', en => 'Coffee & drinks', ar => 'قهوة ومشروبات', find => 'كافيه كافيهات cafe' },
 );
+# "find": other words people type for that kind in the site search
 my @OFAREAS = (   # key, English, Arabic
   ['new-cairo', 'New Cairo', 'التجمع والقاهرة الجديدة'], ['nasr-city', 'Nasr City', 'مدينة نصر'], ['heliopolis', 'Heliopolis', 'مصر الجديدة وشيراتون'], ['maadi', 'Maadi', 'المعادي'],
   ['zayed-october', 'Zayed & October', 'زايد وأكتوبر'], ['dokki', 'Dokki, Mohandiseen & Zamalek', 'الدقي والمهندسين والزمالك'], ['giza', 'Haram, Faisal & Giza', 'الهرم وفيصل والجيزة'], ['alex', 'Alexandria', 'الإسكندرية'], ['online', 'Online', 'أونلاين'],
@@ -233,45 +234,39 @@ my %DAYC = (   # calendar block: "Every Tuesday" / "كل ثلاثاء" (Arabic w
 my %S = (
  en => {
   skip => 'Skip to content', home => 'Home', menu => 'Menu', mainnav => 'Main',
-  nav_codes => 'Promo codes', nav_rest => 'Restaurants', nav_groc => 'Groceries', nav_shop => 'Shopping', nav_partner => 'For restaurants',
+  nav_codes => 'Promo codes', nav_offers => 'Offers', nav_groc => 'Groceries', nav_shop => 'Shopping', nav_partner => 'For restaurants',
   copy => 'Copy', copy_code => 'Copy code', copied => 'Copied', copy_aria => 'Copy code {code}',
   copiedToast => 'Code {code} copied. Paste it at checkout.', copyFail => "Couldn't copy. Select the code and copy it manually.",
   details => 'Details', exclusive => 'Exclusive', eg => 'Egypt', gcc => 'GCC', all => 'All', all_regions => 'All countries',
-  noResults => 'No codes found for that brand yet.', search_label => 'Search for a brand', search_ph => 'Search KFC, noon, Rabbit…', search_btn => 'Search',
+  noResults => 'No code or offer with that name yet.', search_label => 'Search for a code or an offer', search_ph => 'KFC, noon, sushi…', search_btn => 'Search',
+  srCodes => 'Promo codes', srOffers => 'Offers', srAll => 'All results ({n})', goSite => 'Open the site',
   sending => 'Sending…', formOk => 'Thank you! Your application was sent. Our team will contact you soon.',
   formErr => "Sorry, we couldn't send your application. Please try again in a moment.",
   logo_alt => '{name} logo',
   foot_blurb => 'Promo codes and discounts for restaurants, groceries and online shopping in Egypt and the GCC.',
   foot_codes => 'Promo codes', foot_code_link => '{name} promo code', foot_all => 'All promo codes', privacy => 'Privacy policy', terms => 'Terms & conditions',
   foot_sister => 'From the same team: {link} — verified promo codes for Noon, iHerb, DeFacto, Puma and more in Egypt and the Gulf', foot_sister_name => 'Dealora',
-  cookie_settings => 'Cookie settings', made => 'Made with love for food lovers.', disclaimer => 'Brand names and logos belong to their owners. As an Amazon Associate, Foodidu earns from qualifying purchases.',
-  cookie_text => 'We use cookies to understand how Foodidu is used and to improve it.', accept => 'Accept', decline => 'Decline', cookies => 'Cookies',
+  made => 'Made with love for food lovers.', disclaimer => 'Brand names and logos belong to their owners. As an Amazon Associate, Foodidu earns from qualifying purchases.',
   # home
   h_title => 'Foodidu – Promo Codes & Discounts in Egypt and the GCC',
   h_desc => 'Promo codes for KFC, Pizza Hut, noon, Rabbit, Breadfast and more, all in one place and in Arabic and English. Copy a code, check the conditions and save.',
   h_display => 'Every bite,<br> <em>a better price</em>',
   h_kw => 'Promo codes and food deals in Egypt and the GCC',
   h_lede => 'Copy promo codes for KFC, Pizza Hut, Rabbit, noon and more, with the conditions spelled out before you order. Free, no sign-up.',
-  h_fact_region => 'Egypt & GCC', h_fact_free => 'Free, no sign-up', h_top => 'Picked for you', h_orbit => 'Popular brands on Foodidu', h_swipe => 'Swipe',
-  h_cat_eyebrow => 'Browse by category', h_cat_title => 'What are you ordering?',
+  h_lede_of => 'Promo codes for KFC, Pizza Hut, Rabbit, noon and more, plus {n} at restaurants, with the conditions spelled out before you order. Free, no sign-up.',
+  h_fact_free => 'Free, no sign-up', h_top => 'Picked for you', h_orbit => 'Popular brands on Foodidu',
+  h_cats => 'Browse codes and offers', h_c_offers => 'Restaurant offers', h_c_restaurants => 'Restaurant codes', h_c_groceries => 'Grocery codes', h_c_shopping => 'Shopping codes', h_c_first => 'First order codes', h_c_link => 'Got a product link?',
   h_feat_eyebrow => 'Featured codes', h_feat_title => 'Our top codes', h_feat_sub => 'Tap a code to copy it, then paste it at checkout.', h_see_all => 'See all {n} codes',
   h_brands_eyebrow => 'Brands', h_brands_title => 'Every brand on Foodidu', h_brands_sub => 'Tap a brand to see its codes and how to use them.',
-  h_how_eyebrow => 'How it works', h_how_title => 'Saving takes three taps',
+  h_how_title => 'Saving takes three taps',
   h_s1 => 'Find your brand', h_s1p => 'Search or browse restaurants, grocery apps and online stores.',
   h_s2 => 'Copy the code', h_s2p => 'One tap copies it. The conditions are right there, so there are no surprises.',
   h_s3 => 'Paste & save', h_s3p => "Paste it at checkout in the brand's app or website and enjoy the discount.",
-  h_why_eyebrow => 'Why Foodidu', h_why_title => 'Made for people who love a good deal',
-  h_w1 => 'All in one place', h_w1p => 'Codes for restaurants, grocery delivery and online shopping, together on one site.',
-  h_w2 => 'Conditions up front', h_w2p => "Every code shows what it's for: first order, minimum amount or app only.",
-  h_w3 => 'Arabic & English', h_w3p => "Use Foodidu in the language you're most comfortable with.",
-  h_w4 => 'Free, no sign-up', h_w4p => "You don't need an account to use a code. Just copy and save.",
   home_logo => 'Foodidu home', menu_more => 'Language & app',
   app_eyebrow => 'The Foodidu app', app_title => 'Discover restaurants and food near you',
   app_sub => 'Browse restaurants and cafés around you, check opening hours and menus, and catch limited-time offers, all in one app.',
-  app_f1 => 'Restaurants near you', app_f1p => 'Browse restaurants and cafés based on your location.',
-  app_f2 => 'Hours & offers', app_f2p => 'Check opening hours and the special offers each place has.',
-  app_f3 => 'Limited-time deals', app_f3p => 'Catch exclusive promotions and discounts before they end.',
-  app_f4 => 'Menus before you go', app_f4p => 'Explore the menu before you visit, so you know what to order.',
+  app_f1 => 'Restaurants near you', app_f2 => 'Hours & offers', app_f3 => 'Limited-time deals', app_f4 => 'Menus before you go',
+  app_home_title => 'Codes and offers on your phone', app_home_sub => "Promo codes, limited-time offers and the restaurants near you, in one free app.",
   gp_small => 'Get it on', gp_big => 'Google Play', as_small => 'Download on the', as_big => 'App Store', foot_app => 'Get the app',
   org_desc => 'Free website and app for promo codes, restaurant deals and places to eat in Egypt and the GCC.',
   foot_about => 'About Foodidu',
@@ -314,15 +309,16 @@ my %S = (
   of_desc => '{n} restaurant and café offers in Egypt in one place, up to {max}% off: discount coupons, bank card deals and weekly offers, each with its source and end date.',
   of_lede => '{n} offers from restaurants, coupon sites and banks, up to {max}% off. Every offer has a link to its source, and expired ones are removed.',
   of_checked => 'Prices checked on {date}', of_eyebrow => 'Offers', of_kinds => 'What are you in the mood for?',
+  of_res => 'Search results', of_res_go => 'See the offer', of_res_none => 'No offers for that yet. Try a kind of food or an area, like sushi or Maadi.',
   of_top => 'The biggest savings', of_top_sub => 'The highest discounts right now, from different places.', of_all => 'All offers',
   of_buy_note => '<b>How it works:</b> buy the coupon from Waffarha first, then show it at the place. Waffarha sells the coupon, not Foodidu.',
-  of_buy => 'Buy from Waffarha', of_until => 'Until {date}', of_save => '{p}% off', of_more => '+{n} more on the coupon page', of_branches => 'Cairo and other cities',
+  of_buy => 'Buy from Waffarha', of_until => 'Until {date}', of_save => '<bdi>{p}%</bdi> off', of_deal => '{price} EGP instead of {was}', of_more => '+{n} more on the coupon page', of_branches => 'Cairo and other cities',
   of_one => 'One per customer', of_etisalat => 'Etisalat money wallet only', of_all_areas => 'All areas', of_areas => 'Filter by area', of_empty => 'No offers here right now. New ones are on the way.', of_none_area => 'No offers in this area right now. Try another one.',
   of_cat_title => '{cat}: offers in Egypt', of_cat_desc => '{n} on {cat} in Egypt, up to {max}% off. See the price before and after, the areas, the end date and where to buy each coupon.',
   of_cat_lede => '{n}, up to {max}% off. Pick your area to see what is near you.',
   of_bank_h1 => 'Bank card restaurant offers', of_bank_title => 'Bank Card Restaurant Offers in Egypt', of_bank_desc => 'Restaurant discounts in Egypt with NBK, ABK, Banque Misr, NBE and QNB cards, up to {max}% off, with each offer\'s conditions, end date and source.',
   of_bank_lede => 'Discounts of up to {max}% when you pay with your bank card. Check the card type before you order.', of_bank_sub => 'Have an NBK, ABK or Banque Misr card? Look here first.', of_bank_all => 'All bank offers', of_source => "Bank's page", of_nodate => 'No end date given', of_check => 'Confirm with the bank',
-  of_ig => 'Fresh offers picked by Foodidu', of_ig_sub => 'Announced by the restaurants themselves. We have not tried the codes, so confirm with the restaurant before you order.', of_code => 'Code:', of_posted => 'Announced on {date}', of_ig_post => 'See the offer',
+  of_ig => 'Fresh offers picked by Foodidu', of_ig_chip => 'Fresh offers', of_ig_sub => 'Announced by the restaurants themselves. We have not tried the codes, so confirm with the restaurant before you order.', of_code => 'Code:', of_posted => 'Announced on {date}', of_ig_post => 'See the offer',
   of_ny => "New Year's Eve", of_ny_sub => 'Dinners and brunch, price per person.', of_person => 'per person', of_details => 'Details', of_direct => 'Straight from the restaurant', of_direct_sub => 'Offers on the restaurant\'s own menu, with no coupon to buy.',
   of_q1 => 'How do Waffarha coupons work?', of_a1 => 'You buy the coupon on Waffarha at the price shown, then use it at the restaurant before its end date. Read the conditions on the coupon page before you pay: some coupons are for dine-in only or for certain branches.',
   of_q2 => 'Are the prices up to date?', of_a2 => 'We checked them on {date}. Prices can change, so the price on the source page is the one that counts.',
@@ -368,7 +364,7 @@ my %S = (
   ft_label => 'Featured offer', ft_sponsored => 'Sponsored', ft_until => 'until {date}',
   ft_rest_title => '{name} offers: save up to {p}%', ft_rest_text => '{n} on the menu from {min} EGP', ft_rest_cta => 'See the offers',
   ft_code_title => '{name} promo code', ft_code_cta => 'Get the code',
-  band_title => 'Own a restaurant or food brand?', band_text => 'Foodidu Business is for restaurants and cafés in Egypt: a QR menu, a loyalty program, your own ordering website, your restaurant on Google Maps, and your promo code in front of people who are about to order. The Starter plan is free: a page with your code on Foodidu and a basic QR menu, in exchange for an exclusive promo code for Foodidu users.', band_btn => 'Discover Foodidu Business',
+  band_title => 'Own a restaurant or food brand?', band_text => 'Foodidu Business is for restaurants and cafés: a QR menu, a loyalty program, your own ordering website, your restaurant on Google Maps, and your promo code in front of people who are about to order. The Starter plan is free: a page with your code on Foodidu and a basic QR menu, in exchange for an exclusive promo code for Foodidu users.', band_btn => 'Discover Foodidu Business',
   faq_eyebrow => 'FAQ', faq_title => 'Questions, answered',
   # codes page
   c_title => 'All Promo Codes: Restaurants, Groceries & Shopping',
@@ -488,7 +484,7 @@ my %S = (
   f_submit => 'Send application', f_privacy => 'We only use these details to review your application.',
   # legal
   pr_seo => 'Foodidu Privacy Policy: How We Use Your Data',
-  pr_title => 'Privacy Policy', pr_desc => 'How Foodidu collects, uses and protects your information, which services we use, and the choices you have about cookies and your data.',
+  pr_title => 'Privacy Policy', pr_desc => 'How Foodidu collects, uses and protects your information, which services we use, and the choices you have about your data. The site itself sets no cookies.',
   te_seo => 'Foodidu Terms & Conditions for Using the Site',
   te_title => 'Terms & Conditions', te_desc => 'The terms that apply when you use Foodidu and its promo codes, including code availability, accuracy and your responsibilities.',
   updated => 'Last updated: {date}',
@@ -502,44 +498,38 @@ my %S = (
  },
  ar => {
   skip => 'تخطَّ إلى المحتوى', home => 'الرئيسية', menu => 'القائمة', mainnav => 'القائمة الرئيسية',
-  nav_codes => 'أكواد الخصم', nav_rest => 'مطاعم', nav_groc => 'بقالة', nav_shop => 'تسوق', nav_partner => 'للمطاعم',
+  nav_codes => 'أكواد الخصم', nav_offers => 'العروض', nav_groc => 'بقالة', nav_shop => 'تسوق', nav_partner => 'لأصحاب المطاعم',
   copy => 'انسخ', copy_code => 'انسخ الكود', copied => 'تم النسخ', copy_aria => 'انسخ الكود {code}',
   copiedToast => 'تم نسخ الكود {code}، الصقه عند الدفع.', copyFail => 'تعذّر النسخ، حدّد الكود وانسخه يدوياً.',
   details => 'التفاصيل', exclusive => 'حصري', eg => 'مصر', gcc => 'الخليج', all => 'الكل', all_regions => 'كل الدول',
-  noResults => 'لا توجد أكواد لهذه العلامة حتى الآن.', search_label => 'ابحث عن علامة تجارية', search_ph => 'ابحث عن كنتاكي، نون، رابيت…', search_btn => 'بحث',
+  noResults => 'لا يوجد كود أو عرض بهذا الاسم حالياً.', search_label => 'ابحث عن كود أو عرض', search_ph => 'كنتاكي، نون، سوشي…', search_btn => 'بحث',
+  srCodes => 'أكواد خصم', srOffers => 'عروض', srAll => 'كل النتائج ({n})', goSite => 'افتح الموقع',
   sending => 'جارٍ الإرسال…', formOk => 'شكراً لك! تم إرسال طلبك، وسيتواصل معك فريقنا قريباً.',
   formErr => 'عذراً، تعذّر إرسال طلبك. حاول مرة أخرى بعد قليل.',
   logo_alt => 'شعار {name}',
   foot_blurb => 'Foodidu (فوديدو): أكواد وكوبونات خصم للمطاعم والبقالة والتسوق أونلاين في مصر والخليج.',
   foot_codes => 'أكواد الخصم', foot_code_link => 'كود خصم {name}', foot_all => 'كل أكواد الخصم', privacy => 'سياسة الخصوصية', terms => 'الشروط والأحكام',
   foot_sister => 'من نفس الفريق: {link} — أكواد خصم متراجعة لنون واي هيرب وديفاكتو وبوما وغيرهم في مصر والخليج', foot_sister_name => 'ديلورا',
-  cookie_settings => 'إعدادات ملفات تعريف الارتباط', made => 'صُنع بحب لعشّاق الأكل.', disclaimer => 'أسماء وشعارات العلامات التجارية مملوكة لأصحابها. بصفتنا شريكاً في برنامج أمازون للشركاء، يحصل Foodidu على عمولة من عمليات الشراء المؤهلة.',
-  cookie_text => 'نستخدم ملفات تعريف الارتباط لفهم كيفية استخدام Foodidu وتحسينه.', accept => 'موافق', decline => 'رفض', cookies => 'ملفات تعريف الارتباط',
+  made => 'صُنع بحب لعشّاق الأكل.', disclaimer => 'أسماء وشعارات العلامات التجارية مملوكة لأصحابها. بصفتنا شريكاً في برنامج أمازون للشركاء، يحصل Foodidu على عمولة من عمليات الشراء المؤهلة.',
   h_title => 'Foodidu – أكواد وكوبونات خصم في مصر والخليج',
   h_desc => 'أكواد خصم كنتاكي وبيتزا هت ونون ورابيت وبريدفاست وغيرها في مكان واحد وباللغتين. انسخ الكود واعرف الشروط ووفّر على طلبك القادم.',
   h_display => 'كل أكلة<br> <em>بسعر أحلى</em>',
   h_kw => 'أكواد خصم وعروض أكل في مصر والخليج',
   h_lede => 'انسخ أكواد خصم كنتاكي وبيتزا هت ورابيت ونون وغيرها، مع توضيح الشروط قبل أن تطلب. مجاناً وبدون تسجيل.',
-  h_fact_region => 'مصر والخليج', h_fact_free => 'مجاني وبدون تسجيل', h_top => 'اخترناها لك', h_orbit => 'براندات مشهورة على Foodidu', h_swipe => 'اسحب',
-  h_cat_eyebrow => 'تصفّح حسب الفئة', h_cat_title => 'ماذا ستطلب اليوم؟',
+  h_lede_of => 'أكواد خصم كنتاكي وبيتزا هت ورابيت ونون وغيرها، ومعها {n} على المطاعم، والشروط واضحة قبل أن تطلب. مجاناً وبدون تسجيل.',
+  h_fact_free => 'مجاني وبدون تسجيل', h_top => 'اخترناها لك', h_orbit => 'براندات مشهورة على Foodidu',
+  h_cats => 'تصفّح الأكواد والعروض', h_c_offers => 'عروض المطاعم', h_c_restaurants => 'أكواد مطاعم', h_c_groceries => 'أكواد بقالة', h_c_shopping => 'أكواد تسوق', h_c_first => 'أكواد أول طلب', h_c_link => 'عندك لينك منتج؟',
   h_feat_eyebrow => 'أكواد مختارة', h_feat_title => 'أقوى الأكواد عندنا', h_feat_sub => 'اضغط على الكود لنسخه، ثم الصقه عند الدفع.', h_see_all => 'عرض كل الأكواد ({n})',
   h_brands_eyebrow => 'العلامات التجارية', h_brands_title => 'كل العلامات على Foodidu', h_brands_sub => 'اضغط على أي علامة لتشوف أكوادها وطريقة استخدامها.',
-  h_how_eyebrow => 'كيف يعمل', h_how_title => 'التوفير في ثلاث خطوات',
+  h_how_title => 'التوفير في ثلاث خطوات',
   h_s1 => 'اختر العلامة', h_s1p => 'ابحث أو تصفّح المطاعم وتطبيقات البقالة والمتاجر أونلاين.',
   h_s2 => 'انسخ الكود', h_s2p => 'ضغطة واحدة تنسخه، والشروط أمامك حتى لا تتفاجأ.',
   h_s3 => 'الصق ووفّر', h_s3p => 'الصقه عند الدفع في تطبيق أو موقع العلامة التجارية واستمتع بالخصم.',
-  h_why_eyebrow => 'لماذا Foodidu', h_why_title => 'لكل من يحب العروض الحلوة',
-  h_w1 => 'كل الأكواد في مكان واحد', h_w1p => 'أكواد المطاعم وتوصيل البقالة والتسوق أونلاين معاً في موقع واحد.',
-  h_w2 => 'الشروط واضحة', h_w2p => 'كل كود يوضّح شروطه: أول طلب، أو حد أدنى للطلب، أو على التطبيق فقط.',
-  h_w3 => 'عربي وإنجليزي', h_w3p => 'استخدم Foodidu باللغة التي تفضّلها.',
-  h_w4 => 'مجاني وبدون تسجيل', h_w4p => 'لا تحتاج إلى حساب لاستخدام أي كود، فقط انسخ ووفّر.',
   home_logo => 'الصفحة الرئيسية لـ Foodidu', menu_more => 'اللغة والتطبيق',
   app_eyebrow => 'تطبيق Foodidu', app_title => 'اكتشف المطاعم والأكل حواليك',
   app_sub => 'تصفّح المطاعم والكافيهات القريبة منك، واطّلع على مواعيد العمل والمنيو، واغتنم العروض المحدودة، كل ذلك في تطبيق واحد.',
-  app_f1 => 'مطاعم قريبة منك', app_f1p => 'تصفّح المطاعم والكافيهات حسب موقعك.',
-  app_f2 => 'مواعيد وعروض', app_f2p => 'اعرف مواعيد العمل والعروض الخاصة المتاحة في كل مكان.',
-  app_f3 => 'عروض لفترة محدودة', app_f3p => 'استفد من الخصومات والعروض الحصرية قبل انتهائها.',
-  app_f4 => 'المنيو قبل الزيارة', app_f4p => 'تصفّح قائمة الطعام قبل زيارتك لتعرف ماذا ستطلب.',
+  app_f1 => 'مطاعم قريبة منك', app_f2 => 'مواعيد وعروض', app_f3 => 'عروض لفترة محدودة', app_f4 => 'المنيو قبل الزيارة',
+  app_home_title => 'الأكواد والعروض على موبايلك', app_home_sub => 'أكواد الخصم والعروض المحدودة والمطاعم القريبة منك، في تطبيق واحد مجاني.',
   gp_small => 'احصل عليه من', gp_big => 'Google Play', as_small => 'حمّله من', as_big => 'App Store', foot_app => 'حمّل التطبيق',
   org_desc => 'موقع وتطبيق مجانيان لأكواد الخصم وعروض المطاعم وأماكن الأكل في مصر والخليج.',
   foot_about => 'عن Foodidu',
@@ -582,15 +572,16 @@ my %S = (
   of_desc => '{n} من مطاعم وكافيهات مصر في مكان واحد بخصم يصل إلى {max}%: كوبونات خصم وعروض كروت البنوك وعروض أسبوعية، مع مصدر كل عرض وتاريخ انتهائه.',
   of_lede => '{n} من المطاعم ومواقع الكوبونات والبنوك، بخصم يصل إلى <bdi>{max}%</bdi>. مع كل عرض رابط مصدره، والعرض المنتهي يُحذف.',
   of_checked => 'راجعنا الأسعار يوم {date}', of_eyebrow => 'العروض', of_kinds => 'نفسك في إيه؟',
+  of_res => 'نتائج البحث', of_res_go => 'شوف العرض', of_res_none => 'لا توجد عروض بهذا الاسم حالياً. جرّب نوع أكل أو منطقة، مثل سوشي أو المعادي.',
   of_top => 'أكبر توفير', of_top_sub => 'أعلى الخصومات الموجودة الآن من أماكن مختلفة.', of_all => 'كل العروض',
   of_buy_note => '<b>طريقة الاستخدام:</b> اشترِ الكوبون من وفرها أولاً، ثم استخدمه في المكان. الكوبون تبيعه وفرها وليس فوديدو.',
-  of_buy => 'اشترِ من وفرها', of_until => 'حتى {date}', of_save => 'خصم <bdi>{p}%</bdi>', of_more => '+{n} في صفحة الكوبون', of_branches => 'القاهرة ومدن أخرى',
+  of_buy => 'اشترِ من وفرها', of_until => 'حتى {date}', of_save => 'خصم <bdi>{p}%</bdi>', of_deal => '{price} جنيه بدل {was}', of_more => '+{n} في صفحة الكوبون', of_branches => 'القاهرة ومدن أخرى',
   of_one => 'كوبون واحد لكل عميل', of_etisalat => 'الدفع بمحفظة Etisalat money فقط', of_all_areas => 'كل المناطق', of_areas => 'اختر المنطقة', of_empty => 'لا توجد عروض هنا حالياً، وسنضيف الجديد قريباً.', of_none_area => 'لا توجد عروض في هذه المنطقة حالياً. جرّب منطقة أخرى.',
   of_cat_title => 'عروض {cat} في مصر', of_cat_desc => '{n} على {cat} في مصر بخصم يصل إلى {max}%. اعرف السعر قبل وبعد الخصم والمناطق وتاريخ الانتهاء ومكان شراء كل كوبون.',
   of_cat_lede => '{n} بخصم يصل إلى <bdi>{max}%</bdi>. اختر منطقتك لترى القريب منك.',
   of_bank_h1 => 'عروض البنوك على المطاعم', of_bank_title => 'عروض البنوك على المطاعم في مصر', of_bank_desc => 'خصومات المطاعم في مصر بكروت بنك NBK وABK وبنك مصر والبنك الأهلي وQNB حتى {max}%، مع شروط كل عرض وتاريخ انتهائه ومصدره.',
   of_bank_lede => 'خصم يصل إلى <bdi>{max}%</bdi> عند الدفع بكارت البنك. تأكد من نوع الكارت قبل الطلب.', of_bank_sub => 'معك كارت NBK أو ABK أو بنك مصر؟ ابدأ من هنا.', of_bank_all => 'كل عروض البنوك', of_source => 'صفحة البنك', of_nodate => 'بدون تاريخ انتهاء معلن', of_check => 'تأكد من البنك',
-  of_ig => 'عروض جديدة اخترناها لك', of_ig_sub => 'عروض أعلنتها المطاعم نفسها. لم نجرّب الأكواد، فتأكد من المطعم قبل الطلب.', of_code => 'الكود:', of_posted => 'أُعلن يوم {date}', of_ig_post => 'شوف العرض',
+  of_ig => 'عروض جديدة اخترناها لك', of_ig_chip => 'عروض جديدة', of_ig_sub => 'عروض أعلنتها المطاعم نفسها. لم نجرّب الأكواد، فتأكد من المطعم قبل الطلب.', of_code => 'الكود:', of_posted => 'أُعلن يوم {date}', of_ig_post => 'شوف العرض',
   of_ny => 'ليلة رأس السنة', of_ny_sub => 'عشاء وبرانش، والسعر للفرد.', of_person => 'للفرد', of_details => 'التفاصيل', of_direct => 'من المطعم مباشرة', of_direct_sub => 'عروض من منيو المطعم نفسه، بدون شراء كوبون.',
   of_q1 => 'كيف تعمل كوبونات وفرها؟', of_a1 => 'تشتري الكوبون من موقع وفرها بالسعر المكتوب، ثم تستخدمه في المطعم قبل تاريخ انتهائه. اقرأ الشروط في صفحة الكوبون قبل الدفع، فبعض الكوبونات للأكل داخل المطعم فقط أو لفروع محددة.',
   of_q2 => 'هل الأسعار محدّثة؟', of_a2 => 'راجعناها يوم {date}. قد تتغير الأسعار، والسعر الموجود في صفحة المصدر هو المعتمد.',
@@ -636,7 +627,7 @@ my %S = (
   ft_label => 'عرض مميز', ft_sponsored => 'إعلان', ft_until => 'حتى {date}',
   ft_rest_title => 'عروض {name}: وفّر حتى <bdi>{p}%</bdi>', ft_rest_text => '{n} من المنيو تبدأ من {min} جنيه', ft_rest_cta => 'شوف العروض',
   ft_code_title => 'كود خصم {name}', ft_code_cta => 'خد الكود',
-  band_title => 'عندك مطعم أو براند أكل؟', band_text => 'Foodidu Business للمطاعم والكافيهات في مصر: منيو QR، وبرنامج ولاء، وموقع طلبات باسمك، ومطعمك على جوجل ماب، وكود خصمك أمام أشخاص على وشك الطلب. الباقة الأساسية مجانية: صفحة بكودك على Foodidu ومنيو QR أساسي، مقابل كود خصم حصري لعملاء Foodidu.', band_btn => 'اكتشف Foodidu Business',
+  band_title => 'عندك مطعم أو براند أكل؟', band_text => 'Foodidu Business للمطاعم والكافيهات: منيو QR، وبرنامج ولاء، وموقع طلبات باسمك، ومطعمك على جوجل ماب، وكود خصمك أمام أشخاص على وشك الطلب. الباقة الأساسية مجانية: صفحة بكودك على Foodidu ومنيو QR أساسي، مقابل كود خصم حصري لعملاء Foodidu.', band_btn => 'اكتشف Foodidu Business',
   faq_eyebrow => 'أسئلة شائعة', faq_title => 'عندك سؤال؟',
   c_title => 'كل أكواد الخصم والكوبونات: مطاعم وبقالة وتسوق أونلاين',
   c_desc => 'تصفّح كل أكواد خصم Foodidu في قائمة واحدة: مطاعم مثل كنتاكي وبيتزا هت، وتطبيقات بقالة مثل رابيت وبريدفاست، ونون للتسوق أونلاين.',
@@ -752,7 +743,7 @@ my %S = (
   f_desc => 'أخبرنا عن نشاطك', f_desc_ph => 'نوع الأكل والفروع والعرض الذي تفكر فيه', f_web => 'الموقع الإلكتروني أو صفحة السوشيال (اختياري)',
   f_submit => 'أرسل الطلب', f_privacy => 'نستخدم هذه البيانات لمراجعة طلبك فقط.',
   pr_seo => 'سياسة الخصوصية في Foodidu: كيف نستخدم بياناتك',
-  pr_title => 'سياسة الخصوصية', pr_desc => 'تعرّف على كيفية جمع Foodidu لمعلوماتك واستخدامها وحمايتها، والخدمات التي نستخدمها، وخياراتك بشأن ملفات تعريف الارتباط وبياناتك.',
+  pr_title => 'سياسة الخصوصية', pr_desc => 'تعرّف على كيفية جمع Foodidu لمعلوماتك واستخدامها وحمايتها، والخدمات التي نستخدمها، وخياراتك بشأن بياناتك. والموقع نفسه لا يضع أي ملفات تعريف ارتباط.',
   te_seo => 'الشروط والأحكام لاستخدام موقع Foodidu',
   te_title => 'الشروط والأحكام', te_desc => 'الشروط التي تنطبق عند استخدامك Foodidu وأكواد الخصم، بما في ذلك توفّر الأكواد ودقتها ومسؤولياتك كمستخدم.',
   updated => 'آخر تحديث: {date}',
@@ -893,7 +884,8 @@ sub code_btn {
   return qq{<a class="code-btn nocode} . ($lg ? ' lg' : '') . qq{" href="} . esc($b->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}" aria-label="}
     . Te($l, $aria, name => $b->{name}{$l}, where => $b->{where}{$l}) . '"><span class="code">' . T($l, 'nocode') . '</span><span class="act">' . icon('external') . '<span class="act-label">' . T($l, $go) . '</span></span></a>' if $b->{noCode};
   my $code = esc($b->{code});
-  qq{<button type="button" class="code-btn} . ($lg ? ' lg' : '') . qq{" data-code="$code" data-brand="$b->{key}" aria-label="} . Te($l, 'copy_aria', code => $b->{code}) . qq{">}
+  my $site = $b->{url} ? ' data-go="' . esc($b->{url}) . '"' : '';   # once the code is copied, the message offers the brand's site
+  qq{<button type="button" class="code-btn} . ($lg ? ' lg' : '') . qq{" data-code="$code" data-brand="$b->{key}"$site aria-label="} . Te($l, 'copy_aria', code => $b->{code}) . qq{">}
   . qq{<span class="code" dir="ltr">$code</span>}
   . qq{<span class="act">} . icon('copy', 'i-copy') . icon('check', 'i-check') . qq{<span class="act-label">} . T($l, 'copy') . qq{</span></span></button>};
 }
@@ -904,7 +896,12 @@ sub deal_html {
   return $l eq 'ar' ? qq{<p class="$cls"><span>$small</span><b dir="auto">$big</b></p>} : qq{<p class="$cls"><b dir="auto">$big</b><span>$small</span></p>};
 }
 sub brand_url { my ($b, $l) = @_; path_for($l, "/$b->{slug}/") }
-# Home "Every brand on Foodidu": a small coupon-style card per brand linking to its page.
+# Home "Every brand on Foodidu": a small tile per brand or restaurant (logo, name, discount) linking to its page.
+sub brand_tile {
+  my ($url, $logo, $name, $deal, $flag) = @_;
+  qq{<li><a class="btile" href="$url"><span class="logo-tile">$logo</span><b>$name</b><span class="btile-deal">$deal</span>} . ($flag ? qq{<span class="btile-flag">$flag</span>} : '') . '</a></li>';
+}
+# A small coupon-style card per brand (a restaurant's page: other codes to try).
 sub brand_card {
   my ($b, $l) = @_;
   my $n = scalar(my @o = offers_of($b));
@@ -944,21 +941,24 @@ sub ticket {
 sub ticket_li {
   my ($b, $l, %o) = @_;
   my $search = lc join ' ', $b->{name}{en}, $b->{name}{ar}, $b->{code}, $b->{key};
-  qq{<li data-cat="$b->{category}" data-region="@{[ join ' ', regions($b->{region}) ]}" data-search="} . esc($search) . qq{">} . ticket($b, $l, %o) . '</li>';
+  my $cls = $o{cls} ? qq{ class="$o{cls}"} : '';
+  qq{<li$cls data-cat="$b->{category}" data-region="@{[ join ' ', regions($b->{region}) ]}" data-search="} . esc($search) . qq{">} . ticket($b, $l, %o) . '</li>';
 }
 sub faq_html {
   my (@qa) = @_;
   '<div class="faq">' . join('', map { qq{<details><summary>$_->[0]<span class="pm">} . icon('plus') . qq{</span></summary><div class="ans"><p>$_->[1]</p></div></details>} } @qa) . '</div>';
 }
 sub faq_ld { my (@qa) = @_; { '@type' => 'FAQPage', mainEntity => [ map { { '@type' => 'Question', name => strip_tags($_->[0]), acceptedAnswer => { '@type' => 'Answer', text => strip_tags($_->[1]) } } } @qa ] } }
-sub search_form {
-  my ($l) = @_;
-  qq{<form class="search" role="search" action="} . path_for($l, '/promo-codes/') . qq{" autocomplete="off">}
+my %OF_SEARCH;   # language => the offers' search file (written below, before the pages)
+sub search_form {   # $bare: without the code-finder line under it
+  my ($l, $bare) = @_;
+  my $of = $OF_SEARCH{$l} ? qq{ data-offers="$OF_SEARCH{$l}" data-offers-page="} . path_for($l, '/offers/') . '"' : '';
+  qq{<form class="search" role="search" action="} . path_for($l, '/promo-codes/') . qq{" autocomplete="off"$of>}
   . qq{<label class="sr-only" for="q">} . T($l, 'search_label') . '</label>'
   . qq{<div class="search-box">} . icon('search') . qq{<input id="q" name="q" type="search" placeholder="} . T($l, 'search_ph') . qq{" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" enterkeyhint="search">}
   . qq{<button class="btn btn-ink" type="submit">} . T($l, 'search_btn') . '</button></div>'
-  . qq{<ul class="search-results" id="search-results" role="listbox" hidden></ul></form>}
-  . '<p class="search-hint"><a href="' . path_for($l, '/code-finder/') . '">' . T($l, 'cf_hint') . ' ' . icon('arrow', 'flip') . '</a></p>';
+  . qq{<ul class="search-results" id="search-results" role="listbox" aria-label="} . T($l, 'search_label') . qq{" data-icon="#ic-fork" hidden></ul></form>}
+  . ($bare ? '' : '<p class="search-hint"><a href="' . path_for($l, '/code-finder/') . '">' . T($l, 'cf_hint') . ' ' . icon('arrow', 'flip') . '</a></p>');
 }
 # Hosts of a brand's site for the code finder: "hosts" in brands.json (an entry may add a path, "noon.com/egypt-"), else the host of its url.
 sub store_hosts {
@@ -1001,14 +1001,14 @@ sub app_shots {   # a scrolling row of the real app screens
   my ($l) = @_;
   '<ul class="app-shots">' . join('', map { qq{<li><img src="/img/app/$l/$_->[0].webp" alt="} . T($l, $_->[1]) . qq{" width="540" height="1174" loading="lazy" decoding="async"></li>} } @APP_SHOTS) . '</ul>';
 }
-sub app_section {
-  my ($l) = @_;
-  my $feats = join '', map { my ($ic, $n) = @$_; '<li><span class="ic">' . icon($ic) . '</span><div><h3>' . T($l, "app_f$n") . '</h3><p>' . T($l, "app_f${n}p") . '</p></div></li>' }
-    (['pin', 1], ['clock', 2], ['bolt', 3], ['menubook', 4]);
+sub app_section {   # $home: the home page speaks of codes and offers first
+  my ($l, $home) = @_;
+  my $feats = join '', map { '<li>' . icon($_->[0]) . T($l, "app_f$_->[1]") . '</li>' } (['pin', 1], ['clock', 2], ['bolt', 3], ['menubook', 4]);
+  my %shot = map { ($_->[0] => $_) } @APP_SHOTS;
+  my $shots = join '', map { qq{<img src="/img/app/$l/$_->[0].webp" alt="} . T($l, $_->[1]) . qq{" width="540" height="1174" loading="lazy" decoding="async">} } grep { $_ } @shot{ $home ? qw(03_deals 04_codes 02_near_you) : qw(03_deals 02_near_you 04_codes) };
   qq{<section class="wrap section-tight" id="app" aria-labelledby="app-title"><div class="app-band"><div class="app-copy">}
-  . qq{<img class="app-logo" src="$LOGO" alt="Foodidu" width="152" height="60" loading="lazy">}
-  . '<p class="eyebrow">' . T($l, 'app_eyebrow') . qq{</p><h2 class="h2" id="app-title">} . T($l, 'app_title') . '</h2><p class="app-sub">' . T($l, 'app_sub') . '</p>'
-  . store_buttons($l) . qq{</div><ul class="app-feats">$feats</ul></div></section>};
+  . '<p class="eyebrow">' . T($l, 'app_eyebrow') . qq{</p><h2 class="h2" id="app-title">} . T($l, $home ? 'app_home_title' : 'app_title') . '</h2><p class="app-sub">' . T($l, $home ? 'app_home_sub' : 'app_sub') . '</p>'
+  . qq{<ul class="app-feats">$feats</ul>} . store_buttons($l) . qq{</div><div class="app-art">$shots</div></div></section>};
 }
 # ------------------------------------------------------------------ Foodidu Business look (skin 'biz', static/css/biz.css)
 # Example pictures of each service, drawn in HTML/CSS (no stock photos): a QR menu on a phone, a loyalty card,
@@ -1111,7 +1111,7 @@ sub biz_chrome {
     . join('', map { '<li><a href="' . path_for($l, "/business/$_->{key}/") . '">' . esc($_->{name}{$l}) . '</a></li>' } @{ $BIZ->{audiences} // [] }, @{ $BIZ->{guides} // [] })
     . qq{<li><a href="$b#plans">} . T($l, 'biz_nav_plans') . '</a></li></ul></nav>'
     . '<nav aria-label="Foodidu"><h2>Foodidu</h2><ul><li><a href="' . path_for($l, '/') . '">' . T($l, 'biz_foot_main') . '</a></li><li><a href="' . path_for($l, '/privacy-policy/') . '">' . T($l, 'privacy') . '</a></li>'
-    . '<li><a href="' . path_for($l, '/terms-and-conditions/') . '">' . T($l, 'terms') . '</a></li><li><button type="button" data-cookie-settings>' . T($l, 'cookie_settings') . '</button></li></ul></nav>'
+    . '<li><a href="' . path_for($l, '/terms-and-conditions/') . '">' . T($l, 'terms') . '</a></li></ul></nav>'
     . qq{</div><p class="bz-foot-bottom">© $YEAR Foodidu Business} . ($lastmod ? '<span class="bz-updated">' . T($l, 'updated', date => qq{<time datetime="$lastmod">} . fmt_date($l, $lastmod) . '</time>') . '</span>' : '') . '</p></div></footer>'
     . ($BIZ->{whatsapp} ? '<a class="bz-float-wa" href="' . biz_wa($l, 'info') . '" target="_blank" rel="noopener" data-track="business_whatsapp_click" aria-label="' . T($l, 'biz_wa_float') . '">' . icon('whatsapp') . '</a>' : '');
   ($header, $footer);
@@ -1154,14 +1154,14 @@ sub layout {
   my $ld = JSON::PP->new->canonical->encode({ '@context' => 'https://schema.org', '@graph' => \@g });
   $ld =~ s{</}{<\\/}g;
 
-  my %fd = (t => { map { ($_ => T($l, $_)) } qw(copy copied copiedToast copyFail noResults sending formOk formErr) }, %{ $a{fd} // {} });
+  my %fd = (t => { map { ($_ => T($l, $_)) } qw(copy copied copiedToast copyFail noResults srCodes srOffers srAll sending formOk formErr) }, %{ $a{fd} // {} });
   my $fd = JSON::PP->new->canonical->encode(\%fd); $fd =~ s{</}{<\\/}g;
 
   my $home = path_for($l, '/');
   my $codes = path_for($l, '/promo-codes/');
   my @nav = (
-    [T($l, 'nav_codes'), $codes, 'codes', 'tag'], (@DDEALS ? [T($l, 'dd_nav'), path_for($l, '/day-deals/'), 'daydeals', 'calendar'] : ()),
-    [T($l, 'nav_rest'), "$codes#restaurants", '', 'fork'], [T($l, 'nav_groc'), "$codes#groceries", '', 'basket'],
+    [T($l, 'nav_codes'), $codes, 'codes', 'tag'], ($OF ? [T($l, 'nav_offers'), path_for($l, '/offers/'), 'offers', 'fork'] : ()),
+    (@DDEALS ? [T($l, 'dd_nav'), path_for($l, '/day-deals/'), 'daydeals', 'calendar'] : ()), [T($l, 'nav_groc'), "$codes#groceries", '', 'basket'],
     [T($l, 'nav_shop'), "$codes#shopping", '', 'bag'], (-f "$ROOT/data/places.json" ? [T($l, 'nav_best'), path_for($l, '/best/'), 'best', 'pin'] : ()), (@PUB ? [T($l, 'blog_nav'), path_for($l, '/blog/'), 'blog', 'menubook'] : ()), [T($l, 'nav_partner'), path_for($l, '/business/'), 'business', 'store'],
   );
   my $nav = join '', map { qq{<a href="$_->[1]"} . ($_->[2] && ($a{nav} // '') eq $_->[2] ? ' aria-current="page"' : '') . '><span class="nav-ic">' . icon($_->[3]) . "</span><span>$_->[0]</span>" . icon('arrow', 'nav-go flip') . '</a>' } @nav;
@@ -1258,17 +1258,12 @@ $a{body}
 @{[ $BIZ && $BIZ->{whatsapp} ? qq{<li><a href="https://wa.me/$BIZ->{whatsapp}{number}" target="_blank" rel="noopener" data-track="business_whatsapp_click">} . T($l, 'foot_biz_wa') . ' <bdi dir="ltr">' . esc($BIZ->{whatsapp}{display}) . '</bdi></a></li>' : '' ]}
 <li><a href="@{[ path_for($l, '/privacy-policy/') ]}">@{[ T($l, 'privacy') ]}</a></li>
 <li><a href="@{[ path_for($l, '/terms-and-conditions/') ]}">@{[ T($l, 'terms') ]}</a></li>
-<li><button type="button" data-cookie-settings>@{[ T($l, 'cookie_settings') ]}</button></li>
 </ul></nav>
 </div>
 <div class="foot-bottom"><span>© $YEAR Foodidu. @{[ T($l, 'made') ]}</span><span>@{[ T($l, 'disclaimer') ]}</span></div>
 </div>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite"><img class="didu" src="/img/mascot/didu-party.svg" alt="" width="48" height="48"><span></span></div>
-<div class="cookie" id="cookie" role="region" aria-label="@{[ T($l, 'cookies') ]}" hidden>
-<p>@{[ T($l, 'cookie_text') ]} <a href="@{[ path_for($l, '/privacy-policy/') ]}">@{[ T($l, 'privacy') ]}</a></p>
-<div class="row"><button class="btn btn-ink" type="button" data-accept>@{[ T($l, 'accept') ]}</button><button class="btn btn-line" type="button" data-decline>@{[ T($l, 'decline') ]}</button></div>
-</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><img class="didu" src="/img/mascot/didu-party.svg" alt="" width="48" height="48"><span></span><a class="toast-go" target="_blank" rel="nofollow sponsored noopener" data-track="brand_link_click" hidden>@{[ T($l, 'goSite') . ' ' . icon('external') ]}</a></div>
 @{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>} . ($l eq 'ar' ? 'تطبيق فوديدو' : 'Foodidu app') . '</b><span>' . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="@{[ $APP_PT ? "https://apps.apple.com/app/apple-store/id$APP_ID?pt=$APP_PT&amp;ct=website-banner&amp;mt=8" : $APPSTORE_URL ]}" data-android="$PLAY_URL&amp;referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dinstall_banner%26utm_campaign%3Dwebsite-banner" data-get="/get/?c=website-banner-desktop" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><div class="app-pop-qr"><img src="/img/app-qr.svg" alt="} . ($l eq 'ar' ? 'كود QR لتحميل تطبيق فوديدو' : 'QR code to download the Foodidu app') . qq{" width="96" height="96" loading="lazy"><span>} . ($l eq 'ar' ? 'صوّر الكود بكاميرا موبايلك وحمّل التطبيق على طول.' : 'Point your phone camera at the code to get the app.') . qq{</span></div><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
 <script id="fd-data" type="application/json">$fd</script>
 </body>
@@ -1479,7 +1474,7 @@ sub by_weekday { sort { $DAYI{ $a->{days}[0] } <=> $DAYI{ $b->{days}[0] } } @_ }
 sub dday_list { my ($l, @ds) = @_; '<ul class="dday-list">' . join('', map { '<li>' . dday_card($_, $l) . '</li>' } by_weekday(@ds)) . '</ul>' }
 # ---------- offers collected from the internet (data/offers.json)
 sub of_cat_url { my ($c, $l) = @_; path_for($l, "/offers/$OFCAT{$c}{slug}/") }
-sub of_all_n { $OF ? @{ $OF->{coupons} } + @{ $OF->{direct} } + @{ $OF->{events} } + @{ $OF->{instagram} } + (map { my $n = 0; $n += @{ $_->{items} } for @{ $OF->{banks} }; $n } 1)[0] : 0 }
+sub of_all_n { $OF ? @{ $OF->{coupons} } + @{ $OF->{direct} } + @{ $OF->{events} } + @{ $OF->{instagram} } + of_banks_n() : 0 }
 sub of_max { my $m = 0; for (@_) { my $p = $_->{pct} // save_pct($_); $m = $p if $p > $m } $m }
 sub of_until { my ($l, $d) = @_; '<span>' . icon('calendar') . ($d ? T($l, 'of_until', date => fmt_date($l, $d)) : T($l, 'of_nodate')) . '</span>' }
 sub of_row {   # one Waffarha coupon
@@ -1487,10 +1482,10 @@ sub of_row {   # one Waffarha coupon
   my @a = map { $OFAREA{$_}{$l} } @{ $o->{areas} };
   my $where = !@a ? T($l, 'of_branches') : esc(join($l eq 'ar' ? '، ' : ', ', @a[0 .. ($#a > 1 ? 1 : $#a)])) . (@a > 2 ? ' <bdi>+' . (@a - 2) . '</bdi>' : '');
   (my $url = $o->{url}) =~ s{/ar/}{/en/} if $l eq 'en'; $url //= $o->{url};
-  '<li class="ofr" data-cat="' . $o->{cat} . '" data-region="' . join(' ', @{ $o->{areas} }) . qq{" data-until="$o->{until}"><span class="ofr-pct">} . T($l, 'of_save', p => save_pct($o)) . '</span>'
+  qq{<li class="ofr" id="o$o->{id}" data-cat="} . $o->{cat} . '" data-region="' . join(' ', @{ $o->{areas} }) . qq{" data-until="$o->{until}"><span class="ofr-pct">} . T($l, 'of_save', p => save_pct($o)) . '</span>'
   . qq{<$h dir="auto">} . esc($o->{name}{$l}) . qq{</$h><p class="ofr-what" dir="auto">} . esc($o->{offer}{$l}) . '</p>'
   . '<p class="ofr-price"><b>' . fmt_n($o->{price}) . '</b> ' . T($l, 'egp') . ' <s>' . fmt_n($o->{was}) . '</s></p>'
-  . '<p class="ofr-meta"><span>' . icon('pin') . "<span>$where</span></span>" . of_until($l, $o->{until}) . join('', map { '<span>' . icon('info') . T($l, "of_$_") . '</span>' } @{ $o->{flags} // [] }) . ($o->{more} ? '<span>' . T($l, 'of_more', n => $o->{more}) . '</span>' : '') . '</p>'
+  . '<p class="ofr-meta"><span>' . icon('pin') . "<span>$where</span></span>" . of_until($l, $o->{until}) . join('', map { '<span>' . icon('info') . T($l, "of_$_") . '</span>' } @{ $o->{flags} // [] }) . ($o->{more} ? '<span class="ofr-more">' . T($l, 'of_more', n => $o->{more}) . '</span>' : '') . '</p>'
   . '<a class="btn btn-line" href="' . esc($url) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click" data-deal="waffarha-' . $o->{id} . '">' . T($l, 'of_buy') . '</a></li>';
 }
 sub of_card_row {   # an offer without a price: bank cards and the restaurant's own
@@ -1500,9 +1495,10 @@ sub of_card_row {   # an offer without a price: bank cards and the restaurant's 
   . '<p class="ofr-meta">' . of_until($l, $o->{until}) . ($o->{check} ? '<span>' . icon('info') . T($l, 'of_check') . '</span>' : '') . '</p>'
   . '<a class="ofr-src" href="' . esc($o->{url} // $url) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . $label . ' ' . icon('external') . '</a></li>';
 }
+sub of_ig_id { $_[0]{url} =~ m{/(?:p|reel)/([\w-]+)} ? "g-$1" : 'of-i' }   # its place on the offers page, for the site search
 sub of_ig_row {   # an offer from the restaurant's own Instagram post
   my ($o, $l, $h) = @_;
-  '<li class="ofr" data-until="' . ($o->{until} // $o->{drop}) . '"><span class="ofr-pct">' . esc($o->{tag}{$l}) . qq{</span><$h dir="auto">} . esc($o->{name}{$l}) . qq{</$h><p class="ofr-what" dir="auto">} . esc($o->{offer}{$l}) . '</p>'
+  '<li class="ofr" id="' . of_ig_id($o) . '" data-until="' . ($o->{until} // $o->{drop}) . '"><span class="ofr-pct">' . esc($o->{tag}{$l}) . qq{</span><$h dir="auto">} . esc($o->{name}{$l}) . qq{</$h><p class="ofr-what" dir="auto">} . esc($o->{offer}{$l}) . '</p>'
   . ($o->{code} ? '<p class="ofr-code">' . T($l, 'of_code') . ' <bdi dir="ltr">' . esc($o->{code}) . '</bdi></p>' : '')
   . '<p class="ofr-meta">' . ($o->{where} ? '<span>' . icon('pin') . '<span>' . esc($o->{where}{$l}) . '</span></span>' : '') . of_until($l, $o->{until}) . '<span>' . icon('info') . T($l, 'of_posted', date => fmt_date($l, $o->{posted})) . '</span></p>'
   . '<a class="ofr-src" href="' . esc($o->{url}) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . T($l, 'of_ig_post') . ' ' . icon('external') . '</a></li>';
@@ -1514,6 +1510,33 @@ sub of_cats {   # links to the kinds of food, with how many offers each has
 }
 sub of_top {   # the biggest savings, one per place
   my %s; my @o = grep { !$s{ $_->{name}{en} }++ } sort { save_pct($b) <=> save_pct($a) } @{ $OF->{coupons} }; my $n = shift; @o > $n ? @o[0 .. $n - 1] : @o;
+}
+sub of_mix {   # home page: the best saving of each kind of food, then the next best, one per place; an offer that needs one bank wallet waits for /offers/
+  my $n = shift;
+  my (%kind, %place);
+  my @o = grep { !grep { $_ eq 'etisalat' } @{ $_->{flags} // [] } } sort { save_pct($b) <=> save_pct($a) } @{ $OF->{coupons} };
+  my @pick = grep { !$kind{ $_->{cat} } && !$place{ $_->{name}{en} } && ($kind{ $_->{cat} } = $place{ $_->{name}{en} } = 1) } @o;
+  push @pick, grep { !$place{ $_->{name}{en} }++ } @o;
+  splice @pick, $n if @pick > $n;
+  return sort { save_pct($b) <=> save_pct($a) } @pick;
+}
+sub home_offers {
+  my $l = shift;
+  return '' unless $OF && @{ $OF->{coupons} };
+  my $all = '<a class="btn btn-ink" href="' . path_for($l, '/offers/') . '">' . T($l, 'of_all') . ' (' . of_all_n() . ') ' . icon('arrow', 'flip') . '</a>';
+  '<section class="wrap section-tight home-of" aria-labelledby="hof-title"><div class="section-head"><div><p class="eyebrow">' . T($l, 'of_eyebrow') . '</p><h2 class="h2" id="hof-title">' . T($l, 'of_h1') . '</h2><p class="section-sub">'
+    . T($l, 'of_lede', n => noffers($l, of_all_n()), max => of_max(@{ $OF->{coupons} })) . "</p></div>$all</div>"
+    . '<nav class="home-kinds" aria-label="' . T($l, 'of_kinds') . '">' . of_chips($l) . '</nav><ul class="ofr-list">' . join('', map { of_row($_, $l, 'h3') } of_mix(8)) . qq{</ul><p class="more-mobile">$all</p></section>};
+}
+sub of_banks_n { my $n = 0; $n += @{ $_->{items} } for @{ $OF->{banks} }; $n }
+sub of_chips {   # the kinds of food, the bank cards and the dated dinners as one row of links (home page)
+  my $l = shift;
+  my $chip = sub { my ($url, $ic, $t, $n) = @_; $n ? qq{<a class="chip" href="$url">} . icon($ic) . qq{$t <span class="n">$n</span></a>} : '' };
+  my %n; $n{ $_->{cat} }++ for @{ $OF->{coupons} };
+  join '', $chip->(path_for($l, '/offers/') . '#of-i', 'gift', T($l, 'of_ig_chip'), scalar @{ $OF->{instagram} }),
+    (map { $chip->(of_cat_url($_, $l), $OFCAT{$_}{icon}, esc($OFCAT{$_}{$l}), $n{$_}) } @OFCATS),
+    $chip->(path_for($l, '/offers/bank-cards/'), 'shield', T($l, 'of_bank_h1'), of_banks_n()),
+    $chip->(path_for($l, '/offers/') . '#of-n', 'calendar', T($l, 'of_ny'), scalar @{ $OF->{events} });
 }
 # ---------- restaurant menu offers (no code; price vs. menu price)
 sub noffers  { my ($l, $n) = @_; return $n == 1 ? '1 offer' : "$n offers" if $l eq 'en'; return $n == 1 ? 'عرض واحد' : $n == 2 ? 'عرضان' : $n <= 10 ? "$n عروض" : "$n عرضاً" }
@@ -1575,15 +1598,15 @@ sub pick_list {
   my $list = '<ul class="picks' . ($cls ? " $cls" : '') . '">' . join('', map { $card->($_) } @items) . '</ul>';
   $list . ($live ? qq{<p class="note pk-live" id="$nid" data-exp="$AL_EXP">} . T($l, 'pk_live') . '</p>' : '');
 }
-# The latest published articles on the home page (nothing until one is published).
+# The latest published articles on the home page, without those whose sale season is over (nothing when none is left).
 sub blog_home {
   my $l = shift;
-  return '' unless @PUB;
-  my @p = @PUB[0 .. ($#PUB < 1 ? $#PUB : 1)];
-  qq{<section class="wrap section-tight home-blog" aria-labelledby="hblog-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'blog_eyebrow') . qq{</p><h2 class="h2" id="hblog-title">} . T($l, 'blog_h1') . '</h2></div>'
-    . '<a class="btn btn-ink" href="' . path_for($l, '/blog/') . '">' . T($l, 'blog_all') . ' ' . icon('arrow', 'flip') . '</a></div><ul class="post-list">'
+  my @p = grep { !$_->{seasonEnd} || $_->{seasonEnd} ge $TODAY } @PUB or return '';
+  splice @p, 2 if @p > 2;
+  my $all = '<a class="btn btn-ink" href="' . path_for($l, '/blog/') . '">' . T($l, 'blog_all') . ' ' . icon('arrow', 'flip') . '</a>';
+  qq{<section class="wrap section-tight home-blog" aria-labelledby="hblog-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'blog_eyebrow') . qq{</p><h2 class="h2" id="hblog-title">} . T($l, 'blog_h1') . "</h2></div>$all</div><ul class=\"post-list\">"
     . join('', map { '<li class="post-card"><h3><a href="' . post_url($_, $l) . '">' . esc($_->{h1}{$l}) . '</a></h3><p>' . esc($_->{lede}{$l}) . '</p><p class="post-meta"><span>' . icon('calendar') . T($l, 'blog_pub', date => fmt_date($l, $_->{published})) . '</span></p></li>' } @p)
-    . '</ul></section>';
+    . qq{</ul><p class="more-mobile">$all</p></section>};
 }
 sub picks_home {
   my $l = shift;
@@ -1628,10 +1651,13 @@ sub amazon_deals {
 }
 # Featured-partner banners under the home hero (data/featured.json): one or more partners side by side ("partners",
 # or the older single "partner"). Gone after "until"; site.js also hides them on that date when the site was not rebuilt.
+# A brand that is already among the hero's code cards gets no second banner, unless the slot is sponsored.
+sub hero_brands { my @b = grep { $_ } map { $BYKEY{$_} } @{ $HOME->{heroCodes} || [qw(noon rabbit waffarha)] }; splice @b, 3 if @b > 3; @b }   # data/home.json
 sub feat_keys { my $p = $FEAT->{partners} // ($FEAT->{partner} ? [$FEAT->{partner}] : []); @$p }
 sub featured_html {
   my $l = shift;
   my @keys = feat_keys();
+  unless ($FEAT->{sponsored}) { my %hero = map { ($_->{key} => 1) } hero_brands(); @keys = grep { !$hero{$_} } @keys }
   return '' unless $FEAT->{active} && @keys && !($FEAT->{until} && $FEAT->{until} lt $TODAY);
   my $tag = T($l, $FEAT->{sponsored} ? 'ft_sponsored' : 'ft_label');
   my $until = $FEAT->{until} ? qq{ data-until="$FEAT->{until}"} : '';
@@ -1672,6 +1698,30 @@ sub feat_card {   # one partner's banner; the custom title/text/cta/url apply on
 }
 sub dd_qa { my ($l, @ds) = @_; map { [Te($l, 'dd_q', brand => dd_name($_, $l), day => dd_when($_, $l)), esc($_->{details}{$l}) . ' ' . T($l, 'dd_note')] } @ds }
 
+# The offers in the site search: one file per language, fetched when a visitor opens the search box (site.js), so no page
+# carries them. A row is [name, what it is, link, saving in % (-1: a whole kind of food), other words that find it].
+if ($OF) {
+  for my $l (@LANGS) {
+    my $o2 = $l eq 'ar' ? 'en' : 'ar';
+    my ($hub, $banks) = map { path_for($l, $_) } '/offers/', '/offers/bank-cards/';
+    my %n; $n{ $_->{cat} }++ for @{ $OF->{coupons} };
+    my @rows = (
+      (map { [$OFCAT{$_}{$l}, noffers($l, $n{$_}), of_cat_url($_, $l), -1, join(' ', $OFCAT{$_}{$o2}, $OFCAT{$_}{find} // ())] } grep { $n{$_} } @OFCATS),
+      (of_banks_n() ? [T($l, 'of_bank_h1'), noffers($l, of_banks_n()), $banks, -1, 'bank cards بنك كارت فيزا visa'] : ()),
+      (@{ $OF->{events} } ? [T($l, 'of_ny'), noffers($l, scalar @{ $OF->{events} }), "$hub#of-n", -1, T($o2, 'of_ny') . ' new year راس السنة'] : ()),
+      (map { my $o = $_; [$o->{name}{$l}, "$o->{offer}{$l} · " . T($l, 'of_deal', price => fmt_n($o->{price}), was => fmt_n($o->{was})), of_cat_url($o->{cat}, $l) . "#o$o->{id}", save_pct($o),
+        join(' ', $o->{name}{$o2}, map { ($_->{en}, $_->{ar}) } $OFCAT{ $o->{cat} }, map { $OFAREA{$_} } @{ $o->{areas} })] } sort { save_pct($b) <=> save_pct($a) } @{ $OF->{coupons} }),
+      (map { my $b = $_; map { [$_->{name}{$l}, $b->{name}{$l}, "$banks#b-$b->{key}", $_->{pct}, "$_->{name}{$o2} $b->{name}{$o2}"] } @{ $b->{items} } } @{ $OF->{banks} }),
+      (map { [$_->{name}{$l}, $_->{offer}{$l}, "$hub#of-d", $_->{pct}, $_->{name}{$o2}] } @{ $OF->{direct} }),
+      (map { [$_->{name}{$l}, $_->{offer}{$l}, "$hub#" . of_ig_id($_), $_->{tag}{en} =~ /^(\d+)% off$/ ? $1 + 0 : 0, "$_->{name}{$o2} $_->{offer}{$o2} " . ($_->{code} // '')] } @{ $OF->{instagram} }),
+      (map { [$_->{name}{$l}, "$_->{title}{$l} · " . fmt_n($_->{price}) . ' ' . T($l, 'egp') . ' ' . T($l, 'of_person'), "$hub#of-n", 0, "$_->{name}{$o2} " . T($o2, 'of_ny')] } @{ $OF->{events} }),
+    );
+    my $json = JSON::PP->new->utf8->encode(\@rows);
+    $OF_SEARCH{$l} = "/js/offers-$l." . substr(md5_hex($json), 0, 10) . '.json';   # /js/ files are cached for a year, so the name changes with the content
+    spit("$OUT$OF_SEARCH{$l}", $json, 1);
+  }
+}
+
 # ------------------------------------------------------------------ pages
 for my $l (@LANGS) {
   my $codes = path_for($l, '/promo-codes/');
@@ -1679,36 +1729,45 @@ for my $l (@LANGS) {
 
   # ---------- home
   {
-    my @stack = grep { $_ } map { $BYKEY{$_} } @{ $HOME->{heroCodes} || [qw(noon rabbit waffarha)] };   # data/home.json
-    @stack = @stack[0 .. 2] if @stack > 3;
+    my @stack = hero_brands();
     my $stack = join '', map { qq{<div class="mini"><div class="mini-wrap">} . ticket($_, $l, mini => 1, eager => 1) . '</div></div>' } @stack;
     my %instack = map { $_->{key} => 1 } @stack;   # brand logos around the hero deck: each opens its codes (data/home.json heroOrbit, else these)
     my @orbit = grep { $_ && !$instack{$_->{key}} } map { $BYKEY{$_} } @{ $HOME->{heroOrbit} || [qw(kfc pizza-hut talabat-mart breadfast instashop abu-auf butchers-burger)] };
     @orbit = @orbit[0 .. 6] if @orbit > 7;   # seven: the bottom left of the ring is Didu's
     my $orbit = join '', map { '<li><a href="' . brand_url($_, $l) . '" title="' . esc($_->{name}{$l}) . '">' . logo_img($_, $l, 56) . '</a></li>' } @orbit;
-    my $cats = join '', map {
-      my $c = $_;
-      qq{<a class="cat" href="$codes#$c"><span class="ic">} . icon($CATICON{$c}) . '</span><span><b>' . esc($CATN{$c}{$l}) . '</b><small>' . ncodes($l, count_cat($c)) . '</small></span>' . icon('arrow', 'go flip') . '</a>'
-    } @CATS;
-    $cats .= qq{<a class="cat" href="} . path_for($l, '/first-order-promo-codes/') . qq{"><span class="ic">} . icon('gift') . '</span><span><b>' . T($l, 'fo_h1') . '</b><small>' . ncodes($l, scalar @FO) . '</small></span>' . icon('arrow', 'go flip') . '</a>' if @FO;
-    my $featured = join '', map { ticket_li($_, $l) } grep { $_->{featured} } @BRANDS;
-    my $nfeat = grep { $_->{featured} } @BRANDS;
-    my $logos = join '', (map { brand_card($_, $l) } grep { ($_->{priority} // '') ne 'low' } @BRANDS), (map { rest_card($_, $l) } @RESTS),
-      (map { brand_card($_, $l) } grep { ($_->{priority} // '') eq 'low' } @BRANDS);
-    my @facts = ([layers => nbrands($l, $n) =~ s/^(\d+)/<b>$1<\/b>/r], [pin => T($l, 'h_fact_region')]);
-    push @facts, [shield => T($l, $NCHECKED < $NCODES ? 'h_fact_checked_n' : 'h_fact_checked', n => $NCHECKED, date => month_year($l, $VERIFIED[0]))] if $ALL_FRESH && @VERIFIED;
-    push @facts, [gift => T($l, 'h_fact_free')];
-    my $facts = join '', map { '<li>' . icon($_->[0]) . "<span>$_->[1]</span></li>" } @facts;
+    # under the search: every way into the codes and the offers, with how many each holds
+    my $chip = sub { my ($url, $ic, $k, $n) = @_; qq{<a class="chip" href="$url">} . icon($ic) . T($l, "h_c_$k") . ($n ? qq{ <span class="n">$n</span>} : '') . '</a>' };
+    my $chips = join '', ($OF ? $chip->(path_for($l, '/offers/'), 'fork', 'offers', of_all_n()) : ()),
+      (map { $chip->("$codes#$_", $CATICON{$_} eq 'fork' ? 'tag' : $CATICON{$_}, $_, count_cat($_)) } @CATS),
+      (@FO ? $chip->(path_for($l, '/first-order-promo-codes/'), 'gift', 'first', scalar @FO) : ()), $chip->(path_for($l, '/code-finder/'), 'search', 'link');
+    # top codes: the brands marked "featured", filled up to whole rows of four with the next codes in the list. On a phone the
+    # hero's three cards are right above, so the list leaves them out there and shows the codes that follow instead.
+    my @top = grep { $_->{featured} } @BRANDS;
+    my @next = grep { !$_->{featured} && !$_->{noCode} && !$instack{ $_->{key} } } @BRANDS;
+    push @top, shift @next while @next && (@top < 8 || @top % 4);
+    my @twice = grep { $instack{ $_->{key} } } @top;
+    splice @next, scalar @twice if @next > @twice;
+    my $featured = join '', (map { ticket_li($_, $l, $instack{ $_->{key} } ? (cls => 'in-hero') : ()) } @top), (map { ticket_li($_, $l, cls => 'phone-only') } @next);
+    my $tile = sub { my $b = $_[0]; my ($big, $small) = map { esc($_) } @{ $b->{badge}{$l} };
+      brand_tile(brand_url($b, $l), logo_img($b, $l, 52), esc($b->{name}{$l}), $l eq 'ar' ? "$small <bdi>$big</bdi>" : "$big $small", $b->{exclusive} ? T($l, 'exclusive') : '') };
+    my $logos = join '', (map { $tile->($_) } grep { ($_->{priority} // '') ne 'low' } @BRANDS),
+      (map { brand_tile(rest_url($_, $l), rest_logo($_, $l, 52), esc($_->{name}{$l}), T($l, 'ro_card_save') . ' <bdi>' . rest_max_save($_) . '%</bdi>') } @RESTS),
+      (map { $tile->($_) } grep { ($_->{priority} // '') eq 'low' } @BRANDS);
+    my $all = qq{<a class="btn btn-ink" href="$codes">} . T($l, 'h_see_all', n => $NCODES) . ' ' . icon('arrow', 'flip') . '</a>';
+    my $checked = $ALL_FRESH && @VERIFIED ? ' ' . T($l, $NCHECKED < $NCODES ? 'h_fact_checked_n' : 'h_fact_checked', n => $NCHECKED, date => month_year($l, $VERIFIED[0])) . '.' : '';
+    my @num = $l eq 'ar' ? qw(١ ٢ ٣) : 1 .. 3;
+    my $steps = join '', map { qq{<li class="step"><span class="num" aria-hidden="true">$num[$_ - 1]</span><h3>} . T($l, "h_s$_") . '</h3><p>' . T($l, "h_s${_}p") . '</p></li>' } 1 .. 3;
     my @qa = map { [T($l, "q$_"), T($l, "a$_", partners => path_for($l, '/business/'))] } 1 .. 4, 6, 5;   # 6: how codes are checked, before the restaurants' question
+    my $days = '<a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' (' . scalar(@DDEALS) . ') ' . icon('arrow', 'flip') . '</a>';
     my $body = <<"HTML";
 <section class="hero@{[ $SEASON ? ' xmas' : '' ]}">@{[ season_decor() ]}
 <div class="wrap hero-grid">
 <div class="hero-copy">
 @{[ $SEASON ? qq{<p class="xmas-hi" data-until="$SEASON->{until}">} . esc($SEASON->{greeting}{$l}) . '</p>' : '' ]}
 <h1><span class="h1-kw">@{[ T($l, 'h_kw') ]}</span> <span class="display">@{[ T($l, 'h_display') ]}</span></h1>
-<p class="lede">@{[ T($l, 'h_lede') ]}</p>
-@{[ search_form($l) ]}
-<ul class="hero-facts">$facts</ul>
+<p class="lede">@{[ $OF ? T($l, 'h_lede_of', n => noffers($l, of_all_n())) : T($l, 'h_lede') ]}</p>
+@{[ search_form($l, 1) ]}
+<nav class="hero-chips" aria-label="@{[ T($l, 'h_cats') ]}">$chips</nav>
 </div>
 <div class="hero-art">
 <p class="stack-label" aria-hidden="true"><span>@{[ T($l, 'h_top') ]}</span>@{[ icon('arrow', 'flip') ]}</p>
@@ -1719,51 +1778,32 @@ for my $l (@LANGS) {
 </div>
 </section>
 <div class="scallop" aria-hidden="true"></div>
-@{[ season_banner($l, $codes) ]}
-<section class="wrap section-tight" aria-labelledby="cats-title">
-<div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_cat_eyebrow') ]}</p><h2 class="h2" id="cats-title">@{[ T($l, 'h_cat_title') ]}</h2></div></div>
-<div class="cats">$cats</div>
-</section>
 @{[ featured_html($l) ]}
 <section class="wrap section-tight home-feat" aria-labelledby="feat-title">
-<div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_feat_eyebrow') ]}</p><h2 class="h2" id="feat-title">@{[ T($l, 'h_feat_title') ]}</h2><p class="section-sub">@{[ T($l, 'h_feat_sub') ]}</p></div>
-<a class="btn btn-ink" href="$codes">@{[ T($l, 'h_see_all', n => $NCODES) ]} @{[ icon('arrow', 'flip') ]}</a></div>
+<div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_feat_eyebrow') ]}</p><h2 class="h2" id="feat-title">@{[ T($l, 'h_feat_title') ]}</h2><p class="section-sub">@{[ T($l, 'h_feat_sub') ]}$checked</p></div>$all</div>
 <ul class="ticket-list">$featured</ul>
-@{[ $nfeat > 6 ? qq{<p class="more-mobile"><a class="btn btn-ink" href="$codes">} . T($l, 'h_see_all', n => $NCODES) . ' ' . icon('arrow', 'flip') . '</a></p>' : '' ]}
+<p class="more-mobile">$all</p>
 </section>
-@{[ $OF && @{ $OF->{coupons} } ? qq{<section class="wrap section-tight home-of" aria-labelledby="hof-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'of_eyebrow') . qq{</p><h2 class="h2" id="hof-title">} . T($l, 'of_h1') . '</h2><p class="section-sub">' . T($l, 'of_lede', n => noffers($l, of_all_n()), max => of_max(@{ $OF->{coupons} })) . qq{</p></div><a class="btn btn-ink" href="} . path_for($l, '/offers/') . '">' . T($l, 'of_all') . ' ' . icon('arrow', 'flip') . '</a></div><ul class="ofr-list">' . join('', map { of_row($_, $l, 'h3') } of_top(4)) . '</ul></section>' : '' ]}
-@{[ @DDEALS ? qq{<section class="wrap section-tight home-dd" aria-labelledby="dd-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'dd_eyebrow') . qq{</p><h2 class="h2" id="dd-title">} . T($l, 'dd_title') . '</h2><p class="section-sub">' . T($l, 'dd_sub') . qq{</p></div><a class="btn btn-ink" href="} . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a></div>' . dday_list($l, @DDEALS) . (@DDEALS > 3 ? '<p class="more-dd"><a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' (' . scalar(@DDEALS) . ') ' . icon('arrow', 'flip') . '</a></p>' : '') . '</section>' : '' ]}
-@{[ wa_cta($l) ]}
+@{[ season_banner($l, $codes) ]}
+@{[ home_offers($l) ]}
+@{[ @DDEALS ? qq{<section class="wrap section-tight home-dd" aria-labelledby="dd-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'dd_eyebrow') . qq{</p><h2 class="h2" id="dd-title">} . T($l, 'dd_title') . '</h2><p class="section-sub">' . T($l, 'dd_sub') . "</p></div>$days</div>" . dday_list($l, @DDEALS) . qq{<p class="more-mobile">$days</p></section>} : '' ]}
 <section class="wrap section-tight home-brands" aria-labelledby="brands-title">
-<div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_brands_eyebrow') ]}</p><h2 class="h2" id="brands-title">@{[ T($l, 'h_brands_title') ]}</h2><p class="section-sub">@{[ T($l, 'h_brands_sub') ]}</p></div>
-<a class="btn btn-ink" href="$codes">@{[ T($l, 'h_see_all', n => $NCODES) ]} @{[ icon('arrow', 'flip') ]}</a></div>
-<ul class="brand-cards">$logos</ul>
-<p class="more-mobile"><a class="btn btn-ink" href="$codes">@{[ T($l, 'h_see_all', n => $NCODES) ]} @{[ icon('arrow', 'flip') ]}</a></p>
+<div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_brands_eyebrow') ]}</p><h2 class="h2" id="brands-title">@{[ T($l, 'h_brands_title') ]}</h2><p class="section-sub">@{[ T($l, 'h_brands_sub') ]}</p></div>$all</div>
+<ul class="brand-tiles">$logos</ul>
+<p class="more-mobile">$all</p>
 </section>
-<section class="wrap section-tight" aria-labelledby="how-title">
-<div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_how_eyebrow') ]}</p><h2 class="h2" id="how-title">@{[ T($l, 'h_how_title') ]}</h2></div></div>
-<ol class="steps">
-<li class="step"><span class="num" aria-hidden="true">@{[ $l eq 'ar' ? '١' : '1' ]}</span><h3>@{[ T($l, 'h_s1') ]}</h3><p>@{[ T($l, 'h_s1p') ]}</p></li>
-<li class="step"><span class="num" aria-hidden="true">@{[ $l eq 'ar' ? '٢' : '2' ]}</span><h3>@{[ T($l, 'h_s2') ]}</h3><p>@{[ T($l, 'h_s2p') ]}</p></li>
-<li class="step"><span class="num" aria-hidden="true">@{[ $l eq 'ar' ? '٣' : '3' ]}</span><h3>@{[ T($l, 'h_s3') ]}</h3><p>@{[ T($l, 'h_s3p') ]}</p></li>
-</ol>
+@{[ wa_cta($l) ]}
+<section class="wrap section-tight home-how" aria-labelledby="how-title">
+<div class="section-head"><h2 class="h2" id="how-title">@{[ T($l, 'h_how_title') ]}</h2></div>
+<ol class="steps">$steps</ol>
 </section>
-<section class="wrap section-tight" aria-labelledby="why-title">
-<div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_why_eyebrow') ]}</p><h2 class="h2" id="why-title">@{[ T($l, 'h_why_title') ]}</h2></div></div>
-<ul class="why">
-<li>@{[ icon('layers') ]}<h3>@{[ T($l, 'h_w1') ]}</h3><p>@{[ T($l, 'h_w1p') ]}</p></li>
-<li>@{[ icon('list') ]}<h3>@{[ T($l, 'h_w2') ]}</h3><p>@{[ T($l, 'h_w2p') ]}</p></li>
-<li>@{[ icon('lang') ]}<h3>@{[ T($l, 'h_w3') ]}</h3><p>@{[ T($l, 'h_w3p') ]}</p></li>
-<li>@{[ icon('gift') ]}<h3>@{[ T($l, 'h_w4') ]}</h3><p>@{[ T($l, 'h_w4p') ]}</p></li>
-</ul>
-</section>
-@{[ app_section($l) ]}
+@{[ app_section($l, 1) ]}
 @{[ blog_home($l) ]}
-@{[ band($l, 1) ]}
 <section class="wrap section-tight two-col" aria-labelledby="faq-title">
 <div><p class="eyebrow">@{[ T($l, 'faq_eyebrow') ]}</p><h2 class="h2" id="faq-title">@{[ T($l, 'faq_title') ]}</h2></div>
 @{[ faq_html(@qa) ]}
 </section>
+@{[ band($l, 1) ]}
 HTML
     layout(lang => $l, key => '/', title => T($l, 'h_title'), desc => T($l, 'h_desc'), body => $body,
       ld => [ faq_ld(@qa), app_ld($l) ],
@@ -2018,13 +2058,13 @@ HTML
     my $hub = path_for($l, '/offers/');
     my $root = [[T($l, 'home'), path_for($l, '/')], [T($l, 'of_h1'), $hub]];
     my $date = fmt_date($l, $OF->{lastChecked});
-    my $hero = sub { my ($crumbs, $h1, $lede) = @_;
-      '<section class="page-hero"><div class="wrap">' . crumbs_html($l, $crumbs) . "<h1>$h1</h1><p class=\"lede\">$lede</p><p class=\"checked\">" . icon('shield') . T($l, 'of_checked', date => $date) . '</p></div></section><div class="scallop" aria-hidden="true"></div>' };
+    my $hero = sub { my ($crumbs, $h1, $lede, $search) = @_;
+      '<section class="page-hero"><div class="wrap">' . crumbs_html($l, $crumbs) . "<h1>$h1</h1><p class=\"lede\">$lede</p>" . ($search // '') . "<p class=\"checked\">" . icon('shield') . T($l, 'of_checked', date => $date) . '</p></div></section><div class="scallop" aria-hidden="true"></div>' };
     my $head = sub { my ($id, $t, $sub, $btn) = @_; qq{<div class="section-head"><div><h2 class="h2" id="$id">$t</h2>} . ($sub ? qq{<p class="section-sub">$sub</p>} : '') . '</div>' . ($btn // '') . '</div>' };
     my $note = '<p class="ofr-note">' . icon('info') . '<span>' . T($l, 'of_buy_note') . '</span></p>';
     my $og = "/img/og/codes-$l.png";
     my $page = sub { my (%p) = @_; my $t = $p{title};
-      layout(lang => $l, key => $p{key}, title => (length($t) + 10 <= 65 ? "$t | Foodidu" : $t), desc => $p{desc}, body => $p{body}, nav => 'offers', crumbs => $p{crumbs}, pagetype => 'CollectionPage', og => $og, lastmod => $OF_DATE, ld => $p{ld} // [], hold => $p{hold}) };
+      layout(lang => $l, key => $p{key}, title => (length($t) + 10 <= 65 ? "$t | Foodidu" : $t), desc => $p{desc}, body => $p{body}, nav => 'offers', crumbs => $p{crumbs}, pagetype => 'CollectionPage', og => $og, lastmod => $OF_DATE, ld => $p{ld} // [], hold => $p{hold}, fd => $p{fd} // {}) };
     my @cp = @{ $OF->{coupons} };
     my @bi = map { @{ $_->{items} } } @{ $OF->{banks} };
 
@@ -2033,7 +2073,10 @@ HTML
     my @qa = map { [T($l, "of_q$_"), T($l, "of_a$_", date => $date)] } 1 .. 3;
     my $cats = of_cats($l);
     $cats .= '<a class="cat" href="' . path_for($l, '/offers/bank-cards/') . '"><span class="ic">' . icon('shield') . '</span><span><b>' . T($l, 'of_bank_h1') . '</b><small>' . noffers($l, scalar @bi) . '</small></span>' . icon('arrow', 'go flip') . '</a>' if @bi;
-    my $body = $hero->($root, T($l, 'of_h1'), T($l, 'of_lede', %v))
+    # what the site search found among the offers (/offers/?q=...): site.js fills the list from the search file
+    my $found = qq{<section class="wrap section-tight" id="offer-results" aria-labelledby="of-r" hidden>} . $head->('of-r', T($l, 'of_res') . ': <bdi></bdi>')
+      . '<ul class="ofr-list"></ul><p class="empty" hidden>' . T($l, 'of_res_none') . '</p><template><li class="ofr"><span class="ofr-pct">' . T($l, 'of_save', p => '') . '</span><h3 dir="auto"></h3><p class="ofr-what" dir="auto"></p><a class="btn btn-line">' . T($l, 'of_res_go') . '</a></li></template></section>';
+    my $body = $hero->($root, T($l, 'of_h1'), T($l, 'of_lede', %v), search_form($l, 1)) . $found
       . '<section class="wrap section-tight" aria-labelledby="of-k">' . $head->('of-k', T($l, 'of_kinds')) . "<div class=\"cats\">$cats</div></section>"
       . (@cp ? '<section class="wrap section-tight" aria-labelledby="of-t">' . $head->('of-t', T($l, 'of_top'), T($l, 'of_top_sub')) . $note . '<ul class="ofr-list">' . join('', map { of_row($_, $l, 'h3') } of_top(12)) . '</ul></section>' : '')
       . (@{ $OF->{instagram} } ? '<section class="wrap section-tight" aria-labelledby="of-i">' . $head->('of-i', T($l, 'of_ig'), T($l, 'of_ig_sub')) . '<ul class="ofr-list">' . join('', map { of_ig_row($_, $l, 'h3') } @{ $OF->{instagram} }) . '</ul></section>' : '')
@@ -2042,7 +2085,7 @@ HTML
       . '<section class="wrap section-tight" aria-labelledby="of-d">' . $head->('of-d', T($l, 'of_direct'), T($l, 'of_direct_sub'), '<a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a>') . '<ul class="brand-cards">' . join('', map { rest_card($_, $l) } @RESTS) . '</ul>'
       . (@{ $OF->{direct} } ? '<ul class="ofr-list ofr-after">' . join('', map { of_card_row($_, $l, 'h3', $_->{url}, T($l, 'of_details')) } @{ $OF->{direct} }) . '</ul>' : '') . '</section>'
       . '<section class="wrap section-tight two-col" aria-labelledby="of-f"><div><p class="eyebrow">' . T($l, 'faq_eyebrow') . '</p><h2 class="h2" id="of-f">' . T($l, 'faq_title') . '</h2></div>' . faq_html(@qa) . '</section>' . wa_cta($l);
-    $page->(key => '/offers/', title => T($l, 'of_title'), desc => strip_tags(T($l, 'of_desc', %v)), body => $body, crumbs => $root, ld => [ faq_ld(@qa) ]);
+    $page->(key => '/offers/', title => T($l, 'of_title'), desc => strip_tags(T($l, 'of_desc', %v)), body => $body, crumbs => $root, ld => [ faq_ld(@qa) ], fd => { brands => search_index($l) });
 
     # one page per kind of food; a kind with nothing left keeps its address, out of Google until it has offers again
     for my $c (@OFCATS) {

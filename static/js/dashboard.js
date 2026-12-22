@@ -392,7 +392,7 @@
     const DEV = { mobile: "موبايل", desktop: "كمبيوتر", tablet: "تابلت" };
 
     const parts = [
-      head("visitors", "الزوار", `من Google Analytics · آخر ${range} يوم مقارنة بالـ${range} يوم اللي قبلهم. الأرقام من الزوار اللي وافقوا على الكوكيز بس.`),
+      head("visitors", "الزوار", `من Google Analytics · آخر ${range} يوم مقارنة بالـ${range} يوم اللي قبلهم. من 22 ديسمبر 2026 كل زيارة بتتحسب من غير كوكيز، واللي يرجع يوم تاني بيتحسب زائر جديد. قبلها كان بيتحسب اللي وافق على الكوكيز بس، فمتقارنش الفترتين ببعض.`),
       el("div", { class: "tiles" },
         tile("الزوار", num(users.cur), users), tile("الجلسات", num(sessions.cur), sessions), tile("مشاهدات الصفحات", num(views.cur), views),
         tile("نسخ الأكواد", num(copies.cur), copies), tile("زيارات لمواقع البراندات", num(outs.cur), outs), tile("اتصالات بالمطاعم", num(calls.cur), calls),
@@ -617,7 +617,6 @@
   const CL_ISSUES = [   // Clarity's behaviour metrics: share of sessions where it happened
     ["DeadClickCount", "ضغطات ميتة", "ضغط على حاجة مش بتعمل حاجة"],
     ["RageClickCount", "ضغطات غضب", "ضغط كذا مرة بسرعة في نفس المكان"],
-    ["QuickbackClick", "رجوع سريع", "دخل صفحة ورجع على طول"],
     ["ExcessiveScroll", "سكرول زيادة", "طلع ونزل كتير وهو بيدوّر"],
     ["ErrorClickCount", "ضغطات عملت خطأ", "الضغطة طلّعت خطأ في الصفحة"],
     ["ScriptErrorCount", "أخطاء في الكود", "خطأ JavaScript حصل في الجلسة"]
@@ -640,7 +639,7 @@
   function renderClarity(msg) {
     const sec = $("#clarity");
     const tokenC = store.get("fd_clarity_token");
-    const top = head("clarity", "سلوك الزوار", "من Microsoft Clarity: الزوار بيعملوا إيه جوه الصفحات، وإيه اللي بيضايقهم.");
+    const top = head("clarity", "سلوك الزوار", "من Microsoft Clarity: الزوار بيعملوا إيه جوه الصفحات، وإيه اللي بيضايقهم. شغال من غير كوكيز، فكل صفحة بتتفتح بتتحسب لوحدها.");
     const links = el("p", { class: "cl-links" }, ext(CL_URL("dashboard"), "داشبورد Clarity"), " · ", ext(CL_URL("impressions"), "تسجيلات الشاشة"), " · ", ext(CL_URL("heatmaps"), "خرايط الضغط"));
     if (!tokenC) {
       const inp = el("input", { type: "password", class: "ltr", dir: "ltr", autocomplete: "off", placeholder: "Clarity API token", "aria-label": "توكن Clarity" });
@@ -692,33 +691,30 @@
     body.push(el("p", { class: "cap", text: `آخر تحديث: ${arDate(atDay)} الساعة ${atTime} · ${cache.days === 1 ? "آخر 24 ساعة" : cache.days === 2 ? "آخر يومين" : "آخر 3 أيام"}` }));
     const t = clInfo(cache.totals, "Traffic")[0] || {};
     const sessions = clPick(t, "totalSessionCount"), bots = clPick(t, "totalBotSessionCount");
-    const users = clPick(t, "distantUserCount", "distinctUserCount"), pps = clPick(t, "PagesPerSessionPercentage", "pagesPerSession");
     const scroll = clPick(clInfo(cache.totals, "ScrollDepth")[0] || {}, "averageScrollDepth");
     const eng = clInfo(cache.totals, "EngagementTime")[0] || {};
     const active = clPick(eng, "activeTime"), total = clPick(eng, "totalTime");
     body.push(el("div", { class: "tiles" },
-      tile("الجلسات", num(sessions), { sub: bots ? `من غير ${num(bots)} جلسة بوتات` : null }),
-      tile("زوار مختلفين", num(users)),
-      tile("صفحات في الجلسة", pps == null ? "–" : (Math.round(pps * 100) / 100).toLocaleString("en-US")),
+      tile("صفحات اتفتحت", num(sessions), { sub: bots ? `من غير ${num(bots)} من البوتات` : null }),
       tile("متوسط النزول في الصفحة", clPct(scroll)),
       tile("وقت التفاعل", active == null ? "–" : num(active) + " ث", { sub: total != null ? `من ${num(total)} ث في الصفحة` : null })));
     const issues = CL_ISSUES.map(([k, label, hint]) => ({ k, label, hint, v: clPick(clInfo(cache.totals, k)[0] || {}, "sessionsWithMetricPercentage") }));
-    const ic = card("المشاكل اللي بتضايق الزوار", "نسبة الجلسات اللي حصل فيها كل نوع. افتح التسجيلات في Clarity وفلتر بالنوع عشان تشوف بالظبط حصل فين.",
-        table([{ label: "النوع", get: (r) => r.label }, { label: "يعني إيه", get: (r) => r.hint }, { label: "من الجلسات", num: true, get: (r) => clPct(r.v) }], issues.filter((r) => r.v != null), { empty: "Clarity ما رجّعش أرقام المشاكل." }));
+    const ic = card("المشاكل اللي بتضايق الزوار", "نسبة الصفحات المفتوحة اللي حصل فيها كل نوع. افتح التسجيلات في Clarity وفلتر بالنوع عشان تشوف بالظبط حصل فين.",
+        table([{ label: "النوع", get: (r) => r.label }, { label: "يعني إيه", get: (r) => r.hint }, { label: "من الصفحات المفتوحة", num: true, get: (r) => clPct(r.v) }], issues.filter((r) => r.v != null), { empty: "Clarity ما رجّعش أرقام المشاكل." }));
     ic.classList.add("wide");
     body.push(el("div", { class: "dash-grid", style: "margin-top:14px" }, ic));
-    // per page: sessions from Traffic, plus the share of sessions with dead clicks, rage clicks and quick backs
+    // per page: views from Traffic (without cookies Clarity makes every page view a session), plus the share with dead clicks and rage clicks
     const rows = new Map();
     const row = (u) => { if (!rows.has(u)) rows.set(u, { page: clPath(u) }); return rows.get(u); };
     clInfo(cache.pages, "Traffic").forEach((o) => { const u = clPage(o); if (u) row(u).sessions = clPick(o, "totalSessionCount"); });
     clInfo(cache.pages, "ScrollDepth").forEach((o) => { const u = clPage(o); if (u) row(u).scroll = clPick(o, "averageScrollDepth"); });
-    [["DeadClickCount", "dead"], ["RageClickCount", "rage"], ["QuickbackClick", "back"]].forEach(([k, f]) =>
+    [["DeadClickCount", "dead"], ["RageClickCount", "rage"]].forEach(([k, f]) =>
       clInfo(cache.pages, k).forEach((o) => { const u = clPage(o); if (u) row(u)[f] = clPick(o, "sessionsWithMetricPercentage"); }));
     const list = [...rows.values()].filter((r) => r.sessions).sort((a, b) => b.sessions - a.sessions).slice(0, 20);
-    const pc = card("الصفحات", "أكتر 20 صفحة فيها جلسات، ونسبة المشاكل في كل صفحة.",
-      table([{ label: "الصفحة", get: (r) => el("bdi", { class: "ltr", text: r.page }) }, { label: "الجلسات", num: true, get: (r) => num(r.sessions) },
+    const pc = card("الصفحات", "أكتر 20 صفحة اتفتحت، ونسبة المشاكل في كل صفحة.",
+      table([{ label: "الصفحة", get: (r) => el("bdi", { class: "ltr", text: r.page }) }, { label: "اتفتحت", num: true, get: (r) => num(r.sessions) },
         { label: "النزول", num: true, get: (r) => clPct(r.scroll) }, { label: "ضغطات ميتة", num: true, get: (r) => clPct(r.dead) },
-        { label: "ضغطات غضب", num: true, get: (r) => clPct(r.rage) }, { label: "رجوع سريع", num: true, get: (r) => clPct(r.back) }], list, { empty: "Clarity ما رجّعش بيانات الصفحات." }));
+        { label: "ضغطات غضب", num: true, get: (r) => clPct(r.rage) }], list, { empty: "Clarity ما رجّعش بيانات الصفحات." }));
     pc.classList.add("wide");
     body.push(el("div", { class: "dash-grid", style: "margin-top:14px" }, pc));
     if (sessions == null && !list.length) body.push(el("details", { class: "as-table" }, el("summary", { text: "اللي رجع من Clarity (للمراجعة)" }), el("pre", { class: "ltr cl-raw", dir: "ltr", text: JSON.stringify(cache.totals, null, 1).slice(0, 4000) })));
@@ -731,7 +727,7 @@
       ["Google Search Console", "الظهور في جوجل والفهرسة", "https://search.google.com/search-console?resource_id=" + encodeURIComponent(D.gsc.site)],
       ["Google Analytics", "كل تقارير الزوار", "https://analytics.google.com/"],
       ["Firebase", "الاستضافة والدومينات", `https://console.firebase.google.com/project/${PROJECT}/hosting/sites/${PROJECT}`],
-      ["Firestore", "الطلبات وبيانات الموافقة", `https://console.firebase.google.com/project/${PROJECT}/firestore`],
+      ["Firestore", "طلبات الشراكة", `https://console.firebase.google.com/project/${PROJECT}/firestore`],
       ["Microsoft Clarity", "تسجيلات الشاشة وخرائط الضغط", CL_URL("dashboard")],
       ["PageSpeed Insights", "سرعة الموقع على الموبايل", "https://pagespeed.web.dev/analysis?url=" + encodeURIComponent(D.site + "/ar/")],
       ["Google Play", "صفحة التطبيق", D.play],

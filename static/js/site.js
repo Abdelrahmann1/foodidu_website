@@ -1,7 +1,10 @@
 /* Foodidu — site behaviour. No dependencies. Loaded with `defer`. */
 (function () {
   "use strict";
-  window.FoodiduCore = { loadCore: function () { return loadCore(); } };   // Firebase for other scripts (the demo menu's group order)
+  window.FoodiduCore = {   // for the other scripts
+    loadCore: function () { return loadCore(); },   // Firebase (the demo menu's group order)
+    track: function (name, params) { track(name, params); }
+  };
 
   var doc = document.documentElement;
   var DATA = {};
@@ -55,14 +58,19 @@
   /* ---------- toast ---------- */
   var toast = document.getElementById("toast");
   var toastTimer;
-  function showToast(msg, failed) {
+  function showToast(msg, failed, go) {   // go: { url, brand }, a link to the brand's site next to the message
     if (!toast) return;
     toast.querySelector("span").textContent = msg;
+    var link = toast.querySelector(".toast-go");
+    if (link) {
+      link.hidden = !go;
+      if (go) { link.href = go.url; link.setAttribute("data-brand", go.brand); }
+    }
     var didu = toast.querySelector("img");   // Didu celebrates a copied code and looks around when copying fails
     if (didu) didu.src = "/img/mascot/" + (failed ? "didu-search" : "didu-party") + ".svg";
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, go ? 8000 : 2600);
   }
 
   /* ---------- partner-report events ----------
@@ -139,7 +147,8 @@
     copyText(code).then(function () {
       btn.classList.add("copied");
       if (label) label.textContent = T.copied || "Copied";
-      showToast((T.copiedToast || "Code {code} copied").replace("{code}", code));
+      var site = btn.getAttribute("data-go");
+      showToast((T.copiedToast || "Code {code} copied").replace("{code}", code), false, site && { url: site, brand: btn.getAttribute("data-brand") || "" });
       setTimeout(function () { btn.classList.remove("copied"); if (label) label.textContent = T.copy || "Copy"; }, 2400);
       track("promo_code_copied", { brand: btn.getAttribute("data-brand") || "", code: code, placement: placement(btn) });
     }, function () {
@@ -182,6 +191,39 @@
     slots.forEach(function (el) { if (ymd > el.getAttribute("data-until")) el.parentNode.removeChild(el); });
   }
 
+  /* ---------- what a search matches ----------
+     Every word typed has to be there, spelled the Arabic way or not (أ/ا, ة/ه, ى/ي), in any order. Words like "code" or
+     "عروض" are left out: everything here is a code or an offer. */
+  var NOISE = /^(?:ال)?(?:كود|اكواد|كوبون|كوبونات|خصم|خصومات|عرض|عروض)$|^(?:promo|codes?|coupons?|offers?|deals?|discounts?)$/;
+  function norm(s) {
+    return (s || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+      .replace(/چ/g, "ج").replace(/ڤ/g, "ف").replace(/پ/g, "ب").replace(/گ/g, "ك");
+  }
+  function words(q) {
+    var all = norm(q).split(/\s+/).filter(Boolean), some = all.filter(function (w) { return !NOISE.test(w); });
+    return (some.length ? some : all).map(function (w) { return w.length > 4 ? w.replace(/^ال/, "") : w; });
+  }
+  function has(text, ws) { return ws.every(function (w) { return text.indexOf(w) !== -1; }); }
+  // the offers come from their own file, fetched once, when the search box is first used
+  var offersFile;
+  function loadOffers(url) {
+    return offersFile || (offersFile = fetch(url).then(function (r) { if (!r.ok) throw new Error("offers " + r.status); return r.json(); }).then(function (rows) {
+      return rows.map(function (r) {   // [name, what it is, link, saving in % (-1: a whole kind of food), other words that find it]
+        var name = norm(r[0]), text = name + " " + norm(r[1]);
+        return { n: r[0], o: r[1], u: r[2], pct: r[3], in: [name, text, text + " " + norm(r[4])] };
+      });
+    }));
+  }
+  function findOffers(rows, q) {   // the kinds of food first, then the offers with the words in their name, in what they are, in their area or kind
+    var ws = words(q), out = [[], [], [], []];
+    if (norm(q).trim().length < 2) return [];
+    rows.forEach(function (r) {
+      if (r.pct < 0) { if (has(r.in[2], ws)) out[0].push(r); return; }
+      for (var i = 0; i < 3; i++) if (has(r.in[i], ws)) { out[i + 1].push(r); return; }
+    });
+    return out[0].concat(out[1], out[2], out[3]);
+  }
+
   /* ---------- filters (chips) + query ---------- */
   var list = document.querySelector("[data-filterable]");
   if (list) {
@@ -190,17 +232,17 @@
     var groups = Array.prototype.slice.call(document.querySelectorAll("[data-group]"));
     var empty = document.querySelector("[data-empty]");
     var params = new URLSearchParams(location.search);
-    state.q = (params.get("q") || "").trim().toLowerCase();
-    if (state.q) { var qi = document.getElementById("q"); if (qi) qi.value = params.get("q"); }
+    state.q = (params.get("q") || "").trim();
+    if (state.q) { var qi = document.getElementById("q"); if (qi) qi.value = state.q; }
     var hashCat = location.hash.slice(1);
 
     var apply = function () {
-      var shown = 0;
+      var shown = 0, ws = words(state.q);
       items.forEach(function (it) {
         var ok = (state.cat === "all" || it.getAttribute("data-cat") === state.cat) &&
                  (state.region === "all" || /(^| )all( |$)/.test(it.getAttribute("data-region")) ||
                   (" " + it.getAttribute("data-region") + " ").indexOf(" " + state.region + " ") !== -1) &&
-                 (!state.q || (it.getAttribute("data-search") || "").indexOf(state.q) !== -1);
+                 (!state.q || has(norm(it.getAttribute("data-search")), ws));
         it.hidden = !ok;
         if (ok) shown++;
       });
@@ -234,70 +276,121 @@
     }
   }
 
-  /* ---------- search with suggestions ---------- */
+  /* ---------- search with suggestions: the brands with codes (in the page), then the offers (loadOffers) ---------- */
   var form = document.querySelector("form.search");
   if (form && DATA.brands) {
     var input = form.querySelector("input");
     var box = form.querySelector(".search-results");
+    var offersUrl = form.getAttribute("data-offers"), offersPage = form.getAttribute("data-offers-page");
+    var offers = offersUrl ? null : [];   // null: not here yet
     var active = -1;
     var missTimer, missed = [];
-    var norm = function (s) { return (s || "").toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي"); };
+    DATA.brands.forEach(function (b) { b.k = norm(b.s); });
+    var findBrands = function (q) { var ws = words(q); return ws.length ? DATA.brands.filter(function (b) { return has(b.k, ws); }) : []; };
+    var getOffers = function () {
+      return offers ? Promise.resolve(offers) : loadOffers(offersUrl).catch(function () { return []; }).then(function (rows) { offers = rows; return rows; });
+    };
+    var hide = function () { box.hidden = true; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
+    var head = function (text) { var li = document.createElement("li"); li.className = "r-head"; li.setAttribute("role", "presentation"); li.textContent = text; box.appendChild(li); };
+    var row = function (url, pic, name, text) {
+      var li = document.createElement("li"), a = document.createElement("a"), wrap = document.createElement("span");
+      li.setAttribute("role", "option"); li.id = "sr-" + box.querySelectorAll("a").length;
+      a.href = url;
+      [["r-name", name], ["r-offer", text]].forEach(function (p) { if (!p[1]) return; var s = document.createElement("span"); s.className = p[0]; s.dir = "auto"; s.textContent = p[1]; wrap.appendChild(s); });
+      if (pic) a.appendChild(pic);
+      a.appendChild(wrap); li.appendChild(a); box.appendChild(li);
+      return a;
+    };
+    var logo = function (src) { var img = document.createElement("img"); img.src = src; img.alt = ""; img.width = img.height = 38; return img; };
+    var badge = function (pct) {   // an offer has no picture: its saving, or a fork for a kind of food
+      var s = document.createElement("span");
+      s.className = "r-pct";
+      if (pct > 0) s.textContent = pct + "%";
+      else s.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="' + box.getAttribute("data-icon") + '"/></svg>';
+      return s;
+    };
     var render = function () {
-      var q = norm(input.value.trim());
+      var q = input.value.trim();
       active = -1;
-      if (!q) { box.hidden = true; input.setAttribute("aria-expanded", "false"); return; }
-      var hits = DATA.brands.filter(function (b) { return norm(b.s).indexOf(q) !== -1; }).slice(0, 6);
-      box.innerHTML = "";
       clearTimeout(missTimer);
-      if (!hits.length) {
+      if (!norm(q)) { hide(); return; }
+      var hits = findBrands(q), more = offers ? findOffers(offers, q) : [];
+      box.innerHTML = "";
+      if (!hits.length && !more.length) {
+        if (!offers) { hide(); return; }   // the offers are on their way: render() runs again when they arrive
         var li = document.createElement("li");
         li.className = "r-empty";
         var didu = document.createElement("img");
         didu.className = "didu"; didu.src = "/img/mascot/didu-search.svg"; didu.alt = ""; didu.width = didu.height = 56;
-        li.append(didu, T.noResults || "No codes found");
+        li.append(didu, T.noResults || "Nothing found");
         box.appendChild(li);
         // brands people look for that we don't have yet = partnership leads (sent once the typing stops)
-        var term = input.value.trim();
-        if (term.length >= 3) missTimer = setTimeout(function () { if (missed.indexOf(term) === -1) { missed.push(term); track("search_no_results", { search_term: term.slice(0, 80) }); } }, 1500);
+        if (q.length >= 3) missTimer = setTimeout(function () { if (missed.indexOf(q) === -1) { missed.push(q); track("search_no_results", { search_term: q.slice(0, 80) }); } }, 1500);
       }
-      hits.forEach(function (b, i) {
-        var li = document.createElement("li");
-        li.setAttribute("role", "option"); li.id = "sr-" + i;
-        var a = document.createElement("a");
-        a.href = b.u;
-        var img = document.createElement("img");
-        img.src = b.l; img.alt = ""; img.width = 38; img.height = 38;
-        var wrap = document.createElement("span");
-        var n = document.createElement("span"); n.className = "r-name"; n.textContent = b.n;
-        var o = document.createElement("span"); o.className = "r-offer"; o.textContent = b.o;
-        wrap.appendChild(n); wrap.appendChild(o);
-        a.appendChild(img); a.appendChild(wrap); li.appendChild(a); box.appendChild(li);
-      });
+      if (hits.length) {
+        if (more.length) head(T.srCodes || "Promo codes");
+        hits.slice(0, more.length ? 4 : 6).forEach(function (b) { row(b.u, logo(b.l), b.n, b.o); });
+      }
+      if (more.length) {
+        head(T.srOffers || "Offers");
+        more.slice(0, 8).forEach(function (r) { row(r.u, badge(r.pct), r.n, r.o); });
+        if (more.length > 8) row(offersPage + "?q=" + encodeURIComponent(q), null, (T.srAll || "All results ({n})").replace("{n}", more.length)).className = "r-all";
+      }
+      box.scrollTop = 0;
       box.hidden = false;
       input.setAttribute("aria-expanded", "true");
     };
     var move = function (d) {
       var links = box.querySelectorAll("a");
       if (!links.length) return;
-      active = (active + d + links.length) % links.length;
+      active = active < 0 && d < 0 ? links.length - 1 : (active + d + links.length) % links.length;
       links.forEach(function (l, i) { l.classList.toggle("active", i === active); });
+      links[active].scrollIntoView({ block: "nearest" });
       input.setAttribute("aria-activedescendant", "sr-" + active);
     };
-    input.addEventListener("input", render);
-    input.addEventListener("focus", render);
+    ["focus", "input"].forEach(function (on) {
+      input.addEventListener(on, function () {
+        render();
+        if (!offers) getOffers().then(function () { if (document.activeElement === input) render(); });
+      });
+    });
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
-      else if (e.key === "Escape") { box.hidden = true; input.setAttribute("aria-expanded", "false"); }
+      else if (e.key === "Escape") hide();
       else if (e.key === "Enter" && active > -1) { e.preventDefault(); box.querySelectorAll("a")[active].click(); }
     });
-    document.addEventListener("click", function (e) { if (!form.contains(e.target)) { box.hidden = true; input.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("click", function (e) { if (!form.contains(e.target)) hide(); });
     form.addEventListener("submit", function (e) {
-      if (input.value.trim()) track("search", { search_term: input.value.trim().slice(0, 80) });
-      var q = norm(input.value.trim());
-      var exact = DATA.brands.filter(function (b) { return norm(b.s).indexOf(q) !== -1; });
-      if (q && exact.length === 1) { e.preventDefault(); location.href = exact[0].u; }
+      var q = input.value.trim(), hits = findBrands(q);
+      if (q) track("search", { search_term: q.slice(0, 80) });
+      if (hits.length === 1) { e.preventDefault(); location.href = hits[0].u; }
+      else if (!hits.length && q && offersPage) {   // no code: the offers, when they have it; else the codes page says so
+        e.preventDefault();
+        getOffers().then(function (rows) { if (findOffers(rows, q).length) location.href = offersPage + "?q=" + encodeURIComponent(q); else form.submit(); });
+      }
     });
+  }
+
+  /* ---------- /offers/?q=...: what the search found among the offers ---------- */
+  var found = document.getElementById("offer-results");
+  var asked = found ? (new URLSearchParams(location.search).get("q") || "").trim() : "";
+  if (asked && form) {
+    loadOffers(form.getAttribute("data-offers")).then(function (rows) {
+      var hits = findOffers(rows, asked), ul = found.querySelector("ul"), card = found.querySelector("template").content;
+      form.querySelector("input").value = asked;
+      found.querySelector("h2 bdi").textContent = asked;
+      hits.forEach(function (r) {
+        var li = card.cloneNode(true).querySelector("li"), pct = li.querySelector(".ofr-pct");
+        if (r.pct > 0) pct.querySelector("bdi").textContent = r.pct + "%"; else pct.remove();
+        li.querySelector("h3").textContent = r.n;
+        li.querySelector("p").textContent = r.o;
+        li.querySelector("a").href = r.u;
+        ul.appendChild(li);
+      });
+      found.querySelector(".empty").hidden = hits.length > 0;
+      found.hidden = false;
+    }, function () {});
   }
 
   /* ---------- Foodidu Business request forms: the full one (#join) and the quick one in the hero ---------- */
@@ -415,7 +508,14 @@
     });
   }
 
-  /* ---------- analytics: Clarity always (deferred), Google Analytics only after consent ---------- */
+  /* ---------- statistics without cookies, so there is no cookie banner ----------
+     Google Analytics gets plain hits sent from here (page views, copied codes, clicks), not Google's own script: gtag.js
+     writes its _ga cookies whatever the settings, and with consent "denied" it writes none but Google then leaves those
+     visits out of the reports. A visit gets a random number that lives in the browser tab and is gone when the tab closes:
+     it ties the pages of one visit together, and someone who comes back another day counts as a new visitor.
+     Microsoft Clarity runs in its own no-cookie mode, where every page opened is a session of its own.
+     Not counted: a preview (localhost), a browser with Global Privacy Control on, and whoever pressed "don't count my
+     visits" on the privacy page. */
   var FIREBASE = {
     apiKey: "AIzaSyCvKDqPjERac1yh0O4BcARsuag6hNN9_1A",
     authDomain: "foodidu-website.firebaseapp.com",
@@ -424,14 +524,14 @@
     messagingSenderId: "515131692962",
     appId: "1:515131692962:web:5d81b9e165181ec80bc4fb"
   };
-  // Google Analytics 4 web stream "Foodidu" in the owner's own Analytics account, loaded with gtag.js. (The property
-  // linked to this Firebase project is in an account the owner cannot reach, so the Firebase Analytics SDK is not used.)
+  // Google Analytics 4 web stream "Foodidu" in the owner's own Analytics account. (The property linked to this Firebase
+  // project is in an account the owner cannot reach, so the Firebase Analytics SDK is not used.)
   var GA_ID = "G-L576K4KB23";
   // App Check (reCAPTCHA v3) proves database writes come from foodidu.com. Paste the reCAPTCHA v3 *site* key here
   // once it is registered in Firebase console > App Check; while empty, App Check stays off.
   var APP_CHECK_SITE_KEY = "";
   var SDK = "https://www.gstatic.com/firebasejs/9.22.0/";
-  var gaOn = false, coreLoading = null, queue = [];
+  var coreLoading = null;
 
   function settle(ps) {   // like Promise.allSettled, as true/false per promise
     return Promise.all(ps.map(function (p) { return p.then(function () { return true; }, function () { return false; }); }));
@@ -449,51 +549,68 @@
   }
   function whenIdle(fn) { ("requestIdleCallback" in window) ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2500); }
 
+  // What the old cookie banner left in browsers that come back: a "no" stays a "no", the rest is deleted.
+  (function () {
+    var said = null;
+    try { said = JSON.parse(LS.get("cookieConsent") || "null"); } catch (e) {}
+    if (said && !said.analytics) LS.set("noStats", "1");
+    ["cookieConsent", "visitorId", "userData"].forEach(LS.del);
+    document.cookie.split("; ").forEach(function (c) {
+      var name = c.split("=")[0];
+      if (!/^_ga(_|$)/.test(name)) return;
+      ["", "; domain=" + location.hostname.replace(/^www\./, "")].forEach(function (d) { document.cookie = name + "=; Max-Age=0; path=/" + d; });
+    });
+  })();
+  var counted = /(^|\.)foodidu\.com$/.test(location.hostname) && navigator.globalPrivacyControl !== true && LS.get("noStats") !== "1";
+
   function loadClarity() {
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
       t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
       y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
     })(window, document, "clarity", "script", "tpp88vrm19");
+    window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "denied" });   // no cookies; also deletes its old ones
   }
 
-  function visitorId() {
-    var id = LS.get("visitorId");
-    if (!id) {
-      var fp = "";
-      try { fp = btoa(navigator.userAgent + screen.width + Intl.DateTimeFormat().resolvedOptions().timeZone).replace(/[^a-zA-Z0-9]/g, "").substr(0, 8); } catch (e) {}
-      id = "visitor_" + fp + "_" + Date.now();
-      LS.set("visitorId", id);
-    }
-    return id;
+  var gaPage = Date.now(), gaHits = 0, gaViewed = false;
+  var shownAt = document.hidden ? 0 : Date.now(), shownFor = 0;   // how long the page was on screen since the last hit
+  function onScreen() {
+    var now = Date.now(), ms = shownFor + (shownAt ? now - shownAt : 0);
+    shownFor = 0; if (shownAt) shownAt = now;
+    return ms;
   }
-  function userId() {
-    var data = {};
-    try { data = JSON.parse(LS.get("userData") || "{}"); } catch (e) {}
-    if (!data.userId) { data.userId = "user_" + Math.random().toString(36).substr(2, 9) + "_" + Date.now(); LS.set("userData", JSON.stringify(data)); }
-    return data.userId;
-  }
-  function deviceInfo() {
-    var ua = navigator.userAgent;
-    var type = /tablet|ipad|playbook|silk/i.test(ua) ? "tablet" : (/mobile|iphone|ipod|android|blackberry|opera|mini|windows\sce|palm|smartphone|iemobile/i.test(ua) ? "mobile" : "desktop");
-    var os = /Android/.test(ua) ? "Android" : /iPhone|iPad|iPod/.test(ua) ? "iOS" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "unknown";
-    var browser = /Edg/.test(ua) ? "Edge" : /Chrome/.test(ua) ? "Chrome" : /Firefox/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "unknown";
-    return {
-      type: type, os: os, browser: browser,
-      screenWidth: screen.width, screenHeight: screen.height,
-      viewportWidth: window.innerWidth, viewportHeight: window.innerHeight,
-      pixelRatio: window.devicePixelRatio || 1,
-      timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || ""),
-      language: navigator.language, userAgent: ua
+  function hit(name, params) {
+    var now = Date.now(), sec = Math.floor(now / 1000), v = null, ms = onScreen();
+    try { v = JSON.parse(sessionStorage.getItem("fd_visit")); } catch (e) {}
+    var fresh = !v || now - v.at > 18e5;   // half an hour without a hit: a new visit
+    if (fresh) v = { id: Math.floor(Math.random() * 2147483647) + "." + sec, start: sec, pages: 0, ms: 0 };
+    v.at = now; v.ms += ms;
+    if (name === "page_view") v.pages++;
+    try { sessionStorage.setItem("fd_visit", JSON.stringify(v)); } catch (e) {}
+    var q = {   // the same fields gtag.js sends
+      v: 2, tid: GA_ID, _p: gaPage, npa: 1, cid: v.id, ul: (navigator.language || "").toLowerCase(), sr: screen.width + "x" + screen.height,
+      _s: ++gaHits, sid: v.start, sct: 1, seg: v.pages > 1 || v.ms > 1e4 ? 1 : 0,
+      dl: location.origin + location.pathname + location.search, dr: document.referrer, dt: document.title, en: name
     };
+    if (fresh) { q._fv = 1; q._nsi = 1; q._ss = 1; }   // first visit and session start
+    if (ms) q._et = ms;
+    Object.keys(params || {}).forEach(function (k) { q["ep." + k] = params[k]; });
+    var url = Object.keys(q).filter(function (k) { return q[k] !== ""; }).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&");
+    try { fetch("https://www.google-analytics.com/g/collect?" + url, { method: "POST", mode: "no-cors", credentials: "omit", keepalive: true }).catch(function () {}); } catch (e) {}
   }
-  function ipLocation() {
-    return fetch("https://ipapi.co/json/").then(function (r) { return r.json(); }).then(function (d) {
-      return { type: "ip_based", country: d.country_name || null, countryCode: d.country_code || null, region: d.region || null, city: d.city || null, timezone: d.timezone || null };
-    }).catch(function () { return { type: "none" }; });
+  function pageView() {
+    if (gaViewed) return;
+    gaViewed = true;
+    hit("page_view", { page_language: doc.lang });
   }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) { shownAt = Date.now(); return; }
+    if (shownAt) shownFor += Date.now() - shownAt;
+    shownAt = 0;
+    if (counted && gaViewed && shownFor > 1000) hit("user_engagement", { page_language: doc.lang });
+  });
 
-  // Firebase app + Firestore (+ App Check): needed by the consent record and the partner form only.
+  // Firebase app + Firestore (+ App Check): loaded only when a request form is sent (or the demo menu's group order opens).
   function loadCore() {
     if (coreLoading) return coreLoading;
     coreLoading = loadScript(SDK + "firebase-app-compat.js")
@@ -511,54 +628,19 @@
     return coreLoading;
   }
 
-  // Google Analytics: only after the visitor accepts analytics cookies. The config call also sends this page's page_view.
-  function loadAnalytics() {
-    if (gaOn) return;
-    gaOn = true;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", GA_ID, { user_id: userId(), page_language: doc.lang });
-    loadScript("https://www.googletagmanager.com/gtag/js?id=" + GA_ID).catch(function () {});
-    queue.splice(0).forEach(function (q) { track(q[0], q[1]); });
-  }
-
-  function consent() { try { return JSON.parse(LS.get("cookieConsent") || "null"); } catch (e) { return null; } }
-
   function track(name, params) {
+    if (!counted) return;
     params = params || {};
     params.page_path = location.pathname;
     params.page_language = doc.lang;
     if (window.clarity) { try { window.clarity("event", name); } catch (e) {} }
-    var c = consent();
-    if (!c || !c.analytics) return;
-    if (!gaOn) { queue.push([name, params]); return; }
-    try { window.gtag("event", name, params); } catch (e) {}
-  }
-
-  function saveConsent(c) {
-    LS.set("cookieConsent", JSON.stringify(c));
-    if (!c.analytics) return;
-    loadAnalytics();
-    loadCore().then(function (db) {
-      return ipLocation().then(function (loc) {
-        var rec = {
-          visitorId: visitorId(), userId: userId(),
-          essential: true, analytics: c.analytics, marketing: c.marketing,
-          timestamp: window.firebase.firestore.FieldValue.serverTimestamp(),
-          deviceInfo: deviceInfo(), location: loc,
-          sessionInfo: { referrer: document.referrer || "direct", path: location.pathname, url: location.href, title: document.title, language: doc.lang }
-        };
-        return db.collection("cookieConsent").doc(rec.visitorId).set(rec, { merge: true }).then(function () {
-          return db.collection("userSessions").add(Object.assign({}, rec, { sessionId: "session_" + Date.now(), eventType: "consent_given" }));
-        });
-      });
-    }).catch(function () {});
+    pageView();   // the page itself comes first
+    hit(name, params);
   }
 
   /* ---------- app install banner ----------
-     Slides up a moment after the page opens (or after some scrolling) and stays away for a week once it is closed
-     or used. A phone gets a button to its own store; a computer gets a card in the corner with a QR code that opens
+     The codes come first: it slides up after a code is copied (once the message about it is gone), or after 20 seconds on
+     the page, and stays away for a week once it is closed or used. A phone gets a button to its own store; a computer gets a card in the corner with a QR code that opens
      /get/, which sends the phone that scanned it to its store. Safari on iPhone also shows Apple's own banner at
      the top (the apple-itunes-app meta tag), but only until the visitor closes it once, so this one shows there too. */
   (function () {
@@ -594,8 +676,6 @@
     var shown = false;
     function show() {
       if (shown) return;
-      var cookie = document.getElementById("cookie");
-      if (phone && cookie && !cookie.hidden) { setTimeout(show, 1500); return; }   // on a phone both sit at the bottom: one at a time
       shown = true;
       pop.hidden = false;
       requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add("show"); }); });
@@ -608,36 +688,21 @@
     }
     pop.querySelector("[data-app-pop-close]").addEventListener("click", close);
     link.addEventListener("click", close);
-    setTimeout(show, 2500);
-    window.addEventListener("scroll", function onScroll() {
-      if (window.scrollY < 300) return;
-      window.removeEventListener("scroll", onScroll);
-      show();
-    }, { passive: true });
+    setTimeout(show, 20000);
+    document.addEventListener("click", function (e) { if (e.target.closest("[data-code]")) setTimeout(show, 9000); });
   })();
 
-  var banner = document.getElementById("cookie");
-  function showBanner() { if (banner) banner.hidden = false; }
-  if (banner) {
-    banner.querySelector("[data-accept]").addEventListener("click", function () {
-      banner.hidden = true;
-      saveConsent({ essential: true, analytics: true, marketing: true, timestamp: new Date().toISOString() });
+  // privacy page: "don't count my visits", and back
+  document.querySelectorAll("[data-no-stats]").forEach(function (b) {
+    if (LS.get("noStats") === "1") b.textContent = b.getAttribute("data-undo");
+    b.addEventListener("click", function () {
+      if (LS.get("noStats") === "1") LS.del("noStats");
+      else { LS.set("noStats", "1"); counted = false; try { sessionStorage.removeItem("fd_visit"); } catch (e) {} }   // from this second on
+      location.reload();
     });
-    banner.querySelector("[data-decline]").addEventListener("click", function () {
-      banner.hidden = true;
-      saveConsent({ essential: true, analytics: false, marketing: false, timestamp: new Date().toISOString() });
-    });
-  }
-  document.querySelectorAll("[data-cookie-settings]").forEach(function (b) {
-    b.addEventListener("click", function () { LS.del("cookieConsent"); showBanner(); });
   });
 
-  window.addEventListener("load", function () {
-    whenIdle(function () {
-      loadClarity();
-      var c = consent();
-      if (!c) setTimeout(showBanner, 1200);
-      else if (c.analytics) loadAnalytics();
-    });
+  if (counted) window.addEventListener("load", function () {
+    whenIdle(function () { loadClarity(); pageView(); });
   });
 })();
