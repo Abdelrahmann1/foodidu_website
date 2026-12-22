@@ -179,7 +179,7 @@ const QR = (l) => QRS[l] || (QRS[l] = FoodiduQR.encode(TOOL[l]));
 const NIGHT = "#17100A", ON_NIGHT = "#FFF3D9", ON_NIGHT2 = "#D8C6A4";
 // the photo behind each page's drawn example (static/img/biz/ph/, the same one as on its page), and the wall of the landing page
 const OG_PHOTO = { "qr-menu": "waiter-order", "qr-menu-generator": "waiter-order", "loyalty-program": "cafe-cake", "restaurant-website": "wrap-hand", "google-maps": "chef-serving", visibility: "friends-table" };
-const OG_WALL = ["bite-sandwich", "chicken-sauce", "friends-tacos", "friends-pizza", "noodles-yellow", "burger-hands", "cafe-cake", "bite-burger", "mezze-platter", "bowl-curly", "burger-cheers", "burrito-orange", "pizza-slice", "friends-table", "burger-stack", "snack-blue"];
+const OG_WALL = ["pizza-pull", "burger-wow", "chocolate-pour", "wings-sauce", "steak-fire", "latte-pour", "burger-cheese", "sushi-boat", "chef-lamps", "pizza-steam", "pasta-fork", "burger-suit", "burger-wood", "fudge-icecream", "burger-lunch", "shawarma-spit"];
 function nightGlow(x, W, H, vx) {   // over the night: a sun glow behind the picture and an ember in the far corner
   let g = x.createRadialGradient(vx, 140, 20, vx, 140, 600); g.addColorStop(0, "rgba(255,209,92,.26)"); g.addColorStop(1, "rgba(255,209,92,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
   g = x.createRadialGradient(W - vx, H, 20, W - vx, H, 520); g.addColorStop(0, "rgba(229,67,43,.24)"); g.addColorStop(1, "rgba(229,67,43,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);

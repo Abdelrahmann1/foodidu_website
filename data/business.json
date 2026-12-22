@@ -18,16 +18,16 @@
   },
   "hero": {
     "wall": [
-      "bite-sandwich", "chicken-sauce", "friends-tacos", "desserts-overhead",
-      "friends-pizza", "noodles-yellow", "burger-hands", "cafe-cake",
-      "bite-burger", "mezze-platter", "bowl-curly", "burger-cheers",
-      "burrito-orange", "pizza-slice", "friends-table", "burger-stack",
-      "snack-blue", "wrap-hand", "chef-serving", "icecream-cheers"
+      "pizza-pull", "burger-wow", "chocolate-pour", "wings-sauce",
+      "steak-fire", "latte-pour", "burger-cheese", "sushi-boat",
+      "chef-lamps", "pizza-steam", "pasta-fork", "burger-suit",
+      "burger-wood", "fudge-icecream", "burger-lunch", "shawarma-spit",
+      "table-spread", "burger-booth", "chicken-dip", "sushi-row"
     ]
   },
   "manifesto": {
-    "en": "We are a media team for restaurants. We shoot {bite-burger} your food, run {friends-tacos} your pages and your ads, and build the tools that turn {burger-cheers} the hunger into orders.",
-    "ar": "إحنا فريق ميديا للمطاعم. بنصوّر {bite-burger} أكلك، وبندير {friends-tacos} صفحاتك وإعلاناتك، وبنبني الأدوات اللي تحوّل {burger-cheers} الجوع لطلبات."
+    "en": "We are a media team for restaurants. We shoot {camera-kitchen} your food, run {pizza-pull} your pages and your ads, and build the tools that turn {burger-cheese} the hunger into orders.",
+    "ar": "إحنا فريق ميديا للمطاعم. بنصوّر {camera-kitchen} أكلك، وبندير {pizza-pull} صفحاتك وإعلاناتك، وبنبني الأدوات اللي تحوّل {burger-cheese} الجوع لطلبات."
   },
   "gallery": {
     "title": { "en": "Food that stops the scroll", "ar": "أكل يوقّف السكرول" },
@@ -42,29 +42,32 @@
       { "key": "scenes", "name": { "en": "Behind the scenes", "ar": "الكواليس" } }
     ],
     "items": [
-      { "img": "bite-sandwich", "w": 729, "h": 1100, "cat": "people", "alt": { "en": "A man laughing as he bites into a big sandwich", "ar": "شاب بيضحك وهو بياكل ساندوتش كبير" } },
-      { "img": "burger-cheers", "w": 1100, "h": 733, "cat": "food", "alt": { "en": "Friends raising their burgers over a tray of fries", "ar": "صحاب رافعين البرجر فوق صينية بطاطس" } },
-      { "img": "friends-pizza", "w": 714, "h": 1000, "cat": "people", "alt": { "en": "Friends sharing slices of pizza", "ar": "صحاب بياكلوا بيتزا مع بعض" } },
-      { "img": "noodles-yellow", "w": 960, "h": 640, "cat": "people", "alt": { "en": "A woman lifting noodles with chopsticks", "ar": "بنت رافعة نودلز بالعصيان" } },
-      { "img": "chicken-sauce", "w": 427, "h": 640, "cat": "food", "alt": { "en": "Sauce poured over fried chicken wings", "ar": "صوص بيتصب على أجنحة دجاج مقرمشة" } },
-      { "img": "filming-kitchen", "w": 667, "h": 1000, "cat": "scenes", "alt": { "en": "A videographer filming in a kitchen", "ar": "مصوّر فيديو بيصوّر في مطبخ" } },
-      { "img": "friends-tacos", "w": 960, "h": 640, "cat": "people", "alt": { "en": "Two friends laughing as they eat", "ar": "اتنين صحاب بيضحكوا وهما بياكلوا" } },
-      { "img": "bite-burger", "w": 427, "h": 640, "cat": "people", "alt": { "en": "A woman biting into a burger at a restaurant", "ar": "بنت بتاكل برجر في مطعم" } },
-      { "img": "mezze-platter", "w": 879, "h": 586, "cat": "food", "alt": { "en": "A platter of hummus, tabbouleh, falafel and grills", "ar": "طبق مزة: حمص وتبولة وفلافل ومشويات" } },
-      { "img": "cafe-cake", "w": 663, "h": 1000, "cat": "people", "alt": { "en": "A smiling woman at a café with cake and an iced coffee", "ar": "بنت مبتسمة في كافيه قدامها كيك وقهوة مثلجة" } },
-      { "img": "burger-hands", "w": 960, "h": 640, "cat": "food", "alt": { "en": "Two hands holding a cheeseburger", "ar": "إيدين ماسكين تشيز برجر" } },
-      { "img": "barista", "w": 512, "h": 640, "cat": "scenes", "alt": { "en": "A barista pouring milk into a coffee", "ar": "باريستا بيصب اللبن على القهوة" } },
-      { "img": "bowl-curly", "w": 427, "h": 640, "cat": "people", "alt": { "en": "A woman enjoying a bite from a bowl", "ar": "بنت مستمتعة بأكلة من طبق" } },
-      { "img": "desserts-overhead", "w": 879, "h": 586, "cat": "food", "alt": { "en": "A table of desserts from above", "ar": "ترابيزة حلويات من فوق" } },
-      { "img": "burrito-orange", "w": 427, "h": 640, "cat": "people", "alt": { "en": "A woman enjoying a wrap against an orange wall", "ar": "بنت بتاكل راب قدام حيطة برتقاني" } },
-      { "img": "waiter-order", "w": 1000, "h": 750, "cat": "scenes", "alt": { "en": "A waiter taking an order from two guests", "ar": "جرسون بياخد الطلب من ضيفين" } },
-      { "img": "burger-stack", "w": 427, "h": 640, "cat": "people", "alt": { "en": "A stack of burgers next to a big smile", "ar": "برجر فوق بعضه وجنبه ضحكة كبيرة" } },
-      { "img": "pizza-slice", "w": 427, "h": 640, "cat": "food", "alt": { "en": "A hand lifting a slice of margherita pizza", "ar": "إيد بتاخد حتة بيتزا مارجريتا" } },
-      { "img": "friends-table", "w": 563, "h": 1000, "cat": "people", "alt": { "en": "Friends at a café looking at a phone together", "ar": "صحاب في كافيه بيبصّوا على الموبايل" } },
-      { "img": "chef-serving", "w": 1000, "h": 724, "cat": "scenes", "alt": { "en": "A chef serving a table of friends", "ar": "شيف بيقدّم الأكل لترابيزة صحاب" } },
-      { "img": "icecream-cheers", "w": 427, "h": 640, "cat": "people", "alt": { "en": "Three hands holding ice cream cones together", "ar": "تلات إيدين رافعين آيس كريم" } },
-      { "img": "wrap-hand", "w": 714, "h": 1100, "cat": "food", "alt": { "en": "A hand holding a grilled wrap in foil", "ar": "إيد ماسكة ساندوتش راب في ورق فويل" } },
-      { "img": "snack-blue", "w": 464, "h": 640, "cat": "people", "alt": { "en": "A woman eating a snack outdoors", "ar": "بنت بتاكل سناك في الهوا" } }
+      { "img": "pizza-pull", "w": 800, "h": 1200, "cat": "food", "alt": { "en": "A slice of cheese pizza lifted with long strings of cheese", "ar": "حتة بيتزا بتترفع والجبنة بتمط" } },
+      { "img": "burger-wow", "w": 1200, "h": 795, "cat": "people", "alt": { "en": "A woman about to bite into a big burger", "ar": "بنت هتاكل برجر كبير" } },
+      { "img": "chocolate-pour", "w": 800, "h": 1200, "cat": "food", "alt": { "en": "Melted chocolate poured over a cake", "ar": "شوكولاتة سايحة بتتصب على كيكة" } },
+      { "img": "sushi-row", "w": 1200, "h": 800, "cat": "food", "alt": { "en": "A row of nigiri sushi on a black plate", "ar": "صف سوشي نيجيري على طبق أسود" } },
+      { "img": "steak-fire", "w": 840, "h": 1200, "cat": "food", "alt": { "en": "A steak held with tongs over a flaming grill", "ar": "ستيك على نار الشواية" } },
+      { "img": "latte-pour", "w": 1200, "h": 800, "cat": "scenes", "alt": { "en": "A barista pouring latte art", "ar": "باريستا بيرسم على اللاتيه" } },
+      { "img": "chef-lamps", "w": 780, "h": 1200, "cat": "scenes", "alt": { "en": "A chef finishing dishes under copper lamps", "ar": "شيف بيجهّز الأطباق تحت لمبات نحاس" } },
+      { "img": "burger-cheese", "w": 1200, "h": 800, "cat": "people", "alt": { "en": "Two hands holding a cheeseburger", "ar": "إيدين ماسكين تشيز برجر" } },
+      { "img": "shawarma-spit", "w": 583, "h": 1200, "cat": "food", "alt": { "en": "Shawarma turning on the spit", "ar": "سيخ شاورما على النار" } },
+      { "img": "pasta-fork", "w": 960, "h": 1200, "cat": "food", "alt": { "en": "Spaghetti wrapped around a fork", "ar": "سباجيتي ملفوفة على شوكة" } },
+      { "img": "camera-kitchen", "w": 800, "h": 1200, "cat": "scenes", "alt": { "en": "A camera filming in a restaurant kitchen", "ar": "كاميرا بتصوّر في مطبخ مطعم" } },
+      { "img": "wings-sauce", "w": 801, "h": 1200, "cat": "food", "alt": { "en": "Crispy chicken wings with barbecue sauce", "ar": "أجنحة دجاج مقرمشة بصوص باربكيو" } },
+      { "img": "burger-suit", "w": 1200, "h": 800, "cat": "people", "alt": { "en": "A smiling man holding a burger", "ar": "راجل مبتسم ماسك برجر" } },
+      { "img": "pizza-steam", "w": 1200, "h": 800, "cat": "food", "alt": { "en": "Hot pizza with melted cheese and steam", "ar": "بيتزا سخنة والجبنة سايحة" } },
+      { "img": "table-spread", "w": 1200, "h": 813, "cat": "food", "alt": { "en": "A table full of dishes to share", "ar": "ترابيزة مليانة أطباق" } },
+      { "img": "fudge-icecream", "w": 800, "h": 1200, "cat": "food", "alt": { "en": "A chocolate cake with ice cream and a cherry", "ar": "كيكة شوكولاتة بالآيس كريم والكرز" } },
+      { "img": "chef-garnish", "w": 800, "h": 1200, "cat": "scenes", "alt": { "en": "A chef adding herbs to a plate", "ar": "شيف بيزيّن طبق" } },
+      { "img": "burger-lunch", "w": 675, "h": 1200, "cat": "people", "alt": { "en": "A woman eating with a big burger in front of her", "ar": "بنت بتاكل وقدامها برجر كبير" } },
+      { "img": "burger-wood", "w": 801, "h": 1200, "cat": "food", "alt": { "en": "A burger with fries on a wooden board", "ar": "برجر وبطاطس على لوح خشب" } },
+      { "img": "sushi-boat", "w": 1200, "h": 960, "cat": "food", "alt": { "en": "Rows of sushi in a wooden tray", "ar": "سوشي مرصوص في صينية خشب" } },
+      { "img": "latte-hold", "w": 800, "h": 1200, "cat": "food", "alt": { "en": "A cup of latte held in one hand", "ar": "فنجان لاتيه في الإيد" } },
+      { "img": "burger-booth", "w": 800, "h": 1200, "cat": "people", "alt": { "en": "A woman eating a burger in a red booth", "ar": "بنت بتاكل برجر على كنبة حمرا" } },
+      { "img": "chicken-dip", "w": 798, "h": 1200, "cat": "food", "alt": { "en": "Fried chicken dipped in sauce", "ar": "فراخ مقلية بتتغمس في الصوص" } },
+      { "img": "chef-line", "w": 960, "h": 1200, "cat": "scenes", "alt": { "en": "A chef plating a line of dishes", "ar": "شيف بيغرف صف أطباق" } },
+      { "img": "burger-tower", "w": 801, "h": 1200, "cat": "food", "alt": { "en": "Two burgers stacked with a knife through them", "ar": "برجرين فوق بعض وفي وسطهم سكينة" } },
+      { "img": "plate-sauce", "w": 1200, "h": 1200, "cat": "food", "alt": { "en": "Sauce poured over a plated steak", "ar": "صوص بيتصب على طبق ستيك" } }
     ]
   },
   "journey": {

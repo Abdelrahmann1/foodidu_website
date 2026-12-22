@@ -103,36 +103,46 @@ One-time setup in Google Analytics (Admin > Data display > Custom definitions > 
 
 **Video for social media:** `http://localhost:5000/__tools/biz-video.html` makes the Foodidu Business promo for Reels, TikTok, Stories and Shorts (1080x1920, 22 seconds, no sound, Arabic and English) in the same look: the photo wall with the headline, the three marketing services over a full photo each, the software as a list, and "start free" with the address and the WhatsApp number. Its words come from `data/business.json`, so make it again after changing them. Every frame is encoded with the browser's WebCodecs, so nothing extra to install, and the file is saved as `banners/business/foodidu-agency-<lang>.mp4` (not in git, not deployed); "Contact sheet" saves eight frames as one picture to check the layout first. The full-screen photos are read from `banners/business/video-src/` when they are there (the comment at the top of the tool says how to get them), else the smaller ones of the site are used. It replaces `tools/anim-video.html`, whose animation left the site in December 2026.
 
-**Photos:** `static/img/biz/ph/` holds the photos (WebP, up to 1100 px) and `static/img/biz/ph/wall/` small 360x480 copies of 20 of them for the hero wall and the sentence under it. They are free photos from unsplash.com (Unsplash License: free to use, no credit needed; never Unsplash+), chosen without brand logos and without alcohol. They are stock photos, not our shoots: never caption one as our work or as a client, and the gallery says they show the style we aim for. When the team has its own photos and videos, put them in the same folders and name them in `business.json`; a replaced photo needs a new file name, because browsers keep `/img/` files for 30 days. To add one from Unsplash, save `https://images.unsplash.com/<photo id>?w=1100&h=1100&fit=max&q=70&fm=webp`, and for the wall `?w=360&h=480&fit=crop&crop=faces,entropy&q=40&fm=webp`. Where each came from (unsplash.com/photos/…):
+**Photos:** `static/img/biz/ph/` holds the photos (WebP, up to 1200 px) and `static/img/biz/ph/wall/` small 480x640 copies of 20 of them for the hero wall and the sentence under it. They are free photos from unsplash.com (Unsplash License: free to use, no credit needed; never Unsplash+), chosen without brand logos and without alcohol. They are stock photos, not our shoots: never caption one as our work or as a client, and the gallery says they show the style we aim for. When the team has its own photos and videos, put them in the same folders and name them in `business.json`; a replaced photo needs a new file name, because browsers keep `/img/` files for 30 days. To add one from Unsplash, save `https://images.unsplash.com/<photo id>?w=1200&h=1200&fit=max&q=72&fm=webp`, and for the wall `?w=480&h=640&fit=crop&crop=faces,entropy&q=55&fm=webp`. Where each came from (unsplash.com/photos/…):
 
 | File | Unsplash page |
 |---|---|
-| `bite-sandwich` | man-in-blue-crew-neck-shirt-holding-burger-d8mBBZXA3sM |
-| `friends-pizza` | group-of-friends-sharing-cheesy-pepperoni-pizza-slices-gefYFI0VnTw |
-| `burger-cheers` | burger-with-patty-and-cheese-on-yellow-plate-2jC_UzxwMNI |
+| `pizza-pull` | images.unsplash.com/photo-1712652080841-9e480a2c43ec |
+| `burger-wow` | images.unsplash.com/photo-1619683257259-8c27ee530308 |
+| `chocolate-pour` | images.unsplash.com/photo-1541783245831-57d6fb0926d3 |
+| `chef-lamps` | images.unsplash.com/photo-1577219491135-ce391730fb2c |
+| `steak-fire` | images.unsplash.com/photo-1614119068601-483274e9dcb7 |
+| `sushi-row` | images.unsplash.com/photo-1617196034796-73dfa7b1fd56 |
+| `shawarma-spit` | images.unsplash.com/photo-1530469912745-a215c6b256ea |
+| `latte-pour` | images.unsplash.com/photo-1507915135761-41a0a222c709 |
+| `burger-cheese` | images.unsplash.com/photo-1773394985083-48ebbd05de99 |
+| `pasta-fork` | images.unsplash.com/photo-1556761223-4c4282c73f77 |
+| `camera-kitchen` | images.unsplash.com/photo-1796785570248-4eda1ee520f2 |
+| `wings-sauce` | images.unsplash.com/photo-1766589221606-08bc21fa1acd |
+| `burger-suit` | images.unsplash.com/photo-1529973565457-a60a2ccf750d |
+| `pizza-steam` | images.unsplash.com/photo-1662938979428-ab8f34fff816 |
+| `table-spread` | images.unsplash.com/photo-1755811248324-c70c1f10a7fd |
+| `fudge-icecream` | images.unsplash.com/photo-1642220618391-72214d19711c |
+| `chef-garnish` | images.unsplash.com/photo-1572715376701-98568319fd0b |
+| `burger-lunch` | images.unsplash.com/photo-1708968975117-1780bea81f4a |
+| `burger-wood` | images.unsplash.com/photo-1767065703793-7012f5fced19 |
+| `sushi-boat` | images.unsplash.com/photo-1553621042-f6e147245754 |
+| `latte-hold` | images.unsplash.com/photo-1550731358-491ded4af838 |
+| `burger-booth` | images.unsplash.com/photo-1615525155940-ceda4d065bf4 |
+| `chicken-dip` | images.unsplash.com/photo-1562967916-eb82221dfb92 |
+| `chef-line` | images.unsplash.com/photo-1581349485608-9469926a8e5e |
+| `burger-tower` | images.unsplash.com/photo-1761315413256-e149b40f577b |
+| `plate-sauce` | images.unsplash.com/photo-1663530761401-15eefb544889 |
 | `phone-food-photo` | person-taking-photo-of-food-ppUF8PVd-MA |
 | `burger-floating` | floating-deconstructed-burger-with-ingredients-hyIE90CN6b0 |
 | `filming-chef` | two-men-in-a-kitchen-preparing-food-on-a-plate-dHUWfL8e3Xk |
-| `filming-kitchen` | a-man-filming-a-woman-in-a-kitchen-K2eShE-1yGw |
 | `barista` | man-holding-teacup-YQ-m5BpbLNQ |
 | `waiter-order` | waiter-taking-order-from-couple-in-restaurant-deEt6Xfk78M |
 | `chef-serving` | a-person-standing-in-a-crowd-zkHjWgIrKpQ |
 | `friends-table` | a-group-of-people-sitting-at-a-table-RS95hI7vPjM |
-| `bite-burger` | woman-eating-burger-7qeQXRppR9o |
-| `noodles-yellow` | a-woman-holding-a-bowl-of-noodles-1mBjvXdoFis |
 | `wrap-hand` | tortilla-wrap-with-vegetables-and-sauce-VYqqum8hJiI |
-| `chicken-sauce` | sauce-being-poured-over-fried-chicken-wings-uavpWQQz8nQ |
 | `cafe-cake` | young-woman-with-blonde-hair-smiles-at-cafe-4WOjzrOME6o |
-| `friends-tacos` | woman-in-pink-crew-neck-shirt-beside-man-in-yellow-crew-neck-shirt-WfnP_CFPybo |
-| `icecream-cheers` | three-people-holding-ice-cream-cones-in-their-hands-Ov0u44CyGdM |
-| `bowl-curly` | a-woman-eating-food-out-of-a-pink-bowl-byWrAOeTOwY |
-| `burrito-orange` | young-woman-savoring-a-burrito-against-an-orange-backdrop-i9pHTYP2VuA |
-| `burger-stack` | burger-with-tomato-and-lettuce-WlHGsh3Ig0E |
 | `burger-hands` | a-person-holding-a-large-juicy-cheeseburger-with-bacon-PYvKy9IuAq4 |
-| `mezze-platter` | middle-eastern-mezze-platter-dcgMs7GEj2M |
-| `desserts-overhead` | overhead-view-of-a-person-adding-berries-to-breakfast-pastries-vkU9MWJ6JNQ |
-| `pizza-slice` | person-holding-sliced-pizza-on-brown-wooden-table-lARqYLu_l2c |
-| `snack-blue` | a-woman-sitting-in-a-chair-eating-a-piece-of-food-iUq64_EEDa8 |
 
 **Our work:** `static/business/work/` holds websites we designed and built, to show restaurants what we can make, copied to the site as they are (their own HTML, CSS and JS). OVERFLOW, our best work (a burger ordering website with a full operations dashboard: kitchen display, orders, menu and prices, analytics, customers and stores, all sharing `localStorage` with the site), `/business/work/overflow/`, `/business/work/overflow/ar/` and `/business/work/overflow/dashboard/` (the dashboard is in English only; `best: true` and `flow` in `data/business.json` give it its own card), NILO gelato (a restaurant website), `/business/work/nilo/` (English) and `/business/work/nilo/ar/` (Arabic), KHABTA (a smash-burger restaurant website), `/business/work/khabta/` and `/business/work/khabta/ar/`, and TALG (an online store for ice cream bars), `/business/work/talg/` and `/business/work/talg/ar/`: every page is noindex (it is a showcase copy), says in its footer that the site is by Foodidu Business, has a pill back to /business/, and shares with the preview image `og.jpg`. Their forms and checkout send nothing and say so. NILO also has an owner's dashboard, `/business/work/nilo/dashboard/` and `/business/work/nilo/ar/dashboard/` (`assets/js/dashboard.js`, `assets/css/dashboard.css`): overview, the orders board, all orders (the last 14 days, with search, filters and a CSV download), a page for every order (`#order/<number>`: items, customer, branch, steps, cancel, print the receipt), flavors and branches. Its orders and numbers are sample data made in the browser (localStorage `nilo-dash`) and the page says so; the flavors sold out today, the "new" mark, branch hours and closures it sets are kept in localStorage `nilo-admin`, which `assets/js/data.js` applies on the NILO pages (they reload when it changes). `dash` in a `work` item adds a dashboard button to its card, and `dashboard` in `business.json` is a card of its own (picture `nilo/dashboard-cover.webp`, what it does, "Try the dashboard") after the websites of its service, on the landing page and on that service page. The covers are a laptop and a phone made from screenshots of the pages. `work` in `data/business.json` lists them: all of them as cards in "Our work" on the landing page (the first is the wide one), and the ones for a service (`service`) in full right under the hero of that service's page (`#work`, every other one with the screenshot on the other side). Present them as our work; never add claims that are not true (client names, results, numbers).
 

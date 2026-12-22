@@ -2217,9 +2217,9 @@ HTML
       my @ag = grep { $_->{agency} } @svc;       # the marketing services (social media, ads, video): on this page only
       my @tools = grep { !$_->{agency} } @svc;   # the tools, each with a page of its own
       my $wa_n = $BIZ->{whatsapp} ? $BIZ->{whatsapp}{number} : '';
-      # a small 3:4 copy of a photo (static/img/biz/ph/wall/, 360x480): the wall and the sentence under it. Decoration: no alt text
+      # a small 3:4 copy of a photo (static/img/biz/ph/wall/, 480x640): the wall and the sentence under it. Decoration: no alt text
       my $thumb = sub { my ($n, $lazy) = @_; -f "$ROOT/static/img/biz/ph/wall/$n.webp" or die "business.json: there is no photo \"$n\" in static/img/biz/ph/wall/\n";
-        qq{<img src="/img/biz/ph/wall/$n.webp" alt="" width="360" height="480"} . ($lazy ? ' loading="lazy"' : '') . ' decoding="async">' };
+        qq{<img src="/img/biz/ph/wall/$n.webp" alt="" width="480" height="640"} . ($lazy ? ' loading="lazy"' : '') . ' decoding="async">' };
 
       # the hero (data/business.json "hero.wall": 20 names, five columns of four). Phones show three columns: the other two load late
       my @wall = @{ $BIZ->{hero}{wall} };
