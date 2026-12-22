@@ -213,7 +213,7 @@ async function setLang(l) {
   T = { ...COPY[l], services: ag.map((s) => ({ name: s.name[l], features: s.features.slice(0, 3).map((f) => f.title[l]) })), tools: tools.map((s) => ({ name: s.name[l], main: !!s.featured })) };
   if (!A) {
     const still = async (n) => { try { return await load(`/__banners/business/video-src/${n}.jpg`); } catch (e) { return await load(`/__static/img/biz/ph/${n}.webp`); } };
-    A = { logo: await load("/__static/img/foodidu-logo.svg"), wall: [], still: [], end: await still("bite-sandwich") };
+    A = { logo: await load("/__static/img/foodidu-logo.svg"), wall: [], still: [], end: await still("burger-wow") };
     for (const n of B.hero.wall) A.wall.push(await load(`/__static/img/biz/ph/wall/${n}.webp`));
     for (const s of ag) A.still.push(await still(s.photo.img));
   }
