@@ -3,18 +3,18 @@
   "whatsapp": { "number": "201097874200", "display": "010 9787 4200" },
   "seo": {
     "en": {
-      "title": "Restaurant QR Menu, Loyalty & Website in Egypt | Foodidu Business",
-      "description": "For restaurants and cafés in Egypt: social media, ads and video, plus a QR menu, a loyalty program, your own ordering website and visibility on Foodidu. Start free."
+      "title": "Restaurant Marketing Agency: Ads & Video | Foodidu Business",
+      "description": "A marketing agency for restaurants and cafés anywhere: social media, paid ads and video shoots, plus a QR menu, a loyalty program and your own ordering website."
     },
     "ar": {
-      "title": "منيو إلكتروني QR وبرنامج ولاء للمطاعم في مصر | Foodidu Business",
-      "description": "للمطاعم والكافيهات في مصر: سوشيال ميديا وإعلانات وتصوير فيديو، ومعاهم منيو QR، وبرنامج ولاء، وموقع طلبات باسمك، وظهور على Foodidu. ابدأ مجاناً بكود خصم حصري."
+      "title": "وكالة تسويق مطاعم: سوشيال وإعلانات وفيديو | Foodidu Business",
+      "description": "وكالة تسويق للمطاعم والكافيهات في أي مكان: سوشيال ميديا وإعلانات ممولة وتصوير فيديو، ومعاهم منيو QR وبرنامج ولاء وموقع طلبات باسمك. اطلب عرض سعر لمطعمك."
     }
   },
-  "h1": { "en": "Marketing that makes Egypt *hungry* for your restaurant", "ar": "تسويق يفتح *نِفس مصر* على مطعمك" },
+  "h1": { "en": "Marketing that makes people *hungry* for your restaurant", "ar": "تسويق يفتح *نِفس الناس* على مطعمك" },
   "lede": {
-    "en": "We are a marketing agency for restaurants and cafés in Egypt: social media, ads and video that get you noticed, and the tools that turn it into orders. Start free on Foodidu.",
-    "ar": "إحنا وكالة تسويق للمطاعم والكافيهات في مصر: سوشيال ميديا وإعلانات وفيديو تخلّي الناس تشوفك، وأدوات تحوّل المشاهدة لطلبات. ابدأ مجاناً على Foodidu."
+    "en": "We are a marketing agency for restaurants and cafés, wherever you are: social media, ads and video that get you noticed, and the tools that turn it into orders.",
+    "ar": "إحنا وكالة تسويق للمطاعم والكافيهات في أي مكان في العالم: سوشيال ميديا وإعلانات وفيديو تخلّي الناس تشوفك، وأدوات تحوّل المشاهدة لطلبات."
   },
   "hero": {
     "wall": [
@@ -26,8 +26,8 @@
     ]
   },
   "manifesto": {
-    "en": "We are a media team for restaurants in Egypt. We shoot {bite-burger} your food, run {friends-tacos} your pages and your ads, and build the tools that turn {burger-cheers} the hunger into orders.",
-    "ar": "إحنا فريق ميديا للمطاعم في مصر. بنصوّر {bite-burger} أكلك، وبندير {friends-tacos} صفحاتك وإعلاناتك، وبنبني الأدوات اللي تحوّل {burger-cheers} الجوع لطلبات."
+    "en": "We are a media team for restaurants. We shoot {bite-burger} your food, run {friends-tacos} your pages and your ads, and build the tools that turn {burger-cheers} the hunger into orders.",
+    "ar": "إحنا فريق ميديا للمطاعم. بنصوّر {bite-burger} أكلك، وبندير {friends-tacos} صفحاتك وإعلاناتك، وبنبني الأدوات اللي تحوّل {burger-cheers} الجوع لطلبات."
   },
   "gallery": {
     "title": { "en": "Food that stops the scroll", "ar": "أكل يوقّف السكرول" },
@@ -163,11 +163,11 @@
       },
       "name": { "en": "Video shoots", "ar": "تصوير فيديو" },
       "short": {
-        "en": "We film your dishes and your place, and edit short videos ready for Reels, TikTok and your ads.",
-        "ar": "بنصوّر أصنافك ومكانك، ونمنتج فيديوهات قصيرة جاهزة للريلز وتيك توك وإعلاناتك."
+        "en": "We make short videos of your dishes and your place, edited and ready for Reels, TikTok and your ads.",
+        "ar": "بنعمل فيديوهات قصيرة لأصنافك ومكانك، متمنتجة وجاهزة للريلز وتيك توك وإعلاناتك."
       },
       "features": [
-        { "title": { "en": "Filmed at your restaurant", "ar": "تصوير في مطعمك" } },
+        { "title": { "en": "Your dishes and your place", "ar": "أصنافك ومكانك" } },
         { "title": { "en": "Reels and TikToks, edited and ready", "ar": "ريلز وتيك توك متمنتجة وجاهزة" } },
         { "title": { "en": "Footage for your ads and your menu", "ar": "لقطات لإعلاناتك وللمنيو" } }
       ],
@@ -1049,8 +1049,8 @@
     {
       "q": { "en": "What is Foodidu Business?", "ar": "يعني إيه Foodidu Business؟" },
       "a": {
-        "en": "Foodidu Business is Foodidu's marketing agency and set of tools for restaurants and cafés in Egypt: social media, paid ads and video shoots, a QR code menu, an ordering website and app under your own name, a customer loyalty program with points or a stamp card, your Google Maps profile, and a page with your promo code on Foodidu. It also suits bakeries, cloud kitchens and food trucks, and it starts with a free plan.",
-        "ar": "Foodidu Business هو وكالة التسويق والأدوات من Foodidu للمطاعم والكافيهات في مصر: سوشيال ميديا، وإعلانات ممولة، وتصوير فيديو، ومنيو إلكتروني QR، وموقع وتطبيق طلبات باسمك، وبرنامج ولاء للعملاء بالنقاط أو كارت الأختام، وصفحتك على جوجل ماب، وصفحة بكود خصمك على Foodidu. وبيناسب كمان المخابز والمطابخ السحابية وعربيات الأكل، وبيبدأ بباقة مجانية."
+        "en": "Foodidu Business is Foodidu's marketing agency and set of tools for restaurants and cafés anywhere in the world: social media, paid ads and video shoots, a QR code menu, an ordering website and app under your own name, a customer loyalty program with points or a stamp card, your Google Maps profile, and a page with your promo code on Foodidu. It also suits bakeries, cloud kitchens and food trucks, and it starts with a free plan.",
+        "ar": "Foodidu Business هو وكالة التسويق والأدوات من Foodidu للمطاعم والكافيهات في أي مكان في العالم: سوشيال ميديا، وإعلانات ممولة، وتصوير فيديو، ومنيو إلكتروني QR، وموقع وتطبيق طلبات باسمك، وبرنامج ولاء للعملاء بالنقاط أو كارت الأختام، وصفحتك على جوجل ماب، وصفحة بكود خصمك على Foodidu. وبيناسب كمان المخابز والمطابخ السحابية وعربيات الأكل، وبيبدأ بباقة مجانية."
       }
     },
     {

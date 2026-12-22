@@ -386,7 +386,7 @@ my %S = (
   b_a1_multi => '{name} codes on Foodidu: {list}.', checked_short => 'Checked {date}', h_fact_checked => 'Checked {date}', h_fact_checked_n => '{n} codes checked {date}',
   cat_def_restaurants => 'restaurant', cat_def_groceries => 'grocery', cat_def_shopping => 'shopping',
   # Foodidu Business (/business/)
-  biz_start => 'Start free', biz_plans_btn => 'See the plans', biz_join => 'Apply now',
+  biz_start => 'Start free', biz_quote => 'Get a quote', biz_plans_btn => 'See the plans', biz_join => 'Apply now',
   biz_svc_eyebrow => 'Our services', biz_svc_title => 'We get your food seen',
   biz_svc_sub => 'Three things a restaurant needs to be noticed, done by one team.', biz_ag_cta => 'Ask about it on WhatsApp', biz_fr_reel => 'Reel', biz_fr_post => 'Post', biz_fr_ad => 'Sponsored',
   biz_gal_eyebrow => 'Gallery', biz_gal_all => 'All', biz_gal_more => 'Show all the photos', biz_nav_gallery => 'Gallery', biz_nav_work => 'Our work',
@@ -398,7 +398,7 @@ my %S = (
   biz_tick1 => 'Start free', biz_tick2 => 'Arabic and English', biz_tick3 => 'Nothing for customers to download',
   biz_more => 'Learn more', biz_nav_plans => 'Plans', biz_nav_services => 'Services', biz_form_text => 'Tell us what your restaurant needs. Our team reviews every request and gets back to you with the next steps.',
   biz_form_t1 => 'No commitment', biz_form_t2 => 'Start with one service', biz_form_t3 => 'Add more whenever you like',
-  biz_foot_blurb => 'Marketing and tools for restaurants and cafés in Egypt: social media, ads and video, a QR menu, a loyalty program, an ordering website and visibility on Foodidu.', biz_foot_svc => 'Services', biz_foot_main => 'Promo codes on Foodidu',
+  biz_foot_blurb => 'Marketing and tools for restaurants and cafés: social media, ads and video, a QR menu, a loyalty program, an ordering website and visibility on Foodidu.', biz_foot_svc => 'Services', biz_foot_main => 'Promo codes on Foodidu',
   biz_mock_menu => 'Example: a QR menu on a phone', biz_mock_card => 'Example: a digital loyalty card', biz_mock_stand => 'Example: a QR code on a table', biz_mock_web => 'Example: an ordering website', biz_mock_tk => 'Example: a promo code on Foodidu', biz_mock_maps => 'Example: a restaurant on Google Maps',
   qr_nav => 'Free QR code', qr_pill => 'Free tool', qr_link => 'Your menu link or any link', qr_link_hint => 'A website, a PDF on Google Drive, a Facebook or Instagram page, or a WhatsApp number like 01012345678.', biz_search_o => 'QR menu, loyalty, ordering website and Google Maps for restaurants',
   qr_name => 'Restaurant name', qr_name_ph => 'Your restaurant', qr_table => 'Table number', qr_text => 'Text under the code',
@@ -634,7 +634,7 @@ my %S = (
   b_h1_multi => 'أكواد خصم {name}', b_side_codes => 'أكواد {name}', b_st1p_multi => 'اضغط «انسخ الكود» بجانب الكود الذي تريد استخدامه.',
   b_a1_multi => 'أكواد {name} على Foodidu: {list}.', checked_short => 'تم التحقق في {date}', h_fact_checked => 'تم التحقق {date}', h_fact_checked_n => '{n} كود اتحقق منه في {date}',
   cat_def_restaurants => 'المطاعم', cat_def_groceries => 'البقالة', cat_def_shopping => 'التسوق أونلاين',
-  biz_start => 'ابدأ مجاناً', biz_plans_btn => 'شوف الباقات', biz_join => 'قدّم دلوقتي',
+  biz_start => 'ابدأ مجاناً', biz_quote => 'اطلب عرض سعر', biz_plans_btn => 'شوف الباقات', biz_join => 'قدّم دلوقتي',
   biz_svc_eyebrow => 'خدماتنا', biz_svc_title => 'بنخلّي أكلك يتشاف',
   biz_svc_sub => 'تلات حاجات أي مطعم محتاجها عشان الناس تشوفه، وفريق واحد بيعملها.', biz_ag_cta => 'اسأل عنها على واتساب', biz_fr_reel => 'ريل', biz_fr_post => 'بوست', biz_fr_ad => 'إعلان ممول',
   biz_gal_eyebrow => 'المعرض', biz_gal_all => 'الكل', biz_gal_more => 'شوف كل الصور', biz_nav_gallery => 'المعرض', biz_nav_work => 'شغلنا',
@@ -646,7 +646,7 @@ my %S = (
   biz_tick1 => 'ابدأ مجاناً', biz_tick2 => 'بالعربي والإنجليزي', biz_tick3 => 'من غير تطبيق للعميل',
   biz_more => 'اعرف أكتر', biz_nav_plans => 'الباقات', biz_nav_services => 'الخدمات', biz_form_text => 'قولّنا مطعمك محتاج إيه. فريقنا بيراجع كل طلب ويرجعلك بالخطوات الجاية.',
   biz_form_t1 => 'من غير أي التزام', biz_form_t2 => 'ابدأ بخدمة واحدة', biz_form_t3 => 'وزوّد الباقي وقت ما تحب',
-  biz_foot_blurb => 'تسويق وأدوات للمطاعم والكافيهات في مصر: سوشيال ميديا وإعلانات وفيديو، ومنيو QR، وبرنامج ولاء، وموقع طلبات، وظهور على Foodidu (فوديدو).', biz_foot_svc => 'الخدمات', biz_foot_main => 'أكواد الخصم على Foodidu',
+  biz_foot_blurb => 'تسويق وأدوات للمطاعم والكافيهات: سوشيال ميديا وإعلانات وفيديو، ومنيو QR، وبرنامج ولاء، وموقع طلبات، وظهور على Foodidu (فوديدو).', biz_foot_svc => 'الخدمات', biz_foot_main => 'أكواد الخصم على Foodidu',
   biz_mock_menu => 'مثال: منيو QR على الموبايل', biz_mock_card => 'مثال: كارت ولاء إلكتروني', biz_mock_stand => 'مثال: كود QR على الترابيزة', biz_mock_web => 'مثال: موقع طلبات', biz_mock_tk => 'مثال: كود خصم على Foodidu', biz_mock_maps => 'مثال: مطعم على جوجل ماب',
   qr_nav => 'كود QR مجاني', qr_pill => 'أداة مجانية', qr_link => 'لينك المنيو أو أي لينك', qr_link_hint => 'موقع، أو ملف PDF على Google Drive، أو صفحة فيسبوك أو إنستجرام، أو رقم واتساب زي 01012345678.', biz_search_o => 'منيو QR وولاء وموقع طلبات وجوجل ماب للمطاعم',
   qr_name => 'اسم المطعم', qr_name_ph => 'مطعمك', qr_table => 'رقم الترابيزة', qr_text => 'الجملة اللي تحت الكود',
@@ -1007,7 +1007,7 @@ sub biz_wa_link { my ($l, $what, $cls, $label) = @_; my $u = biz_wa($l, $what) o
 sub biz_org {
   my $gbp = ($BIZ->{org} // {})->{gbp};
   { '@type' => 'Organization', '@id' => "$SITE/business/#org", name => 'Foodidu Business', url => "$SITE/business/", parentOrganization => { '@id' => "$SITE/#org" },
-    logo => { '@type' => 'ImageObject', url => "$SITE/img/biz/logo.png", width => 720, height => 720 }, areaServed => { '@type' => 'Country', name => 'Egypt' },
+    logo => { '@type' => 'ImageObject', url => "$SITE/img/biz/logo.png", width => 720, height => 720 },
     ($BIZ->{whatsapp} ? (contactPoint => { '@type' => 'ContactPoint', telephone => "+$BIZ->{whatsapp}{number}", contactType => 'sales', availableLanguage => ['Arabic', 'English'] }) : ()),
     ($gbp ? (sameAs => [$gbp]) : ()) }
 }
@@ -1022,11 +1022,11 @@ sub biz_chrome {
     . join('', map { my $p = "/business/$_->{key}/"; '<a class="nav-svc" href="' . path_for($l, $p) . '"' . ($key eq $p ? ' aria-current="page"' : '') . '><span class="nav-ic">' . icon($_->{icon}) . '</span><span>' . esc($_->{name}{$l}) . '</span>' . icon('arrow', 'nav-go flip') . '</a>' } @svc)
     . ($BIZ->{tool} ? '<a href="' . path_for($l, '/business/qr-menu-generator/') . '"' . ($key eq '/business/qr-menu-generator/' ? ' aria-current="page"' : '') . '><span class="nav-ic">' . icon('qr') . '</span><span>' . T($l, 'qr_nav') . '</span>' . icon('arrow', 'nav-go flip') . '</a>' : '')
     . qq{<a href="$b#plans"><span class="nav-ic">} . icon('tag') . '</span><span>' . T($l, 'biz_nav_plans') . '</span>' . icon('arrow', 'nav-go flip') . '</a>'
-    . qq{<div class="nav-extra"><a class="bz-btn bz-pri" href="$b#join">} . T($l, 'biz_start') . ' ' . icon('arrow', 'flip') . '</a>' . biz_wa_link($l, 'info', 'bz-btn bz-wa', T($l, 'biz_wa_btn')) . '</div>';
+    . qq{<div class="nav-extra"><a class="bz-btn bz-pri" href="$b#join">} . T($l, 'biz_quote') . ' ' . icon('arrow', 'flip') . '</a>' . biz_wa_link($l, 'info', 'bz-btn bz-wa', T($l, 'biz_wa_btn')) . '</div>';
   my $logo = qq{<a class="bz-logo" href="$b" aria-label="Foodidu Business"><img src="$LOGO" alt="Foodidu" width="106" height="42"><span>Business</span></a>};
   my $header = qq{<header class="site-header bz-header"><div class="wrap header-in">$logo<nav class="nav" id="site-nav" aria-label="Foodidu Business">$nav</nav><div class="nav-backdrop" data-nav-close hidden></div>$lang_link}
     . ($BIZ->{whatsapp} ? '<a class="bz-head-wa" href="' . biz_wa($l, 'info') . '" target="_blank" rel="noopener" data-track="business_whatsapp_click" aria-label="' . T($l, 'biz_wa_float') . '">' . icon('whatsapp') . '<bdi dir="ltr">' . esc($BIZ->{whatsapp}{display}) . '</bdi></a>' : '')
-    . qq{<a class="bz-btn bz-pri bz-head-cta" href="$b#join">} . T($l, 'biz_start') . '</a>'
+    . qq{<a class="bz-btn bz-pri bz-head-cta" href="$b#join">} . T($l, 'biz_quote') . '</a>'
     . '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="' . T($l, 'menu') . '">' . icon('menu', 'i-menu') . icon('close', 'i-close') . '</button></div></header>';
   my $wa = $BIZ->{whatsapp} ? biz_wa_link($l, 'info', 'bz-foot-wa', T($l, 'biz_wa_btn') . ': <bdi dir="ltr">' . esc($BIZ->{whatsapp}{display}) . '</bdi>') : '';
   my $footer = qq{<footer class="bz-foot"><div class="wrap"><div class="bz-foot-grid"><div class="bz-foot-brand">$logo<p>} . T($l, 'biz_foot_blurb') . "</p>$wa<img class=\"bz-foot-didu\" src=\"/img/mascot/didu-party.svg\" alt=\"\" width=\"120\" height=\"120\" loading=\"lazy\"></div>"
@@ -1192,7 +1192,7 @@ $a{body}
 <p>@{[ T($l, 'cookie_text') ]} <a href="@{[ path_for($l, '/privacy-policy/') ]}">@{[ T($l, 'privacy') ]}</a></p>
 <div class="row"><button class="btn btn-ink" type="button" data-accept>@{[ T($l, 'accept') ]}</button><button class="btn btn-line" type="button" data-decline>@{[ T($l, 'decline') ]}</button></div>
 </div>
-@{[ $a{noindex} ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>} . ($l eq 'ar' ? 'تطبيق فوديدو' : 'Foodidu app') . '</b><span>' . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="@{[ $APP_PT ? "https://apps.apple.com/app/apple-store/id$APP_ID?pt=$APP_PT&amp;ct=website-banner&amp;mt=8" : $APPSTORE_URL ]}" data-android="$PLAY_URL&amp;referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dinstall_banner%26utm_campaign%3Dwebsite-banner" data-get="/get/?c=website-banner-desktop" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><div class="app-pop-qr"><img src="/img/app-qr.svg" alt="} . ($l eq 'ar' ? 'كود QR لتحميل تطبيق فوديدو' : 'QR code to download the Foodidu app') . qq{" width="96" height="96" loading="lazy"><span>} . ($l eq 'ar' ? 'صوّر الكود بكاميرا موبايلك وحمّل التطبيق على طول.' : 'Point your phone camera at the code to get the app.') . qq{</span></div><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
+@{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>} . ($l eq 'ar' ? 'تطبيق فوديدو' : 'Foodidu app') . '</b><span>' . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="@{[ $APP_PT ? "https://apps.apple.com/app/apple-store/id$APP_ID?pt=$APP_PT&amp;ct=website-banner&amp;mt=8" : $APPSTORE_URL ]}" data-android="$PLAY_URL&amp;referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dinstall_banner%26utm_campaign%3Dwebsite-banner" data-get="/get/?c=website-banner-desktop" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><div class="app-pop-qr"><img src="/img/app-qr.svg" alt="} . ($l eq 'ar' ? 'كود QR لتحميل تطبيق فوديدو' : 'QR code to download the Foodidu app') . qq{" width="96" height="96" loading="lazy"><span>} . ($l eq 'ar' ? 'صوّر الكود بكاميرا موبايلك وحمّل التطبيق على طول.' : 'Point your phone camera at the code to get the app.') . qq{</span></div><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
 <script id="fd-data" type="application/json">$fd</script>
 </body>
 </html>
@@ -2226,13 +2226,13 @@ HTML
       @wall == 20 or die "business.json: \"hero.wall\" needs 20 photo names, it has " . scalar(@wall) . "\n";
       my $wall = '<div class="ag-wall" aria-hidden="true">' . join('', map { my $c = $_; my $set = join '', map { $thumb->($_, $c > 2) } @wall[$c * 4 .. $c * 4 + 3];
         qq{<div class="ag-wall-col"><div class="ag-wall-track">$set$set</div></div>} } 0 .. 4) . '</div>';
-      my $ring = $l eq 'ar' ? 'ابدأ مجاناً · سوشيال · إعلانات · فيديو · ' x 2 : 'START FREE · SOCIAL · ADS · VIDEO · QR MENU · ';   # about one turn of the circle
-      my $sticker = qq{<a class="ag-ring" href="#join" aria-label="} . T($l, 'biz_start') . qq{"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" class="r-bg"/><defs><path id="agrp" d="M0 -72A72 72 0 1 1 -0.1 -72"/></defs>}
+      my $ring = $l eq 'ar' ? 'اطلب عرضك · سوشيال · إعلانات · فيديو · ' x 2 : 'GET A QUOTE · SOCIAL · ADS · VIDEO · QR MENU · ';   # about one turn of the circle
+      my $sticker = qq{<a class="ag-ring" href="#join" aria-label="} . T($l, 'biz_quote') . qq{"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="96" class="r-bg"/><defs><path id="agrp" d="M0 -72A72 72 0 1 1 -0.1 -72"/></defs>}
         . qq{<g class="spin"><text class="r-t"><textPath href="#agrp">$ring</textPath></text></g><circle r="46" class="r-in"/><path class="r-ar" d="M-18 0H18M4 -15L19 0 4 15"/></svg></a>};
       (my $h1 = esc($BIZ->{h1}{$l})) =~ s{\*([^*<]+)\*}{<em>$1</em>};   # the *starred* words of "h1" are the ones in yellow
       my $top = '<section class="bz-hero ag-hero" aria-labelledby="biz-h1">' . $wall . '<div class="wrap ag-hero-in">' . crumbs_html($l, $crumbs)
         . qq{<h1 id="biz-h1">$h1</h1><p class="bz-lede">} . esc($BIZ->{lede}{$l}) . '</p>'
-        . '<div class="bz-btns"><a class="bz-btn bz-pri" href="#join">' . T($l, 'biz_start') . ' ' . icon('arrow', 'flip') . '</a>' . biz_wa_link($l, 'info', 'bz-btn bz-waghost', T($l, 'biz_wa_btn')) . '</div>'
+        . '<div class="bz-btns"><a class="bz-btn bz-pri" href="#join">' . T($l, 'biz_quote') . ' ' . icon('arrow', 'flip') . '</a>' . biz_wa_link($l, 'info', 'bz-btn bz-waghost', T($l, 'biz_wa_btn')) . '</div>'
         . '<ul class="ag-hero-tags">' . join('', map { qq{<li><a href="#svc-$_->{key}">} . icon($_->{icon}) . '<span>' . esc($_->{name}{$l}) . '</span></a></li>' } @ag)
         . '<li><a href="#tools">' . icon('layers') . '<span>' . T($l, 'biz_soft') . '</span></a></li></ul>'   # the software we build: the tools section
         . "</div>$sticker</section>";
@@ -2257,14 +2257,14 @@ HTML
         . ($wa_n && $s->{wa} ? qq{<a class="bz-btn bz-sunbtn" href="https://wa.me/$wa_n?text=} . url_enc($s->{wa}{$l}) . '" target="_blank" rel="noopener" data-track="business_whatsapp_click">' . icon('whatsapp') . '<span>' . T($l, 'biz_ag_cta') . '</span></a>' : '')
         . '</div></div></div></article>' } @ag) . '</div>';
       # the gallery (data/business.json "gallery"): every photo with its kind, buttons that show one kind (static/js/site.js),
-      # and the first twelve until "show all" is pressed. Without scripts every photo shows
+      # and the first eight until "show all" is pressed. Without scripts every photo shows
       my $gal = $BIZ->{gallery}; my $gallery = '';
       if ($gal) {
         my $chips = '<div class="ag-filter" role="group" aria-label="' . esc($gal->{title}{$l}) . '"><button type="button" aria-pressed="true" data-gal-filter="">' . T($l, 'biz_gal_all') . '</button>'
           . join('', map { qq{<button type="button" aria-pressed="false" data-gal-filter="$_->{key}">} . esc($_->{name}{$l}) . '</button>' } @{ $gal->{cats} }) . '</div>';
         my %cat = map { ($_->{key} => 1) } @{ $gal->{cats} };
         my $items = join '', map { my $it = $gal->{items}[$_]; $cat{ $it->{cat} } or die "business.json: gallery photo $it->{img} has an unknown \"cat\"\n";
-          qq{<li data-cat="$it->{cat}"} . ($_ >= 12 ? ' class="ag-late"' : '') . '>' . $photo->($it) . '</li>' } 0 .. $#{ $gal->{items} };
+          qq{<li data-cat="$it->{cat}"} . ($_ >= 8 ? ' class="ag-late"' : '') . '>' . $photo->($it) . '</li>' } 0 .. $#{ $gal->{items} };
         $gallery = qq{<section class="bz-sec ag-gallery" id="gallery" aria-labelledby="gal-title"><div class="wrap">} . $head->('gal-title', T($l, 'biz_gal_eyebrow'), esc($gal->{title}{$l}), esc($gal->{text}{$l}), $num->(2))
           . $chips . qq{<ul class="ag-masonry" data-gallery>$items</ul>}
           . '<div class="ag-gal-foot"><button type="button" class="bz-btn bz-ghost" data-gal-more hidden>' . T($l, 'biz_gal_more') . '</button><p class="ag-note">' . icon('info') . '<span>' . esc($gal->{note}{$l}) . '</span></p></div></div></section>';
@@ -2345,7 +2345,7 @@ HTML
         ld => [ { '@type' => 'ItemList', name => 'Foodidu Business', itemListElement => [ map { my $i = $_; { '@type' => 'ListItem', position => $i + 1, name => $svc[$i]{name}{$l}, ($has_page->($svc[$i]) ? (url => absu($surl->($svc[$i]))) : ()) } } 0 .. $#svc ] },
           { '@type' => 'OfferCatalog', '@id' => absu($burl) . '#plans', name => 'Foodidu Business: ' . T($l, 'biz_plans_eyebrow'), itemListElement => [ map { my $p = $_;
             +{ '@type' => 'Offer', name => $p->{name}{$l}, description => "$p->{price}{$l}. $p->{note}{$l}", ($p->{price}{en} =~ /^free$/i ? (price => '0', priceCurrency => 'EGP') : ()),
-              seller => { '@id' => "$SITE/business/#org" }, areaServed => { '@type' => 'Country', name => 'Egypt' },
+              seller => { '@id' => "$SITE/business/#org" }, 
               itemOffered => { '@type' => 'Service', name => "Foodidu Business $p->{name}{en}", description => join('; ', map { $_->{$l} } @{ $p->{features} }) } } } @{ $BIZ->{plans} } ] },
           faq_ld(@qa) ]);
     }
