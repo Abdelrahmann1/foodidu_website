@@ -1,0 +1,10 @@
+{
+  "_help": "Holiday look of the home page: string lights, snow, Didu in a Santa hat, a greeting and a banner. Shows from \"from\" to \"until\" (both days included); the nightly build switches it on and off. Set active to false to hide it at once. For another year, change the two dates.",
+  "active": true,
+  "from": "2026-12-22",
+  "until": "2027-01-07",
+  "greeting": { "en": "Merry Christmas & Happy New Year", "ar": "كل سنة وأنتم طيبين" },
+  "title": { "en": "Having people over for the holidays?", "ar": "عندك عزومة في الكريسماس ورأس السنة؟" },
+  "text": { "en": "Check the codes for food, groceries and gifts before you order.", "ar": "شوف أكواد الأكل والبقالة والهدايا قبل ما تطلب." },
+  "cta": { "en": "See the codes", "ar": "شوف الأكواد" }
+}

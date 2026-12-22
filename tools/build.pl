@@ -182,6 +182,9 @@ my $TODAY = strftime('%Y-%m-%d', localtime $NOW);
 # A brand can carry its next code in "next" (with "from": YYYY-MM-DD): from that day its fields replace the current ones.
 # The nightly build makes the switch, so a partner's new code goes live on its first valid day.
 for my $b (@BRANDS) { my $n = $b->{next} or next; next unless ($n->{from} // "9999") le $TODAY; $b->{$_} = $n->{$_} for grep { !/^(_help|from)$/ } keys %$n; delete $b->{next}; }
+# Holiday look of the home page (data/season.json), only between its two dates.
+my $SEASON = -f "$ROOT/data/season.json" ? JSON::PP->new->utf8->decode(slurp("$ROOT/data/season.json", 1)) : {};
+$SEASON = undef unless $SEASON->{active} && ($SEASON->{from} // '') le $TODAY && ($SEASON->{until} // '') ge $TODAY;
 my %DAYC = (   # calendar block: "Every Tuesday" / "كل ثلاثاء" (Arabic without the article)
   en => $DAYN{en},
   ar => { sat => 'سبت', sun => 'أحد', mon => 'اثنين', tue => 'ثلاثاء', wed => 'أربعاء', thu => 'خميس', fri => 'جمعة' },
@@ -1523,6 +1526,17 @@ sub featured_html {
   my $cards = join '', map { feat_card($_, $l, $tag, @keys == 1) } @keys;
   return qq{<aside class="wrap feat-slot} . (@keys > 1 ? ' multi' : '') . qq{" aria-label="$tag"$until>$cards</aside>};
 }
+sub season_decor {
+  return '' unless $SEASON;
+  return qq{<div class="xmas-decor" aria-hidden="true" data-until="$SEASON->{until}">} . '<i></i>' x 16 . '</div>';
+}
+sub season_banner {
+  my ($l, $url) = @_;
+  return '' unless $SEASON;
+  return qq{<aside class="wrap xmas-slot" data-until="$SEASON->{until}"><a class="xmas-banner" href="$url" data-track="season_click"><img src="/img/mascot/didu-santa.svg" alt="" width="104" height="104">}
+    . '<span class="xmas-txt"><b>' . esc($SEASON->{title}{$l}) . '</b><span>' . esc($SEASON->{text}{$l}) . '</span></span>'
+    . '<span class="btn btn-sun">' . esc($SEASON->{cta}{$l}) . ' ' . icon('arrow', 'flip') . '</span></a></aside>';
+}
 sub feat_card {   # one partner's banner; the custom title/text/cta/url apply only when the slot has a single partner
   my ($key, $l, $tag, $single) = @_;
   my ($r) = grep { $_->{key} eq $key } @RESTS;
@@ -1575,9 +1589,10 @@ for my $l (@LANGS) {
     my $facts = join '', map { '<li>' . icon($_->[0]) . "<span>$_->[1]</span></li>" } @facts;
     my @qa = map { [T($l, "q$_"), T($l, "a$_", partners => path_for($l, '/business/'))] } 1 .. 4, 6, 5;   # 6: how codes are checked, before the restaurants' question
     my $body = <<"HTML";
-<section class="hero">
+<section class="hero@{[ $SEASON ? ' xmas' : '' ]}">@{[ season_decor() ]}
 <div class="wrap hero-grid">
 <div class="hero-copy">
+@{[ $SEASON ? qq{<p class="xmas-hi" data-until="$SEASON->{until}">} . esc($SEASON->{greeting}{$l}) . '</p>' : '' ]}
 <h1><span class="h1-kw">@{[ T($l, 'h_kw') ]}</span> <span class="display">@{[ T($l, 'h_display') ]}</span></h1>
 <p class="lede">@{[ T($l, 'h_lede') ]}</p>
 @{[ search_form($l) ]}
@@ -1586,12 +1601,13 @@ for my $l (@LANGS) {
 <div class="hero-art">
 <p class="stack-label" aria-hidden="true"><span>@{[ T($l, 'h_top') ]}</span>@{[ icon('arrow', 'flip') ]}</p>
 <div class="stack" role="group" aria-label="@{[ T($l, 'h_top') ]}">$stack</div>
-<img class="sticker" src="/img/mascot/didu-party.svg" alt="" width="170" height="170">
+<img class="sticker" src="/img/mascot/@{[ $SEASON ? 'didu-santa' : 'didu-party' ]}.svg" alt="" width="170" height="170">
 <ul class="orbit" aria-label="@{[ T($l, 'h_orbit') ]}">$orbit</ul>
 </div>
 </div>
 </section>
 <div class="scallop" aria-hidden="true"></div>
+@{[ season_banner($l, $codes) ]}
 <section class="wrap section-tight" aria-labelledby="cats-title">
 <div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_cat_eyebrow') ]}</p><h2 class="h2" id="cats-title">@{[ T($l, 'h_cat_title') ]}</h2></div></div>
 <div class="cats">$cats</div>
