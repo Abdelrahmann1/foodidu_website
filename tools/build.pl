@@ -196,6 +196,10 @@ if ($OF) {
   $OF->{banks} = [ grep { @{ $_->{items} } } @{ $OF->{banks} } ];
   $OF->{direct} = $live->('until', $OF->{direct} // []);
   $OF->{events} = $live->('date', $OF->{events} // []);
+  for my $g (@{ $OF->{instagram} //= [] }) {
+    die "data/offers.json: instagram offer $g->{url} needs \"until\" or \"drop\" as YYYY-MM-DD\n" unless ($g->{until} // $g->{drop} // '') =~ /^\d{4}-\d\d-\d\d$/;
+  }
+  $OF->{instagram} = [ grep { ($_->{until} // $_->{drop}) ge $TODAY } @{ $OF->{instagram} } ];
 }
 my $LP_FILE = "$ROOT/data/landings.json";   # landing pages for paid ads: noindex, one language each (see its _help)
 my @LANDINGS = -f $LP_FILE ? @{ JSON::PP->new->utf8->decode(slurp($LP_FILE, 1))->{landings} // [] } : ();
@@ -318,6 +322,7 @@ my %S = (
   of_cat_lede => '{n}, up to {max}% off. Pick your area to see what is near you.',
   of_bank_h1 => 'Bank card restaurant offers', of_bank_title => 'Bank Card Restaurant Offers in Egypt', of_bank_desc => 'Restaurant discounts in Egypt with NBK, ABK, Banque Misr, NBE and QNB cards, up to {max}% off, with each offer\'s conditions, end date and source.',
   of_bank_lede => 'Discounts of up to {max}% when you pay with your bank card. Check the card type before you order.', of_bank_sub => 'Have an NBK, ABK or Banque Misr card? Look here first.', of_bank_all => 'All bank offers', of_source => "Bank's page", of_nodate => 'No end date given', of_check => 'Confirm with the bank',
+  of_ig => "From the restaurants' Instagram", of_ig_sub => 'Offers the restaurants posted on their own accounts. We have not tried the codes, so confirm with the restaurant before you order.', of_code => 'Code:', of_posted => 'Posted on {date}', of_ig_post => 'Instagram post',
   of_ny => "New Year's Eve", of_ny_sub => 'Dinners and brunch, price per person.', of_person => 'per person', of_details => 'Details', of_direct => 'Straight from the restaurant', of_direct_sub => 'Offers on the restaurant\'s own menu, with no coupon to buy.',
   of_q1 => 'How do Waffarha coupons work?', of_a1 => 'You buy the coupon on Waffarha at the price shown, then use it at the restaurant before its end date. Read the conditions on the coupon page before you pay: some coupons are for dine-in only or for certain branches.',
   of_q2 => 'Are the prices up to date?', of_a2 => 'We checked them on {date}. Prices can change, so the price on the source page is the one that counts.',
@@ -585,6 +590,7 @@ my %S = (
   of_cat_lede => '{n} بخصم يصل إلى <bdi>{max}%</bdi>. اختر منطقتك لترى القريب منك.',
   of_bank_h1 => 'عروض البنوك على المطاعم', of_bank_title => 'عروض البنوك على المطاعم في مصر', of_bank_desc => 'خصومات المطاعم في مصر بكروت بنك NBK وABK وبنك مصر والبنك الأهلي وQNB حتى {max}%، مع شروط كل عرض وتاريخ انتهائه ومصدره.',
   of_bank_lede => 'خصم يصل إلى <bdi>{max}%</bdi> عند الدفع بكارت البنك. تأكد من نوع الكارت قبل الطلب.', of_bank_sub => 'معك كارت NBK أو ABK أو بنك مصر؟ ابدأ من هنا.', of_bank_all => 'كل عروض البنوك', of_source => 'صفحة البنك', of_nodate => 'بدون تاريخ انتهاء معلن', of_check => 'تأكد من البنك',
+  of_ig => 'من إنستجرام المطاعم', of_ig_sub => 'عروض نشرتها المطاعم على حساباتها. لم نجرّب الأكواد، فتأكد من المطعم قبل الطلب.', of_code => 'الكود:', of_posted => 'نُشر يوم {date}', of_ig_post => 'بوست إنستجرام',
   of_ny => 'ليلة رأس السنة', of_ny_sub => 'عشاء وبرانش، والسعر للفرد.', of_person => 'للفرد', of_details => 'التفاصيل', of_direct => 'من المطعم مباشرة', of_direct_sub => 'عروض من منيو المطعم نفسه، بدون شراء كوبون.',
   of_q1 => 'كيف تعمل كوبونات وفرها؟', of_a1 => 'تشتري الكوبون من موقع وفرها بالسعر المكتوب، ثم تستخدمه في المطعم قبل تاريخ انتهائه. اقرأ الشروط في صفحة الكوبون قبل الدفع، فبعض الكوبونات للأكل داخل المطعم فقط أو لفروع محددة.',
   of_q2 => 'هل الأسعار محدّثة؟', of_a2 => 'راجعناها يوم {date}. قد تتغير الأسعار، والسعر الموجود في صفحة المصدر هو المعتمد.',
@@ -1473,7 +1479,7 @@ sub by_weekday { sort { $DAYI{ $a->{days}[0] } <=> $DAYI{ $b->{days}[0] } } @_ }
 sub dday_list { my ($l, @ds) = @_; '<ul class="dday-list">' . join('', map { '<li>' . dday_card($_, $l) . '</li>' } by_weekday(@ds)) . '</ul>' }
 # ---------- offers collected from the internet (data/offers.json)
 sub of_cat_url { my ($c, $l) = @_; path_for($l, "/offers/$OFCAT{$c}{slug}/") }
-sub of_all_n { $OF ? @{ $OF->{coupons} } + @{ $OF->{direct} } + @{ $OF->{events} } + (map { my $n = 0; $n += @{ $_->{items} } for @{ $OF->{banks} }; $n } 1)[0] : 0 }
+sub of_all_n { $OF ? @{ $OF->{coupons} } + @{ $OF->{direct} } + @{ $OF->{events} } + @{ $OF->{instagram} } + (map { my $n = 0; $n += @{ $_->{items} } for @{ $OF->{banks} }; $n } 1)[0] : 0 }
 sub of_max { my $m = 0; for (@_) { my $p = $_->{pct} // save_pct($_); $m = $p if $p > $m } $m }
 sub of_until { my ($l, $d) = @_; '<span>' . icon('calendar') . ($d ? T($l, 'of_until', date => fmt_date($l, $d)) : T($l, 'of_nodate')) . '</span>' }
 sub of_row {   # one Waffarha coupon
@@ -1493,6 +1499,13 @@ sub of_card_row {   # an offer without a price: bank cards and the restaurant's 
   . ($o->{offer} ? '<p class="ofr-what">' . esc($o->{offer}{$l}) . '</p>' : '') . ($o->{note} ? '<p class="ofr-what">' . esc($o->{note}{$l}) . '</p>' : '')
   . '<p class="ofr-meta">' . of_until($l, $o->{until}) . ($o->{check} ? '<span>' . icon('info') . T($l, 'of_check') . '</span>' : '') . '</p>'
   . '<a class="ofr-src" href="' . esc($o->{url} // $url) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . $label . ' ' . icon('external') . '</a></li>';
+}
+sub of_ig_row {   # an offer from the restaurant's own Instagram post
+  my ($o, $l, $h) = @_;
+  '<li class="ofr" data-until="' . ($o->{until} // $o->{drop}) . '"><span class="ofr-pct">' . esc($o->{tag}{$l}) . qq{</span><$h dir="auto">} . esc($o->{name}{$l}) . qq{</$h><p class="ofr-what" dir="auto">} . esc($o->{offer}{$l}) . '</p>'
+  . ($o->{code} ? '<p class="ofr-code">' . T($l, 'of_code') . ' <bdi dir="ltr">' . esc($o->{code}) . '</bdi></p>' : '')
+  . '<p class="ofr-meta">' . ($o->{where} ? '<span>' . icon('pin') . '<span>' . esc($o->{where}{$l}) . '</span></span>' : '') . of_until($l, $o->{until}) . '<span>' . icon('info') . T($l, 'of_posted', date => fmt_date($l, $o->{posted})) . '</span></p>'
+  . '<a class="ofr-src" href="' . esc($o->{url}) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . T($l, 'of_ig_post') . ' ' . icon('external') . '</a></li>';
 }
 sub of_cats {   # links to the kinds of food, with how many offers each has
   my ($l, $not) = @_;
@@ -2023,6 +2036,7 @@ HTML
     my $body = $hero->($root, T($l, 'of_h1'), T($l, 'of_lede', %v))
       . '<section class="wrap section-tight" aria-labelledby="of-k">' . $head->('of-k', T($l, 'of_kinds')) . "<div class=\"cats\">$cats</div></section>"
       . (@cp ? '<section class="wrap section-tight" aria-labelledby="of-t">' . $head->('of-t', T($l, 'of_top'), T($l, 'of_top_sub')) . $note . '<ul class="ofr-list">' . join('', map { of_row($_, $l, 'h3') } of_top(12)) . '</ul></section>' : '')
+      . (@{ $OF->{instagram} } ? '<section class="wrap section-tight" aria-labelledby="of-i">' . $head->('of-i', T($l, 'of_ig'), T($l, 'of_ig_sub')) . '<ul class="ofr-list">' . join('', map { of_ig_row($_, $l, 'h3') } @{ $OF->{instagram} }) . '</ul></section>' : '')
       . (@{ $OF->{events} } ? '<section class="wrap section-tight" aria-labelledby="of-n">' . $head->('of-n', T($l, 'of_ny'), T($l, 'of_ny_sub')) . '<ul class="ofr-list">' . join('', map { my $e = $_;
           qq{<li class="ofr" data-until="$e->{date}"><h3 dir="auto">} . esc($e->{name}{$l}) . '</h3><p class="ofr-what">' . esc($e->{title}{$l}) . '</p><p class="ofr-price"><b>' . fmt_n($e->{price}) . '</b> ' . T($l, 'egp') . ' ' . T($l, 'of_person') . '</p><p class="ofr-meta"><span>' . icon('calendar') . fmt_date($l, $e->{date}) . '</span></p><a class="ofr-src" href="' . esc($e->{url}) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . T($l, 'of_details') . ' ' . icon('external') . '</a></li>' } @{ $OF->{events} }) . '</ul></section>' : '')
       . '<section class="wrap section-tight" aria-labelledby="of-d">' . $head->('of-d', T($l, 'of_direct'), T($l, 'of_direct_sub'), '<a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a>') . '<ul class="brand-cards">' . join('', map { rest_card($_, $l) } @RESTS) . '</ul>'

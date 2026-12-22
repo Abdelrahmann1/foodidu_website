@@ -44,7 +44,7 @@ Add an entry to `data/day-deals.json`: `days` (`sat sun mon tue wed thu fri`), `
 
 ### Offers collected from the internet (`/offers/`)
 
-`data/offers.json` drives `/offers/`, one page per kind of food (`/offers/burgers-chicken/` …) and `/offers/bank-cards/`, plus a short section on the home page. `coupons` are bought from Waffarha before they are used, and the pages say so; `banks` need that bank's card; `events` are dated dinners. Each offer has its source link. An offer with `until` (or `date`) leaves the site by itself the day after. Change `lastChecked` only after checking the sources again: the pages show it as the day the prices were checked. The kinds of food (`cat`) and areas are listed at the top of `tools/build.pl`.
+`data/offers.json` drives `/offers/`, one page per kind of food (`/offers/burgers-chicken/` …) and `/offers/bank-cards/`, plus a short section on the home page. `coupons` are bought from Waffarha before they are used, and the pages say so; `banks` need that bank's card; `events` are dated dinners. `instagram` are offers from the restaurants' own posts; one with no announced end date has `drop`, the day it leaves the site. Each offer has its source link. An offer with `until` (or `date`) leaves the site by itself the day after. Change `lastChecked` only after checking the sources again: the pages show it as the day the prices were checked. The kinds of food (`cat`) and areas are listed at the top of `tools/build.pl`.
 
 ### Best places pages (`/best/…`)
 
