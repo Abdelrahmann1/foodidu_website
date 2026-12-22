@@ -39,6 +39,7 @@ The website's main focus is codes and offers (the owner's choice, December 2026)
 - **Search** finds the codes (in the page) and the offers: `/js/offers-<language>.<hash>.json`, written by the build from `data/offers.json` and fetched when someone uses the search box. "All results" opens `/offers/?q=…`.
 - **The message after copying a code** has a button to the brand's site when the brand has a `url` in `brands.json`. The card about the app waits until 9 seconds after a copied code, or 20 seconds on the page.
 - A blog post with `seasonEnd` in the past stays on the site but leaves the home page.
+- **The offers** are the best saving of each kind of food, one per place, places whose logo we have first. The biggest savings of all are at the top of `/offers/`.
 
 ### Change or add a code
 
@@ -54,6 +55,12 @@ Add an entry to `data/day-deals.json`: `days` (`sat sun mon tue wed thu fri`), `
 ### Offers collected from the internet (`/offers/`)
 
 `data/offers.json` drives `/offers/`, one page per kind of food (`/offers/burgers-chicken/` …) and `/offers/bank-cards/`, plus a short section on the home page. `coupons` are bought from Waffarha before they are used, and the pages say so; `banks` need that bank's card; `events` are dated dinners. `instagram` are offers from the restaurants' own posts; one with no announced end date has `drop`, the day it leaves the site. All of them are in the site search. Each offer has its source link. An offer with `until` (or `date`) leaves the site by itself the day after. Change `lastChecked` only after checking the sources again: the pages show it as the day the prices were checked. The kinds of food (`cat`) and areas are listed at the top of `tools/build.pl`.
+
+**The offer card** has the restaurant's logo next to Foodidu's. `data/vendor-logos.json` lists the logos by the restaurant's English name as written in `offers.json`: `img` is the file under `static/img/` (192x192 WebP in `logos/`, or the brand's own in `brands/`) and `from` says where it came from. A place without one shows its first letter.
+
+- Before adding a logo, compare it with the one on the restaurant's coupon page: places share names (JOE'S in Cairo is not joestwist.com, and "Mo'men" in the App Store is another app). Take the file from the restaurant's own website or app, not from Waffarha, whose terms don't allow copying.
+- The card says "Picked by Foodidu" in the short lists and "On Foodidu" in the full ones. It claims no partnership, because no agreement with the restaurants is known. If there is one, change `of_pick` in `tools/build.pl`.
+- The short lists (home page, top of `/offers/`) also have a food photo: the free Unsplash photos of the Business page and the menu demo, cut to 576x300 in `static/img/of/`. `@OFPH` in `tools/build.pl` picks one by the words of the offer, then by the kind of food. They are not the restaurant's own dishes, and a line under the list says so.
 
 ### Best places pages (`/best/…`)
 

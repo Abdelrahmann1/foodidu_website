@@ -698,7 +698,7 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
 .more-mobile { display: none; margin-top: 16px; text-align: center; }
 .home-feat .section-sub, .home-of .section-sub { margin-top: 6px; }
 .home-feat .phone-only { display: none; }
-.home-feat .ticket-list, .home-of .ofr-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.home-feat .ticket-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .home-feat .ticket-main { padding: 26px 18px 16px; }
 .home-feat .flag { position: absolute; top: 0; inset-inline-end: 0; padding: 4px 12px; border: 0; border-radius: 0 0 0 14px; font-size: .74rem; line-height: 1.3; }   /* in the corner: four cards in a row leave no room beside the name */
 [dir="rtl"] .home-feat .flag { border-radius: 0 0 14px 0; }
@@ -732,7 +732,7 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
   .home-dd .dday-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-dd .dday-list > li:nth-child(n+3) { display: none; }
   /* a code as a strip: logo, name and offer, then the code with its copy button under it. Many codes fit on one screen. */
-  .home-feat .ticket-list, .home-of .ofr-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .home-feat .ticket-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .home-feat .ticket {
     --stub: 124px; --notch: 8px; --nx: calc(100% - var(--stub)); flex-direction: row; border-radius: 18px;
     -webkit-mask: radial-gradient(circle var(--notch) at var(--nx) 0, transparent 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at var(--nx) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
@@ -756,24 +756,9 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
   .home-feat .code-btn.copied .act { gap: 4px; padding-inline: 2px; font-size: .8rem; white-space: nowrap; }
   .home-feat .code-btn .act-label { display: inline; }
   .home-feat .code-btn.tight .code { font-size: .76rem; letter-spacing: 0; }
-  /* an offer as a row: the saving, the place and what you get, the price; the whole row opens it */
-  .home-of .ofr { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 12px; border-radius: 18px; }
-  .home-of .ofr-pct { grid-row: 1 / span 3; align-self: center; width: 56px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 14px; font-size: .74rem; line-height: 1.25; }
-  .home-of .ofr-pct bdi { font: 400 1.25rem/1.1 var(--font-display); }
-  .home-of .ofr h3 { grid-column: 2; font-size: 1rem; line-height: 1.4; }
-  .home-of .ofr-what { grid-column: 2; font-size: .86rem; line-height: 1.4; }
-  .home-of .ofr-price { grid-column: 3; grid-row: 1 / span 2; align-self: start; text-align: center; white-space: nowrap; font-size: .8rem; line-height: 1.3; }
-  .home-of .ofr-price b { font-size: 1.35rem; }
-  .home-of .ofr-price s { display: block; margin: 0; }
-  .home-of .ofr-meta { grid-column: 2; display: grid; gap: 0; padding-top: 3px; margin: 0; font-size: .78rem; line-height: 1.6; }
-  .home-of .ofr-meta > span { min-width: 0; }
-  .home-of .ofr-meta > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .home-of .ofr-more { display: none; }   /* "+3 more on the coupon page" */
-  .home-of .ofr .btn { grid-column: 3; grid-row: 3; align-self: end; justify-self: center; max-width: 86px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: .78rem; line-height: 1.4; text-align: center; white-space: normal; text-decoration: underline; }
-  .home-of .ofr .btn::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
 }
 @media (max-width: 700px) {
-  .home-feat .ticket-list, .home-of .ofr-list, .home-dd .dday-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .home-feat .ticket-list, .home-dd .dday-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   /* the first code to copy comes up sooner: the headline on one line, less air, no intro texts */
   .hero .lede, .home-of .section-sub, .home-dd .section-sub, .home-brands .section-sub { display: none; }
   .hero .display { font-size: clamp(2rem, 11vw, 3.6rem); }
@@ -922,6 +907,78 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
 .ofr-meta .icon, .ofr-src .icon { width: 1.1em; height: 1.1em; flex: none; }
 @media (max-width: 640px) { .ofr-areas { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 0 16px 6px; } .ofr-areas .chip { flex: none; white-space: nowrap; } }
 .ofr .btn { margin-top: 8px; justify-content: center; }
+/* the coupon card: the food, the restaurant's logo next to Foodidu's, what you get, then the price and the button on a stub like
+   the code tickets. The whole card opens the coupon. Without a photo (the long lists) the top is a strip in the colour of the food. */
+.ofc-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.ofc {
+  --k: #DCEBC6; position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--paper); border: 2px solid var(--line); border-radius: 22px; transition: transform .25s var(--ease), border-color .15s, box-shadow .25s;
+}
+.ofc[hidden] { display: none; }
+.ofc[data-cat="burgers"] { --k: #FFD0A6; } .ofc[data-cat="pizza"] { --k: #FFC6BA; } .ofc[data-cat="grills"] { --k: #EBCBAE; } .ofc[data-cat="sushi"] { --k: #C9E6D2; }
+.ofc[data-cat="breakfast"] { --k: #CFE2F3; } .ofc[data-cat="sweets"] { --k: #F9CFDD; } .ofc[data-cat="coffee"] { --k: #E3CDB0; }
+.ofc:hover { transform: translateY(-4px); border-color: var(--line-2); box-shadow: var(--shadow-2); }
+.ofc:target { border-color: var(--ink); box-shadow: 0 0 0 4px var(--sun); }
+.ofc-top { position: relative; height: 74px; overflow: hidden; background: var(--k) url("/img/pattern.svg") center / 300px; }
+.ofc-top.ph { height: 146px; background: var(--k); }
+.ofc-top:not(.ph) .ofr-pct { top: 8px; }
+.ofc-top > img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.ofc:hover .ofc-top > img { transform: scale(1.05); }
+.ofc .ofr-pct { position: absolute; top: 12px; inset-inline-end: 12px; padding: 6px 11px; border-radius: 12px; background: var(--sun); color: var(--ink-deep); font-size: .86rem; line-height: 1.2; box-shadow: 0 3px 0 rgba(58, 40, 13, .32); transform: rotate(-3deg); }
+.ofc .ofr-pct bdi { font: 400 1.4rem/1 var(--font-display); }
+.duo { position: relative; align-self: flex-start; display: flex; align-items: center; gap: 9px; margin: -34px 12px 0; padding: 5px; padding-inline-end: 13px; background: var(--paper); border-radius: 19px; box-shadow: 0 5px 16px rgba(58, 40, 13, .2); }
+.ofc-top:not(.ph) + .duo { margin-top: -28px; }   /* clear of the saving */
+.duo-v { width: 54px; height: 54px; flex: none; border-radius: 15px; overflow: hidden; box-shadow: 0 0 0 1.5px var(--line); }
+.duo-v img { width: 100%; height: 100%; object-fit: cover; }
+.duo-v b { display: grid; place-items: center; height: 100%; background: var(--k); font: 400 1.9rem/1 var(--font-display); color: var(--ink-deep); }
+.duo-f { display: grid; gap: 2px; padding-inline-start: 10px; border-inline-start: 2px dashed var(--line-2); font-size: .76rem; font-weight: 700; line-height: 1.25; color: var(--leaf-deep); }
+.duo-f img { width: 74px; height: auto; }
+.ofc h2, .ofc h3 { margin: 10px 16px 0; font: 700 1.14rem/1.4 var(--font-body); text-align: start; }
+.ofc .ofr-what { margin: 2px 16px 0; font-size: .94rem; line-height: 1.5; }
+[dir="rtl"] .ofc h2, [dir="rtl"] .ofc h3, [dir="rtl"] .ofc .ofr-what { text-align: right; }
+.ofc .ofr-meta { margin: auto 16px 0; padding: 10px 0 12px; font-size: .84rem; line-height: 1.5; }
+.ofc-buy { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 74px; padding: 10px 14px; background: var(--sun-4); border-top: 2px dashed var(--line-2); }
+.ofc .ofr-price { font-size: .92rem; line-height: 1.3; white-space: nowrap; }
+.ofc .ofr-price b { font-size: 1.75rem; }
+.ofc .ofr-price s { display: block; margin: 0; font-size: .9rem; }
+.ofc .btn { min-height: 46px; margin-inline-start: auto; padding: 0 14px; font-size: .92rem; line-height: 1.3; text-align: center; white-space: normal; }
+[dir="ltr"] .ofc .btn { padding: 0 11px; font-size: .84rem; }
+.ofc .btn:only-child { flex: 1; }
+.ofc-buy:has(.ofr-code) { flex-wrap: wrap; }   /* a long code: the button goes under it */
+.ofc .ofr-code + .btn { flex: 1 1 auto; margin: 0; padding: 0 12px; white-space: nowrap; }
+.ofc .btn::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }   /* the whole card */
+.ofc .btn:active { transform: none; }   /* a moved button would hold the ::after inside itself, and the press would miss the link */
+.ofc .ofr-code { position: relative; z-index: 1; display: grid; justify-items: start; flex: none; font-size: .84rem; line-height: 1.5; }   /* above the card's link, so it can be selected */
+.ofc-note { margin-top: 12px; font-size: .86rem; color: var(--ink-2); }
+@media (max-width: 1099px) {
+  .ofc-list { gap: 12px; }
+  .ofc { border-radius: 18px; }
+  .ofc-top.ph { height: 112px; }
+  .ofc .ofr-pct { top: 8px; inset-inline-end: 8px; padding: 5px 8px; border-radius: 10px; font-size: .74rem; }
+  .ofc .ofr-pct bdi { font-size: 1.15rem; }
+  .ofc-top:not(.ph) { height: 66px; }
+  .duo, .ofc-top:not(.ph) + .duo { gap: 7px; margin: -26px 8px 0; padding: 4px; padding-inline-end: 9px; border-radius: 15px; }
+  .duo-v { width: 42px; height: 42px; border-radius: 12px; }
+  .duo-v b { font-size: 1.5rem; }
+  .duo-f { gap: 1px; padding-inline-start: 7px; font-size: .7rem; }
+  .duo-f img { width: 58px; }
+  .ofc h2, .ofc h3 { margin: 8px 11px 0; font-size: .94rem; line-height: 1.4; }
+  .ofc .ofr-what { margin: 1px 11px 0; font-size: .84rem; line-height: 1.45; }
+  .ofc .ofr-meta { display: grid; gap: 0; margin-inline: 11px; padding: 6px 0 9px; font-size: .77rem; line-height: 1.6; }
+  .ofc .ofr-meta > span { min-width: 0; }
+  .ofc .ofr-meta > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* the area; "+3" stays in view */
+  .ofc .ofr-more { display: none; }   /* "+3 more on the coupon page" */
+  .ofc .ofr-code { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 5px; font-size: .78rem; }
+  .ofc-buy:has(.ofr-code) { flex-wrap: nowrap; }
+  .ofc .ofr-code bdi { padding: 1px 7px; }
+  .ofc-buy { flex-direction: column; align-items: stretch; gap: 6px; min-height: 0; padding: 8px 10px 11px; }
+  .ofc .ofr-price { font-size: .8rem; }
+  .ofc .ofr-price b { font-size: 1.45rem; }
+  .ofc .ofr-price s { display: inline; margin-inline-start: 3px; font-size: .84rem; }
+  .ofc .btn { flex: none; min-height: 40px; margin: 0; padding: 0 6px; font-size: .84rem; box-shadow: none; }
+}
+@media (max-width: 699px) { .ofc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 349px) { .ofc .ofr-pct { inset-inline-end: 5px; padding: 4px 6px; font-size: .66rem; white-space: nowrap; } .ofc .ofr-code bdi { padding: 1px 4px; } }
 .ofr-src { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--ink); }
 .ofr-note { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; padding: 14px 16px; background: var(--sun-4); border-radius: 16px; }
 .ofr-note .icon { flex: none; width: 1.25em; height: 1.25em; margin-top: .2em; }
