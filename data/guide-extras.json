@@ -1,16 +1,22 @@
 {
-  "_help": "What Foodidu adds to a best-places page that Google Maps does not have. Key = the page (/best/...). ofarea: the area key of data/offers.json whose coupons belong to this page. offers: place id in data/places.json => coupon ids in data/offers.json, checked by hand (same restaurant, and the coupon lists this area). reviews: place id => team (a visit by the Foodidu team: date, rating, text) and users (rating, count) from the app; users only show from 3 real ratings up, never test ones. Never invent a review.",
-  "/best/cairo/maadi/": {
-    "ofarea": "maadi",
-    "offers": {
-      "65b96f7a88": ["7706"], "12fa4c2e55": ["8029"], "8aa3a36191": ["8607"], "f36c857148": ["8111"], "afd72d18c0": ["8143"],
-      "0978287f04": ["7618"], "fef2b4d28f": ["9675", "9674"], "189c5c96f7": ["9449"], "f2f147f939": ["7897"], "7f685881ca": ["8973"],
-      "59b4ef647e": ["7048"], "9f637cf9ca": ["8321"]
-    },
-    "reviews": {
-      "ccec14497a": { "team": { "date": "2026-10-16", "rating": 5, "text": {
-        "en": "Tried the sushi and the salmon bowls, fresh and generous. Our team’s favorite Asian spot in Maadi",
-        "ar": "جرّبنا السوشي وأطباق السلمون: طازجة وكميتها كبيرة. المكان الآسيوي المفضل لفريقنا في المعادي" } } }
-    }
-  }
+  "_help": "What Foodidu adds to a best-places page that Google Maps does not have. Every area with enough offers (data/offer-branches.json) gets the offers section by itself; this file adds what needs a person. Key = the page (/best/...). offers: place id in data/places.json => coupon ids in data/offers.json, checked by hand (the same restaurant at the same address as the coupon's branch). reviews: place id => team (a visit by the Foodidu team: date, rating, text) and users (rating, count) from the app; users only show from 3 real ratings up, never test ones. Never invent a review.",
+  "/best/cairo/maadi/": {"offers": {"65b96f7a88": ["7706"], "12fa4c2e55": ["8029"], "8aa3a36191": ["8607"], "f36c857148": ["8111"], "afd72d18c0": ["8143"], "0978287f04": ["7618"], "fef2b4d28f": ["9675", "9674"], "189c5c96f7": ["9449"], "f2f147f939": ["7897"], "7f685881ca": ["8973"], "59b4ef647e": ["7048"], "9f637cf9ca": ["8321"]}, "reviews": {"ccec14497a": {"team": {"date": "2026-10-16", "rating": 5, "text": {"en": "Tried the sushi and the salmon bowls, fresh and generous. Our team’s favorite Asian spot in Maadi", "ar": "جرّبنا السوشي وأطباق السلمون: طازجة وكميتها كبيرة. المكان الآسيوي المفضل لفريقنا في المعادي"}}}}},
+  "/best/cairo/zahraa-el-maadi/": {"offers": {"acd02628db": ["7633"]}},
+  "/best/cairo/zamalek/": {"offers": {"867ac37168": ["8133"], "a1982a7ab9": ["9090"]}},
+  "/best/cairo/manial/": {"offers": {"13992a1831": ["8458"], "dfc9690db2": ["7660"]}},
+  "/best/cairo/heliopolis/": {"offers": {"8e37ba5ed1": ["8174"], "e911a7c899": ["8547", "8546"], "2e7ad8dcda": ["7660"], "3b53df1ed5": ["8117"]}},
+  "/best/cairo/sheraton/": {"offers": {"5907713392": ["9230"], "a864e83751": ["8133"], "ce069d3eb1": ["8043"], "d039951afb": ["8076"], "41285ebfd9": ["9202", "9203"], "5b2414cc29": ["7633"]}},
+  "/best/cairo/nasr-city/": {"offers": {"88a42ae8df": ["7660"], "e5a4710444": ["9660"]}},
+  "/best/cairo/fifth-settlement/": {"offers": {"7640e44b08": ["7633"]}},
+  "/best/cairo/rehab/": {"offers": {"37d3069875": ["7660"]}},
+  "/best/cairo/madinaty/": {"offers": {"e28b436042": ["9683", "9099"], "52c9eb7190": ["8175", "8173"]}},
+  "/best/cairo/obour/": {"offers": {"1c72edd510": ["7660"], "8e7a9315f4": ["7618"]}},
+  "/best/cairo/mokattam/": {"offers": {"6e9792e136": ["7660"]}},
+  "/best/cairo/helwan/": {"offers": {"37ddddad4f": ["8704"]}},
+  "/best/cairo/mohandessin/": {"offers": {"b8a4c5f6ef": ["7633"], "ecbadbf85d": ["9036"]}},
+  "/best/cairo/dokki/": {"offers": {"1ef6438c26": ["9090"], "c94cff586f": ["7616", "7615"], "ed5ab041ce": ["9191"]}},
+  "/best/cairo/haram/": {"offers": {"6e529e1b27": ["7660"]}},
+  "/best/cairo/hadayek-el-ahram/": {"offers": {"1da87489bb": ["7633"], "1da2a63a64": ["7660"]}},
+  "/best/cairo/sheikh-zayed/": {"offers": {"a5cdb56660": ["8930"], "aefff147c3": ["8153"]}},
+  "/best/alexandria/": {"offers": {"237fde1063": ["7633"]}}
 }

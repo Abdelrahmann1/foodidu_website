@@ -1583,12 +1583,12 @@ sub of_photo {   # a food photo that fits the offer: the first dish it names dec
 sub of_rows {   # a list of coupons; photo => 1 for the short lists of picks (a long list of one kind would repeat the same photos)
   my ($l, $h, $list, %x) = @_;
   my %used;
-  '<ul class="ofc-list"' . ($x{attr} // '') . '>' . join('', map { of_row($_, $l, $h, photo => ($x{photo} ? of_photo($_, \%used) : ''), cap => $x{photo} ? 'of_pick' : 'of_on', here => $x{here}) } @$list) . '</ul>'
+  '<ul class="ofc-list"' . ($x{attr} // '') . '>' . join('', map { of_row($_, $l, $h, photo => ($x{photo} ? of_photo($_, \%used) : ''), cap => $x{photo} ? 'of_pick' : 'of_on', here => $x{here}, more => $x{more}) } @$list) . '</ul>'
   . ($x{photo} ? '<p class="ofc-note">' . T($l, 'of_ph_note') . '</p>' : '');
 }
 sub of_row {   # one Waffarha coupon: the food, the restaurant and Foodidu, what you get, the price and where to buy it
   my ($o, $l, $h, %x) = @_;
-  my @a = map { $OFAREA{$_}{$l} } sort { ($b eq ($x{here} // '')) <=> ($a eq ($x{here} // '')) } @{ $o->{areas} };   # here: the page's own area comes first
+  my @a = $x{here} ? ($x{here}, (1) x $x{more}->($o)) : map { $OFAREA{$_}{$l} } @{ $o->{areas} };   # here: a page of the guide names its own area, then how many more
   my $where = '<span>' . (@a ? esc($a[0]) : T($l, 'of_branches')) . '</span>' . (@a > 1 ? '<bdi>+' . (@a - 1) . '</bdi>' : '');   # one line: the first area and how many more
   (my $url = $o->{url}) =~ s{/ar/}{/en/} if $l eq 'en'; $url //= $o->{url};
   qq{<li class="ofc" id="o$o->{id}" data-cat="} . $o->{cat} . '" data-region="' . join(' ', @{ $o->{areas} }) . qq{" data-until="$o->{until}"><div class="ofc-top} . ($x{photo} ? qq{ ph"><img src="/img/of/$x{photo}.webp" alt="" width="576" height="300" loading="lazy" decoding="async">} : '">')
@@ -3313,11 +3313,23 @@ for my $l (@LANGS) {
     my $EXTRA = -f $EXF ? JSON::PP->new->utf8->decode(slurp($EXF, 1)) : {};
     my %OFID = $OF ? map { ($_->{id} => $_) } @{ $OF->{coupons} } : ();
     my $xbest = sub { my ($ex, $id) = @_; (sort { save_pct($b) <=> save_pct($a) || $a->{id} cmp $b->{id} } grep { $_ } map { $OFID{$_} } @{ $ex->{offers}{$id} // [] })[0] };   # a place's biggest live offer
-    for my $k (grep { m{^/} } keys %$EXTRA) {
-      for my $id (keys %{ $EXTRA->{$k}{offers} // {} }) {
+    # which areas have a branch that takes a coupon (data/offer-branches.json, made by tools/offer-branches.py)
+    my $OBF = "$ROOT/data/offer-branches.json";
+    my $OBR = -f $OBF ? JSON::PP->new->utf8->decode(slurp($OBF, 1))->{branches} : {};
+    my %OFHERE; for my $o ($OF ? @{ $OF->{coupons} } : ()) { push @{ $OFHERE{$_} }, $o for @{ $OBR->{ $o->{id} } // [] } }   # area => its live offers
+    my $ofslug = sub { my $s = shift; $s->{area} ? $s->{area}{slug} : $s->{key} =~ m{/([^/]+)/$} ? $1 : '' };
+    my %OFMORE = map { my $id = $_; ($id => scalar(grep { $_ ne 'alexandria' } @{ $OBR->{$id} }) - 1) } keys %$OBR;
+    my $OFMIN = 8;   # an area with offers at fewer places than this gets no section
+    for my $s (@SCOPES) {
+      my $here = $OFHERE{ $ofslug->($s) } // [];
+      my %n = map { ($_->{name}{en} => 1) } @$here;
+      my $x = $EXTRA->{ $s->{key} };
+      for my $id (keys %{ $x->{offers} // {} }) {
         die "data/guide-extras.json: unknown place $id\n" unless $P{$id};
-        for (grep { $OFID{$_} } @{ $EXTRA->{$k}{offers}{$id} }) { my $c = $OFID{$_}; die "data/guide-extras.json: coupon $_ is not for $EXTRA->{$k}{ofarea}\n" unless grep { $_ eq $EXTRA->{$k}{ofarea} } @{ $c->{areas} } }
+        for my $c (grep { $OFID{$_} && $OBR->{$_} } @{ $x->{offers}{$id} }) { die "data/guide-extras.json: coupon $c has no branch in $s->{key}\n" unless grep { $_->{id} eq $c } @$here }
       }
+      if (keys %n >= $OFMIN) { ($EXTRA->{ $s->{key} } //= {})->{here} = $here }
+      elsif ($x) { delete $x->{offers} }   # its cards would point to a section that is not there
     }
     my $B = sub { my ($l, $k, %v) = @_; my $s = $BS{$l}{$k} // die "missing best string $l.$k\n"; $s =~ s/\{(\w+)\}/exists $v{$1} ? $v{$1} : "{$1}"/ge; $s };
     my $join = sub { my ($l, @x) = @_; @x < 2 ? ($x[0] // '') : join($B->($l, 'comma'), @x[0 .. $#x - 1]) . $B->($l, 'and') . $x[-1] };
@@ -3537,20 +3549,23 @@ for my $l (@LANGS) {
           my $wide = $s->{kind} ne 'area';
           my $ex = $c eq $s->{main} ? $EXTRA->{$key} : undef;
           my ($offers, @xqa) = ('');
-          if ($ex && $OF) {
-            my @here = grep { my $o = $_; grep { $_ eq $ex->{ofarea} } @{ $o->{areas} } } @{ $OF->{coupons} };
+          if ($ex && $ex->{here}) {
+            my @here = @{ $ex->{here} };
             my %mine = map { ($_ => 1) } map { @$_ } values %{ $ex->{offers} // {} };   # places of the guide come first, one offer per place
-            my %seen; my @pick = grep { !$seen{ $_->{name}{en} }++ } sort { ($mine{ $b->{id} } // 0) <=> ($mine{ $a->{id} } // 0) || save_pct($b) <=> save_pct($a) || $a->{id} cmp $b->{id} } @here;
+            # then the big savings; a chain with branches all over the city and an offer that needs one bank wallet stand back, so each area shows its own places
+            my %score = map { ($_->{id} => save_pct($_) + ($mine{ $_->{id} } ? 1000 : -3 * ($OFMORE{ $_->{id} } > 10 ? 10 : $OFMORE{ $_->{id} }) - (grep({ $_ eq 'etisalat' } @{ $_->{flags} // [] }) ? 40 : 0))) } @here;
+            my %seen; my @pick = grep { !$seen{ lc($_->{name}{en}) =~ tr/é/e/r }++ } sort { $score{ $b->{id} } <=> $score{ $a->{id} } || $a->{id} cmp $b->{id} } @here;
             # an offer a card on this page points to must be in the section
             my %need = map { ($_->{id} => 1) } grep { $_ } map { $xbest->($ex, $_) } @ids;
             @pick = ((grep { $need{ $_->{id} } } @pick), (grep { !$need{ $_->{id} } } @pick));
             splice @pick, 8 if @pick > 8;
             @pick = sort { save_pct($b) <=> save_pct($a) } @pick;
-            my %b; my @codes = grep { !$b{ $_->{key} }++ } map { $BYKEY{ $_->{code} } // () } sort { $a->{n} cmp $b->{n} } grep { $_->{a} eq $s->{area}{slug} && $_->{code} } values %P;
+            my %in = map { ($_->{area}{slug} => 1) } grep { $_->{area} } $s, @{ $s->{kids} };
+            my %b; my @codes = grep { !$b{ $_->{key} }++ } map { $BYKEY{ $_->{code} } // () } sort { $a->{n} cmp $b->{n} } grep { $_->{code} && $in{ $_->{a} } } values %P;
             if (@pick) {
               my $all = '<a class="btn btn-ink" href="' . path_for($l, '/offers/') . '">' . $B->($l, 'x_of_all') . ' ' . icon('arrow', 'flip') . '</a>';
               $offers = '<section class="wrap section-tight best-offers" aria-labelledby="best-offers"><div class="section-head"><div><p class="eyebrow">' . $B->($l, 'x_of_eyebrow') . '</p><h2 class="h2" id="best-offers">' . $B->($l, 'x_of_h', place => esc($short))
-                . '</h2><p class="section-sub">' . $B->($l, 'x_of_p', n => noffers($l, scalar @here), max => of_max(@here), place => esc($short), date => fmt_date($l, $OF->{lastChecked} =~ /^\d/ ? $OF->{lastChecked} : $OF_DATE)) . "</p></div>$all</div>" . of_rows($l, 'h3', \@pick, photo => 1, here => $ex->{ofarea})
+                . '</h2><p class="section-sub">' . $B->($l, 'x_of_p', n => noffers($l, scalar @here), max => of_max(@here), place => esc($short), date => fmt_date($l, $OF->{lastChecked} =~ /^\d/ ? $OF->{lastChecked} : $OF_DATE)) . "</p></div>$all</div>" . of_rows($l, 'h3', \@pick, photo => 1, here => $short, more => sub { my $n = $OFMORE{ $_[0]{id} } // 0; $n > 0 ? $n : 0 })
                 . (@codes ? '<h3 class="best-h best-codes-h">' . $B->($l, 'x_codes_h', place => esc($short)) . '</h3><ul class="best-codes">' . join('', map { '<li><a href="' . brand_url($_, $l) . '"><span class="logo-tile">' . logo_img($_, $l, 40) . '</span><span><b>' . esc($_->{name}{$l}) . '</b><small>' . esc($_->{offer}{$l}) . '</small></span></a></li>' } @codes) . '</ul>' : '')
                 . "<p class=\"more-mobile\">$all</p></section>";
               my @top = @pick > 5 ? @pick[0 .. 4] : @pick;
