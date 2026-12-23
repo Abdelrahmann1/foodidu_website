@@ -1,0 +1,16 @@
+{
+  "_help": "What Foodidu adds to a best-places page that Google Maps does not have. Key = the page (/best/...). ofarea: the area key of data/offers.json whose coupons belong to this page. offers: place id in data/places.json => coupon ids in data/offers.json, checked by hand (same restaurant, and the coupon lists this area). reviews: place id => team (a visit by the Foodidu team: date, rating, text) and users (rating, count) from the app; users only show from 3 real ratings up, never test ones. Never invent a review.",
+  "/best/cairo/maadi/": {
+    "ofarea": "maadi",
+    "offers": {
+      "65b96f7a88": ["7706"], "12fa4c2e55": ["8029"], "8aa3a36191": ["8607"], "f36c857148": ["8111"], "afd72d18c0": ["8143"],
+      "0978287f04": ["7618"], "fef2b4d28f": ["9675", "9674"], "189c5c96f7": ["9449"], "f2f147f939": ["7897"], "7f685881ca": ["8973"],
+      "59b4ef647e": ["7048"], "9f637cf9ca": ["8321"]
+    },
+    "reviews": {
+      "ccec14497a": { "team": { "date": "2026-10-16", "rating": 5, "text": {
+        "en": "Tried the sushi and the salmon bowls, fresh and generous. Our team’s favorite Asian spot in Maadi",
+        "ar": "جرّبنا السوشي وأطباق السلمون: طازجة وكميتها كبيرة. المكان الآسيوي المفضل لفريقنا في المعادي" } } }
+    }
+  }
+}

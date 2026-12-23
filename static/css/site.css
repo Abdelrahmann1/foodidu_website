@@ -1757,3 +1757,26 @@ html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(16
 }
 .hero.xmas .sticker { bottom: -62px; }   /* the hat makes Didu taller: keep it off the copy button */
 @media (max-width: 900px) { .hero.xmas .sticker { top: -18px; bottom: auto; } }
+
+/* best places: Foodidu's own part (data/guide-extras.json) */
+.best-acts a.offer { background: var(--sun); border-color: var(--ink); color: var(--ink-deep); }
+.best-rate.fd img { width: 22px; height: 22px; align-self: center; }
+.best-team { margin: 14px 0 0; padding: 12px 14px; background: var(--sun-4); border-radius: 16px; }
+.best-team figcaption { display: flex; align-items: center; gap: 10px; line-height: 1.3; }
+.best-team figcaption img { width: 34px; height: 34px; }
+.best-team b, .best-team small { display: block; }
+.best-team small { color: var(--ink-2); font-size: .84rem; }
+.best-team blockquote { margin: 8px 0 0; line-height: 1.6; }
+.best-codes-h { margin-top: 28px; }
+.best-codes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.best-codes a { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; height: 100%; padding: 12px 14px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-sm); text-decoration: none; }
+.best-codes a:hover { border-color: var(--ink); }
+.best-codes b, .best-codes small { display: block; }
+.best-codes small { color: var(--ink-2); line-height: 1.4; }
+/* on a phone the offers and the codes are rows to swipe, so the list of places stays near the top */
+@media (max-width: 720px) {
+  .best-offers .ofc-list, .best-codes { grid-template-columns: none; grid-auto-flow: column; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 14px; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .best-offers .ofc-list { grid-auto-columns: 68%; }
+  .best-codes { grid-auto-columns: 80%; }
+  .best-offers .ofc-list > li, .best-codes > li { scroll-snap-align: start; }
+}
