@@ -104,6 +104,8 @@ The photos in `static/img/of/` that are not in the Business page's table (Unspla
 
 The code, offer, restaurant and blog pages link to the guide (`guide_more` and `guide_for` in `tools/build.pl`): the same kind of food as the page (`%GFOOD` per brand or restaurant, `%OFGUIDE` per offers page), then areas where the guide has a branch of the brand, or areas in turn so each one gets links. **Add a new restaurant to `%GFOOD`**; without a line there it links to areas only. Codes for the Gulf only get no links. Never link a category of a single area here: those pages are kept out of Google.
 
+Every area and town links to the same list close by (`$nearby` in `tools/build.pl`): an area of Cairo or Alexandria to six areas around it, a town to its nearest towns and cities, and the page of a city to the towns around it. The distance is a straight line, so the Red Sea and Sinai towns are set by hand in `%NEAR_BY_HAND`; a new town there needs a line of its own.
+
 ### Amazon picks (affiliate)
 
 `data/amazon-picks.json` lists products the owner chose on amazon.eg (product ID `asin`, `name` and a short `note` in English and Arabic). They show on the Amazon Egypt page. Every link gets the Associates tag and `rel="nofollow sponsored"`, with an affiliate disclosure above the list. Never add prices: Amazon allows only prices that update from Amazon itself. Edit them from the dashboard (إدارة المحتوى > اختيارات أمازون); the sections are hidden while the list is empty.

@@ -626,7 +626,7 @@ ul, ol { margin: 0; padding: 0; }
   .home-guide .best-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .home-guide .best-nav a { justify-content: center; padding-inline: 8px; font-size: .95rem; white-space: nowrap; }
 }
-@media (min-width: 900px) { .guide-more .best-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .guide-more .best-grid.by3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .guide-more .best-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .best-grid.by3, .guide-more .best-grid.by3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .gd-list { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .gd-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 6px 10px; height: 100%; padding: 16px 18px 14px; border: 2px solid var(--line); border-radius: var(--r); background: var(--paper); text-decoration: none; transition: border-color .2s, transform .2s var(--ease); }
 .gd-list a:hover { border-color: var(--ink); transform: translateY(-2px); }

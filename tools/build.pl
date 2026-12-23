@@ -3161,7 +3161,7 @@ for my $l (@LANGS) {
         lede => 'The best {best} in {place}: {places} ranked by their Google rating and by how many people rated them. Checked on {date}.',
         updated => 'Updated {date}', reviews => '{v} Google reviews', directions => 'Directions', website => 'Website',
         in_app => 'Open in the Foodidu app', code => '{name} promo code', branches => '{n} branches in this area',
-        cats_h => 'Browse {place} by category', areas_h => 'Areas of {place}', by_area_h => '{cat} by area', near_h => '{cat} in nearby areas',
+        cats_h => 'Browse {place} by category', areas_h => 'Areas of {place}', by_area_h => '{cat} by area', near_h => '{cat} in nearby areas', near_town_h => '{cat} in the nearest cities',
         all_in => 'All of {place}', list_h => 'The list',
         how_h => 'How this list is made',
         how_p => 'We read {seen} {best} in {place} on Google Maps. A place makes the list with {minr} stars or more from at least {minv} reviews: {kept} did. '
@@ -3185,7 +3185,7 @@ for my $l (@LANGS) {
         lede => 'أفضل {best} في {place}: {places} مرتبة حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.',
         updated => 'آخر تحديث {date}', reviews => '{v} تقييم على جوجل', directions => 'الاتجاهات', website => 'الموقع',
         in_app => 'افتح في تطبيق فوديدو', code => 'كود خصم {name}', branches => '{n} فروع في المنطقة',
-        cats_h => 'تصفّح {place} حسب الفئة', areas_h => 'مناطق {place}', by_area_h => '{cat} حسب المنطقة', near_h => '{cat} في مناطق قريبة',
+        cats_h => 'تصفّح {place} حسب الفئة', areas_h => 'مناطق {place}', by_area_h => '{cat} حسب المنطقة', near_h => '{cat} في مناطق قريبة', near_town_h => '{cat} في أقرب المدن',
         all_in => 'كل {place}', list_h => 'القائمة',
         how_h => 'كيف رتّبنا القائمة',
         how_p => 'راجعنا {seen} من {best} في {place} على خرائط جوجل. المكان يدخل القائمة إذا كان تقييمه {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل، وانطبق ذلك على {kept}. '
@@ -3202,6 +3202,33 @@ for my $l (@LANGS) {
     my $join = sub { my ($l, @x) = @_; @x < 2 ? ($x[0] // '') : join($B->($l, 'comma'), @x[0 .. $#x - 1]) . $B->($l, 'and') . $x[-1] };
 
     my $flat_km = sub { my ($a, $b) = @_; my $x = ($a->{lon} - $b->{lon}) * 96; my $y = ($a->{lat} - $b->{lat}) * 111; sqrt($x * $x + $y * $y) };
+    # What is close to a list's place, the closest first. Straight-line distance lies across the Red Sea and on the desert roads:
+    # those towns are set by hand. A town far from Cairo or Alexandria gets the city, not a row of its districts.
+    my %NEAR_BY_HAND = ('sharm-el-sheikh' => ['dahab'], dahab => ['sharm-el-sheikh'], hurghada => ['el-gouna', 'marsa-alam', 'luxor', 'qena'],
+      'el-gouna' => ['hurghada', 'marsa-alam', 'luxor', 'qena'], 'marsa-alam' => ['hurghada', 'el-gouna', 'luxor', 'aswan']);
+    my %around;   # list address => what $nearby gave
+    my $nearby = sub { my $s = shift;
+      my @areas = grep { $_->{kind} eq 'area' && $_ != $s } @SCOPES;
+      my $town = sub { $_[0]{parent}{kind} eq 'country' };
+      if ($s->{kind} eq 'hub') {   # a city: the towns around it, by the distance from its closest area
+        my %d;
+        for my $t (grep { $town->($_) } @areas) { ($d{ $t->{key} }) = sort { $a <=> $b } map { $flat_km->($_->{area}, $t->{area}) } @{ $s->{kids} } }
+        return [ sort { $d{ $a->{key} } <=> $d{ $b->{key} } } grep { defined $d{ $_->{key} } && $d{ $_->{key} } <= 120 } @areas ];
+      }
+      if (my $hand = $NEAR_BY_HAND{ $s->{area}{slug} }) {
+        return [ map { my $k = $_; (grep { $_->{area}{slug} eq $k } @areas)[0] // die "nearby: there is no area $k\n" } @$hand ];
+      }
+      my %km = map { ($_->{key} => $flat_km->($_->{area}, $s->{area})) } @areas;
+      my @s = sort { $km{ $a->{key} } <=> $km{ $b->{key} } } @areas;
+      return [ grep { $_->{parent} == $s->{parent} || $town->($_) } @s ] unless $town->($s);
+      my (@out, %in);
+      for my $x (@s) {
+        last if $km{ $x->{key} } > 120 && @out >= 2;
+        my $y = $town->($x) || $km{ $x->{key} } <= 30 ? $x : $x->{parent};
+        push @out, $y unless $in{ $y->{key} }++;
+      }
+      return \@out;
+    };
 
     my %TINT; { my $n = 0; $TINT{ $_->{slug} } = $n++ % 4 for @PCATS }
     my $card = sub {
@@ -3286,16 +3313,18 @@ for my $l (@LANGS) {
             . join('', map { qq{<li><a href="} . path_for($l, $pkey->($_, $c)) . '"><b>' . esc($_->{$l}) . '</b><small>' . $nplaces->($l, scalar @{ $_->{lists}{$c} }) . '</small></a></li>' }
                 sort { $a->{en} cmp $b->{en} } @kids) . '</ul></section>' : '';
 
-          # an area of a city: the same list in the areas around it, and in the whole city
+          # the same list close by: an area of a city gets the whole city and what is around it, a town its nearest towns and
+          # cities. The page of a city itself (not its categories, whose pages in towns are held) gets the towns around it.
           my $near = '';
-          if ($s->{kind} eq 'area' && $s->{parent}{kind} eq 'hub') {
-            my @around = grep { $_ != $s && $_->{lists}{$c} } @{ $s->{parent}{kids} };
-            @around = (sort { $flat_km->($a->{area}, $s->{area}) <=> $flat_km->($b->{area}, $s->{area}) } @around)[0 .. ($#around < 5 ? $#around : 5)];
+          if ($s->{kind} eq 'area' || ($s->{kind} eq 'hub' && $c eq $s->{main})) {
+            my $in_city = $s->{kind} eq 'area' && $s->{parent}{kind} eq 'hub';
+            my @around = grep { $_->{lists}{$c} } @{ $around{ $s->{key} } //= $nearby->($s) };
+            splice @around, 6 if @around > 6;
             my @links = map { qq{<li><a href="} . path_for($l, $pkey->($_, $c)) . '"><b>' . esc($_->{$l}) . '</b><small>' . $nplaces->($l, scalar @{ $_->{lists}{$c} }) . '</small></a></li>' } @around;
             unshift @links, qq{<li><a href="} . path_for($l, $pkey->($s->{parent}, $c)) . '"><b>' . $B->($l, 'all_in', place => esc($s->{parent}{$l})) . '</b><small>'
-              . $nplaces->($l, scalar @{ $s->{parent}{lists}{$c} }) . '</small></a></li>' if $s->{parent}{lists}{$c};
-            $near = qq{<section class="wrap section-tight" aria-labelledby="best-near"><div class="section-head"><h2 class="h2" id="best-near">} . $B->($l, 'near_h', cat => esc($cat->{$l}))
-              . '</h2></div><ul class="best-grid">' . join('', @links) . '</ul></section>' if @links;
+              . $nplaces->($l, scalar @{ $s->{parent}{lists}{$c} }) . '</small></a></li>' if $in_city && $s->{parent}{lists}{$c};
+            $near = qq{<section class="wrap section-tight" aria-labelledby="best-near"><div class="section-head"><h2 class="h2" id="best-near">} . $B->($l, (grep { $_->{kind} eq 'area' && $_->{parent}{kind} eq 'hub' } $s, @around) ? 'near_h' : 'near_town_h', cat => esc($cat->{$l}))
+              . '</h2></div><ul class="best-grid' . (@links % 3 ? '' : ' by3') . '">' . join('', @links) . '</ul></section>' if @links;
           }
 
           my $wide = $s->{kind} ne 'area';
