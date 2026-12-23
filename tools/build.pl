@@ -3151,18 +3151,19 @@ for my $l (@LANGS) {
     my %BS = (
       en => {
         crumb => 'Best places', h1 => 'Best {cat} in {place}',
-        five => '{p}% of its reviews are 5 stars', top3 => 'The top 3', see_all => 'See all {n}',
+        five => '{p}% of its reviews are 5 stars', five_s => '{p}% are 5 stars', top_tag => 'Top rated',
         eyebrow => 'Ranked by Google rating', st_top => 'highest rating', st_late => 'open after midnight', st_reviews => 'Google reviews behind the list',
-        t_reviews => '{v} reviews', t_late => 'Open after midnight', t_app => 'In the Foodidu app', top_tag => 'Top rated',
+        t_late => 'Open after midnight', most_days => 'Most days {h}', hours_vary => 'Hours differ by day',
         app_t => 'The same places, sorted by how close they are to you', app_p => 'The Foodidu app shows what is open near you right now, with today\'s promo codes. Free, no sign-up.',
         s1 => '{seen} places read', s1p => 'Every one Google Maps lists for {best} in {place}, read on {date}.',
         s2 => '{kept} made the cut', s2p => 'A place needs {minr} stars or more from at least {minv} reviews. A chain counts once, however many branches it has.',
         s3 => 'Rating first, weighed by reviews', s3p => 'A 4.9 from 40 people does not beat a 4.7 from 3,000. The ratings are Google\'s; Foodidu did not rate these places and none paid to be here.',
         lede => 'The best {best} in {place}: {places} ranked by their Google rating and by how many people rated them. Checked on {date}.',
         updated => 'Updated {date}', reviews => '{v} Google reviews', directions => 'Directions', website => 'Website',
-        in_app => 'Open in the Foodidu app', code => '{name} promo code', branches => '{n} branches in this area',
-        cats_h => 'Browse {place} by category', areas_h => 'Areas of {place}', by_area_h => '{cat} by area', near_h => '{cat} in nearby areas', near_town_h => '{cat} in the nearest cities',
-        all_in => 'All of {place}', list_h => 'The list',
+        call => 'Call', in_app => 'Open in the app', code => '{name} promo code', deal_on => '{name} deal on Foodidu',
+        cats_h => 'Browse {place} by category', in_city => 'City', in_area => 'Area', all_cities => 'All {n} cities', all_areas => 'All {n} areas',
+        cities_h => 'Cities and towns in {place}', areas_h => 'Areas of {place}', by_area_h => '{cat} by area', by_city_h => '{cat} by city', near_h => '{cat} in nearby areas', near_town_h => '{cat} in the nearest cities',
+        all_in => 'All of {place}', list_h => 'Top {n} by Google rating', rest_h => 'Places {a} to {b}', how_link => 'How this list is made',
         how_h => 'How this list is made',
         how_p => 'We read {seen} {best} in {place} on Google Maps. A place makes the list with {minr} stars or more from at least {minv} reviews: {kept} did. '
           . 'The order weighs each rating by the number of people behind it, so 4.9 from 40 reviews does not beat 4.7 from 3,000, and a chain appears once however many branches it has. '
@@ -3175,18 +3176,19 @@ for my $l (@LANGS) {
       },
       ar => {
         crumb => 'أفضل الأماكن', h1 => 'أفضل {cat} في {place}',
-        five => '{p}% من تقييماته 5 نجوم', top3 => 'أفضل 3', see_all => 'شاهد القائمة كاملة ({n})',
+        five => '{p}% من تقييماته 5 نجوم', five_s => '{p}% منها 5 نجوم', top_tag => 'الأعلى تقييمًا',
         eyebrow => 'مرتبة حسب تقييم جوجل', st_top => 'أعلى تقييم', st_late => 'مفتوح بعد منتصف الليل', st_reviews => 'تقييم على جوجل وراء القائمة',
-        t_reviews => '{v} تقييم', t_late => 'مفتوح بعد منتصف الليل', t_app => 'موجود في تطبيق فوديدو', top_tag => 'الأعلى تقييمًا',
+        t_late => 'مفتوح بعد منتصف الليل', most_days => 'معظم الأيام {h}', hours_vary => 'المواعيد تختلف حسب اليوم',
         app_t => 'نفس الأماكن مرتبة حسب قربها منك', app_p => 'تطبيق فوديدو يعرض المفتوح الآن بالقرب منك مع أكواد خصم اليوم. مجاني وبدون تسجيل.',
         s1 => 'راجعنا {seen} مكانًا', s1p => 'كل ما تعرضه خرائط جوجل من {best} في {place}، وقرأناه يوم {date}.',
         s2 => '{kept} دخلت القائمة', s2p => 'المكان يحتاج {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل. السلسلة تُحسب مرة واحدة مهما كان عدد فروعها.',
         s3 => 'التقييم أولًا مع عدد المقيّمين', s3p => 'تقييم 4.9 من 40 شخصًا لا يسبق 4.7 من 3,000. التقييمات من جوجل، وفوديدو لم يقيّم هذه الأماكن ولم يدفع أي مكان ليظهر هنا.',
         lede => 'أفضل {best} في {place}: {places} مرتبة حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.',
         updated => 'آخر تحديث {date}', reviews => '{v} تقييم على جوجل', directions => 'الاتجاهات', website => 'الموقع',
-        in_app => 'افتح في تطبيق فوديدو', code => 'كود خصم {name}', branches => '{n} فروع في المنطقة',
-        cats_h => 'تصفّح {place} حسب الفئة', areas_h => 'مناطق {place}', by_area_h => '{cat} حسب المنطقة', near_h => '{cat} في مناطق قريبة', near_town_h => '{cat} في أقرب المدن',
-        all_in => 'كل {place}', list_h => 'القائمة',
+        call => 'اتصل', in_app => 'افتح في التطبيق', code => 'كود خصم {name}', deal_on => 'عرض {name} على فوديدو',
+        cats_h => 'تصفّح {place} حسب الفئة', in_city => 'المدينة', in_area => 'المنطقة', all_cities => 'كل المدن ({n})', all_areas => 'كل المناطق ({n})',
+        cities_h => 'مدن {place}', areas_h => 'مناطق {place}', by_area_h => '{cat} حسب المنطقة', by_city_h => '{cat} حسب المدينة', near_h => '{cat} في مناطق قريبة', near_town_h => '{cat} في أقرب المدن',
+        all_in => 'كل {place}', list_h => 'أفضل {places} حسب تقييم جوجل', rest_h => 'المراكز من {a} إلى {b}', how_link => 'كيف رتّبنا القائمة؟',
         how_h => 'كيف رتّبنا القائمة',
         how_p => 'راجعنا {seen} من {best} في {place} على خرائط جوجل. المكان يدخل القائمة إذا كان تقييمه {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل، وانطبق ذلك على {kept}. '
           . 'الترتيب يحسب التقييم مع عدد المقيّمين، فتقييم 4.9 من 40 شخصًا لا يسبق 4.7 من 3,000، والسلسلة تظهر مرة واحدة مهما كان عدد فروعها. '
@@ -3256,43 +3258,111 @@ for my $l (@LANGS) {
       return \@out;
     };
 
-    my %TINT; { my $n = 0; $TINT{ $_->{slug} } = $n++ % 4 for @PCATS }
+    # ---- the look of a list: the first three places are photo cards, the others are tickets with the place's number on a stub in the
+    # colour of its food. The photos are free stock photos (static/img/of/), never the place's own; the page says so.
+    my %TINT = (restaurants => '#FFE4A1', cafes => '#E8D3B7', desserts => '#F9CFDD', bakery => '#F3DDB8', 'ice-cream' => '#FAD7E3', juice => '#FFDF8E', breakfast => '#CFE2F3',
+      burger => '#FFD0A6', pizza => '#FFC6BA', italian => '#FFC6BA', sushi => '#C9E6D2', asian => '#C9E6D2', indian => '#FFD79A', seafood => '#C5E2EE', koshary => '#EBCBAE',
+      egyptian => '#EBCBAE', grills => '#F2C4AC', 'syrian-lebanese' => '#DCEBC6', chicken => '#FFDDA1', 'fast-food' => '#FFD0A6', healthy => '#DCEBC6');
+    my %KPH = map { my ($k, @p) = split ' '; ($k => \@p) } (   # photos per kind of food: the first is the hero's, the next ones are for the first three places
+      'restaurants table-spread', 'any chef-garnish plate-sauce table-photo', 'turkish mezze chicken-rice steak-fire', 'cafes latte-pour latte-hold croissant-latte coffee-roast turkish-coffee barista',
+      'desserts chocolate-pour cheesecake brownie fudge-icecream', 'bakery croissant-latte bread-milk cheesecake brownie', 'ice-cream fudge-icecream ice-cream', 'juice mango-juice lemon-mint fruit-market',
+      'breakfast croissant-latte turkish-coffee bread-milk table-spread', 'burger burger-melt burger-tower burger-cheese burger-stack burger-wood burger-double', 'pizza pizza-pull pizza-steam pizza-board pizza-family pizza-olive',
+      'italian pasta-fork pizza-olive pizza-board pizza-steam', 'sushi sushi-boat sushi-row sushi-close', 'asian sushi-row', 'indian spices chicken-rice', 'seafood seafood', 'koshary spices',
+      'egyptian table-spread chicken-rice mezze steak-fire', 'grills steak-fire chicken-rice shawarma-spit mezze', 'syrian-lebanese shawarma-spit mezze wrap-grilled wrap-hand',
+      'chicken chicken-box chicken-crispy chicken-pile chicken-dip wings-sauce', 'fast-food burger-cheese chicken-dip wrap-grilled burger-double', 'healthy salad-bowl table-photo veg-fresh lemon-mint',
+    );
+    for (map { @$_ } values %KPH) { die "tools/build.pl: there is no static/img/of/$_.webp\n" unless -f "$ROOT/static/img/of/$_.webp" }
+    for (@PCATS) { die "tools/build.pl: %TINT and %KPH need a line for $_->{slug}\n" unless $TINT{ $_->{slug} } && $KPH{ $_->{slug} } }
+    my @NKIND = (   # what a place's name says it serves; it is more exact than Google's categories
+      [koshary => qr/koshar|كشري/i], [sushi => qr/sushi|سوشي/i], [pizza => qr/pizz|بيتزا/i], [burger => qr/burger|برجر|بورجر/i], ['syrian-lebanese' => qr/shaw[ae]rma|شاورما|syria|سوري|الشام|leban|lebnan|لبنان/i],
+      [seafood => qr/sea ?food|\bfish|shrimp|أسماك|اسماك|سمك|جمبري|مأكولات بحرية/i], [chicken => qr/chicken|chickin|broast|فراخ|دجاج|تشيكن|بروست/i], [grills => qr/grill|ke?bab|steak|مشويات|كباب|حاتي/i],
+      ['ice-cream' => qr/ice ?cream|gelat|جيلاتي|[اآ]يس كريم/i], [juice => qr/juice|عصير|عصائر/i], [desserts => qr/p[aâ]tiss|dessert|sweets|حلواني|حلويات|chocolat|waffle|donut/i], [bakery => qr/baker|مخبز|مخبوزات/i],
+      [cafes => qr/coffee|caf[eé]\b|كافيه|قهوة|كوفي/i], [italian => qr/pasta|trattoria|ristorante|باستا/i],
+    );
+    my $kind = sub { my $p = shift; for (@NKIND) { return $_->[0] if $p->{n} =~ $_->[1] } (grep { $EMO{$_} && $_ ne 'restaurants' } @{ $p->{c} // [] })[0] // 'restaurants' };
+    my $shots = sub {   # the hero's photo, then one for each of the first three places; none of the three when one would be left without
+      my ($c, @three) = @_;
+      my $hero = $KPH{$c}[0];
+      my %used = ($hero => 1);
+      my @ph;
+      for my $p (map { $P{$_} } @three) {
+        my $k = $kind->($p);
+        my @fit = $c ne 'restaurants' ? @{ $KPH{$c} } : (($k eq 'restaurants' || $k eq 'asian' && $p->{g} !~ /japan|sushi|izakaya/i ? () : @{ $KPH{$k} }), ($p->{g} =~ /turkish|middle eastern|yemeni/i ? @{ $KPH{turkish} } : ()), @{ $KPH{any} });
+        my ($x) = grep { !$used{$_} } @fit or return $hero;
+        $used{$x} = 1; push @ph, $x;
+      }
+      return ($hero, @ph);
+    };
+    my $names = sub {   # "Chickin Worx - تشيكن وركس": the part in the page's language, then the other one. Any other name stays whole.
+      my ($l, $n) = @_;
+      $n =~ s/[\x{200e}\x{200f}\x{202a}-\x{202e}]//g;
+      return $n if $n =~ /[^\p{Latin}\p{Arabic}\P{L}]/;
+      my ($x, $y) = $n =~ /^([^\p{Arabic}]*\p{Latin}[^\p{Arabic}]*)(\p{Arabic}[^\p{Latin}]*)$/ ? ($1, $2) : $n =~ /^([^\p{Latin}]*\p{Arabic}[^\p{Latin}]*)(\p{Latin}[^\p{Arabic}]*)$/ ? ($1, $2) : return $n;
+      s/^[\s\-–—|_\/.,:&]+|[\s\-–—|_\/.,:&(]+$//g for $x, $y;
+      $x =~ s/\s+[Il]$//;   # an I typed as a line between the two
+      for ($x, $y) { s/\)$// if tr/(// < tr/)//; return $n if (() = /\p{L}/g) < 3 }
+      return ($x =~ /\p{Arabic}/ ? 1 : 0) == ($l eq 'ar' ? 1 : 0) ? ($x, $y) : ($y, $x);
+    };
+    my $addr = sub { my $s = shift; $s =~ s/^[2-9CFGHJMPQRVWX]{4,}\+[2-9CFGHJMPQRVWX]{2,}\s*[,،]?\s*//; $s =~ s/\s*[,،][^,،]*(?:Governorate|محافظة)[^,،]*$//; $s };   # no map code, no governorate: the card names the area
+    my $hours = sub {   # one or two sets of hours on a line; more of them open on a tap, under the hours of most days
+      my ($l, $p) = @_;
+      my @h = split / · /, $l eq 'ar' ? $p->{ha} : $p->{he};
+      return join ' · ', map { '<span class="nb">' . esc($_) . '</span>' } @h if @h < 3;
+      my @D = $l eq 'ar' ? qw(السبت الأحد الاثنين الثلاثاء الأربعاء الخميس الجمعة) : qw(Sat Sun Mon Tue Wed Thu Fri);
+      my $d = join '|', @D;
+      my (%i, %n); @i{@D} = 0 .. 6;
+      for (@h) { /^($d)(?:\s*–\s*($d))?\s+(.+)$/ and $n{$3} += $2 ? $i{$2} - $i{$1} + 1 : 1 }
+      my ($most) = sort { $n{$b} <=> $n{$a} || $a cmp $b } keys %n;
+      '<details><summary>' . ($most && $n{$most} > 3 ? $B->($l, 'most_days', h => '<span class="nb">' . esc($most) . '</span>') : $B->($l, 'hours_vary')) . '</summary>' . join('', map { '<span>' . esc($_) . '</span>' } @h) . '</details>';
+    };
     my $card = sub {
-      my ($l, $id, $rank, $wide, $c, $ex) = @_;   # $ex: Foodidu's own part of this page; $wide: the list covers several areas, so say where each place is; $c: the list's category
+      my ($l, $id, $rank, $wide, $c, $ex, $ph) = @_;   # $wide: the list covers several areas, so say where each place is; $c: the list's category; $ex: Foodidu's own part of this page; $ph: a photo (the first three)
       my $p = $P{$id} // die "places: unknown place $id\n";
       my $a = $PAREA{ $p->{a} };
+      my $k = $c eq 'restaurants' ? $kind->($p) : $c;   # the general list shows what each place is
       my $kinds = $l eq 'ar' ? join(' · ', map { $PCAT{$_}{ar} } grep { $PCAT{$_} } @{ $p->{c} // [] }) : $p->{g};
-      my $meta = join ' · ', grep { ($_ // '') ne '' } $kinds, ($wide ? ($l eq 'ar' ? "$a->{ar}، $a->{city_ar}" : (index($a->{en}, $a->{city_en}) >= 0 ? $a->{en} : "$a->{en}, $a->{city_en}")) : ());
+      my $meta = join ' · ', grep { ($_ // '') ne '' } $kinds, ($wide ? ($l eq 'ar' ? "$a->{ar}، $a->{city_ar}" : (index($a->{en}, $a->{city_en}) >= 0 ? $a->{en} : "$a->{en}, $a->{city_en}")) : ()),
+        ($p->{br} ? ($l eq 'en' ? "$p->{br} branches" : $p->{br} == 2 ? 'فرعان' : $p->{br} <= 10 ? "$p->{br} فروع" : "$p->{br} فرعًا") : ());
       my $maps = 'https://www.google.com/maps/search/?api=1&amp;query=' . url_enc($p->{n}) . '&amp;query_place_id=' . url_enc($p->{pid});
-      my $pic = $c eq 'restaurants' ? ((grep { $EMO{$_} } @{ $p->{c} // [] })[0] // 'restaurants') : $c;   # the general list shows what each place is
-      $meta = join ' · ', grep { $_ ne '' } $meta, ($p->{br} ? $B->($l, 'branches', n => $p->{br}) : ());
+      my ($name, $other) = $names->($l, $p->{n});
       my @facts;
-      push @facts, '<li>' . icon('pin') . '<span dir="auto">' . esc($p->{ad}) . '</span></li>' if $p->{ad};
-      push @facts, '<li>' . icon('clock') . '<span>' . esc($l eq 'ar' ? $p->{ha} : $p->{he}) . ($p->{late} ? ' <em>' . $B->($l, 't_late') . '</em>' : '') . '</span></li>' if $p->{he};
-      push @facts, '<li>' . icon('phone') . qq{<a href="tel:} . esc($p->{tel}) . qq{"><bdi dir="ltr">} . esc($p->{ph}) . '</bdi></a></li>' if $p->{ph};
+      push @facts, '<li>' . icon('clock') . '<div>' . $hours->($l, $p) . ($p->{late} ? ' <span class="moon" role="img" aria-label="' . $B->($l, 't_late') . '" title="' . $B->($l, 't_late') . '">🌙</span>' : '') . '</div></li>' if $p->{he};
+      push @facts, '<li>' . icon('pin') . '<span class="ad" dir="auto">' . esc($addr->($p->{ad})) . '</span></li>' if $p->{ad};
       my @acts = (qq{<a class="go" href="$maps" target="_blank" rel="noopener nofollow">} . icon('pin') . $B->($l, 'directions') . '</a>');
-      push @acts, qq{<a href="} . esc($p->{w}) . qq{" target="_blank" rel="noopener nofollow">} . icon('external') . $B->($l, 'website') . '</a>' if $p->{w};
-      if (my $b = $p->{code} ? $BYKEY{ $p->{code} } : undef) {
-        push @acts, qq{<a class="deal" href="} . brand_url($b, $l) . '">' . icon('tag') . $B->($l, 'code', name => esc($b->{name}{$l})) . '</a>';
+      push @acts, '<a class="tel" href="tel:' . esc($p->{tel}) . '">' . icon('phone') . '<span>' . $B->($l, 'call') . '</span> <bdi dir="ltr">' . esc($p->{ph}) . '</bdi></a>' if $p->{ph};
+      push @acts, '<a class="ic" href="' . esc($p->{w}) . '" target="_blank" rel="noopener nofollow" aria-label="' . $B->($l, 'website') . '" title="' . $B->($l, 'website') . '">' . icon('globe') . '</a>' if $p->{w};
+      push @acts, qq{<a class="app" href="$SITE/place/} . esc($p->{app}) . '">' . icon('bolt') . $B->($l, 'in_app') . '</a>' if $p->{app};
+      push @acts, qq{<a class="rt" href="$SITE/place/} . esc($p->{app}) . '" rel="nofollow"><span aria-hidden="true">★</span>' . $B->($l, 'x_rate') . '</a>' if $ex && $p->{app};
+      my $deals = '';   # what Foodidu adds: a live offer on this page, a code or a deal of the brand
+      if (my $o = $xbest->($ex, $id)) {
+        $deals .= qq{<a class="best-deal" href="#o$o->{id}" data-until="$o->{until}"><span class="logo-tile pct" aria-hidden="true">} . save_pct($o) . '%</span><span><b>' . $B->($l, 'x_offer', pct => save_pct($o)) . '</b><small dir="auto">' . esc($o->{offer}{$l}) . '</small></span>' . icon('gift') . '</a>';
       }
-      push @acts, qq{<a class="deal" href="$SITE/place/} . esc($p->{app}) . qq{">} . icon('bolt') . $B->($l, 'in_app') . '</a>' if $p->{app};
-      my $xof = $xbest->($ex, $id);
-      unshift @acts, qq{<a class="offer" href="#o$xof->{id}" data-until="$xof->{until}">} . icon('gift') . $B->($l, 'x_offer', pct => save_pct($xof)) . '</a>' if $xof;
-      push @acts, qq{<a href="$SITE/place/} . esc($p->{app}) . '" rel="nofollow">' . '<span aria-hidden="true">★</span>' . $B->($l, 'x_rate') . '</a>' if $ex && $p->{app};
+      if (my $b = $p->{code} ? $BYKEY{ $p->{code} } : undef) {
+        $deals .= '<a class="best-deal" href="' . brand_url($b, $l) . '"><span class="logo-tile">' . logo_img($b, $l, 40) . '</span><span><b>' . $B->($l, $b->{noCode} ? 'deal_on' : 'code', name => esc($b->{name}{$l})) . '</b><small>' . esc($b->{offer}{$l}) . '</small></span>' . icon('arrow', 'flip') . '</a>';
+      }
       my $rv = $ex->{reviews}{$id} // {};
       my $ours = '';
       $ours .= '<p class="best-rate fd"><img src="/img/mascot/didu-point.svg" alt="" width="22" height="22"><b>' . sprintf('%.1f', $rv->{users}{rating}) . '</b><span>' . $B->($l, 'x_users', n => $rv->{users}{count}) . '</span></p>' if ($rv->{users}{count} // 0) >= 3;
       $ours .= '<figure class="best-team"><figcaption><img src="/img/mascot/didu-party.svg" alt="" width="34" height="34" loading="lazy"><span><b>' . $B->($l, 'x_team') . '</b><small>' . ('★' x $rv->{team}{rating}) . ' · ' . fmt_date($l, $rv->{team}{date}) . '</small></span></figcaption><blockquote>' . esc($rv->{team}{text}{$l}) . '</blockquote></figure>' if $rv->{team};
-      # a calm card: the rank, the name, one line of rating, the facts, the actions
-      qq{<li class="best} . ($rank <= 3 ? " r$rank" : '') . qq{" id="p-$id"><span class="best-rank" aria-hidden="true">$rank</span><div>}
-        . '<h3 dir="auto">' . esc($p->{n}) . '</h3>'
-        . qq{<p class="best-meta"><span aria-hidden="true">$EMO{$pic}</span> } . esc($meta) . '</p>'
-        . '<p class="best-rate"><span class="star" aria-hidden="true">★</span><b>' . sprintf('%.1f', $p->{r}) . '</b><span>' . $B->($l, 'reviews', v => fmt_n($p->{v})) . '</span></p>'
-        . (defined $p->{s5} ? qq{<p class="best-five"><span class="best-bar" aria-hidden="true"><i style="width:$p->{s5}%"></i></span>} . $B->($l, 'five', p => $p->{s5}) . '</p>' : '')
+      my $big = $rank <= 3;
+      qq{<li class="best} . ($big ? " r$rank" : '') . qq{" id="p-$id" style="--k:$TINT{$k}">}
+        . ($big ? '<div class="best-pic' . ($ph ? ' ph"><img src="/img/of/' . $ph . '.webp" alt="" width="576" height="300" decoding="async"' . ($rank > 1 ? ' loading="lazy"' : '') . '>' : qq{"><span class="e" aria-hidden="true">$EMO{$k}</span>})
+            . qq{<span class="best-rank" aria-hidden="true">$rank</span>} . ($rank == 1 ? '<span class="best-flag">' . $B->($l, 'top_tag') . '</span>' : '') . '</div>'
+          : qq{<div class="best-stub" aria-hidden="true"><b>$rank</b><span class="e">$EMO{$k}</span></div>})
+        . '<div class="best-in"><h3><span dir="auto">' . esc($name) . '</span>' . (defined $other ? ' <small dir="auto">' . esc($other) . '</small>' : '') . '</h3>'
+        . '<p class="best-meta">' . esc($meta) . '</p>'
+        . '<p class="best-rate"><span class="star" aria-hidden="true">★</span><b>' . sprintf('%.1f', $p->{r}) . '</b><span>' . $B->($l, 'reviews', v => fmt_n($p->{v})) . '</span>' . (defined $p->{s5} && !$big ? '<span class="five">' . $B->($l, 'five_s', p => $p->{s5}) . '</span>' : '') . '</p>'
+        . (defined $p->{s5} && $big ? qq{<p class="best-five"><span class="best-bar" aria-hidden="true"><i style="width:$p->{s5}%"></i></span>} . $B->($l, 'five', p => $p->{s5}) . '</p>' : '')
         . $ours
         . (@facts ? '<ul class="best-facts">' . join('', @facts) . '</ul>' : '')
+        . $deals
         . '<div class="best-acts">' . join('', @acts) . '</div></div></li>';
     };
+    my %CHIP = (   # shorter names for the row of categories
+      en => { cafes => 'Cafés', desserts => 'Desserts', juice => 'Juice', italian => 'Italian', asian => 'Asian', indian => 'Indian', egyptian => 'Egyptian', grills => 'Grills', 'syrian-lebanese' => 'Shawarma', healthy => 'Healthy' },
+      ar => { italian => 'إيطالي', asian => 'آسيوي', indian => 'هندي', grills => 'مشويات', 'syrian-lebanese' => 'شاورما وسوري' },
+    );
+    my @ASKED = map { "/best/cairo/$_/" } qw(maadi zamalek heliopolis nasr-city fifth-settlement mohandessin sheikh-zayed);   # the areas people ask for most, as on the home page
 
     my ($pages, $held) = (0, 0);
     for my $l (@LANGS) {
@@ -3336,17 +3406,27 @@ for my $l (@LANGS) {
           push @crumbs, [$short, path_for($l, $s->{key})] if $s->{kind} ne 'country';
           push @crumbs, [$cat->{$l}, path_for($l, $key)] if $c ne $s->{main};
 
-          my $chips = join '', map {
+          my $chips = join '', map {   # the page's own category comes first, so a phone shows it without a swipe
             my $k = $_;
-            qq{<a href="} . path_for($l, $pkey->($s, $k)) . '"' . ($k eq $c ? ' aria-current="page"' : '') . qq{><span class="e" aria-hidden="true">$EMO{$k}</span>} . esc($PCAT{$k}{$l}) . '<span class="n">' . scalar(@{ $s->{lists}{$k} }) . '</span></a>';
-          } @cats;
+            qq{<a href="} . path_for($l, $pkey->($s, $k)) . '"' . ($k eq $c ? ' aria-current="page"' : '') . qq{><span class="e" aria-hidden="true">$EMO{$k}</span>} . esc($CHIP{$l}{$k} // $PCAT{$k}{$l}) . '</a>';
+          } sort { ($b eq $c) <=> ($a eq $c) } @cats;
 
-          # the places under this one that have the same list (Egypt -> cities, a city -> its areas)
+          # the places under this one that have the same list (Egypt -> cities, a city -> its areas): the busiest ones under the title, all of them after the list
           my @kids = grep { $_->{lists}{$c} } @{ $s->{kids} };
-          my $kids = @kids ? qq{<section class="wrap section-tight" aria-labelledby="best-kids"><div class="section-head"><h2 class="h2" id="best-kids">}
-            . ($c eq $s->{main} ? $B->($l, 'areas_h', place => esc($short)) : $B->($l, 'by_area_h', cat => esc($cat->{$l}))) . '</h2></div><ul class="best-grid">'
-            . join('', map { qq{<li><a href="} . path_for($l, $pkey->($_, $c)) . '"><b>' . esc($_->{$l}) . '</b><small>' . $nplaces->($l, scalar @{ $_->{lists}{$c} }) . '</small></a></li>' }
-                sort { $a->{en} cmp $b->{en} } @kids) . '</ul></section>' : '';
+          my $cities = $s->{kind} eq 'country';
+          my $kid = sub { my $x = shift; '<a href="' . path_for($l, $pkey->($x, $c)) . '">' . esc($x->{$l}) . '</a>' };
+          my ($kids, $hot) = ('', '');
+          if (@kids) {
+            $kids = '<section class="wrap section-tight" aria-labelledby="best-kids"><div class="section-head"><h2 class="h2" id="best-kids">'
+              . ($c eq $s->{main} ? $B->($l, $cities ? 'cities_h' : 'areas_h', place => esc($short)) : $B->($l, $cities ? 'by_city_h' : 'by_area_h', cat => esc($cat->{$l}))) . '</h2></div><ul class="best-where">'
+              . join('', map { '<li>' . $kid->($_) . '</li>' } sort { $l eq 'ar' ? ($a->{ar} =~ s/^ال//r) cmp ($b->{ar} =~ s/^ال//r) : $a->{en} cmp $b->{en} } @kids) . '</ul></section>';
+            my %asked; my $z = 0; $asked{$_} = ++$z for @ASKED;
+            my %busy; for my $x (@kids) { $busy{ $x->{key} } += $P{$_}{v} for @{ $x->{lists}{ $x->{main} } } }
+            my @hot = sort { ($asked{ $a->{key} } // 99) <=> ($asked{ $b->{key} } // 99) || $busy{ $b->{key} } <=> $busy{ $a->{key} } } @kids;
+            splice @hot, 7 if @hot > 8;
+            $hot = '<nav class="best-nav where" aria-label="' . $B->($l, $cities ? 'in_city' : 'in_area') . '"><b>' . icon('pin') . $B->($l, $cities ? 'in_city' : 'in_area') . '</b>' . join('', map { $kid->($_) } @hot)
+              . (@hot < @kids ? '<a class="all" href="#best-kids">' . $B->($l, $cities ? 'all_cities' : 'all_areas', n => scalar @kids) . '</a>' : '') . '</nav>';
+          }
 
           # the same list close by: an area of a city gets the whole city and what is around it, a town its nearest towns and
           # cities. The page of a city itself (not its categories, whose pages in towns are held) gets the towns around it.
@@ -3385,23 +3465,27 @@ for my $l (@LANGS) {
               @xqa = ([$B->($l, 'x_q', place => esc($short)), $B->($l, 'x_a', names => $join->($l, map { $B->($l, 'x_a1', name => esc($_->{name}{$l}), pct => save_pct($_)) } @top), date => fmt_date($l, $OF->{lastChecked}))]);
             }
           }
+          my ($hero, @ph) = $shots->($c, @ids[0 .. 2]);
           my $i = 0;
-          my @cards = map { $card->($l, $_, ++$i, $wide, $c, $ex) } @ids;
-          my $cut = @cards > 7 ? 4 : 0;   # a long list gets the app card after its first four places
-          my $app_card = '<aside class="best-app"><img src="/img/mascot/didu-point.svg" alt="" width="96" height="96" loading="lazy"><div><p class="best-app-t">' . $B->($l, 'app_t')
-            . '</p><p>' . $B->($l, 'app_p') . '</p>' . store_buttons($l) . '</div></aside>';
-          my $list = $cut ? '<ol class="best-list">' . join('', @cards[0 .. $cut - 1]) . "</ol>$app_card<ol class=\"best-list\" start=\"" . ($cut + 1) . '">' . join('', @cards[$cut .. $#cards]) . '</ol>'
-            : '<ol class="best-list">' . join('', @cards) . "</ol>$app_card";
+          my @cards = map { my $id = $_; $card->($l, $id, ++$i, $wide, $c, $ex, $ph[$i - 1]) } @ids;
+          my $band = '<aside class="best-app"><img src="/img/mascot/didu-point.svg" alt="" width="96" height="96" loading="lazy"><div><p class="best-app-t">' . $B->($l, 'app_t')
+            . '</p><p>' . $B->($l, 'app_p') . '</p></div>' . store_buttons($l) . '</aside>';
+          my $top = '<ol class="best-list top">' . join('', @cards[0 .. 2]) . '</ol>';
+          my $m = @cards - 3;
+          my $gap = -$m % 3;   # the last row of three gets a card for restaurant owners when it is not full
+          my $rest = '<p class="best-h">' . $B->($l, 'rest_h', a => 4, b => $n) . '</p><ol class="best-list" start="4">' . join('', @cards[3 .. $#cards])
+            . ($gap ? '<li class="best-add' . ($m % 2 ? '' : ' even') . qq{" style="--span:$gap"><img class="didu" src="/img/mascot/didu-point.svg" alt="" width="80" height="80" loading="lazy"><div><h3>} . T($l, 'of_add') . '</h3><p>' . T($l, 'of_add_p') . '</p><a class="btn btn-ink" href="' . path_for($l, '/business/') . '">' . T($l, 'of_add_btn') . '</a></div></li>' : '') . '</ol>';
+          # Foodidu's offers for the area stand between the first three and the others; without them the app does, on a long list
+          my $list = $offers ? "$top</section>$offers<section class=\"wrap section-tight\">$rest$band" : $m > 4 ? "$top$band$rest" : "$top$rest$band";
           my $late_n = scalar grep { $P{$_}{late} } @ids;
           my $reviews_n = 0; $reviews_n += $P{$_}{v} for @ids;
-          my @stats = ([$n, $nplaces->($l, $n) =~ s/^[\d,]+\s*//r || $nplaces->($l, $n)], [sprintf('%.1f', (sort { $b <=> $a } map { $P{$_}{r} } @ids)[0]), $B->($l, 'st_top')],
+          my $best_r = sprintf('%.1f', (sort { $b <=> $a } map { $P{$_}{r} } @ids)[0]);
+          my @stats = ([$n, $nplaces->($l, $n) =~ s/^[\d,]+\s*//r || $nplaces->($l, $n)], [$best_r, $B->($l, 'st_top')],
             ($late_n >= 3 ? [$late_n, $B->($l, 'st_late')] : [fmt_n($reviews_n), $B->($l, 'st_reviews')]));
-          my $stats = '<ul class="best-stats">' . join('', map { "<li><b>$_->[0]</b><span>$_->[1]</span></li>" } @stats) . '</ul>';
+          my $stats = '<ul class="best-stats">' . join('', map { "<li><b>$_->[0]</b> $_->[1]</li>" } @stats) . '</ul>';
           my @nums = $l eq 'ar' ? ('١', '٢', '٣') : (1, 2, 3);
-          my $ti = 0;
-          my $top3 = '<aside class="best-top"><img class="didu" src="/img/mascot/didu-party.svg" alt="" width="84" height="84"><p class="best-top-h">' . $B->($l, 'top3') . '</p><ol>'
-            . join('', map { my $q = $P{$_}; '<li><a href="#p-' . $_ . '"><span class="rk">' . ++$ti . '</span><span class="nm" dir="auto">' . esc($q->{n}) . '</span><span class="rt"><b>' . sprintf('%.1f', $q->{r}) . '</b> <span aria-hidden="true">★</span></span></a></li>' } @ids[0 .. 2])
-            . '</ol><a class="best-top-all" href="#best-list">' . $B->($l, 'see_all', n => $n) . ' ' . icon('arrow', 'flip') . '</a></aside>';
+          my $shot = '<div class="best-shot" aria-hidden="true"><picture><source media="(min-width: 960px)" srcset="/img/of/' . $hero . '.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="576" height="300"></picture>'
+            . qq{<p class="st"><b>$best_r</b> <span>★</span></p><img class="didu" src="/img/mascot/didu-party.svg" alt="" width="104" height="104" loading="lazy"></div>};
           my %v = (best => esc($best), place => esc($full), seen => fmt_n($num->{seen}), kept => fmt_n($num->{kept}), minr => $MINR, minv => $MINV, date => $date);
           my @qa;
           {
@@ -3425,21 +3509,20 @@ for my $l (@LANGS) {
 <p class="lede">@{[ $B->($l, 'lede', %v, places => $nplaces->($l, $n)) ]}</p>
 $stats
 </div>
-$top3
+$shot
+</div>
+<div class="wrap">
+<nav class="best-nav" aria-label="@{[ $B->($l, 'cats_h', place => esc($short)) ]}">$chips</nav>
+$hot
 </div>
 </section>
 <div class="scallop" aria-hidden="true"></div>
-<section class="wrap best-cats" aria-labelledby="best-cats">
-<h2 class="best-h" id="best-cats">@{[ $B->($l, 'cats_h', place => esc($short)) ]}</h2>
-<nav class="best-nav" aria-labelledby="best-cats">$chips</nav>
-</section>
-@{[ $c eq $s->{main} ? $kids : '' ]}
-$offers
 <section class="wrap section-tight" aria-labelledby="best-list">
-<h2 class="best-h" id="best-list">@{[ $B->($l, 'list_h') ]}</h2>
+<div class="section-head"><h2 class="h2" id="best-list">@{[ $B->($l, 'list_h', n => $n, places => $nplaces->($l, $n)) ]}</h2>
+<p class="best-note"><a href="#best-how">@{[ $B->($l, 'how_link') ]}</a> @{[ T($l, 'of_ph_note') ]}</p></div>
 $list
 </section>
-@{[ $c eq $s->{main} ? '' : $kids ]}
+$kids
 $near
 <section class="wrap section-tight" aria-labelledby="best-how">
 <div class="section-head"><h2 class="h2" id="best-how">@{[ $B->($l, 'how_h') ]}</h2></div>
