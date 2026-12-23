@@ -295,6 +295,7 @@ my %S = (
   app_d3 => 'Details before you go', app_d3p => 'Menu, hours, rating, directions and phone number on one page.',
   app_d4 => 'Alerts for new deals', app_d4p => 'A notification when a new code or deal lands, and before a daily deal ends.',
   app_get => 'Get the app, it is free', app_get_p => 'No sign-up, for iPhone and Android. Its restaurants and cafés are in Cairo for now.', app_qr => 'QR code to download the Foodidu app',
+  gm_food => 'More good places like it', gm_out => 'Going out to eat?', gm_kind => 'The best rated: {cat}', gm_area => 'Where to eat, area by area', gm_sub => 'Lists ranked by Google rating and number of reviews. Checked on {date}.',
   gd_eyebrow => 'Restaurant guide', gd_title => 'The best places in your area', gd_sub => 'Ranked by Google rating and by how many people rated them. Checked on {date}.', gd_all => 'All areas', gd_kinds => 'Best places by kind of food', gd_first => 'No. 1:',
   gp_small => 'Get it on', gp_big => 'Google Play', as_small => 'Download on the', as_big => 'App Store', foot_app => 'Get the app',
   org_desc => 'Free website and app for promo codes, restaurant deals and places to eat in Egypt and the GCC.',
@@ -559,6 +560,7 @@ my %S = (
   app_d3 => 'التفاصيل قبل أن تذهب', app_d3p => 'المنيو والمواعيد والتقييم والاتجاهات ورقم الهاتف في صفحة واحدة.',
   app_d4 => 'تنبيه بالعروض الجديدة', app_d4p => 'إشعار عند نزول كود أو عرض جديد، وقبل انتهاء عرض اليوم.',
   app_get => 'حمّل التطبيق مجاناً', app_get_p => 'بدون تسجيل، لآيفون وأندرويد. المطاعم والكافيهات فيه حالياً في القاهرة.', app_qr => 'كود QR لتحميل تطبيق فوديدو',
+  gm_food => 'أماكن تستحق التجربة', gm_out => 'ناوي تاكل برّه؟', gm_kind => 'الأعلى تقييمًا: {cat}', gm_area => 'أفضل المطاعم حسب منطقتك', gm_sub => 'قوائم مرتبة حسب تقييم جوجل وعدد التقييمات. آخر مراجعة {date}.',
   gd_eyebrow => 'دليل المطاعم', gd_title => 'أفضل المطاعم في منطقتك', gd_sub => 'مرتبة حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.', gd_all => 'كل المناطق', gd_kinds => 'أفضل الأماكن حسب نوع الأكل', gd_first => 'الأول:',
   gp_small => 'احصل عليه من', gp_big => 'Google Play', as_small => 'حمّله من', as_big => 'App Store', foot_app => 'حمّل التطبيق',
   org_desc => 'موقع وتطبيق مجانيان لأكواد الخصم وعروض المطاعم وأماكن الأكل في مصر والخليج.',
@@ -1905,6 +1907,58 @@ if ($OF) {
   }
 }
 
+# The guide's links on the code, offer and blog pages: lists that fit the page (the same food, the areas with a branch), so people
+# and Google reach the guide from the pages they already visit. Only lists that are open to Google (see $hold on the guide's pages).
+# What a restaurant or app serves, as categories of the guide; a new restaurant without a line here links to areas only.
+my %GFOOD = (
+  kfc => ['chicken', 'fast-food'], 'pizza-hut' => ['pizza'], 'butchers-burger' => ['burger'], 'just-smash' => ['burger'], 'mini-beirut' => ['syrian-lebanese'],
+  'my-buffalo' => ['chicken', 'burger'], 'lil-kitchen' => ['grills', 'fast-food'], farooja => ['chicken'], garnell => ['sushi', 'asian'], 'pizza-king' => ['pizza'],
+  'vinnys-pizza' => ['pizza', 'italian'], 'clams-and-claws' => ['seafood'], hurryapp => ['koshary', 'grills'], 'klay-deli' => ['healthy', 'breakfast'], 'bf-burger' => ['burger'],
+  '8orders' => [], lavania => ['syrian-lebanese', 'italian'], tbs => ['bakery', 'breakfast'], urkitchen => ['egyptian'], 'buffalo-burger' => ['burger'],
+  'willys-kitchen' => ['burger', 'chicken'], bazooka => ['chicken', 'burger'], 'crispy-hen' => ['chicken', 'fast-food'], 'melt-chocolate' => ['desserts', 'cafes'],
+  'abu-auf' => ['cafes', 'desserts'], 'coffee-and-cream' => ['cafes', 'desserts'], 'dr-nutrition' => ['healthy'], iherb => ['healthy'],
+);
+my %GAREAS = ('8orders' => ['hurghada', 'el-gouna']);   # places known to be served, when the guide has no branch of its own
+my %OFGUIDE = (burgers => ['burger', 'chicken', 'fast-food'], pizza => ['pizza', 'italian'], grills => ['grills', 'seafood', 'egyptian', 'koshary', 'syrian-lebanese'],
+  sushi => ['sushi', 'asian'], breakfast => ['breakfast'], sweets => ['desserts', 'bakery', 'ice-cream'], coffee => ['cafes', 'juice']);
+my %GSCOPE = map { ($_->{key} => $_) } @SCOPES;
+my @GAREA = grep { $_->{kind} eq 'area' } @SCOPES;
+my %GAREA = map { ($_->{area}{slug} => $_) } @GAREA;
+my %GBRANCH;   # brand => { area => 1 }: where the guide has a branch of it
+if ($PL) { $GBRANCH{ $_->{code} }{ $_->{a} } = 1 for grep { $_->{code} } values %{ $PL->{places} } }
+my %GUSED;     # how many links each area got so far, per language: the least linked come next, so every area gets some
+sub guide_areas {   # $n areas, out of the given ones or all of them
+  my ($l, $n, @from) = @_;
+  my %pos; @pos{ map { $_->{key} } @GAREA } = 0 .. $#GAREA;
+  my @s = sort { ($GUSED{$l}{ $a->{key} } // 0) <=> ($GUSED{$l}{ $b->{key} } // 0) || $pos{ $a->{key} } <=> $pos{ $b->{key} } } (@from ? @from : @GAREA);
+  splice @s, $n if @s > $n;
+  $GUSED{$l}{ $_->{key} }++ for @s;
+  return map { [$_, $_->{main}] } @s;
+}
+sub guide_food {   # the lists of some kinds of food in Egypt, Cairo and Alexandria
+  my ($cats, @keys) = @_;
+  return grep { $_->[0]{lists}{ $_->[1] } } map { my $c = $_; map { [$_, $c] } grep { $_ } @GSCOPE{@keys} } @$cats;
+}
+sub guide_more {
+  my ($l, $title, $sub, @lists) = @_;
+  return '' unless @lists;
+  my $all = '<a class="btn btn-ink" href="' . path_for($l, '/best/') . '">' . T($l, 'gd_all') . ' ' . icon('arrow', 'flip') . '</a>';
+  '<section class="wrap section-tight guide-more" aria-labelledby="gm-title"><div class="section-head"><div><p class="eyebrow">' . T($l, 'gd_eyebrow') . qq{</p><h2 class="h2" id="gm-title">$title</h2><p class="section-sub">$sub</p></div>$all</div><ul class="best-grid} . (@lists % 4 ? ' by3' : '') . '">'
+    . join('', map { my ($s, $c) = @$_;
+        '<li><a href="' . path_for($l, $pkey->($s, $c)) . '"><b>' . esc($l eq 'ar' ? "أفضل $PCAT{$c}{ar_best} في $s->{ar}" : "Best $PCAT{$c}{en_best} in $s->{en}") . '</b><small>' . $nplaces->($l, scalar @{ $s->{lists}{$c} }) . '</small></a></li>' } @lists)
+    . qq{</ul><p class="more-mobile">$all</p></section>};
+}
+sub guide_for {   # the section for a brand or a restaurant: its food, then areas with a branch of it (or areas in turn)
+  my ($l, $key, $restaurant) = @_;
+  return '' unless $PL;
+  my $food = $GFOOD{$key} // [];
+  my @food = guide_food($food, @$food > 1 ? ('/best/', '/best/cairo/') : ('/best/', '/best/cairo/', '/best/alexandria/'));
+  my @near = grep { $_ } map { $GAREA{$_} } @{ $GAREAS{$key} // [ sort keys %{ $GBRANCH{$key} // {} } ] };
+  my @areas = guide_areas($l, 8 - @food, @near);
+  my @more = @near && @food + @areas < 8 ? guide_areas($l, 8 - @food - @areas, grep { my $s = $_; !grep { $_ == $s } @near } @GAREA) : ();
+  return guide_more($l, T($l, $restaurant ? 'gm_food' : 'gm_out'), T($l, 'gm_sub', date => fmt_date($l, $PL->{updated})), @food, @areas, @more);
+}
+
 # ------------------------------------------------------------------ pages
 for my $l (@LANGS) {
   my $codes = path_for($l, '/promo-codes/');
@@ -2197,6 +2251,7 @@ $side
 @{[ wa_cta($l, 1) ]}
 </aside>
 </div>
+@{[ $PL ? guide_more($l, T($l, 'gm_out'), T($l, 'gm_sub', date => fmt_date($l, $PL->{updated})), guide_areas($l, 8)) : '' ]}
 @{[ band($l) ]}
 HTML
     my $t = $p->{seo}{$l}{title};
@@ -2226,6 +2281,7 @@ HTML
 </section>
 <div class="scallop" aria-hidden="true"></div>
 <section class="wrap section-tight"><ul class="post-list">$cards</ul></section>
+@{[ $PL ? guide_more($l, T($l, 'gm_out'), T($l, 'gm_sub', date => fmt_date($l, $PL->{updated})), guide_areas($l, 8)) : '' ]}
 @{[ wa_cta($l) ]}
 @{[ band($l) ]}
 HTML
@@ -2251,6 +2307,9 @@ HTML
     my @cp = @{ $OF->{coupons} };
     my @bi = map { @{ $_->{items} } } @{ $OF->{banks} };
 
+    # the guide: the areas the offers are in
+    my $garea = sub { $PL ? guide_more($l, T($l, 'gm_area'), T($l, 'gm_sub', date => fmt_date($l, $PL->{updated})), map { [$_, $_->{main}] } grep { $_ } (map { $GAREA{$_} } qw(fifth-settlement nasr-city heliopolis maadi sheikh-zayed 6th-of-october dokki mohandessin zamalek haram faisal)), $GSCOPE{'/best/alexandria/'}) : '' };
+
     # the hub
     my %v = (n => noffers($l, of_all_n()), max => of_max(@cp, @bi));
     my @qa = map { [T($l, "of_q$_"), T($l, "of_a$_", date => $date)] } 1 .. 3;
@@ -2266,7 +2325,7 @@ HTML
       . (@{ $OF->{events} } ? '<section class="wrap section-tight" aria-labelledby="of-n">' . $head->('of-n', T($l, 'of_ny'), T($l, 'of_ny_sub')) . '<ul class="ofr-list ofr-three">' . join('', map { my $e = $_;
           qq{<li class="ofr" data-until="$e->{date}"><h3 dir="auto">} . esc($e->{name}{$l}) . '</h3><p class="ofr-what">' . esc($e->{title}{$l}) . '</p><p class="ofr-price"><b>' . fmt_n($e->{price}) . '</b> ' . T($l, 'egp') . ' ' . T($l, 'of_person') . '</p><p class="ofr-meta"><span>' . icon('calendar') . fmt_date($l, $e->{date}) . '</span></p><a class="ofr-src" href="' . esc($e->{url}) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . T($l, 'of_details') . ' ' . icon('external') . '</a></li>' } @{ $OF->{events} }) . '</ul></section>' : '')
       . '<section class="wrap section-tight" aria-labelledby="of-d">' . $head->('of-d', T($l, 'of_direct'), T($l, 'of_direct_sub'), '<a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a>') . '<ul class="brand-cards row' . (@RESTS + @{ $OF->{direct} }) . '">' . join('', map { rest_card($_, $l) } @RESTS) . join('', map { direct_card($_, $l) } @{ $OF->{direct} }) . '</ul></section>'
-      . '<section class="wrap section-tight two-col" aria-labelledby="of-f"><div><p class="eyebrow">' . T($l, 'faq_eyebrow') . '</p><h2 class="h2" id="of-f">' . T($l, 'faq_title') . '</h2></div>' . faq_html(@qa) . '</section>' . wa_cta($l);
+      . '<section class="wrap section-tight two-col" aria-labelledby="of-f"><div><p class="eyebrow">' . T($l, 'faq_eyebrow') . '</p><h2 class="h2" id="of-f">' . T($l, 'faq_title') . '</h2></div>' . faq_html(@qa) . '</section>' . $garea->() . wa_cta($l);
     $page->(key => '/offers/', title => T($l, 'of_title'), desc => strip_tags(T($l, 'of_desc', %v)), body => $body, crumbs => $root, ld => [ faq_ld(@qa) ], fd => { brands => search_index($l) });
 
     # one page per kind of food; a kind with nothing left keeps its address, out of Google until it has offers again
@@ -2281,7 +2340,8 @@ HTML
       my $crumbs = [@$root, [$cn, of_cat_url($c, $l)]];
       my $cb = $hero->($crumbs, $t, @o ? T($l, 'of_cat_lede', %cv) : T($l, 'of_empty'));
       $cb .= '<section class="wrap section-tight"><div class="filters ofr-areas" role="group" aria-label="' . T($l, 'of_areas') . qq{">$chips</div>$note} . of_rows($l, 'h2', \@o, attr => ' data-filterable') . '<p class="empty" data-empty hidden>' . T($l, 'of_none_area') . '</p></section>' if @o;
-      $cb .= '<section class="wrap section-tight" aria-labelledby="of-o">' . $head->('of-o', T($l, 'of_kinds')) . '<div class="cats">' . of_cats($l, $c) . '</div></section>' . wa_cta($l);
+      $cb .= '<section class="wrap section-tight" aria-labelledby="of-o">' . $head->('of-o', T($l, 'of_kinds')) . '<div class="cats">' . of_cats($l, $c) . '</div></section>'
+        . ($PL ? guide_more($l, T($l, 'gm_kind', cat => esc($cn)), T($l, 'gm_sub', date => fmt_date($l, $PL->{updated})), guide_food($OFGUIDE{$c}, '/best/', '/best/cairo/', '/best/alexandria/')) : '') . wa_cta($l);
       $page->(key => "/offers/$OFCAT{$c}{slug}/", title => T($l, 'of_cat_title', cat => $cn), desc => T($l, 'of_cat_desc', %cv, ($l eq 'en' ? (cat => lcfirst $cn) : ())), body => $cb, crumbs => $crumbs, hold => !@o);
     }
 
@@ -2291,7 +2351,7 @@ HTML
     my $bb = $hero->($crumbs, T($l, 'of_bank_h1'), @bi ? T($l, 'of_bank_lede', %bv) : T($l, 'of_empty'))
       . '<div class="wrap section-tight">' . join('', map { my $b = $_; qq{<section class="group" aria-labelledby="b-$b->{key}"><div class="group-head"><h2 id="b-$b->{key}">} . esc($b->{name}{$l}) . '</h2><span class="n">' . noffers($l, scalar @{ $b->{items} }) . '</span></div><p class="ofr-note">' . icon('info') . '<span>' . esc($b->{note}{$l}) . '</span></p><ul class="ofr-list">'
         . join('', map { of_card_row($_, $l, 'h3', $b->{url}, T($l, $_->{check} ? 'dd_source' : 'of_source')) } @{ $b->{items} }) . '</ul></section>' } @{ $OF->{banks} }) . '</div>'
-      . '<section class="wrap section-tight" aria-labelledby="of-o">' . $head->('of-o', T($l, 'of_kinds')) . '<div class="cats">' . of_cats($l) . '</div></section>' . wa_cta($l);
+      . '<section class="wrap section-tight" aria-labelledby="of-o">' . $head->('of-o', T($l, 'of_kinds')) . '<div class="cats">' . of_cats($l) . '</div></section>' . $garea->() . wa_cta($l);
     $page->(key => '/offers/bank-cards/', title => T($l, 'of_bank_title'), desc => T($l, 'of_bank_desc', %bv), body => $bb, crumbs => $crumbs, hold => !@bi);
   }
 
@@ -2405,6 +2465,7 @@ $steps
 <div class="section-head"><h2 class="h2" id="more-title">@{[ T($l, 'ro_more') ]}</h2></div>
 <ul class="brand-cards">$more</ul>
 </section>
+@{[ guide_for($l, $r->{key}, 1) ]}
 @{[ wa_cta($l) ]}
 @{[ band($l) ]}
 HTML
@@ -2551,6 +2612,7 @@ $bdd
 <ul class="ticket-list">$related</ul>
 <nav class="cat-links" aria-labelledby="cat-links-title"><h3 id="cat-links-title">@{[ T($l, 'b_all_cat', cat => T($l, "cat_def_$b->{category}")) ]}</h3><ul>$catlinks</ul></nav>
 </section>
+@{[ (grep { $_ eq 'eg' || $_ eq 'all' } ref $b->{region} ? @{ $b->{region} } : $b->{region} // 'eg') ? guide_for($l, $b->{key}, $b->{category} eq 'restaurants') : '' ]}
 HTML
     # sitemap date: this brand's own data and day deals, plus the days the page changed by itself (an extra offer past its
     # "until", the title's month on the 1st of the next month, the "checked" line 45 days after the check)
