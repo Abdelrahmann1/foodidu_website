@@ -241,6 +241,13 @@
         ]
       },
       {
+        "source": "/feed/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=300" },
+          { "key": "X-Robots-Tag", "value": "noindex" }
+        ]
+      },
+      {
         "source": "/@(sitemap.xml|robots.txt|site.webmanifest)",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=3600" }

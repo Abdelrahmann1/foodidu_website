@@ -137,6 +137,37 @@ if (-f "$PUB/robots.txt") { E('robots.txt', 'no Sitemap line') unless slurp("$PU
 else { E('robots.txt', 'missing') }
 for my $f (qw(favicon.ico apple-touch-icon.png site.webmanifest 404.html)) { E($f, 'missing') unless -f "$PUB/$f" }
 
+# The mobile app's copy of the offers: released apps depend on it, so a mistake here stops the deploy too
+if (-f "$ROOT/data/offers.json") {
+  my $F = 'feed/app-deals-v1.json';
+  my $j = -f "$PUB/$F" ? eval { open my $fh, '<:raw', "$PUB/$F" or die $!; local $/; JSON::PP->new->utf8->decode(<$fh>) } : undef;
+  if (!$j) { E($F, 'missing or not valid JSON') }
+  else {
+    my $text = sub { my $x = shift; defined $x && (ref $x ? ref $x eq 'HASH' && length($x->{en} // '') && length($x->{ar} // '') : length $x) };
+    my (%id, %day); $day{$_} = 1 for qw(sat sun mon tue wed thu fri);
+    my %kind = map { ($_->{key} => 1) } @{ $j->{kinds} }; my %area = map { ($_->{key} => 1) } @{ $j->{areas} };
+    E($F, 'is not version 1') unless ($j->{v} // 0) == 1;
+    for my $list (qw(offers codes weekly)) {
+      E($F, "has no $list") unless @{ $j->{$list} // [] };
+      for my $o (@{ $j->{$list} // [] }) {
+        my $id = $o->{id} // '?';
+        E($F, "$list: the id $id is used twice") if $id{$id}++;
+        for my $k (qw(name title)) { E($F, "$id needs \"$k\" in English and Arabic") unless $text->($o->{$k}) }
+        for my $k (grep { exists $o->{$_} } qw(details badge where)) { E($F, "$id: \"$k\" is empty in one language") unless $text->($o->{$k}) }
+        for my $u (grep { defined } ref $o->{url} ? values %{ $o->{url} } : $o->{url}) { E($F, "$id: \"$u\" is not a web address or a phone number") unless $u =~ m{^(?:https://|tel:\+?\d)} }
+        for my $k (qw(until drop posted)) { E($F, "$id: \"$k\" is not YYYY-MM-DD") if defined $o->{$k} && $o->{$k} !~ /^\d{4}-\d\d-\d\d$/ }
+        E($F, "$id: no file $o->{logo}") if $o->{logo} && !-f "$PUB$o->{logo}";
+        E($F, "$id: no photo $o->{photo}") if $o->{photo} && !-f "$PUB/img/of/$o->{photo}.webp";
+        E($F, "$id: unknown kind $o->{kind}") if $o->{kind} && !$kind{ $o->{kind} };
+        E($F, "$id: unknown area $_") for grep { !$area{$_} } @{ $o->{areas} // [] };
+        E($F, "$id: the price is not lower than the old one") if $o->{was} && $o->{price} >= $o->{was};
+        E($F, "$id has no code") if $list eq 'codes' && !length($o->{code} // '');
+        E($F, "$id has no weekday") if $list eq 'weekly' && (!@{ $o->{days} // [] } || grep { !$day{$_} } @{ $o->{days} });
+      }
+    }
+  }
+}
+
 my $n = scalar @files;
 print "Foodidu SEO audit: $n pages checked\n";
 print "\nERRORS (" . scalar(@err) . ")\n", map { "  x $_\n" } @err if @err;
