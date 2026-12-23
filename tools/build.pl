@@ -208,13 +208,16 @@ my %VLOGO = -f $VL_FILE ? %{ JSON::PP->new->utf8->decode(slurp($VL_FILE, 1))->{l
 for (sort keys %VLOGO) { die "data/vendor-logos.json: $_: there is no static/img/$VLOGO{$_}{img}\n" unless -f "$ROOT/static/img/$VLOGO{$_}{img}" }
 # Food photos for the offer cards (static/img/of/, free Unsplash photos): the words of the offer choose first, then the kind of food
 my @OFPH = (
-  [ qr/shawarma/i, qw(shawarma-spit wrap-grilled) ], [ qr/wings/i, qw(wings-sauce) ],
-  [ qr/fried chicken|chicken pcs|chicken pieces|crispy|strips|tenders|nuggets/i, qw(chicken-box chicken-dip chicken-crispy chicken-pile) ],
+  [ qr/shawarma|doner/i, qw(shawarma-spit wrap-grilled) ], [ qr/sea ?food|\bfish|shrimp|sea bream|tilapia|herring/i, qw(seafood) ],
+  [ qr/\bwraps?\b|hawawshi|cr[eê]pe|parata|\bpocket/i, qw(wrap-grilled wrap-hand) ], [ qr/chikzza/i, qw(pizza-slice) ],
+  [ qr/\bwings/i, qw(wings-sauce) ], [ qr/fried chicken|broast|(?:chicken|zinger) (?:pcs|pieces?)|\bstrips\b|crispy chicken|tenders|nuggets/i, qw(chicken-box chicken-dip chicken-crispy chicken-pile) ],
   [ qr/burger|whopper/i, qw(burger-tower burger-melt burger-cheese burger-stack burger-wood burger-double burger-suit) ],
-  [ qr/pizza|calzone/i, qw(pizza-pull pizza-steam pizza-board pizza-slice pizza-family pizza-olive) ], [ qr/pasta|spaghetti|lasagn/i, qw(pasta-fork) ], [ qr/sushi/i, qw(sushi-boat sushi-row) ],
-  [ qr/ice ?cream|gelato/i, qw(ice-cream fudge-icecream) ], [ qr/milkshake|juice|smoothie/i, qw(mango-juice lemon-mint) ],
-  [ qr/coffee|latte|espresso|cappuccino/i, qw(latte-hold turkish-coffee latte-pour) ], [ qr/cake|gateau|torte|dessert/i, qw(cheesecake brownie) ],
-  [ qr/breakfast|koshar|feteer|molokhia/i, qw(table-spread) ], [ qr/\bwrap|hawawshi/i, qw(wrap-grilled wrap-hand) ],
+  [ qr/pizza|calzone/i, qw(pizza-pull pizza-steam pizza-board pizza-slice pizza-family pizza-olive) ], [ qr/pasta|spaghetti|lasagn|noodles/i, qw(pasta-fork) ], [ qr/sushi/i, qw(sushi-boat sushi-row) ],
+  [ qr/ice ?cream|gelato|dandurma/i, qw(ice-cream fudge-icecream) ], [ qr/croissant|baked item(?!s)|\bpate\b/i, qw(croissant-latte) ], [ qr/baked items/i, qw(bread-milk) ], [ qr/cheese ?cake/i, qw(cheesecake) ],
+  [ qr/cake|gateau|torte|dessert|brownie|waffle/i, qw(cheesecake brownie) ], [ qr/coffee packs|capsules/i, qw(coffee-roast) ], [ qr/coffee|\blatte\b|espresso|cappuccino/i, qw(latte-hold turkish-coffee latte-pour) ],
+  [ qr/milkshake|juice|smoothie|boba|sobia|fizzy/i, qw(mango-juice lemon-mint) ], [ qr/dried vegetable/i, qw(veg-fresh) ], [ qr/maamoul|basbousa|mishabbek|oriental dessert|donuts|bagel/i, qw(brownie) ],
+  [ qr/breakfast/i, qw(table-spread mezze) ], [ qr/scramble|koshar|feteer|molokhia|cruise|buffet/i, qw(table-spread) ],
+  [ qr/chicken main|rotisserie|fatt(?:ah|ett)|mandy|madghout/i, qw(chicken-rice) ], [ qr/main (?:dish|course)|lunch/i, qw(steak-fire chicken-rice) ],
 );
 my %OFPH = (
   burgers => [qw(burger-cheese burger-chicken burger-melt burger-stack wrap-grilled burger-tower)], pizza => [qw(pizza-pull pizza-steam pizza-board pasta-fork)], grills => [qw(chicken-rice steak-fire table-spread shawarma-spit)],
@@ -1532,7 +1535,7 @@ sub dday_card {   # the offer card's look (.ofc) with the day on a calendar page
     : $d->{title}{en} =~ /\bget (?:one|another one) free\b/i ? '<b><bdi>1 + 1</bdi></b> ' . T($l, 'dd_free')
     : $d->{title}{en} =~ /^(\d) .* for the price of (\d)/ ? T($l, 'dd_for', a => "<b>$1</b>", b => "<b>$2</b>") : '';
   my $tel = $d->{source} =~ /^tel:/;
-  my $ph = of_photo({ offer => { en => "$d->{title}{en} $d->{details}{en}" }, cat => 'grills' }, $used // {});
+  my $ph = of_photo({ offer => { en => "$d->{title}{en} | $d->{details}{en}" }, cat => 'grills' }, $used // {});
   qq{<article class="ofc dday" data-days="@days"><div class="ofc-top ph"><img src="/img/of/$ph.webp" alt="" width="576" height="300" loading="lazy" decoding="async"><span class="today-tag" hidden>} . T($l, 'dd_today') . '</span>'
   . '<span class="dday-cal' . (@days > 1 ? ' multi' : '') . '" aria-hidden="true"><span>' . T($l, 'dd_every') . "</span><b>$cal</b></span></div>" . duo($mark, $l, 'of_pick')
   . qq{<h3 class="dday-name">$nameh</h3><p class="dday-title">} . esc($title) . '</p><p class="dday-text">' . esc($d->{details}{$l}) . '</p>'
@@ -1557,11 +1560,23 @@ sub of_mark {   # the restaurant's logo, or its first letter
   '<b>' . esc(uc substr($n, 0, 1)) . '</b>';
 }
 sub of_duo { my ($o, $l, $cap) = @_; duo(of_mark($o->{name}, $l), $l, $cap) }
-sub of_photo {   # a food photo that fits the offer, not yet used in the same list ($used)
-  my ($o, $used) = @_;
-  my @p = (map({ my ($re, @f) = @$_; $o->{offer}{en} =~ $re ? @f : () } @OFPH), @{ $OFPH{ $o->{cat} } });
-  my ($p) = grep { !$used->{$_} } @p;
-  $p //= (sort { $used->{$a} <=> $used->{$b} } @p)[0];
+sub of_photo {   # a food photo that fits the offer: the first dish it names decides, then the kind of food. $used counts the photos of the same list
+  my ($o, $used, $long) = @_;   # $long: a long list repeats a photo of the right dish; a short one takes another photo of the same kind of food
+  my @kind = @{ $OFPH{ $o->{cat} } };
+  my @fit;
+  for my $dish (split /\s*[+|]\s*/, $o->{offer}{en} =~ s/\(no wings\)//gir) {
+    my @hit = grep { $dish =~ $_->[0] } @OFPH;
+    my ($same) = grep { my @f = @$_[1 .. $#$_]; grep { my $k = $_; grep { $_ eq $k } @f } @kind } @hit;   # "Sandwich/Pizza/Burger meal" of a pizza place: the pizza
+    my $g = ($dish =~ m{/} ? $same : undef) // $hit[0] or next;
+    @fit = @$g[1 .. $#$g];
+    last;
+  }
+  @fit = qw(chicken-box chicken-dip chicken-crispy chicken-pile) if !@fit && $o->{cat} eq 'burgers' && $o->{offer}{en} =~ /\d pcs/i;
+  @fit = qw(wrap-grilled wrap-hand) if !@fit && $o->{cat} eq 'grills' && $o->{offer}{en} =~ /sandwich/i;
+  @fit = 'croissant-latte' if $o->{cat} eq 'breakfast' && $o->{name}{en} =~ /caf[eé]|coffee|bakery|lounge|\bth[eé]\b|\bpie\b/i && $o->{offer}{en} !~ /oriental|egyptian|eastern|falahi/i;
+  if ($o->{cat} eq 'sushi') { @fit = $o->{offer}{en} =~ /sushi/i ? qw(sushi-boat sushi-row) : @fit ? @fit : $o->{offer}{en} =~ /chicken|beef/i ? 'chicken-rice' : () }
+  my ($p) = grep { !$used->{$_} } $long && @fit ? @fit : (@fit, @kind);
+  $p //= (sort { ($used->{$a} // 0) <=> ($used->{$b} // 0) } @fit ? @fit : @kind)[0];
   $used->{$p}++;
   $p;
 }
@@ -1983,7 +1998,7 @@ sub guide_for {   # the section for a brand or a restaurant: its food, then area
     for my $c (sort { save_pct($b) <=> save_pct($a) || $a->{id} cmp $b->{id} } @{ $OF->{coupons} }) {
       (my $en = $c->{url}) =~ s{/ar/}{/en/};
       $add->(\@offers, id => "w-$c->{id}", src => 'waffarha', kind => $c->{cat}, name => $loc->($c->{name}), title => $loc->($c->{offer}), price => $c->{price} + 0, was => $c->{was} + 0, pct => save_pct($c),
-        until => $c->{until}, areas => $c->{areas}, flags => $c->{flags}, more => $c->{more}, url => $loc->({ en => $en, ar => $c->{url} }), logo => $name_img->($c->{name}), photo => of_photo($c, $used{ $c->{cat} } //= {}), pick => $pick{ $c->{id} });
+        until => $c->{until}, areas => $c->{areas}, flags => $c->{flags}, more => $c->{more}, url => $loc->({ en => $en, ar => $c->{url} }), logo => $name_img->($c->{name}), photo => of_photo($c, $used{ $c->{cat} } //= {}, 1), pick => $pick{ $c->{id} });
     }
     for my $e (@{ $OF->{events} }) {
       $add->(\@offers, id => 'e-' . $slug->("$e->{name}{en} $e->{title}{en}"), src => 'event', kind => 'event', name => $loc->($e->{name}), title => $loc->($e->{title}), price => $e->{price} + 0, flags => ['person'], until => $e->{date}, url => $e->{url}, logo => $name_img->($e->{name}));
@@ -2009,7 +2024,7 @@ sub guide_for {   # the section for a brand or a restaurant: its food, then area
     my ($kind) = grep { $_ } map { $kind_of{$_} } @{ $r->{cuisine} // [] };
     for my $o (@{ $r->{offers} }) {
       $add->(\@offers, id => "m-$r->{key}-" . $slug->(oname($o, 'en')), src => 'menu', kind => $kind, brand => $r->{key}, name => $loc->($r->{name}), title => $loc->($o->{name}), details => $loc->($o->{items}), price => $o->{price} + 0, was => $o->{was} + 0, pct => save_pct($o),
-        where => $r->{regionLabel} && $loc->($r->{regionLabel}), url => $loc->($r->{menu}), logo => $brand_img->($r->{logo}), photo => of_photo({ offer => { en => oname($o, 'en') . " $o->{items}{en}" }, cat => $kind // 'grills' }, $used{ $r->{key} } //= {}));
+        where => $r->{regionLabel} && $loc->($r->{regionLabel}), url => $loc->($r->{menu}), logo => $brand_img->($r->{logo}), photo => of_photo({ offer => { en => oname($o, 'en') . " | $o->{items}{en}" }, cat => $kind // 'grills' }, $used{ $r->{key} } //= {}, 1));
     }
   }
   for my $b (@BRANDS) {
