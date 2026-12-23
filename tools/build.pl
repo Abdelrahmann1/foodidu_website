@@ -1566,12 +1566,12 @@ sub of_photo {   # a food photo that fits the offer, not yet used in the same li
 sub of_rows {   # a list of coupons; photo => 1 for the short lists of picks (a long list of one kind would repeat the same photos)
   my ($l, $h, $list, %x) = @_;
   my %used;
-  '<ul class="ofc-list"' . ($x{attr} // '') . '>' . join('', map { of_row($_, $l, $h, photo => ($x{photo} ? of_photo($_, \%used) : ''), cap => $x{photo} ? 'of_pick' : 'of_on') } @$list) . '</ul>'
+  '<ul class="ofc-list"' . ($x{attr} // '') . '>' . join('', map { of_row($_, $l, $h, photo => ($x{photo} ? of_photo($_, \%used) : ''), cap => $x{photo} ? 'of_pick' : 'of_on', here => $x{here}) } @$list) . '</ul>'
   . ($x{photo} ? '<p class="ofc-note">' . T($l, 'of_ph_note') . '</p>' : '');
 }
 sub of_row {   # one Waffarha coupon: the food, the restaurant and Foodidu, what you get, the price and where to buy it
   my ($o, $l, $h, %x) = @_;
-  my @a = map { $OFAREA{$_}{$l} } @{ $o->{areas} };
+  my @a = map { $OFAREA{$_}{$l} } sort { ($b eq ($x{here} // '')) <=> ($a eq ($x{here} // '')) } @{ $o->{areas} };   # here: the page's own area comes first
   my $where = '<span>' . (@a ? esc($a[0]) : T($l, 'of_branches')) . '</span>' . (@a > 1 ? '<bdi>+' . (@a - 1) . '</bdi>' : '');   # one line: the first area and how many more
   (my $url = $o->{url}) =~ s{/ar/}{/en/} if $l eq 'en'; $url //= $o->{url};
   qq{<li class="ofc" id="o$o->{id}" data-cat="} . $o->{cat} . '" data-region="' . join(' ', @{ $o->{areas} }) . qq{" data-until="$o->{until}"><div class="ofc-top} . ($x{photo} ? qq{ ph"><img src="/img/of/$x{photo}.webp" alt="" width="576" height="300" loading="lazy" decoding="async">} : '">')
@@ -3136,6 +3136,32 @@ for my $l (@LANGS) {
         desc => 'أفضل {best} في {place} حسب تقييم جوجل: {top}.', desc_tail => ' العنوان ومواعيد العمل ورقم الهاتف لكل مكان.',
       },
     );
+    # Foodidu's own part of a page (data/guide-extras.json): offers in the area, codes, and reviews by our team and the app's users
+    $BS{en}{$_->[0]} = $_->[1], $BS{ar}{$_->[0]} = $_->[2] for (
+      ['x_of_eyebrow', 'Only on Foodidu', 'من فوديدو'],
+      ['x_of_h', 'Offers in {place} right now', 'عروض شغالة الآن في {place}'],
+      ['x_of_p', '{n} in {place}, up to {max}% off. Checked on {date}; each one leaves this page when it ends.', '{n} في {place}، بخصم يصل إلى {max}%. آخر مراجعة {date}، وكل عرض يختفي من الصفحة عند انتهائه.'],
+      ['x_of_all', 'All offers', 'كل العروض'],
+      ['x_codes_h', 'Brands in {place} with a Foodidu code or deal', 'علامات في {place} لها كود أو عرض على فوديدو'],
+      ['x_offer', 'Offer: {pct}% off', 'عليه عرض: خصم {pct}%'],
+      ['x_team', 'The Foodidu team tried it', 'فريق فوديدو جرّبه'],
+      ['x_users', 'from {n} Foodidu users', 'من {n} مستخدمين على فوديدو'],
+      ['x_rate', 'Rate it', 'قيّم المكان'],
+      ['x_google', 'Google', 'جوجل'],
+      ['x_q', 'Which restaurants in {place} have offers now?', 'ما المطاعم التي عليها عروض الآن في {place}؟'],
+      ['x_a', '{names}. The offers were checked on {date}.', '{names}. آخر مراجعة للعروض {date}.'],
+      ['x_a1', '{name} ({pct}% off)', '{name} (خصم {pct}%)'],
+    );
+    my $EXF = "$ROOT/data/guide-extras.json";
+    my $EXTRA = -f $EXF ? JSON::PP->new->utf8->decode(slurp($EXF, 1)) : {};
+    my %OFID = $OF ? map { ($_->{id} => $_) } @{ $OF->{coupons} } : ();
+    my $xbest = sub { my ($ex, $id) = @_; (sort { save_pct($b) <=> save_pct($a) || $a->{id} cmp $b->{id} } grep { $_ } map { $OFID{$_} } @{ $ex->{offers}{$id} // [] })[0] };   # a place's biggest live offer
+    for my $k (grep { m{^/} } keys %$EXTRA) {
+      for my $id (keys %{ $EXTRA->{$k}{offers} // {} }) {
+        die "data/guide-extras.json: unknown place $id\n" unless $P{$id};
+        for (grep { $OFID{$_} } @{ $EXTRA->{$k}{offers}{$id} }) { my $c = $OFID{$_}; die "data/guide-extras.json: coupon $_ is not for $EXTRA->{$k}{ofarea}\n" unless grep { $_ eq $EXTRA->{$k}{ofarea} } @{ $c->{areas} } }
+      }
+    }
     my $B = sub { my ($l, $k, %v) = @_; my $s = $BS{$l}{$k} // die "missing best string $l.$k\n"; $s =~ s/\{(\w+)\}/exists $v{$1} ? $v{$1} : "{$1}"/ge; $s };
     my $join = sub { my ($l, @x) = @_; @x < 2 ? ($x[0] // '') : join($B->($l, 'comma'), @x[0 .. $#x - 1]) . $B->($l, 'and') . $x[-1] };
 
@@ -3143,7 +3169,7 @@ for my $l (@LANGS) {
 
     my %TINT; { my $n = 0; $TINT{ $_->{slug} } = $n++ % 4 for @PCATS }
     my $card = sub {
-      my ($l, $id, $rank, $wide, $c) = @_;   # $wide: the list covers several areas, so say where each place is; $c: the list's category
+      my ($l, $id, $rank, $wide, $c, $ex) = @_;   # $ex: Foodidu's own part of this page; $wide: the list covers several areas, so say where each place is; $c: the list's category
       my $p = $P{$id} // die "places: unknown place $id\n";
       my $a = $PAREA{ $p->{a} };
       my $kinds = $l eq 'ar' ? join(' · ', map { $PCAT{$_}{ar} } grep { $PCAT{$_} } @{ $p->{c} // [] }) : $p->{g};
@@ -3161,12 +3187,20 @@ for my $l (@LANGS) {
         push @acts, qq{<a class="deal" href="} . brand_url($b, $l) . '">' . icon('tag') . $B->($l, 'code', name => esc($b->{name}{$l})) . '</a>';
       }
       push @acts, qq{<a class="deal" href="$SITE/place/} . esc($p->{app}) . qq{">} . icon('bolt') . $B->($l, 'in_app') . '</a>' if $p->{app};
+      my $xof = $xbest->($ex, $id);
+      unshift @acts, qq{<a class="offer" href="#o$xof->{id}" data-until="$xof->{until}">} . icon('gift') . $B->($l, 'x_offer', pct => save_pct($xof)) . '</a>' if $xof;
+      push @acts, qq{<a href="$SITE/place/} . esc($p->{app}) . '" rel="nofollow">' . '<span aria-hidden="true">★</span>' . $B->($l, 'x_rate') . '</a>' if $ex && $p->{app};
+      my $rv = $ex->{reviews}{$id} // {};
+      my $ours = '';
+      $ours .= '<p class="best-rate fd"><img src="/img/mascot/didu-point.svg" alt="" width="22" height="22"><b>' . sprintf('%.1f', $rv->{users}{rating}) . '</b><span>' . $B->($l, 'x_users', n => $rv->{users}{count}) . '</span></p>' if ($rv->{users}{count} // 0) >= 3;
+      $ours .= '<figure class="best-team"><figcaption><img src="/img/mascot/didu-party.svg" alt="" width="34" height="34" loading="lazy"><span><b>' . $B->($l, 'x_team') . '</b><small>' . ('★' x $rv->{team}{rating}) . ' · ' . fmt_date($l, $rv->{team}{date}) . '</small></span></figcaption><blockquote>' . esc($rv->{team}{text}{$l}) . '</blockquote></figure>' if $rv->{team};
       # a calm card: the rank, the name, one line of rating, the facts, the actions
       qq{<li class="best} . ($rank <= 3 ? " r$rank" : '') . qq{" id="p-$id"><span class="best-rank" aria-hidden="true">$rank</span><div>}
         . '<h3 dir="auto">' . esc($p->{n}) . '</h3>'
         . qq{<p class="best-meta"><span aria-hidden="true">$EMO{$pic}</span> } . esc($meta) . '</p>'
         . '<p class="best-rate"><span class="star" aria-hidden="true">★</span><b>' . sprintf('%.1f', $p->{r}) . '</b><span>' . $B->($l, 'reviews', v => fmt_n($p->{v})) . '</span></p>'
         . (defined $p->{s5} ? qq{<p class="best-five"><span class="best-bar" aria-hidden="true"><i style="width:$p->{s5}%"></i></span>} . $B->($l, 'five', p => $p->{s5}) . '</p>' : '')
+        . $ours
         . (@facts ? '<ul class="best-facts">' . join('', @facts) . '</ul>' : '')
         . '<div class="best-acts">' . join('', @acts) . '</div></div></li>';
     };
@@ -3174,6 +3208,7 @@ for my $l (@LANGS) {
     my ($pages, $held) = (0, 0);
     for my $l (@LANGS) {
       for my $s (@SCOPES) {
+        next if $ENV{BEST} && $s->{key} ne $ENV{BEST};   # BEST=/best/cairo/maadi/ builds one place's pages: for previews only
         my @cats = grep { $s->{lists}{$_} } map { $_->{slug} } @PCATS;
         for my $c (@cats) {
           my @ids = @{ $s->{lists}{$c} };
@@ -3237,8 +3272,30 @@ for my $l (@LANGS) {
           }
 
           my $wide = $s->{kind} ne 'area';
+          my $ex = $c eq $s->{main} ? $EXTRA->{$key} : undef;
+          my ($offers, @xqa) = ('');
+          if ($ex && $OF) {
+            my @here = grep { my $o = $_; grep { $_ eq $ex->{ofarea} } @{ $o->{areas} } } @{ $OF->{coupons} };
+            my %mine = map { ($_ => 1) } map { @$_ } values %{ $ex->{offers} // {} };   # places of the guide come first, one offer per place
+            my %seen; my @pick = grep { !$seen{ $_->{name}{en} }++ } sort { ($mine{ $b->{id} } // 0) <=> ($mine{ $a->{id} } // 0) || save_pct($b) <=> save_pct($a) || $a->{id} cmp $b->{id} } @here;
+            # an offer a card on this page points to must be in the section
+            my %need = map { ($_->{id} => 1) } grep { $_ } map { $xbest->($ex, $_) } @ids;
+            @pick = ((grep { $need{ $_->{id} } } @pick), (grep { !$need{ $_->{id} } } @pick));
+            splice @pick, 8 if @pick > 8;
+            @pick = sort { save_pct($b) <=> save_pct($a) } @pick;
+            my %b; my @codes = grep { !$b{ $_->{key} }++ } map { $BYKEY{ $_->{code} } // () } sort { $a->{n} cmp $b->{n} } grep { $_->{a} eq $s->{area}{slug} && $_->{code} } values %P;
+            if (@pick) {
+              my $all = '<a class="btn btn-ink" href="' . path_for($l, '/offers/') . '">' . $B->($l, 'x_of_all') . ' ' . icon('arrow', 'flip') . '</a>';
+              $offers = '<section class="wrap section-tight best-offers" aria-labelledby="best-offers"><div class="section-head"><div><p class="eyebrow">' . $B->($l, 'x_of_eyebrow') . '</p><h2 class="h2" id="best-offers">' . $B->($l, 'x_of_h', place => esc($short))
+                . '</h2><p class="section-sub">' . $B->($l, 'x_of_p', n => noffers($l, scalar @here), max => of_max(@here), place => esc($short), date => fmt_date($l, $OF->{lastChecked} =~ /^\d/ ? $OF->{lastChecked} : $OF_DATE)) . "</p></div>$all</div>" . of_rows($l, 'h3', \@pick, photo => 1, here => $ex->{ofarea})
+                . (@codes ? '<h3 class="best-h best-codes-h">' . $B->($l, 'x_codes_h', place => esc($short)) . '</h3><ul class="best-codes">' . join('', map { '<li><a href="' . brand_url($_, $l) . '"><span class="logo-tile">' . logo_img($_, $l, 40) . '</span><span><b>' . esc($_->{name}{$l}) . '</b><small>' . esc($_->{offer}{$l}) . '</small></span></a></li>' } @codes) . '</ul>' : '')
+                . "<p class=\"more-mobile\">$all</p></section>";
+              my @top = @pick > 5 ? @pick[0 .. 4] : @pick;
+              @xqa = ([$B->($l, 'x_q', place => esc($short)), $B->($l, 'x_a', names => $join->($l, map { $B->($l, 'x_a1', name => esc($_->{name}{$l}), pct => save_pct($_)) } @top), date => fmt_date($l, $OF->{lastChecked}))]);
+            }
+          }
           my $i = 0;
-          my @cards = map { $card->($l, $_, ++$i, $wide, $c) } @ids;
+          my @cards = map { $card->($l, $_, ++$i, $wide, $c, $ex) } @ids;
           my $cut = @cards > 7 ? 4 : 0;   # a long list gets the app card after its first four places
           my $app_card = '<aside class="best-app"><img src="/img/mascot/didu-point.svg" alt="" width="96" height="96" loading="lazy"><div><p class="best-app-t">' . $B->($l, 'app_t')
             . '</p><p>' . $B->($l, 'app_p') . '</p>' . store_buttons($l) . '</div></aside>';
@@ -3264,6 +3321,7 @@ for my $l (@LANGS) {
             my @late = grep { $P{$_}{late} } @ids;
             push @qa, [$B->($l, 'q_late', %v), $B->($l, 'a_late', names => $join->($l, map { esc($P{$_}{n}) } @late[0 .. ($#late < 4 ? $#late : 4)]))] if @late;
             push @qa, [$B->($l, 'q_count', %v), $B->($l, 'a_count', %v)];
+            unshift @qa, @xqa;
           }
 
           my $body = <<"HTML";
@@ -3285,6 +3343,7 @@ $top3
 <nav class="best-nav" aria-labelledby="best-cats">$chips</nav>
 </section>
 @{[ $c eq $s->{main} ? $kids : '' ]}
+$offers
 <section class="wrap section-tight" aria-labelledby="best-list">
 <h2 class="best-h" id="best-list">@{[ $B->($l, 'list_h') ]}</h2>
 $list
@@ -3311,7 +3370,7 @@ HTML
           # it judge the whole site thin (scaled content). Open them in steps once the area pages are indexed and get impressions.
           my $hold = $s->{kind} eq 'area' && $c ne $s->{main};
           my $pos = 0;
-          layout(lang => $l, key => $key, title => $title, desc => $desc, body => $body, crumbs => \@crumbs, pagetype => 'CollectionPage', lastmod => $PDATE, hold => $hold, nav => 'best',
+          layout(lang => $l, key => $key, title => $title, desc => $desc, body => $body, crumbs => \@crumbs, pagetype => 'CollectionPage', lastmod => ($offers && $OF_DATE gt $PDATE ? $OF_DATE : $PDATE), hold => $hold, nav => 'best',
             ld => [ { '@type' => 'ItemList', name => strip_tags($h1), numberOfItems => $n,
               itemListElement => [ map { { '@type' => 'ListItem', position => ++$pos, name => $P{$_}{n}, url => absu(path_for($l, $key)) . "#p-$_" } } @ids ] }, faq_ld(@qa) ]);
           $pages++;
