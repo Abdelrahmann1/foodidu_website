@@ -3151,16 +3151,16 @@ for my $l (@LANGS) {
     my %BS = (
       en => {
         crumb => 'Best places', h1 => 'Best {cat} in {place}',
-        five => '{p}% of its reviews are 5 stars', five_s => '{p}% are 5 stars', top_tag => 'Top rated',
+        five => '{p}% of its reviews are 5 stars', five_s => '{p}% five stars', top_tag => 'First place',
         eyebrow => 'Ranked by Google rating', st_top => 'highest rating', st_late => 'open after midnight', st_reviews => 'Google reviews behind the list',
-        t_late => 'Open after midnight', most_days => 'Most days {h}', hours_vary => 'Hours differ by day',
+        t_late => 'Open after midnight', t_reviews => '{v} reviews', most_days => 'Most days {h}', hours_vary => 'Hours differ by day',
         app_t => 'The same places, sorted by how close they are to you', app_p => 'The Foodidu app shows what is open near you right now, with today\'s promo codes. Free, no sign-up.',
         s1 => '{seen} places read', s1p => 'Every one Google Maps lists for {best} in {place}, read on {date}.',
         s2 => '{kept} made the cut', s2p => 'A place needs {minr} stars or more from at least {minv} reviews. A chain counts once, however many branches it has.',
         s3 => 'Rating first, weighed by reviews', s3p => 'A 4.9 from 40 people does not beat a 4.7 from 3,000. The ratings are Google\'s; Foodidu did not rate these places and none paid to be here.',
         lede => 'The best {best} in {place}: {places} ranked by their Google rating and by how many people rated them. Checked on {date}.',
         updated => 'Updated {date}', reviews => '{v} Google reviews', directions => 'Directions', website => 'Website',
-        call => 'Call', in_app => 'Open in the app', code => '{name} promo code', deal_on => '{name} deal on Foodidu',
+        call => 'Call', in_app => 'In the app', code => '{name} promo code', deal_on => '{name} deal on Foodidu',
         cats_h => 'Browse {place} by category', in_city => 'City', in_area => 'Area', all_cities => 'All {n} cities', all_areas => 'All {n} areas',
         cities_h => 'Cities and towns in {place}', areas_h => 'Areas of {place}', by_area_h => '{cat} by area', by_city_h => '{cat} by city', near_h => '{cat} in nearby areas', near_town_h => '{cat} in the nearest cities',
         all_in => 'All of {place}', list_h => 'Top {n} by Google rating', rest_h => 'Places {a} to {b}', how_link => 'How this list is made',
@@ -3176,16 +3176,16 @@ for my $l (@LANGS) {
       },
       ar => {
         crumb => 'أفضل الأماكن', h1 => 'أفضل {cat} في {place}',
-        five => '{p}% من تقييماته 5 نجوم', five_s => '{p}% منها 5 نجوم', top_tag => 'الأعلى تقييمًا',
+        five => '{p}% من تقييماته 5 نجوم', five_s => '{p}% خمس نجوم', top_tag => 'المركز الأول',
         eyebrow => 'مرتبة حسب تقييم جوجل', st_top => 'أعلى تقييم', st_late => 'مفتوح بعد منتصف الليل', st_reviews => 'تقييم على جوجل وراء القائمة',
-        t_late => 'مفتوح بعد منتصف الليل', most_days => 'معظم الأيام {h}', hours_vary => 'المواعيد تختلف حسب اليوم',
+        t_late => 'مفتوح بعد منتصف الليل', t_reviews => '{v} تقييم', most_days => 'معظم الأيام {h}', hours_vary => 'المواعيد تختلف حسب اليوم',
         app_t => 'نفس الأماكن مرتبة حسب قربها منك', app_p => 'تطبيق فوديدو يعرض المفتوح الآن بالقرب منك مع أكواد خصم اليوم. مجاني وبدون تسجيل.',
         s1 => 'راجعنا {seen} مكانًا', s1p => 'كل ما تعرضه خرائط جوجل من {best} في {place}، وقرأناه يوم {date}.',
         s2 => '{kept} دخلت القائمة', s2p => 'المكان يحتاج {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل. السلسلة تُحسب مرة واحدة مهما كان عدد فروعها.',
         s3 => 'التقييم أولًا مع عدد المقيّمين', s3p => 'تقييم 4.9 من 40 شخصًا لا يسبق 4.7 من 3,000. التقييمات من جوجل، وفوديدو لم يقيّم هذه الأماكن ولم يدفع أي مكان ليظهر هنا.',
         lede => 'أفضل {best} في {place}: {places} مرتبة حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.',
         updated => 'آخر تحديث {date}', reviews => '{v} تقييم على جوجل', directions => 'الاتجاهات', website => 'الموقع',
-        call => 'اتصل', in_app => 'افتح في التطبيق', code => 'كود خصم {name}', deal_on => 'عرض {name} على فوديدو',
+        call => 'اتصل', in_app => 'في التطبيق', code => 'كود خصم {name}', deal_on => 'عرض {name} على فوديدو',
         cats_h => 'تصفّح {place} حسب الفئة', in_city => 'المدينة', in_area => 'المنطقة', all_cities => 'كل المدن ({n})', all_areas => 'كل المناطق ({n})',
         cities_h => 'مدن {place}', areas_h => 'مناطق {place}', by_area_h => '{cat} حسب المنطقة', by_city_h => '{cat} حسب المدينة', near_h => '{cat} في مناطق قريبة', near_town_h => '{cat} في أقرب المدن',
         all_in => 'كل {place}', list_h => 'أفضل {places} حسب تقييم جوجل', rest_h => 'المراكز من {a} إلى {b}', how_link => 'كيف رتّبنا القائمة؟',
@@ -3267,7 +3267,7 @@ for my $l (@LANGS) {
       'restaurants table-spread', 'any chef-garnish plate-sauce table-photo', 'turkish mezze chicken-rice steak-fire', 'cafes latte-pour latte-hold croissant-latte coffee-roast turkish-coffee barista',
       'desserts chocolate-pour cheesecake brownie fudge-icecream', 'bakery croissant-latte bread-milk cheesecake brownie', 'ice-cream fudge-icecream ice-cream', 'juice mango-juice lemon-mint fruit-market',
       'breakfast croissant-latte turkish-coffee bread-milk table-spread', 'burger burger-melt burger-tower burger-cheese burger-stack burger-wood burger-double', 'pizza pizza-pull pizza-steam pizza-board pizza-family pizza-olive',
-      'italian pasta-fork pizza-olive pizza-board pizza-steam', 'sushi sushi-boat sushi-row sushi-close', 'asian sushi-row', 'indian spices chicken-rice', 'seafood seafood', 'koshary spices',
+      'italian pasta-fork pizza-olive pizza-board pizza-steam', 'sushi chef-garnish sushi-boat sushi-row sushi-close', 'asian sushi-row', 'indian spices chicken-rice', 'seafood seafood', 'koshary spices',
       'egyptian table-spread chicken-rice mezze steak-fire', 'grills steak-fire chicken-rice shawarma-spit mezze', 'syrian-lebanese shawarma-spit mezze wrap-grilled wrap-hand',
       'chicken chicken-box chicken-crispy chicken-pile chicken-dip wings-sauce', 'fast-food burger-cheese chicken-dip wrap-grilled burger-double', 'healthy salad-bowl table-photo veg-fresh lemon-mint',
     );
@@ -3303,7 +3303,7 @@ for my $l (@LANGS) {
       for ($x, $y) { s/\)$// if tr/(// < tr/)//; return $n if (() = /\p{L}/g) < 3 }
       return ($x =~ /\p{Arabic}/ ? 1 : 0) == ($l eq 'ar' ? 1 : 0) ? ($x, $y) : ($y, $x);
     };
-    my $addr = sub { my $s = shift; $s =~ s/^[2-9CFGHJMPQRVWX]{4,}\+[2-9CFGHJMPQRVWX]{2,}\s*[,،]?\s*//; $s =~ s/\s*[,،][^,،]*(?:Governorate|محافظة)[^,،]*$//; $s };   # no map code, no governorate: the card names the area
+    my $addr = sub { my $s = shift; $s =~ s/^[2-9CFGHJMPQRVWX]{4,}\+[2-9CFGHJMPQRVWX]{2,}\s*[,،]?\s*//; 1 while $s =~ s/\s*[,،][^,،]*(?:Governorate|محافظة)[^,،]*(?:[,،]\s*(?:Egypt|مصر)\s*)?$//; $s };   # no map code, no governorate: the card names the area
     my $hours = sub {   # one or two sets of hours on a line; more of them open on a tap, under the hours of most days
       my ($l, $p) = @_;
       my @h = split / · /, $l eq 'ar' ? $p->{ha} : $p->{he};
@@ -3328,11 +3328,10 @@ for my $l (@LANGS) {
       my @facts;
       push @facts, '<li>' . icon('clock') . '<div>' . $hours->($l, $p) . ($p->{late} ? ' <span class="moon" role="img" aria-label="' . $B->($l, 't_late') . '" title="' . $B->($l, 't_late') . '">🌙</span>' : '') . '</div></li>' if $p->{he};
       push @facts, '<li>' . icon('pin') . '<span class="ad" dir="auto">' . esc($addr->($p->{ad})) . '</span></li>' if $p->{ad};
+      push @facts, '<li>' . icon('phone') . '<a class="tel" href="tel:' . esc($p->{tel}) . '" aria-label="' . $B->($l, 'call') . ' ' . esc($p->{ph}) . '"><bdi dir="ltr">' . esc($p->{ph}) . '</bdi></a></li>' if $p->{ph};
       my @acts = (qq{<a class="go" href="$maps" target="_blank" rel="noopener nofollow">} . icon('pin') . $B->($l, 'directions') . '</a>');
-      push @acts, '<a class="tel" href="tel:' . esc($p->{tel}) . '">' . icon('phone') . '<span>' . $B->($l, 'call') . '</span> <bdi dir="ltr">' . esc($p->{ph}) . '</bdi></a>' if $p->{ph};
       push @acts, '<a class="ic" href="' . esc($p->{w}) . '" target="_blank" rel="noopener nofollow" aria-label="' . $B->($l, 'website') . '" title="' . $B->($l, 'website') . '">' . icon('globe') . '</a>' if $p->{w};
-      push @acts, qq{<a class="app" href="$SITE/place/} . esc($p->{app}) . '">' . icon('bolt') . $B->($l, 'in_app') . '</a>' if $p->{app};
-      push @acts, qq{<a class="rt" href="$SITE/place/} . esc($p->{app}) . '" rel="nofollow"><span aria-hidden="true">★</span>' . $B->($l, 'x_rate') . '</a>' if $ex && $p->{app};
+      push @acts, qq{<a class="app" href="$SITE/place/} . esc($p->{app}) . '">' . icon('bolt') . $B->($l, $ex ? 'x_rate' : 'in_app') . '</a>' if $p->{app};
       my $deals = '';   # what Foodidu adds: a live offer on this page, a code or a deal of the brand
       if (my $o = $xbest->($ex, $id)) {
         $deals .= qq{<a class="best-deal" href="#o$o->{id}" data-until="$o->{until}"><span class="logo-tile pct" aria-hidden="true">} . save_pct($o) . '%</span><span><b>' . $B->($l, 'x_offer', pct => save_pct($o)) . '</b><small dir="auto">' . esc($o->{offer}{$l}) . '</small></span>' . icon('gift') . '</a>';
@@ -3351,7 +3350,7 @@ for my $l (@LANGS) {
           : qq{<div class="best-stub" aria-hidden="true"><b>$rank</b><span class="e">$EMO{$k}</span></div>})
         . '<div class="best-in"><h3><span dir="auto">' . esc($name) . '</span>' . (defined $other ? ' <small dir="auto">' . esc($other) . '</small>' : '') . '</h3>'
         . '<p class="best-meta">' . esc($meta) . '</p>'
-        . '<p class="best-rate"><span class="star" aria-hidden="true">★</span><b>' . sprintf('%.1f', $p->{r}) . '</b><span>' . $B->($l, 'reviews', v => fmt_n($p->{v})) . '</span>' . (defined $p->{s5} && !$big ? '<span class="five">' . $B->($l, 'five_s', p => $p->{s5}) . '</span>' : '') . '</p>'
+        . '<p class="best-rate"><span class="star" aria-hidden="true">★</span><b>' . sprintf('%.1f', $p->{r}) . '</b><span>' . $B->($l, $big ? 'reviews' : 't_reviews', v => fmt_n($p->{v})) . '</span>' . (defined $p->{s5} && !$big ? '<span class="five">' . $B->($l, 'five_s', p => $p->{s5}) . '</span>' : '') . '</p>'
         . (defined $p->{s5} && $big ? qq{<p class="best-five"><span class="best-bar" aria-hidden="true"><i style="width:$p->{s5}%"></i></span>} . $B->($l, 'five', p => $p->{s5}) . '</p>' : '')
         . $ours
         . (@facts ? '<ul class="best-facts">' . join('', @facts) . '</ul>' : '')
