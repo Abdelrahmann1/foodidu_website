@@ -562,62 +562,56 @@ ul, ol { margin: 0; padding: 0; }
 @media (max-width: 520px) { .band .band-wa { margin-inline-start: 0; margin-top: 10px; } }
 @media (max-width: 700px) { .band { grid-template-columns: minmax(0, 1fr); } .band .face { width: 150px; grid-row: 1; } }
 
-/* app section: what the app does, the stores and a QR code beside three real screens, cut off by the band's edge */
+/* app section: what only the app does in a few words, the stores and a QR code beside three real screens, cut off by the
+   band's edge. On a phone it is a small card: the line, one screen and the stores */
 .app-band {
-  position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 20px clamp(20px, 3.4vw, 44px); align-items: center;
+  position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template: "copy art" auto "get art" auto / minmax(0, 1.12fr) minmax(0, .88fr); gap: 0 clamp(20px, 3.4vw, 44px);
   padding-inline: clamp(18px, 4.4vw, 52px); border-radius: var(--r-lg); background: var(--leaf); color: var(--ink-deep);
 }
 .app-band::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35; mix-blend-mode: soft-light;
   background: url("/img/pattern.svg") center / 330px auto repeat;
 }
-.app-copy { padding-block: clamp(28px, 4vw, 48px); }
+.app-copy { grid-area: copy; padding-top: clamp(24px, 3.4vw, 42px); }
 .app-band .eyebrow, .app-band .h2 { color: var(--ink-deep); }
-.app-sub { margin-top: 10px; max-width: 36em; font-size: 1.05rem; font-weight: 500; }
-.app-feats { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; margin-top: 24px; }
-.app-feats li { display: flex; align-items: flex-start; gap: 12px; }
-.app-feats .ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--ink-deep); color: var(--sun); }
-.app-feats .icon { width: 22px; height: 22px; }
-.app-feats h3 { font: 700 1.04rem/1.4 var(--font-body); }
-.app-feats p { margin-top: 2px; font-size: .93rem; font-weight: 500; line-height: 1.55; }
-.app-get { display: flex; align-items: center; gap: 18px; margin-top: 26px; padding: 16px 18px; border-radius: var(--r); background: rgba(255, 249, 235, .92); }
-.app-qr { flex: none; width: 112px; height: 112px; border-radius: 12px; }
-.app-get-t { font: 400 1.45rem/1.3 var(--font-display); }
-.app-get-t + p { font-size: .92rem; font-weight: 500; line-height: 1.55; }
-.app-get .stores { margin-top: 12px; }
+.app-band .h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); }
+.app-sub { margin-top: 8px; max-width: 34em; font-size: 1.05rem; font-weight: 500; }
+.app-feats { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 20px; font-weight: 700; line-height: 1.35; }
+.app-feats li { display: flex; align-items: center; gap: 11px; }
+.app-feats .ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--ink-deep); color: var(--sun); }
+.app-feats .icon { width: 20px; height: 20px; }
+.app-get { grid-area: get; justify-self: start; display: flex; align-items: center; gap: 16px; margin-block: 22px clamp(24px, 3.4vw, 42px); padding: 12px; padding-inline-end: 20px; border-radius: var(--r); background: rgba(255, 249, 235, .92); }
+.app-qr { flex: none; width: 104px; height: 104px; border-radius: 10px; }
+.app-get-t { font: 400 1.35rem/1.3 var(--font-display); }
+.app-get .stores { margin-top: 8px; }
 .app-get .store { min-height: 48px; padding-block: 6px; }
 /* one phone in front of two: the widths are shares of the column, so together they always fill it */
-.app-art { align-self: stretch; display: flex; justify-content: center; align-items: flex-start; width: 100%; max-width: 480px; height: 0; min-height: 100%; margin-inline: auto; padding-top: 48px; }
+.app-art { grid-area: art; display: flex; justify-content: center; align-items: flex-start; width: 100%; max-width: 440px; height: 0; min-height: 100%; margin-inline: auto; padding-top: 36px; }
 .app-art img { flex: none; width: 50%; height: auto; margin-top: 17%; border-radius: 26px; border: 4px solid var(--ink-deep); }
 .app-art img:nth-child(1) { margin-inline-end: -31.5%; }
 .app-art img:nth-child(3) { margin-inline-start: -31.5%; }
 .app-art img:nth-child(2) { width: 63%; margin-top: 0; z-index: 1; border-radius: 32px; box-shadow: 0 10px 34px rgba(58, 40, 13, .35); }
-@media (max-width: 1099px) {
-  .app-band { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .app-copy { padding-bottom: 0; }
-  .app-art { height: 400px; min-height: 0; padding-top: 30px; }
+@media (max-width: 1099px) {   /* no room for three screens, and a tablet would not scan itself */
+  .app-band { grid-template-columns: minmax(0, 1fr) minmax(0, 32%); }
+  .app-qr, .app-art img:nth-child(odd) { display: none; }
+  .app-get { padding: 12px 18px 14px; }
+  .app-art img:nth-child(2) { width: 100%; max-width: 250px; border-radius: 28px; }
 }
-@media (max-width: 760px) {
-  .app-qr { display: none; }   /* this is the phone it would be scanned with */
-  .app-get { padding: 14px; text-align: center; }
+@media (max-width: 640px) {
+  .app-band { grid-template: "copy art" auto "get get" auto / minmax(0, 1fr) 102px; gap: 0 14px; }
+  .app-copy { align-self: center; padding-top: 18px; }
+  .app-band .h2 { font-size: 1.6rem; }
+  .app-sub { margin-top: 6px; font-size: .95rem; line-height: 1.5; }
+  .app-feats, .app-get-t { display: none; }
+  .app-art { height: auto; min-height: 0; padding-top: 18px; }
+  .app-art img:nth-child(2) { border-width: 3px; border-radius: 17px; box-shadow: 0 6px 18px rgba(58, 40, 13, .3); }
+  .app-get { justify-self: stretch; margin-block: 14px 18px; padding: 0; background: none; }
   .app-get > div { flex: 1; min-width: 0; }
-  .app-get .stores { justify-content: center; }
-}
-@media (max-width: 520px) {
-  .app-sub { font-size: 1rem; }
-  .app-feats { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 18px; }
-  .app-feats .ic { width: 40px; height: 40px; border-radius: 12px; }
-  .app-feats h3 { font-size: 1rem; }
-  .app-feats p { margin-top: 0; font-size: .9rem; }
-  .app-get { margin-top: 20px; }
-  .app-get .stores { flex-wrap: nowrap; gap: 8px; }
-  .app-get .store { flex: 0 1 auto; min-width: 0; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 12px; }
-  [dir="rtl"] .app-get .store { padding: 6px 10px 6px 12px; }
+  .app-get .stores { flex-wrap: nowrap; gap: 8px; margin-top: 0; }
+  .app-get .store { flex: 1 1 0; justify-content: center; min-width: 0; gap: 7px; padding: 6px 10px; border-radius: 12px; }
   .app-get .store .icon { width: 20px; height: 20px; }
   .app-get .store small { font-size: .64rem; }
   .app-get .store b { font-size: .9rem; }
-  .app-art { height: 330px; padding-top: 24px; }
-  .app-art img, .app-art img:nth-child(2) { border-width: 3px; border-radius: 24px; }
 }
 
 /* the guide on the home page: kinds of food, then the areas with the place at the top of each list */
@@ -750,6 +744,34 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
 .home-kinds { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 22px; }
 .home-kinds .chip { min-height: 42px; padding: 0 13px; font-size: .92rem; white-space: nowrap; }
 @media (min-width: 1000px) { [dir="ltr"] .home-kinds { gap: 7px; } [dir="ltr"] .home-kinds .chip { gap: 6px; padding: 0 9px; font-size: .84rem; } }
+/* the weekly deals: a yellow band with scallop edges and the week as calendar leaves, apart from the offers above */
+.home-dd { position: relative; margin-block: clamp(20px, 2.2vw, 28px); padding-block: clamp(18px, 2.4vw, 32px); background: var(--sun) url("/img/pattern.svg") center / 375px auto repeat; }
+.home-dd::before, .home-dd::after { content: ""; position: absolute; inset-inline: 0; height: 16px; background: radial-gradient(circle at 12px 0, var(--sun) 11px, transparent 11.5px) 0 0 / 24px 16px repeat-x; }
+.home-dd::before { bottom: 100%; transform: scaleY(-1); }
+.home-dd::after { top: 100%; }
+.home-dd .eyebrow, .home-dd .h2 { color: var(--ink-deep); }
+.dd-week { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 20px; }
+.dd-week a { overflow: hidden; border: 2px solid var(--ink-deep); border-radius: 16px; background: var(--paper); text-align: center; text-decoration: none; transition: transform .2s var(--ease); }
+.dd-week a:hover { transform: translateY(-3px); }
+.dd-week b { display: block; padding: 4px 4px 5px; font: 400 1.12rem/1.3 var(--font-display); color: var(--sun); background: var(--ink-deep); }
+.dd-week .is-today { border-color: var(--leaf-deep); }
+.dd-week .is-today b { color: #fff; background: var(--leaf-deep); }
+.dd-w-logos { display: flex; justify-content: center; gap: 8px; padding: 9px 6px; }
+.dd-w-logos > span { flex: none; width: 40px; height: 40px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1.5px var(--line); }
+.dd-w-logos img { width: 100%; height: 100%; object-fit: cover; }
+.dd-w-logos b { display: grid; place-items: center; height: 100%; padding: 0; font-size: 1.4rem; color: var(--ink-deep); background: var(--sun-3); }
+.home-dd .dday { border-color: var(--ink-deep); }
+.home-dd .dday.is-today { border-color: var(--leaf-deep); box-shadow: 0 0 0 4px var(--paper); }
+@media (max-width: 700px) {
+  .dd-week { gap: 6px; margin-bottom: 14px; }
+  .dd-week a { border-radius: 13px; }
+  .dd-week b { padding: 3px 2px 4px; font-size: .96rem; }
+  .dd-w-logos { gap: 0; padding: 7px 2px; }
+  .dd-w-logos > span { width: 26px; height: 26px; border-radius: 8px; box-shadow: 0 0 0 1.5px var(--paper); }
+  .dd-w-logos > span + span { margin-inline-start: -8px; }
+  .dd-w-logos b { font-size: 1.05rem; }
+}
+@media (max-width: 350px) { .dd-w-logos > span { width: 21px; height: 21px; } }
 .home-dd .dday-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .home-dd .dday-list > li:nth-child(n+5) { display: none; }   /* today's deals come first (site.js); the rest are on the day-deals page */
 .brand-tiles { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; --in-row: 9; }   /* a short last row sits in the middle */
@@ -810,7 +832,7 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
   .hero-grid { gap: 12px; }
   .hero .stack { padding-top: 6px; }
   .home-feat .ticket { --stub: 112px; }
-  .section-tight:has(> .more-mobile) .section-head > .btn { display: none; }   /* the button under the list is enough */
+  .section-tight:has(> .more-mobile) .section-head > .btn, .home-dd .section-head > .btn { display: none; }   /* the button under the list is enough */
   .more-mobile { display: block; }
   main:has(> .home-feat) .section-head { margin-bottom: 16px; }
   .hero-chips, .home-kinds { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter); }

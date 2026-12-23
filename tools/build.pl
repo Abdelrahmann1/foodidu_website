@@ -291,13 +291,10 @@ my %S = (
   h_brands_eyebrow => 'Brands', h_brands_title => 'Every brand on Foodidu', h_brands_sub => 'Tap a brand to see its codes and how to use them.',
   home_logo => 'Foodidu home', menu_more => 'Language & app',
   app_desc => 'Browse restaurants and cafés around you, check opening hours and menus, and catch limited-time offers, all in one app.',
-  app_eyebrow => 'Only in the app', app_title => 'Discover restaurants near you',
-  app_sub => "The codes and offers are here on the website. To see what is around you, you need the app: it sorts restaurants and cafés by distance and shows which ones are open now.",
-  app_d1 => 'Nearest first', app_d1p => 'Every place with its distance from you, and a green tag when it is open.',
-  app_d2 => 'Picks for your taste', app_d2p => 'Choose the food and brands you love, and get places and deals that fit.',
-  app_d3 => 'Details before you go', app_d3p => 'Menu, hours, rating, directions and phone number on one page.',
-  app_d4 => 'Alerts for new deals', app_d4p => 'A notification when a new code or deal lands, and before a daily deal ends.',
-  app_get => 'Get the app, it is free', app_get_p => 'No sign-up, for iPhone and Android. Its restaurants and cafés are in Cairo for now.', app_qr => 'QR code to download the Foodidu app',
+  app_eyebrow => 'Only in the app', app_title => 'Discover restaurants near you',
+  app_sub => 'Restaurants and cafés in Cairo by distance, and which are open now.',
+  app_d1 => 'Nearest first', app_d2 => 'Picks for your taste', app_d3 => 'Menu, hours and directions', app_d4 => 'Alerts for new deals',
+  app_get => 'Free, no sign-up', app_qr => 'QR code to download the Foodidu app',
   gm_food => 'More good places like it', gm_out => 'Going out to eat?', gm_kind => 'The best rated: {cat}', gm_area => 'Where to eat, area by area', gm_sub => 'Lists ranked by Google rating and number of reviews. Checked on {date}.',
   gd_eyebrow => 'Restaurant guide', gd_title => 'The best places in your area', gd_sub => 'Ranked by Google rating and by how many people rated them. Checked on {date}.', gd_all => 'All areas', gd_kinds => 'Best places by kind of food', gd_first => 'No. 1:',
   gp_small => 'Get it on', gp_big => 'Google Play', as_small => 'Download on the', as_big => 'App Store', foot_app => 'Get the app',
@@ -357,7 +354,6 @@ my %S = (
   of_q2 => 'Are the prices up to date?', of_a2 => 'We checked them on {date}. Prices can change, so the price on the source page is the one that counts.',
   of_q3 => 'What happens when an offer ends?', of_a3 => 'It leaves this page by itself the day after its end date.',
   dd_nav => 'Day deals', dd_eyebrow => 'Weekly day deals', dd_title => 'Deals that come back every week',
-  dd_sub => "Some brands run a special offer on a fixed day of the week. Here's what's on and when.",
   dd_all => 'All day deals', dd_every => 'Every', dd_today => 'Today!', dd_source => 'Source', dd_open => 'See the offer', dd_call => 'Call', dd_free => 'free', dd_for => '{a} for {b}',
   dd_note => "Prices can change, so check the brand's app before you order.",
   dd_page_title => 'Weekly Day Deals: {brand} {day} Offer & More', dd_page_title0 => 'Weekly Day Deals in Egypt',
@@ -556,13 +552,10 @@ my %S = (
   h_brands_eyebrow => 'العلامات التجارية', h_brands_title => 'كل العلامات على Foodidu', h_brands_sub => 'اضغط على أي علامة لترى أكوادها وطريقة استخدامها.',
   home_logo => 'الصفحة الرئيسية لـ Foodidu', menu_more => 'اللغة والتطبيق',
   app_desc => 'تصفّح المطاعم والكافيهات القريبة منك، واطّلع على مواعيد العمل والمنيو، واغتنم العروض المحدودة، كل ذلك في تطبيق واحد.',
-  app_eyebrow => 'في التطبيق فقط', app_title => 'اكتشف المطاعم القريبة منك',
-  app_sub => 'الأكواد والعروض تجدها هنا على الموقع. ولتعرف ما حولك تحتاج إلى التطبيق: يرتّب المطاعم والكافيهات حسب المسافة، ويعرض لك المفتوح منها الآن.',
-  app_d1 => 'الأقرب إليك أولاً', app_d1p => 'كل مكان بالمسافة بينك وبينه، وعلامة خضراء إذا كان مفتوحاً.',
-  app_d2 => 'ترشيحات على ذوقك', app_d2p => 'اختر الأكلات والعلامات التي تحبها، وستظهر لك أماكن وعروض تناسبك.',
-  app_d3 => 'التفاصيل قبل أن تذهب', app_d3p => 'المنيو والمواعيد والتقييم والاتجاهات ورقم الهاتف في صفحة واحدة.',
-  app_d4 => 'تنبيه بالعروض الجديدة', app_d4p => 'إشعار عند نزول كود أو عرض جديد، وقبل انتهاء عرض اليوم.',
-  app_get => 'حمّل التطبيق مجاناً', app_get_p => 'بدون تسجيل، لآيفون وأندرويد. المطاعم والكافيهات فيه حالياً في القاهرة.', app_qr => 'كود QR لتحميل تطبيق فوديدو',
+  app_eyebrow => 'في التطبيق فقط', app_title => 'اكتشف المطاعم القريبة منك',
+  app_sub => 'مطاعم وكافيهات القاهرة حسب المسافة، والمفتوح منها الآن.',
+  app_d1 => 'الأقرب إليك أولاً', app_d2 => 'ترشيحات على ذوقك', app_d3 => 'المنيو والمواعيد والاتجاهات', app_d4 => 'تنبيه بالعروض الجديدة',
+  app_get => 'مجاناً وبدون تسجيل', app_qr => 'كود QR لتحميل تطبيق فوديدو',
   gm_food => 'أماكن تستحق التجربة', gm_out => 'ناوي تاكل برّه؟', gm_kind => 'الأعلى تقييمًا: {cat}', gm_area => 'أفضل المطاعم حسب منطقتك', gm_sub => 'قوائم مرتبة حسب تقييم جوجل وعدد التقييمات. آخر مراجعة {date}.',
   gd_eyebrow => 'دليل المطاعم', gd_title => 'أفضل المطاعم في منطقتك', gd_sub => 'مرتبة حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.', gd_all => 'كل المناطق', gd_kinds => 'أفضل الأماكن حسب نوع الأكل', gd_first => 'الأول:',
   gp_small => 'احصل عليه من', gp_big => 'Google Play', as_small => 'حمّله من', as_big => 'App Store', foot_app => 'حمّل التطبيق',
@@ -622,7 +615,6 @@ my %S = (
   of_q2 => 'هل الأسعار محدّثة؟', of_a2 => 'راجعناها يوم {date}. قد تتغير الأسعار، والسعر الموجود في صفحة المصدر هو المعتمد.',
   of_q3 => 'ماذا يحدث عندما ينتهي العرض؟', of_a3 => 'يُحذف من الصفحة تلقائياً في اليوم التالي لتاريخ انتهائه.',
   dd_nav => 'عروض الأيام', dd_eyebrow => 'عروض الأيام', dd_title => 'عروض تتكرر كل أسبوع',
-  dd_sub => 'بعض العلامات التجارية تقدّم عرضاً خاصاً في يوم ثابت من الأسبوع. هنا تعرف العرض وموعده.',
   dd_all => 'كل عروض الأيام', dd_every => 'كل', dd_today => 'اليوم!', dd_source => 'المصدر', dd_open => 'افتح العرض', dd_call => 'اتصل', dd_free => 'مجاناً', dd_for => '{a} بسعر {b}',
   dd_note => 'قد تتغير الأسعار، فتأكد من تطبيق العلامة التجارية قبل الطلب.',
   dd_page_title => 'عروض الأيام: عرض {brand} {day} وأكثر', dd_page_title0 => 'عروض الأيام في مصر',
@@ -1070,15 +1062,15 @@ sub app_shots {   # a scrolling row of the real app screens
   my ($l) = @_;
   '<ul class="app-shots">' . join('', map { qq{<li><img src="} . app_shot($l, $_->[0]) . qq{" alt="} . T($l, $_->[1]) . qq{" width="540" height="1174" loading="lazy" decoding="async"></li>} } @APP_SHOTS) . '</ul>';
 }
-sub app_section {   # what only the app can do, finding places near you, so why it is worth the download; a computer gets the QR code too
+sub app_section {   # what only the app can do, finding places near you, in a few words. A computer gets the QR code too, a phone only the line, one screen and the stores
   my ($l) = @_;
   my %shot = map { ($_->[0] => $_) } @APP_SHOTS;
-  my $feats = join '', map { '<li><span class="ic">' . icon($_->[0]) . '</span><div><h3>' . T($l, "app_d$_->[1]") . '</h3><p>' . T($l, "app_d$_->[1]p") . '</p></div></li>' } (['pin', 1], ['heart', 2], ['menubook', 3], ['megaphone', 4]);
+  my $feats = join '', map { '<li><span class="ic">' . icon($_->[0]) . '</span>' . T($l, "app_d$_->[1]") . '</li>' } (['pin', 1], ['heart', 2], ['menubook', 3], ['megaphone', 4]);
   my $shots = join '', map { qq{<img src="} . app_shot($l, $_->[0]) . qq{" alt="} . T($l, $_->[1]) . qq{" width="540" height="1173" loading="lazy" decoding="async">} } @shot{qw(01_home 02_near_you 06_place)};
   qq{<section class="wrap section-tight" id="app" aria-labelledby="app-title"><div class="app-band"><div class="app-copy">}
-  . '<p class="eyebrow">' . T($l, 'app_eyebrow') . qq{</p><h2 class="h2" id="app-title">} . T($l, 'app_title') . '</h2><p class="app-sub">' . T($l, 'app_sub') . '</p>'
-  . qq{<ul class="app-feats">$feats</ul><div class="app-get"><img class="app-qr" src="/img/app-qr.svg" alt="} . T($l, 'app_qr') . '" width="112" height="112" loading="lazy"><div><p class="app-get-t">' . T($l, 'app_get') . '</p><p>' . T($l, 'app_get_p') . '</p>'
-  . store_buttons($l) . qq{</div></div></div><div class="app-art">$shots</div></div></section>};
+  . '<p class="eyebrow">' . T($l, 'app_eyebrow') . qq{</p><h2 class="h2" id="app-title">} . T($l, 'app_title') . '</h2><p class="app-sub">' . T($l, 'app_sub') . qq{</p><ul class="app-feats">$feats</ul></div>}
+  . '<div class="app-get"><img class="app-qr" src="/img/app-qr.svg" alt="' . T($l, 'app_qr') . '" width="104" height="104" loading="lazy"><div><p class="app-get-t">' . T($l, 'app_get') . '</p>' . store_buttons($l) . '</div></div>'
+  . qq{<div class="app-art">$shots</div></div></section>};
 }
 # ------------------------------------------------------------------ Foodidu Business look (skin 'biz', static/css/biz.css)
 # Example pictures of each service, drawn in HTML/CSS (no stock photos): a QR menu on a phone, a loyalty card,
@@ -1515,13 +1507,17 @@ sub dd_when {    # in a sentence: "Tuesday" / "Sunday-to-Wednesday"; Arabic adds
   return $l eq 'ar' ? "يوم $DAYN{ar}{$dd[0]}" : $DAYN{en}{$dd[0]} if @dd == 1;
   $l eq 'ar' ? 'أيام ' . join(' و', map { $DAYN{ar}{$_} } @dd) : join(' & ', map { $DAYN{en}{$_} } @dd);
 }
+sub dd_mark {    # the logo: a brand with codes, a restaurant with a menu page, a file named in the deal, or a restaurant of the offers page
+  my ($d, $l) = @_;
+  if (my $x = dd_brand($d) // dd_rest($d)) { return logo_img($x, $l, 52) }
+  $d->{logo} ? qq{<img } . logo_attrs($d->{logo}, 52) . qq{ alt="" width="52" height="52" loading="lazy" decoding="async">} : of_mark($d->{name}, $l);
+}
 sub dday_card {   # the offer card's look (.ofc) with the day on a calendar page. The price comes out of the title ("... for 234 EGP")
   my ($d, $l, $used) = @_;
   my $b = dd_brand($d);
   my $r = $b ? undef : dd_rest($d);
   my $name = dd_name($d, $l);
   my $href = $b ? brand_url($b, $l) : $r ? rest_url($r, $l) : ($d->{url} // '');
-  my $mark = $b ? logo_img($b, $l, 52) : $r ? rest_logo($r, $l, 52) : $d->{logo} ? qq{<img } . logo_attrs($d->{logo}, 52) . qq{ alt="" width="52" height="52" loading="lazy" decoding="async">} : of_mark($d->{name}, $l);
   my $robj = $b // $r // $d;
   my $nameh = $href ? qq{<a href="$href">} . esc($name) . '</a>' : esc($name);
   my @days = @{ $d->{days} };
@@ -1537,7 +1533,7 @@ sub dday_card {   # the offer card's look (.ofc) with the day on a calendar page
   my $tel = $d->{source} =~ /^tel:/;
   my $ph = of_photo({ offer => { en => "$d->{title}{en} | $d->{details}{en}" }, cat => 'grills' }, $used // {});
   qq{<article class="ofc dday" data-days="@days"><div class="ofc-top ph"><img src="/img/of/$ph.webp" alt="" width="576" height="300" loading="lazy" decoding="async"><span class="today-tag" hidden>} . T($l, 'dd_today') . '</span>'
-  . '<span class="dday-cal' . (@days > 1 ? ' multi' : '') . '" aria-hidden="true"><span>' . T($l, 'dd_every') . "</span><b>$cal</b></span></div>" . duo($mark, $l, 'of_pick')
+  . '<span class="dday-cal' . (@days > 1 ? ' multi' : '') . '" aria-hidden="true"><span>' . T($l, 'dd_every') . "</span><b>$cal</b></span></div>" . duo(dd_mark($d, $l), $l, 'of_pick')
   . qq{<h3 class="dday-name">$nameh</h3><p class="dday-title">} . esc($title) . '</p><p class="dday-text">' . esc($d->{details}{$l}) . '</p>'
   . '<p class="ofr-meta"><span>' . icon('calendar') . esc(dd_days($d, $l)) . '</span>' . ($robj->{region} ? '<span>' . icon('pin') . region_label($robj, $l) . '</span>' : '')
   . '<span class="dday-src">' . icon('info') . '<span>' . esc($d->{sourceLabel}{$l}) . '</span></span></p>'
@@ -1546,6 +1542,20 @@ sub dday_card {   # the offer card's look (.ofc) with the day on a calendar page
 }
 sub by_weekday { sort { $DAYI{ $a->{days}[0] } <=> $DAYI{ $b->{days}[0] } } @_ }   # Saturday first; JS moves today's deal to the top
 sub dday_list { my ($l, @ds) = @_; my $used = ref $ds[0] eq 'HASH' && !$ds[0]{id} ? shift @ds : {}; '<ul class="dday-list">' . join('', map { '<li>' . dday_card($_, $l, $used) . '</li>' } by_weekday(@ds)) . '</ul>' }
+sub dd_home {    # home page: a yellow band with the week on top, so the weekly deals do not read as more of the offers above. site.js marks today
+  my $l = shift;
+  return '' unless @DDEALS;
+  my $url = path_for($l, '/day-deals/');
+  my $all = qq{<a class="btn btn-ink" href="$url">} . T($l, 'dd_all') . ' (' . @DDEALS . ') ' . icon('arrow', 'flip') . '</a>';
+  my $week = join '', map {
+    my $day = $_;
+    my @d = grep { grep { $_ eq $day } @{ $_->{days} } } @DDEALS;
+    @d = ((grep { dd_mark($_, $l) =~ /^<img/ } @d), (grep { dd_mark($_, $l) !~ /^<img/ } @d));   # a letter in place of a logo stands last, where nothing covers it
+    @d ? qq{<a href="$url#$day" data-day="$day" aria-label="} . esc("$DAYN{$l}{$day}: " . join($l eq 'ar' ? '، ' : ', ', map { dd_name($_, $l) } @d)) . qq{"><b><span>$DSHORT{$l}{$day}</span><span hidden>} . T($l, 'dd_today') . '</span></b><span class="dd-w-logos">' . join('', map { '<span>' . dd_mark($_, $l) . '</span>' } @d) . '</span></a>' : ();
+  } sort { $DAYI{$a} <=> $DAYI{$b} } keys %DAYI;
+  '<section class="home-dd" aria-labelledby="dd-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">' . T($l, 'dd_eyebrow') . '</p><h2 class="h2" id="dd-title">' . T($l, 'dd_title') . "</h2></div>$all</div>"
+  . '<nav class="dd-week" aria-label="' . T($l, 'dd_eyebrow') . qq{">$week</nav>} . dday_list($l, @DDEALS) . qq{<p class="more-mobile">$all</p></div></section>};
+}
 # ---------- offers collected from the internet (data/offers.json)
 sub of_cat_url { my ($c, $l) = @_; path_for($l, "/offers/$OFCAT{$c}{slug}/") }
 sub of_all_n { $OF ? @{ $OF->{coupons} } + @{ $OF->{direct} } + @{ $OF->{events} } + @{ $OF->{instagram} } + of_banks_n() : 0 }
@@ -2089,7 +2099,6 @@ for my $l (@LANGS) {
     my $all = qq{<a class="btn btn-ink" href="$codes">} . T($l, 'h_see_all', n => $NCODES) . ' ' . icon('arrow', 'flip') . '</a>';
     my $checked = $ALL_FRESH && @VERIFIED ? ' ' . T($l, $NCHECKED < $NCODES ? 'h_fact_checked_n' : 'h_fact_checked', n => $NCHECKED, date => month_year($l, $VERIFIED[0])) . '.' : '';
     my @qa = map { [T($l, "q$_"), T($l, "a$_", partners => path_for($l, '/business/'))] } 1 .. 4, 6, 5;   # 6: how codes are checked, before the restaurants' question
-    my $days = '<a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' (' . scalar(@DDEALS) . ') ' . icon('arrow', 'flip') . '</a>';
     my $body = <<"HTML";
 <section class="hero@{[ $SEASON ? ' xmas' : '' ]}">@{[ season_decor() ]}
 <div class="wrap hero-grid">
@@ -2117,7 +2126,7 @@ for my $l (@LANGS) {
 </section>
 @{[ season_banner($l, $codes) ]}
 @{[ home_offers($l) ]}
-@{[ @DDEALS ? qq{<section class="wrap section-tight home-dd" aria-labelledby="dd-title"><div class="section-head"><div><p class="eyebrow">} . T($l, 'dd_eyebrow') . qq{</p><h2 class="h2" id="dd-title">} . T($l, 'dd_title') . '</h2><p class="section-sub">' . T($l, 'dd_sub') . "</p></div>$days</div>" . dday_list($l, @DDEALS) . qq{<p class="more-mobile">$days</p></section>} : '' ]}
+@{[ dd_home($l) ]}
 <section class="wrap section-tight home-brands" aria-labelledby="brands-title">
 <div class="section-head"><div><p class="eyebrow">@{[ T($l, 'h_brands_eyebrow') ]}</p><h2 class="h2" id="brands-title">@{[ T($l, 'h_brands_title') ]}</h2><p class="section-sub">@{[ T($l, 'h_brands_sub') ]}</p></div>$all</div>
 <ul class="brand-tiles">$logos</ul>
@@ -2127,11 +2136,11 @@ for my $l (@LANGS) {
 @{[ guide_home($l) ]}
 @{[ app_section($l) ]}
 @{[ blog_home($l) ]}
+@{[ band($l, 1) ]}
 <section class="wrap section-tight two-col" aria-labelledby="faq-title">
 <div><p class="eyebrow">@{[ T($l, 'faq_eyebrow') ]}</p><h2 class="h2" id="faq-title">@{[ T($l, 'faq_title') ]}</h2></div>
 @{[ faq_html(@qa) ]}
 </section>
-@{[ band($l, 1) ]}
 HTML
     layout(lang => $l, key => '/', title => T($l, 'h_title'), desc => T($l, 'h_desc'), body => $body,
       ld => [ faq_ld(@qa), app_ld($l) ],
@@ -2216,12 +2225,12 @@ $groups
 <li class="step"><span class="num" aria-hidden="true">@{[ $l eq 'ar' ? '٣' : '3' ]}</span><h3>@{[ T($l, 'fo_s3') ]}</h3><p>@{[ T($l, 'fo_s3p') ]}</p></li>
 </ol>
 </section>
+@{[ wa_cta($l) ]}
+@{[ band($l) ]}
 <section class="wrap section-tight two-col" aria-labelledby="fofaq-title">
 <div><p class="eyebrow">@{[ T($l, 'faq_eyebrow') ]}</p><h2 class="h2" id="fofaq-title">@{[ T($l, 'faq_title') ]}</h2></div>
 @{[ faq_html(@qa) ]}
 </section>
-@{[ wa_cta($l) ]}
-@{[ band($l) ]}
 HTML
     my $i = 0;
     layout(lang => $l, key => '/first-order-promo-codes/', title => T($l, 'fo_title') . ' | Foodidu', desc => T($l, 'fo_desc', n => scalar @FO, list => $list),
@@ -2277,12 +2286,12 @@ HTML
 <div class="section-head"><h2 class="h2" id="cf-stores-title">@{[ T($l, 'cf_stores') ]}</h2></div>
 <ul class="cf-stores">$logos</ul>
 </section>
+@{[ wa_cta($l) ]}
+@{[ band($l) ]}
 <section class="wrap section-tight two-col" aria-labelledby="cf-faq-title">
 <div><p class="eyebrow">@{[ T($l, 'faq_eyebrow') ]}</p><h2 class="h2" id="cf-faq-title">@{[ T($l, 'faq_title') ]}</h2></div>
 @{[ faq_html(@qa) ]}
 </section>
-@{[ wa_cta($l) ]}
-@{[ band($l) ]}
 $tpls
 HTML
     layout(lang => $l, key => '/code-finder/', title => T($l, 'cf_title'), desc => T($l, 'cf_desc'), body => $body, crumbs => $crumbs, og => "/img/og/codes-$l.png",
@@ -2418,7 +2427,7 @@ HTML
       . (@{ $OF->{events} } ? '<section class="wrap section-tight" aria-labelledby="of-n">' . $head->('of-n', T($l, 'of_ny'), T($l, 'of_ny_sub')) . '<ul class="ofr-list ofr-three">' . join('', map { my $e = $_;
           qq{<li class="ofr" data-until="$e->{date}"><h3 dir="auto">} . esc($e->{name}{$l}) . '</h3><p class="ofr-what">' . esc($e->{title}{$l}) . '</p><p class="ofr-price"><b>' . fmt_n($e->{price}) . '</b> ' . T($l, 'egp') . ' ' . T($l, 'of_person') . '</p><p class="ofr-meta"><span>' . icon('calendar') . fmt_date($l, $e->{date}) . '</span></p><a class="ofr-src" href="' . esc($e->{url}) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . T($l, 'of_details') . ' ' . icon('external') . '</a></li>' } @{ $OF->{events} }) . '</ul></section>' : '')
       . '<section class="wrap section-tight" aria-labelledby="of-d">' . $head->('of-d', T($l, 'of_direct'), T($l, 'of_direct_sub'), '<a class="btn btn-ink" href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_all') . ' ' . icon('arrow', 'flip') . '</a>') . '<ul class="brand-cards row' . (@RESTS + @{ $OF->{direct} }) . '">' . join('', map { rest_card($_, $l) } @RESTS) . join('', map { direct_card($_, $l) } @{ $OF->{direct} }) . '</ul></section>'
-      . '<section class="wrap section-tight two-col" aria-labelledby="of-f"><div><p class="eyebrow">' . T($l, 'faq_eyebrow') . '</p><h2 class="h2" id="of-f">' . T($l, 'faq_title') . '</h2></div>' . faq_html(@qa) . '</section>' . $garea->() . wa_cta($l);
+      . $garea->() . wa_cta($l) . '<section class="wrap section-tight two-col" aria-labelledby="of-f"><div><p class="eyebrow">' . T($l, 'faq_eyebrow') . '</p><h2 class="h2" id="of-f">' . T($l, 'faq_title') . '</h2></div>' . faq_html(@qa) . '</section>';
     $page->(key => '/offers/', title => T($l, 'of_title'), desc => strip_tags(T($l, 'of_desc', %v)), body => $body, crumbs => $root, ld => [ faq_ld(@qa) ], fd => { brands => search_index($l) });
 
     # one page per kind of food; a kind with nothing left keeps its address, out of Google until it has offers again
@@ -3639,11 +3648,11 @@ $near
 <li class="step"><span class="num" aria-hidden="true">$nums[2]</span><h3>@{[ $B->($l, 's3', %v) ]}</h3><p>@{[ $B->($l, 's3p', %v) ]}</p></li>
 </ol>
 </section>
+@{[ app_section($l) ]}
 <section class="wrap section-tight two-col" aria-labelledby="best-faq">
 <div><p class="eyebrow">@{[ T($l, 'faq_eyebrow') ]}</p><h2 class="h2" id="best-faq">@{[ T($l, 'faq_title') ]}</h2></div>
 @{[ faq_html(@qa) ]}
 </section>
-@{[ app_section($l) ]}
 HTML
           # Google gets Egypt, the cities, the areas and the categories of Egypt and of a city. A category inside an area or a
           # town ("Best sushi in Maadi", 560 pages per language on 3 Dec 2026) is held back: noindex and out of the sitemap, still

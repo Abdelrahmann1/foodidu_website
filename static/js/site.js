@@ -174,6 +174,8 @@
       var li = card.parentElement, list = li && li.parentElement;
       if (list && list.firstElementChild !== li) list.insertBefore(li, list.firstElementChild);
     });
+    var tile = document.querySelector('.dd-week [data-day="' + today + '"]');   // home: the week, today's leaf says "Today!"
+    if (tile) { tile.classList.add("is-today"); tile.setAttribute("aria-current", "date"); tile.querySelectorAll("b > span").forEach(function (el) { el.hidden = !el.hidden; }); }
     var week = ["sat", "sun", "mon", "tue", "wed", "thu", "fri"], t = week.indexOf(today);
     document.querySelectorAll(".home-dd .dday-list").forEach(function (list) {   // home: today first, then the days coming up
       if (t < 0) return;
