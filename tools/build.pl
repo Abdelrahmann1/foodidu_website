@@ -251,8 +251,18 @@ my $BLOG_FILE = "$ROOT/data/blog.json";
 my @POSTS = -f $BLOG_FILE ? @{ JSON::PP->new->utf8->decode(slurp($BLOG_FILE, 1))->{posts} // [] } : ();
 my @PUB = sort { $b->{published} cmp $a->{published} } grep { ($_->{status} // '') eq 'published' } @POSTS;   # published articles, newest first
 # A brand can carry its next code in "next" (with "from": YYYY-MM-DD): from that day its fields replace the current ones.
-# The nightly build makes the switch, so a partner's new code goes live on its first valid day.
-for my $b (@BRANDS) { my $n = $b->{next} or next; next unless ($n->{from} // "9999") le $TODAY; $b->{$_} = $n->{$_} for grep { !/^(_help|from)$/ } keys %$n; delete $b->{next}; }
+# The nightly build makes the switch, so a partner's new code goes live on its first valid day. With "after" (a code) the switch
+# is only for the brand while it still has that code, so it never overwrites a newer one.
+for my $b (@BRANDS) {
+  my $n = $b->{next} or next;
+  next if ($n->{from} // "9999") gt $TODAY || ($n->{after} // $b->{code} // '') ne ($b->{code} // '');
+  $b->{$_} = $n->{$_} for grep { !/^(_help|from|after)$/ } keys %$n;
+  $b->{switched} = $n->{from}; delete $b->{next};
+}
+# "ended": the code is over and there is no new one yet. The brand is on no list, count, search or feed any more, but its page
+# stays (Google and old links lead there) and says so.
+my %ENDED = map { ($_->{key} => $_) } grep { $_->{ended} } @BRANDS;
+@BRANDS = grep { !$_->{ended} } @BRANDS;
 # Holiday look of the home page (data/season.json), only between its two dates.
 my $SEASON = -f "$ROOT/data/season.json" ? JSON::PP->new->utf8->decode(slurp("$ROOT/data/season.json", 1)) : {};
 $SEASON = undef unless $SEASON->{active} && ($SEASON->{from} // '') le $TODAY && ($SEASON->{until} // '') ge $TODAY;
@@ -465,7 +475,7 @@ my %S = (
   b_q3 => 'Are there any conditions?', b_q4 => "Why isn't the {name} code working?",
   b_a4 => 'Check that your order meets the conditions (for example first order only or a minimum amount) and that you typed the code exactly as shown. Offers are set by {name} and can change or end at any time. If it still fails, try another code on Foodidu.',
   b_note => 'Offers are set by {name} and can change or end without notice. Brand names and logos belong to their owners.',
-  b_side_code => 'Your {name} code', b_side_cats => 'Browse by category', b_related => 'More {cat} codes', b_terms => 'Conditions',
+  b_side_code => 'Your {name} code', b_side_cats => 'Browse by category', b_related => 'More {cat} codes', b_related_over => 'Codes you can use now', b_terms => 'Conditions',
   b_h1_multi => '{name} promo codes', b_side_codes => 'Your {name} codes', b_st1p_multi => 'Tap “Copy code” next to the code you want to use.',
   b_a1_multi => '{name} codes on Foodidu: {list}.', checked_short => 'Checked {date}', h_fact_checked => 'Checked {date}', h_fact_checked_n => '{n} codes checked {date}',
   cat_def_restaurants => 'restaurant', cat_def_groceries => 'grocery', cat_def_shopping => 'shopping',
@@ -724,7 +734,7 @@ my %S = (
   b_q3 => 'هل للكود شروط؟', b_q4 => 'لماذا لا يعمل كود {name}؟',
   b_a4 => 'تأكد أن طلبك يطابق الشروط (مثل أن يكون أول طلب أو بحد أدنى للقيمة) وأنك كتبت الكود تماماً كما هو. العروض تحددها {name} وقد تتغير أو تنتهي في أي وقت، وإذا لم ينجح الكود جرّب كوداً آخر على Foodidu.',
   b_note => 'العروض تحددها {name} وقد تتغير أو تنتهي دون إشعار. أسماء وشعارات العلامات التجارية مملوكة لأصحابها.',
-  b_side_code => 'كود {name}', b_side_cats => 'تصفّح حسب الفئة', b_related => 'المزيد من أكواد {cat}', b_terms => 'الشروط',
+  b_side_code => 'كود {name}', b_side_cats => 'تصفّح حسب الفئة', b_related => 'المزيد من أكواد {cat}', b_related_over => 'أكواد يمكنك استخدامها الآن', b_terms => 'الشروط',
   b_h1_multi => 'أكواد خصم {name}', b_side_codes => 'أكواد {name}', b_st1p_multi => 'اضغط «انسخ الكود» بجانب الكود الذي تريد استخدامه.',
   b_a1_multi => 'أكواد {name} على Foodidu: {list}.', checked_short => 'تم التحقق في {date}', h_fact_checked => 'تم التحقق {date}', h_fact_checked_n => '{n} كود اتحقق منه في {date}',
   cat_def_restaurants => 'المطاعم', cat_def_groceries => 'البقالة', cat_def_shopping => 'التسوق أونلاين',
@@ -1387,8 +1397,8 @@ my %BYKEY = map { ($_->{key} => $_) } @BRANDS;
 # shows each country its own page instead of the two competing; plain en/ar and x-default point at the main page.
 my %REGION_CC = (eg => ['EG'], gcc => [qw(SA AE KW QA BH OM)]);
 my %TWINS;   # page key "/Slug/" => [main brand, regional brand]
-for my $b (grep { $_->{regionalTwin} } @BRANDS) {
-  my $main = $BYKEY{ $b->{regionalTwin} } or die "regionalTwin: there is no brand \"$b->{regionalTwin}\"\n";
+for my $b (grep { $_->{regionalTwin} } @BRANDS, values %ENDED) {
+  my $main = $BYKEY{ $b->{regionalTwin} } // $ENDED{ $b->{regionalTwin} } or die "regionalTwin: there is no brand \"$b->{regionalTwin}\"\n";
   $TWINS{"/$_->{slug}/"} = [$main, $b] for $main, $b;
 }
 sub alternates {   # [hreflang, absolute url] for a page key, used by the page head and the sitemap
@@ -1418,11 +1428,11 @@ my @ALL_OFFERS = map { offers_of($_) } @BRANDS;
 # A published article must pass a quality gate (%BLOG_MIN) or the build stops: no thin or unlinked article goes live.
 my %BLOG_MIN = (words => 400, sections => 2, links => 2);   # the dashboard checks the same numbers
 sub post_url { my ($p, $l) = @_; path_for($l, "/blog/$p->{slug}/") }
-sub md_brand { $BYKEY{ $_[0] } // die "blog: there is no brand \"$_[0]\" in brands.json\n" }
+sub md_brand { $BYKEY{ $_[0] } // $ENDED{ $_[0] } // die "blog: there is no brand \"$_[0]\" in brands.json\n" }
 sub md_ref {
   my ($what, $k, $l) = @_;
   my $b = md_brand($k);
-  return esc($b->{offer}{$l}) if $what eq 'offer';
+  return esc($b->{offer}{$l}) if $what eq 'offer' || $b->{ended};   # its "offer" says that there is no code now
   $b->{noCode} ? T($l, 'nocode') : '<strong dir="ltr">' . esc($b->{code}) . '</strong>';
 }
 sub md_link {
@@ -1453,9 +1463,9 @@ sub md_html {   # -> (html, [[id, heading html], ...] for the table of contents)
     next unless length $blk;
     my @lines = split /\n/, $blk;
     if ($blk =~ /^\[\[codes:\s*([a-z0-9,\s-]+)\]\]$/) {
-      my @bs = map { md_brand($_) } grep { length } split /[\s,]+/, $1;
+      my @bs = grep { !$_->{ended} } map { md_brand($_) } grep { length } split /[\s,]+/, $1;
       $st->{links} += @bs;
-      push @out, '<ul class="ticket-list post-codes">' . join('', map { map { ticket_li($_, $l) } offers_of($_) } @bs) . '</ul>';
+      push @out, '<ul class="ticket-list post-codes">' . join('', map { map { ticket_li($_, $l) } offers_of($_) } @bs) . '</ul>' if @bs;
     } elsif ($blk =~ /^\[\[amazon(?::\s*([A-Za-z0-9,\s]+))?\]\]$/) {   # only products the owner picked: an ASIN that is not in amazon-picks.json stops the build
       my @all = @{ $PICKS->{items} // [] };
       my @it = defined $1
@@ -1794,7 +1804,7 @@ sub amazon_deals {
 # or the older single "partner"). Gone after "until"; site.js also hides them on that date when the site was not rebuilt.
 # A brand that is already among the hero's code cards gets no second banner, unless the slot is sponsored.
 sub hero_brands { my @b = grep { $_ } map { $BYKEY{$_} } @{ $HOME->{heroCodes} || [qw(noon rabbit waffarha)] }; splice @b, 3 if @b > 3; @b }   # data/home.json
-sub feat_keys { my $p = $FEAT->{partners} // ($FEAT->{partner} ? [$FEAT->{partner}] : []); @$p }
+sub feat_keys { my $p = $FEAT->{partners} // ($FEAT->{partner} ? [$FEAT->{partner}] : []); grep { !$ENDED{$_} } @$p }
 sub featured_html {
   my $l = shift;
   my @keys = feat_keys();
@@ -1992,7 +2002,7 @@ sub guide_for {   # the section for a brand or a restaurant: its food, then area
   my $slug = sub { my $s = lc shift; $s =~ s/['’]//g; $s =~ s/[^a-z0-9]+/-/g; $s =~ s/^-|-$//g; $s };
   my $badge = sub { my $b = shift; $loc->({ en => join(' ', @{ $b->{en} }), ar => join(' ', reverse @{ $b->{ar} }) }) };
   my $brand_img = sub { my $f = shift; '/img/brands/' . (small_logo($f) // $f) };
-  my %brand_named = map { ($slug->($_->{name}{en}) => $_) } @BRANDS;
+  my %brand_named = map { ($slug->($_->{name}{en}) => $_) } values %ENDED, @BRANDS;
   my $name_img = sub { my $v = of_logo($_[0]{en}); my $b = $brand_named{ $slug->($_[0]{en}) }; $v ? "/img/$v->{img}" : $b ? $brand_img->($b->{logo}) : undef };
   my %kind_of = (Burgers => 'burgers', 'Fried chicken' => 'burgers', Pizza => 'pizza', Pasta => 'pizza', Sushi => 'sushi', Desserts => 'sweets', 'Ice cream' => 'sweets', Coffee => 'coffee');
   my $kind_in = sub {   # the kind of food an offer that is not filed under one is about, from its words or its photo's name
@@ -2305,7 +2315,7 @@ HTML
     my $draft = ($p->{status} // '') ne 'published';
     my $st = { links => 0 };
     my ($art, $toc) = md_html($p->{body}{$l}, $l, $st);
-    my @pb = map { md_brand($_) } @{ $p->{brands} // [] };
+    my @pb = grep { !$_->{ended} } map { md_brand($_) } @{ $p->{brands} // [] };
     my @qa = map { [esc($_->{q}{$l}), md_inline($_->{a}{$l}, $l, { links => 0 })] } @{ $p->{faq} // [] };
     unless ($draft) {   # quality gate: a thin or unlinked article never goes live
       my $w = md_words($p->{body}{$l});
@@ -2580,7 +2590,8 @@ HTML
   }
 
   # ---------- brand pages
-  for my $b (@BRANDS) {
+  for my $b (@BRANDS, map { $ENDED{$_} } sort keys %ENDED) {
+    my $over = $b->{ended};   # no code now: the page says so, with the store's links and codes that work in the same countries
     my $name = $b->{name}{$l};
     my $en = esc($name);
     my $url = brand_url($b, $l);
@@ -2595,7 +2606,7 @@ HTML
     my $nn = sub { $mixed ? noffers(@_) : ncodes(@_) };
     my $strong = sub { '<strong dir="ltr">' . esc($_[0]{code}) . '</strong>' };
     my $codes_or = join($l eq 'ar' ? ' أو ' : ' or ', map { $strong->($_) } @coded);
-    my $is_fresh = fresh($b->{lastVerified});
+    my $is_fresh = !$over && fresh($b->{lastVerified});
     my $tbase = $b->{seo}{$l}{title} . ($is_fresh && this_month($b->{lastVerified}) ? ' (' . month_year($l, $b->{lastVerified}) . ')' : '');
     my $title = length($tbase) + 10 <= 65 ? "$tbase | Foodidu" : $tbase;   # keep the month visible in Google; drop the suffix if too long
     my $verified = $is_fresh ? '<span class="bp-check" role="img" aria-label="' . T($l, 'b_f_checked') . '" title="' . T($l, 'b_f_checked') . '">' . icon('check') . '</span>' : '';
@@ -2610,7 +2621,7 @@ HTML
       ? T($l, $mixed ? 'b_a1_mixed' : 'b_a1_multi', name => $en, list => join($l eq 'ar' ? '، و' : ' and ', map { $_->{noCode} ? T($l, 'nocode_item', offer => esc($_->{offer}{$l})) : ($l eq 'ar' ? 'كود ' : '') . $strong->($_) . ' (' . esc($_->{offer}{$l}) . ')' } @offers))
       : T($l, 'b_a1', name => $en, code => qq{<strong dir="ltr">$code</strong>}, offer => $offer);
     my $nc = $b->{noCode};   # a discount without a code
-    my @qa = $nc ? (
+    my @qa = $over ? () : $nc ? (
       [Te($l, 'b_nq1', name => $name), $b->{steps} ? T($l, 'b_na1s', offer => $offer, terms => $terms) : T($l, 'b_na1', offer => $offer, where => $where)],
       [T($l, 'b_nq3'), $terms],
       [Te($l, 'b_nq4', name => $name), T($l, 'b_na4', name => $en, where => $where)],
@@ -2632,6 +2643,7 @@ HTML
       . '</div><div class="ticket-stub">' . code_btn($_, $l, 1) . '</div></div>'
       . '<details class="terms"><summary>' . icon('info') . '<strong>' . T($l, 'b_terms') . '</strong>' . icon('plus', 'terms-x') . '</summary><p>' . esc($_->{terms}{$l}) . '</p></details></div>'
     } @offers;
+    $coupons = '<p class="bp-note">' . icon('info') . "<span><strong>$offer.</strong> $terms</span></p>" if $over;
     my $side_codes = join '', map { code_btn($_, $l, 1) } @offers;
     # seasons [{post, icon, ends "MM-DD", name, when}]: the brand's big sales with last year's dates; the next one by today's date is marked
     my %postby = map { $_->{key} => $_ } @PUB;
@@ -2657,7 +2669,9 @@ HTML
     my ($pos) = grep { $top[$_] eq $b } 0 .. $#top;
     my @same = defined $pos ? map { $top[($pos + $_) % @top] } 1 .. $#top : @top;   # the brands after this one, wrapping round
     my @rest = grep { $_->{category} ne $b->{category} } @BRANDS;
-    my @related = grep { defined } (@same, @rest)[0 .. 2];
+    my @more = (@same, @rest);
+    if ($over) { my %in = map { ($_ => 1) } regions($b->{region}), 'all'; @more = grep { grep { $in{$_} } regions($_->{region}) } @more }
+    my @related = grep { defined } @more[0 .. 2];
     my $catlinks = join '', (map { '<li><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></li>' } grep { $_ ne $b } @cat),
       ($b->{category} eq 'restaurants' ? map { '<li><a href="' . rest_url($_, $l) . '">' . Te($l, 'ro_h1', name => $_->{name}{$l}) . '</a></li>' } @RESTS : ()),
       ((grep { $_->{firstOrder} } @offers) ? '<li><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . T($l, 'fo_all') . '</a></li>' : ()),
@@ -2665,8 +2679,15 @@ HTML
     my $related = join '', map { ticket_li($_, $l) } @related;
     my $sidecats = join '', map { qq{<li><a href="} . path_for($l, '/promo-codes/') . qq{#$_"><span class="logo-tile">} . icon($CATICON{$_}) . '</span><span><b>' . esc($CATN{$_}{$l}) . '</b><small>' . ncodes($l, count_cat($_)) . '</small></span></a></li>' } @CATS;
     my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'c_h1'), path_for($l, '/promo-codes/')], [$name, $url]];
-    my $flag = $b->{exclusive} ? '<span class="pill pill-leaf">' . icon('gift') . T($l, 'exclusive') . '</span>' : '';
+    my $flag = $b->{exclusive} && !$over ? '<span class="pill pill-leaf">' . icon('gift') . T($l, 'exclusive') . '</span>' : '';
     my $count = $multi ? '<span class="pill">' . icon('tag') . $nn->($l, scalar @offers) . '</span>' : '';
+    my $how = $over ? '' : '<section aria-labelledby="how-title"><h2 id="how-title">' . Te($l, $nc ? 'b_how_nocode' : 'b_how', name => $name) . qq{</h2>\n<ol class="how">\n}
+      . ($nc && $b->{steps} ? join('', map { '<li><div><b>' . esc($_->[0]) . '</b><span>' . esc($_->[1]) . '</span></div></li>' } @{ $b->{steps}{$l} })
+        : $nc ? join('', map { '<li><div><b>' . T($l, "b_nst$_", where => $where) . '</b><span>' . T($l, $_ == 1 && !$b->{url} ? 'b_nst1p_self' : "b_nst${_}p") . '</span></div></li>' } 1 .. 3) : <<"STEPS") . "\n</ol></section>\n";
+<li><div><b>@{[ T($l, 'b_st1') ]}</b><span>@{[ @coded > 1 ? T($l, 'b_st1p_multi') : T($l, 'b_st1p', code => qq{<strong dir="ltr">$code</strong>}) ]}</span></div></li>
+<li><div><b>@{[ T($l, 'b_st2', where => $where) ]}</b><span>@{[ T($l, 'b_st2p') ]}</span></div></li>
+<li><div><b>@{[ T($l, 'b_st3') ]}</b><span>@{[ T($l, 'b_st3p') ]}</span></div></li>
+STEPS
     my $body = <<"HTML";
 <section class="page-hero brand-hero">
 <div class="wrap">
@@ -2675,12 +2696,12 @@ HTML
 <div class="bp-id"><span class="bp-logo"><span class="logo-tile">@{[ logo_img($b, $l, 104, 1) ]}</span>$verified</span>
 <div class="bp-head"><div class="pill-row"><span class="pill">@{[ icon($CATICON{$b->{category}}) ]}@{[ esc($CATN{$b->{category}}{$l}) ]}</span>$flag$count</div>
 <h1>@{[ $b->{seo}{$l}{h1} ? esc($b->{seo}{$l}{h1}) : Te($l, $nc ? 'b_h1_nocode' : @coded > 1 ? 'b_h1_multi' : 'b_h1', name => $name) ]}</h1></div></div>
-@{[ $b->{note} && $b->{note}{$l} ? '<div class="bp-lede"><p class="bp-note">' . icon('info') . '<span>' . esc($b->{note}{$l}) . '</span></p></div>' : '' ]}
+@{[ $b->{note} && $b->{note}{$l} ? '<div class="bp-lede"><p class="bp-note">' . icon('info') . '<span>' . md_inline($b->{note}{$l}, $l, { links => 0 }) . '</span></p></div>' : '' ]}
 <div class="coupons bp-coupons@{[ $multi ? ' multi' : '' ]}">
 $coupons
 @{[ $go ? qq{<div class="coupon-actions">$go</div>} : '' ]}
 </div>
-<ul class="bp-facts">$facts</ul>
+@{[ $over ? '' : qq{<ul class="bp-facts">$facts</ul>} ]}
 </div>
 </div>
 </section>
@@ -2689,40 +2710,31 @@ $coupons
 <article class="prose">
 $seasons
 $tips
-<section aria-labelledby="how-title"><h2 id="how-title">@{[ Te($l, $nc ? 'b_how_nocode' : 'b_how', name => $name) ]}</h2>
-<ol class="how">
-@{[ $nc && $b->{steps} ? join('', map { '<li><div><b>' . esc($_->[0]) . '</b><span>' . esc($_->[1]) . '</span></div></li>' } @{ $b->{steps}{$l} })
-  : $nc ? join('', map { '<li><div><b>' . T($l, "b_nst$_", where => $where) . '</b><span>' . T($l, $_ == 1 && !$b->{url} ? 'b_nst1p_self' : "b_nst${_}p") . '</span></div></li>' } 1 .. 3) : <<"STEPS" ]}
-<li><div><b>@{[ T($l, 'b_st1') ]}</b><span>@{[ @coded > 1 ? T($l, 'b_st1p_multi') : T($l, 'b_st1p', code => qq{<strong dir="ltr">$code</strong>}) ]}</span></div></li>
-<li><div><b>@{[ T($l, 'b_st2', where => $where) ]}</b><span>@{[ T($l, 'b_st2p') ]}</span></div></li>
-<li><div><b>@{[ T($l, 'b_st3') ]}</b><span>@{[ T($l, 'b_st3p') ]}</span></div></li>
-STEPS
-</ol></section>
-<section aria-labelledby="about-title"><h2 id="about-title">@{[ Te($l, 'b_about', name => $name) ]}</h2><p>@{[ esc($b->{about}{$l}) ]}</p></section>
+$how<section aria-labelledby="about-title"><h2 id="about-title">@{[ Te($l, 'b_about', name => $name) ]}</h2><p>@{[ esc($b->{about}{$l}) ]}</p></section>
 $bdd
 <section aria-labelledby="faq-title"><h2 id="faq-title">@{[ Te($l, $nc ? 'b_faq_nocode' : 'b_faq', name => $name) ]}</h2>@{[ faq_html(@qa) ]}
 <p class="note">@{[ Te($l, 'b_note', name => $name) ]}</p></section>
 </article>
 <aside class="side">
-<div class="side-card side-codes"><h2>@{[ Te($l, $nc ? 'b_side_nocode' : @coded > 1 ? 'b_side_codes' : 'b_side_code', name => $name) ]}</h2>$side_codes</div>
+@{[ $over ? '' : '<div class="side-card side-codes"><h2>' . Te($l, $nc ? 'b_side_nocode' : @coded > 1 ? 'b_side_codes' : 'b_side_code', name => $name) . "</h2>$side_codes</div>" ]}
 @{[ wa_cta($l, 1) ]}
 <div class="side-card"><h2>@{[ T($l, 'b_side_cats') ]}</h2><ul class="side-list">$sidecats</ul></div>
 </aside>
 </div>
 <section class="wrap section-tight" aria-labelledby="rel-title">
-<div class="section-head"><h2 class="h2" id="rel-title">@{[ T($l, 'b_related', cat => T($l, "cat_def_$b->{category}")) ]}</h2></div>
+<div class="section-head"><h2 class="h2" id="rel-title">@{[ T($l, $over ? 'b_related_over' : 'b_related', cat => T($l, "cat_def_$b->{category}")) ]}</h2></div>
 <ul class="ticket-list">$related</ul>
 <nav class="cat-links" aria-labelledby="cat-links-title"><h3 id="cat-links-title">@{[ T($l, 'b_all_cat', cat => T($l, "cat_def_$b->{category}")) ]}</h3><ul>$catlinks</ul></nav>
 </section>
 @{[ (grep { $_ eq 'eg' || $_ eq 'all' } ref $b->{region} ? @{ $b->{region} } : $b->{region} // 'eg') ? guide_for($l, $b->{key}, $b->{category} eq 'restaurants') : '' ]}
 HTML
-    # sitemap date: this brand's own data and day deals, plus the days the page changed by itself (an extra offer past its
+    # sitemap date: this brand's own data and day deals, plus the days the page changed by itself (its "next" block, an extra offer past its
     # "until", the title's month on the 1st of the next month, the "checked" line 45 days after the check)
-    my @lm = ($BRAND_DATES{"$b->{key}/$l"} // $DATA_DATE, $b->{lastVerified}, (@bdd ? $DD_DATES{"$b->{key}/$l"} // $DD_DATE : ()),
+    my @lm = ($BRAND_DATES{"$b->{key}/$l"} // $DATA_DATE, $b->{lastVerified}, $b->{switched}, (@bdd ? $DD_DATES{"$b->{key}/$l"} // $DD_DATE : ()),
       map { add_days($_->{until}, 1) } grep { ($_->{until} // '') =~ /^\d{4}-\d\d-\d\d$/ } @{ $b->{moreCodes} // [] });
     if (($b->{lastVerified} // '') =~ /^(\d{4})-(\d\d)-\d\d$/) { push @lm, ($2 == 12 ? sprintf('%04d-01-01', $1 + 1) : sprintf('%04d-%02d-01', $1, $2 + 1)), add_days($b->{lastVerified}, 46) }
     layout(lang => $l, key => "/$b->{slug}/", title => $title, desc => $b->{seo}{$l}{description}, body => $body, nav => 'codes',
-      crumbs => $crumbs, og => "/img/og/$b->{key}-$l.png", about => { '@type' => 'Brand', name => $b->{name}{en}, alternateName => $b->{name}{ar} },
+      crumbs => $crumbs, og => '/img/og/' . ($over ? 'codes' : $b->{key}) . "-$l.png", about => { '@type' => 'Brand', name => $b->{name}{en}, alternateName => $b->{name}{ar} },
       ld => [ faq_ld(@qa) ], lastmod => (sort grep { $_ && $_ le $TODAY } @lm)[-1]);
   }
 

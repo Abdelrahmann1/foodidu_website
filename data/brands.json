@@ -117,7 +117,7 @@
           "description": "كود خصم نون مصر WK32 مجرّب: خصم 10% للعملاء الجدد حتى 50 جنيهاً، و5% للعملاء الحاليين حتى 25 جنيهاً، ويمكن استخدامه أكثر من مرة. انسخ الكود ووفّر."
         }
       },
-      "note": { "en": "This code is for noon Egypt. In Saudi Arabia and the GCC, use the noon GCC code.", "ar": "هذا الكود لنون مصر. إذا كنت تطلب من السعودية أو الخليج، فاستخدم كود نون الخليج." },
+      "note": { "en": "This code is for noon Egypt only. In Saudi Arabia or the GCC? See [our noon GCC page](brand:noon).", "ar": "هذا الكود لنون مصر فقط. إذا كنت تطلب من السعودية أو الخليج، فراجع [صفحة نون الخليج](brand:noon)." },
       "tips": {
         "en": [
           ["gift", "New or existing customer?", "New noon Egypt customers get 10% off up to EGP 50, and existing customers 5% off up to EGP 25."],
@@ -182,6 +182,39 @@
         { "q": { "en": "Does the noon code NROH work on noon Food or noon Minutes?", "ar": "هل كود نون NROH يعمل على نون فود أو نون مينتس؟" },
           "a": { "en": "No. NROH is a noon.com shopping code for Saudi Arabia and the UAE: it covers products you buy on noon.com and in the noon app, such as fashion, beauty, electronics, home and groceries sold on noon. noon Food restaurant orders and noon Minutes deliveries are not part of it.", "ar": "لا. كود NROH كود تسوق من نون في السعودية والإمارات: يشمل المنتجات التي تشتريها من موقع noon.com وتطبيق نون، مثل الأزياء والتجميل والإلكترونيات والمنزل والبقالة المباعة على نون. طلبات المطاعم من نون فود وتوصيلات نون مينتس ليست ضمنه." } }
       ],
+      "next": {
+        "_help": "NROH is valid until 2026-12-31 (noon's affiliate dashboard) and no code after it is known. From this day the page says there is no code now, and noon GCC leaves the lists, the articles and the app (see \"ended\" in README). A new code goes in \"code\" above, with its texts; this block then no longer applies, because it only follows NROH. If noon extends NROH itself, delete this block.",
+        "from": "2027-01-01",
+        "after": "NROH",
+        "ended": true,
+        "offer": { "en": "No noon code for Saudi Arabia and the GCC right now", "ar": "لا يوجد كود لنون في السعودية والخليج حالياً" },
+        "terms": {
+          "en": "Our last code ended on 31 December 2026. When we have a new one, you will find it here with its conditions.",
+          "ar": "آخر كود لدينا انتهى يوم 31 ديسمبر 2026. عندما يتوفر كود جديد ستجده هنا مع شروطه."
+        },
+        "faq": [
+          { "q": { "en": "Is there a noon promo code for Saudi Arabia and the UAE now?", "ar": "هل يوجد كود خصم نون للسعودية والإمارات الآن؟" },
+            "a": { "en": "Not on Foodidu at the moment. Our last noon code for the GCC ended on 31 December 2026, and a new one will be on this page when we have it.", "ar": "ليس على Foodidu حالياً. آخر كود لنون في الخليج انتهى يوم 31 ديسمبر 2026، وعندما يتوفر كود جديد ستجده في هذه الصفحة." } },
+          { "q": { "en": "Is there a code for noon Food or noon Minutes?", "ar": "هل يوجد كود لنون فود أو نون مينتس؟" },
+            "a": { "en": "No, Foodidu has no code for noon Food restaurant orders or noon Minutes deliveries.", "ar": "لا، ليس لدى Foodidu كود لطلبات المطاعم من نون فود أو لتوصيلات نون مينتس." } },
+          { "q": { "en": "Can I use the noon Egypt code in Saudi Arabia or the UAE?", "ar": "هل أستخدم كود نون مصر في السعودية أو الإمارات؟" },
+            "a": { "en": "The code on our noon Egypt page is for orders on noon Egypt only.", "ar": "الكود الموجود في صفحة نون مصر مخصص للطلبات من نون مصر فقط." } }
+        ],
+        "about": {
+          "en": "noon is one of the largest online shopping platforms in the Middle East, selling electronics, fashion, beauty, home goods and groceries. Foodidu has no code for noon in Saudi Arabia and the GCC at the moment. noon Egypt has a page of its own on Foodidu.",
+          "ar": "نون من أكبر منصات التسوق أونلاين في الشرق الأوسط، وتبيع الإلكترونيات والأزياء ومنتجات التجميل والمنزل والبقالة. ليس لدى Foodidu كود لنون في السعودية والخليج حالياً، ولنون مصر صفحة خاصة بها على Foodidu."
+        },
+        "seo": {
+          "en": {
+            "title": "noon Promo Code Saudi Arabia & UAE", "h1": "noon promo code Saudi Arabia & UAE",
+            "description": "Foodidu has no noon promo code for Saudi Arabia and the UAE right now: the last one ended on 31 December 2026. See the codes that work in the GCC today."
+          },
+          "ar": {
+            "title": "كود خصم نون السعودية والإمارات والخليج", "h1": "كود خصم نون السعودية والإمارات",
+            "description": "لا يوجد كود خصم نون للسعودية والإمارات على Foodidu حالياً، وآخر كود انتهى يوم 31 ديسمبر 2026. شاهد الأكواد التي تعمل في الخليج اليوم."
+          }
+        }
+      },
       "about": {
         "en": "noon is one of the largest online shopping platforms in the Middle East, selling electronics, fashion, beauty, home goods and groceries. Use code NROH for 10% cashback on your noon orders, up to 75 SAR.",
         "ar": "نون من أكبر منصات التسوق أونلاين في الشرق الأوسط، وتبيع الإلكترونيات والأزياء ومنتجات التجميل والمنزل والبقالة. استخدم كود NROH للحصول على كاش باك 10% على طلباتك من نون، بحد أقصى 75 ريال."
@@ -600,38 +633,6 @@
         "ar": {
           "title": "كود خصم وبرومو كود أبو عوف: خصم 20% على أول طلب",
           "description": "كود خصم أبو عوف ABUAUF20: خصم 20% على أول طلب من المكسرات والفواكه المجففة والبن والسناكس الصحية في مصر. انسخ الكود ووفّر."
-        }
-      }
-    },
-    {
-      "key": "senem",
-      "slug": "Senem-PromoCode",
-      "name": { "en": "Senem", "ar": "سنيم" },
-      "logo": "senem.webp",
-      "code": "FOODIDU10",
-      "category": "groceries",
-      "region": "eg",
-      "exclusive": true,
-      "featured": true,
-      "url": "https://www.senem-eg.com/discount/FOODIDU10",
-      "urlLabel": { "en": "Open the discount link", "ar": "افتح رابط الخصم" },
-      "lastVerified": "2026-09-29",
-      "badge": { "en": ["10%", "off"], "ar": ["10%", "خصم"] },
-      "offer": { "en": "10% off premium groceries", "ar": "خصم 10% على البقالة المميزة" },
-      "terms": { "en": "10% off your order on Senem. The discount link applies the code for you.", "ar": "خصم 10% على طلبك من سنيم. رابط الخصم يطبّق الكود تلقائياً." },
-      "where": { "en": "the Senem website", "ar": "موقع سنيم" },
-      "about": {
-        "en": "Senem is an online premium grocery store in Egypt. Copy the Foodidu code for 10% off, or open the discount link and the code is applied to your cart automatically.",
-        "ar": "سنيم متجر بقالة مميزة أونلاين في مصر. انسخ كود Foodidu للحصول على خصم 10%، أو افتح رابط الخصم ليتم تطبيق الكود على سلتك تلقائياً."
-      },
-      "seo": {
-        "en": {
-          "title": "Senem Promo Code: 10% Off Premium Groceries in Egypt",
-          "description": "Senem discount code FOODIDU10 gives you 10% off premium groceries in Egypt. Copy the code or use the direct discount link."
-        },
-        "ar": {
-          "title": "كود خصم وبرومو كود سنيم: 10% على البقالة المميزة",
-          "description": "كود خصم سنيم FOODIDU10 يمنحك خصم 10% على البقالة المميزة في مصر. انسخ الكود أو استخدم رابط الخصم المباشر."
         }
       }
     },
@@ -1350,7 +1351,7 @@
       "slug": "Tazah-PromoCode",
       "name": { "en": "Tazah", "ar": "طازة" },
       "logo": "tazah.webp",
-      "code": "FIRST",
+      "code": "FIRST1",
       "category": "groceries",
       "region": "eg",
       "exclusive": false,
@@ -1358,26 +1359,25 @@
       "featured": false,
       "url": "https://tazah.co/",
       "urlLabel": { "en": "Shop on Tazah", "ar": "تسوّق من طازة" },
-      "lastVerified": "2026-10-12",
-      "badge": { "en": ["20%", "off"], "ar": ["20%", "خصم"] },
-      "offer": { "en": "20% off your first order, up to 300 EGP", "ar": "خصم 20% على أول أوردر بحد أقصى 300 جنيه" },
+      "badge": { "en": ["10%", "off"], "ar": ["10%", "خصم"] },
+      "offer": { "en": "10% off your first order, up to 300 EGP", "ar": "خصم 10% على أول أوردر بحد أقصى 300 جنيه" },
       "terms": {
-        "en": "20% off everything in the Tazah app on your first order, up to 300 EGP off. Enter the code when you pay.",
-        "ar": "خصم 20% على كل المنتجات في تطبيق طازة على أول أوردر، بحد أقصى خصم 300 جنيه. اكتب الكود عند الدفع."
+        "en": "10% off your first order on tazah.co, up to 300 EGP off. Enter the code at checkout.",
+        "ar": "خصم 10% على أول أوردر من موقع tazah.co، بحد أقصى خصم 300 جنيه. اكتب الكود عند الدفع."
       },
-      "where": { "en": "the Tazah app", "ar": "تطبيق طازة" },
+      "where": { "en": "the Tazah website", "ar": "موقع طازة" },
       "about": {
-        "en": "Tazah is an online grocery app in Egypt for fresh fruit, vegetables, meat, poultry and bakery, delivered to your home. Its first-order code FIRST gives you 20% off, up to 300 EGP.",
-        "ar": "طازة تطبيق بقالة أونلاين في مصر للخضار والفاكهة واللحوم والفراخ والمخبوزات، ويوصّل طلبك إلى البيت. كود أول أوردر FIRST يمنحك خصم 20% بحد أقصى 300 جنيه."
+        "en": "Tazah is an online grocery store in Egypt for fresh fruit, vegetables, meat, poultry and bakery, delivered to your home. Its first-order code FIRST1 gives you 10% off, up to 300 EGP.",
+        "ar": "طازة متجر بقالة أونلاين في مصر للخضار والفاكهة واللحوم والفراخ والمخبوزات، ويوصّل طلبك إلى البيت. كود أول أوردر FIRST1 يمنحك خصم 10% بحد أقصى 300 جنيه."
       },
       "seo": {
         "en": {
-          "title": "Tazah Promo Code FIRST: 20% Off Your First Order",
-          "description": "Tazah promo code FIRST gives you 20% off your first order on the Tazah app for fruit, vegetables and meat in Egypt, up to 300 EGP. Copy the code at checkout."
+          "title": "Tazah Promo Code FIRST1: 10% Off Your First Order",
+          "description": "Tazah promo code FIRST1 gives you 10% off your first order of fruit, vegetables and meat on tazah.co in Egypt, up to 300 EGP. Copy the code for checkout."
         },
         "ar": {
-          "title": "كود خصم وبرومو كود طازة FIRST: 20% على أول أوردر",
-          "description": "كود خصم طازة FIRST يمنحك خصم 20% على أول أوردر من تطبيق طازة للخضار والفاكهة واللحوم في مصر، بحد أقصى 300 جنيه. انسخ الكود واستخدمه عند الدفع."
+          "title": "كود خصم وبرومو كود طازة FIRST1: 10% على أول أوردر",
+          "description": "كود خصم طازة FIRST1 يمنحك خصم 10% على أول أوردر من موقع طازة للخضار والفاكهة واللحوم في مصر، بحد أقصى 300 جنيه. انسخ الكود واستخدمه عند الدفع."
         }
       }
     },
@@ -1517,13 +1517,13 @@
         {
           "code": "",
           "noCode": true,
-          "badge": { "en": ["899 EGP", "box of 4"], "ar": ["899 جنيه", "بوكس 4"] },
-          "offer": { "en": "Four in the Box: 4 sandwiches (200 g) + 4 fries + 4 drinks for 899 EGP", "ar": "فور إن ذا بوكس: 4 ساندوتشات 200 جم + 4 بطاطس + 4 مشروبات بـ 899 جنيه" },
+          "badge": { "en": ["920 EGP", "box of 4"], "ar": ["920 جنيه", "بوكس 4"] },
+          "offer": { "en": "Four in the Box: 4 sandwiches (200 g) + 4 fries + 4 drinks for 920 EGP", "ar": "فور إن ذا بوكس: 4 ساندوتشات 200 جم + 4 بطاطس + 4 مشروبات بـ 920 جنيه" },
           "terms": {
-            "en": "4 sandwiches (200 g), 4 fries and 4 soft drinks for 899 EGP including tax on the Buffalo Burger website. Available in branches, takeaway, on the website and app, and on the hotline 19914.",
-            "ar": "4 ساندوتشات 200 جرام و4 بطاطس و4 مشروبات بـ 899 جنيه شامل الضريبة على موقع بافلو برجر. العرض متاح في الفروع والتيك أواي والموقع والتطبيق والخط الساخن 19914."
+            "en": "4 sandwiches (200 g), 4 fries and 4 soft drinks for 920 EGP including tax on the Buffalo Burger website. Available in branches, takeaway, on the website and app, and on the hotline 19914.",
+            "ar": "4 ساندوتشات 200 جرام و4 بطاطس و4 مشروبات بـ 920 جنيه شامل الضريبة على موقع بافلو برجر. العرض متاح في الفروع والتيك أواي والموقع والتطبيق والخط الساخن 19914."
           },
-          "lastVerified": "2026-10-07"
+          "lastVerified": "2026-12-24"
         }
       ],
       "about": {

@@ -51,6 +51,12 @@ The website's main focus is codes and offers (the owner's choice, December 2026)
 3. A new brand needs a unique `key` and `slug` (the URL, e.g. `KFC-PromoCode`), a logo in `static/img/brands/`, and share images. Run `perl tools/serve.pl`, open `http://localhost:5000/__tools/assets.html`, add the logo to the `LOGOS` list and click **Generate all**.
 4. Build, audit, preview, deploy. (Or do all of this from foodidu.com/dashboard/ > إدارة المحتوى, see below.)
 
+**A code that changes or ends on a known day** gets a `next` block in its brand: `"from": "YYYY-MM-DD"` and only the fields that change (`code`, `badge`, `offer`, `terms`, `about`, `seo` …). The nightly build puts them in place of the current ones on that day (Cairo time).
+
+- A code that ends with no new one after it: `"ended": true`, with an `offer`, `terms`, `about`, `faq` and `seo` that say so. The page keeps its address and says that there is no code now; the brand leaves every list, the search, the articles' code cards and the app's feed.
+- `"after": "CODE"`: the block works only while `CODE` is still the brand's code, so it never replaces a newer one.
+- The dashboard keeps a `next` block but has no field for it, and the share images (`static/img/og/`) are not redrawn at night: draw them again after the switch.
+
 ### Add a day deal (an offer that repeats on a weekday)
 
 Add an entry to `data/day-deals.json`: `days` (`sat sun mon tue wed thu fri`), `brand` (a key from `brands.json`, or `name`/`logo` for a brand without a page), `title`, `details`, the official `source` link and `lastChecked`. The deal shows on the home page, on `/day-deals/` (grouped by day, with FAQ) and on the brand's page, and is highlighted automatically on its day (Cairo time). Only add deals you can link to an official source. The card is the offer card described below, with the day in a small calendar; the logo of a brand without a page comes from `data/vendor-logos.json`.
