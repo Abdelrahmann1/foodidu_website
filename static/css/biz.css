@@ -1187,3 +1187,10 @@ body.bz-ag .ag-contact .form-card { border: 0; box-shadow: 0 40px 80px -30px rgb
   .ag-ring, .ag-panel, .ag-panel > img, .ag-panel-more, .ag-masonry img, .ag-work-card .fw-shot img, .ag-go, .ag-toolgrid a, body.bz-ag .bz-btn, body.bz-ag .bz-cards li { transition: none; }
 }
 @media print { .ag-wall, .ag-mq-wrap, .ag-ring, .ag-filter, .ag-gal-foot .bz-btn { display: none; } .ag-masonry.clip .ag-late { display: list-item; } }
+
+/* /business/pay/: the payment code form */
+.bz-pay { max-width: 520px; margin-inline: auto; display: grid; gap: 18px; }
+.bz-pay input[name="code"] { text-align: center; letter-spacing: .06em; font-size: 1.1rem; }
+.bz-pay .bz-btn { width: 100%; justify-content: center; }
+body.bz-ag .bz-pay .qr-private, body.bz-ag .bz-pay .qr-private span { color: var(--ag-ink-2); }
+body.bz-ag .bz-pay .qr-private .icon { color: var(--ag-leaf); }

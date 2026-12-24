@@ -1186,7 +1186,7 @@ sub biz_chrome {
     . '<nav aria-label="' . T($l, 'biz_foot_svc') . '"><h2>' . T($l, 'biz_foot_svc') . '</h2><ul>' . join('', map { '<li><a href="' . path_for($l, "/business/$_->{key}/") . '">' . esc($_->{name}{$l}) . '</a></li>' } @svc)
     . ($BIZ->{tool} ? '<li><a href="' . path_for($l, '/business/qr-menu-generator/') . '">' . esc($BIZ->{tool}{name}{$l}) . '</a></li>' : '')
     . join('', map { '<li><a href="' . path_for($l, "/business/$_->{key}/") . '">' . esc($_->{name}{$l}) . '</a></li>' } @{ $BIZ->{audiences} // [] }, @{ $BIZ->{guides} // [] })
-    . qq{<li><a href="$b#plans">} . T($l, 'biz_nav_plans') . '</a></li></ul></nav>'
+    . qq{<li><a href="$b#plans">} . T($l, 'biz_nav_plans') . '</a></li><li><a href="' . path_for($l, '/business/pay/') . '" rel="nofollow">' . ($l eq 'ar' ? 'ادفع بكود الدفع' : 'Pay with a code') . '</a></li></ul></nav>'
     . '<nav aria-label="Foodidu"><h2>Foodidu</h2><ul><li><a href="' . path_for($l, '/') . '">' . T($l, 'biz_foot_main') . '</a></li><li><a href="' . path_for($l, '/privacy-policy/') . '">' . T($l, 'privacy') . '</a></li>'
     . '<li><a href="' . path_for($l, '/terms-and-conditions/') . '">' . T($l, 'terms') . '</a></li></ul></nav>'
     . qq{</div><p class="bz-foot-bottom">© $YEAR Foodidu Business} . ($lastmod ? '<span class="bz-updated">' . T($l, 'updated', date => qq{<time datetime="$lastmod">} . fmt_date($l, $lastmod) . '</time>') . '</span>' : '') . '</p></div></footer>'
@@ -3139,6 +3139,24 @@ $cats
         og => "/img/og/biz-qr-menu-$l.jpg", styles => [asset('/css/menu-demo.css')], scripts => [asset('/js/qr.js'), asset('/js/menu-demo.js')],
         fd => { md => { items => \%items, suggestions => { map { my $k = $_; ($k => { add => $M->{suggestions}{$k}{add}, t => $M->{suggestions}{$k}{title}{$l}, x => $M->{suggestions}{$k}{text}{$l} }) } keys %{ $M->{suggestions} } },
           ui => { map { ($_ => $M->{ui}{$_}{$l}) } grep { $_ ne 'tags' } keys %{ $M->{ui} } }, stamps => $lo->{stamps}, start => $lo->{start} + 0, lang => $l } });
+    }
+
+    # where a restaurant pays for a service with the code the team sent it. The form only hands the code to app.foodidu.com/pay
+    # (foodidu-mobile-dashbaord, docs/PAYMENTS.md), which knows the price and opens XPay's page: no key, price or card data here.
+    {
+      my $ar = $l eq 'ar';
+      my $purl = path_for($l, '/business/pay/');
+      my $h1 = $ar ? 'ادفع لفوديدو بزنس' : 'Pay Foodidu Business';
+      my $lede = $ar ? 'اكتب كود الدفع اللي بعتهولك فريق فوديدو، وهتشوف الخدمة والمبلغ قبل ما تدفع.' : 'Enter the payment code the Foodidu team sent you. You will see the service and the amount before you pay.';
+      my $crumbs = [[T($l, 'home'), path_for($l, '/')], ['Foodidu Business', $burl], [$h1, $purl]];
+      my $body = qq{<section class="bz-hero" aria-labelledby="pay-h1"><div class="wrap qr-head">} . crumbs_html($l, $crumbs) . qq{<h1 id="pay-h1">$h1</h1><p class="bz-lede">$lede</p></div></section>
+<section class="bz-sec"><div class="wrap"><form class="bz-pay" action="https://app.foodidu.com/pay" method="get">}
+        . ($ar ? '' : '<input type="hidden" name="lang" value="en">')
+        . '<div class="field"><label for="pay-code">' . ($ar ? 'كود الدفع' : 'Payment code') . '</label><input id="pay-code" name="code" type="text" dir="ltr" required maxlength="200" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="pay-hint"><span class="hint" id="pay-hint">'
+        . ($ar ? 'الكود 16 حرف ورقم. تقدر كمان تلصق اللينك كله.' : 'The code has 16 letters and numbers. You can also paste the whole link.') . '</span></div>'
+        . '<button class="bz-btn bz-pri" type="submit">' . ($ar ? 'كمّل للدفع' : 'Continue to payment') . '</button>'
+        . '<p class="qr-private">' . icon('shield') . '<span>' . ($ar ? 'الدفع بيتم على صفحة XPay الآمنة. فوديدو مش بتشوف ولا بتحفظ بيانات كارتك.' : 'You pay on XPay’s secure page. Foodidu never sees or stores your card details.') . '</span></p></form></div></section>';
+      layout(lang => $l, key => '/business/pay/', title => "$h1 | Foodidu", desc => $lede, body => $body, skin => 'biz', noindex => 1, crumbs => $crumbs, og => "/img/og/biz-qr-menu-$l.jpg");
     }
 
     # the free QR code tool: the restaurant pastes its menu link and gets a code + a table card (static/js/qr.js and qr-tool.js, all in the browser)
