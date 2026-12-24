@@ -42,9 +42,11 @@
         }
       ],
       "next": {
-        "_help": "From this day the fields below replace the ones above (the nightly build switches them). Rabbit sent Rabbit20 on 2026-12-21, valid 2027-01-01 to 2027-12-31, for new customers.",
+        "_help": "From this day the fields below replace the ones above (the nightly build switches them), while the code above is still the one in \"after\". \"og\" is the share image drawn for the new code. Rabbit sent Rabbit20 on 2026-12-21, valid 2027-01-01 to 2027-12-31, for new customers.",
         "from": "2027-01-01",
+        "after": "RabbitFood4",
         "code": "Rabbit20",
+        "og": "rabbit-rabbit20",
         "badge": { "en": ["20%", "off"], "ar": ["20%", "خصم"] },
         "offer": { "en": "20% off your first order, up to 100 EGP", "ar": "خصم 20% على أول طلب بحد أقصى 100 جنيه" },
         "terms": {

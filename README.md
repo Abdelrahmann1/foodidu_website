@@ -33,7 +33,7 @@ While designing, `QUICK=1 perl tools/build.pl` builds everything but the best-pl
 
 ### The home page: codes first, then offers
 
-The website's main focus is codes and offers (the owner's choice, December 2026), so the home page is in this order: the headline with the search box, links to the codes and offers with how many each holds, and the three code cards (`heroCodes` in `data/home.json`); the featured partner, if any; the top codes; the season's banner; the offers, with a link per kind of food; the day deals; every brand; WhatsApp; the best places by area; the app; the blog, when it has an article about food; the note to restaurants; and the FAQ. Keep anything else below the offers. The FAQ is the last section of a page (the owner's choice, December 2026).
+The website's main focus is codes and offers (the owner's choice, December 2026), so the home page is in this order: the headline with the search box, links to the codes and offers with how many each holds, and the three code cards (`heroCodes` in `data/home.json`: noon Egypt, Rabbit and Waffarha, the owner's choice on 24 December 2026); the featured partner, if any; the top codes; the season's banner; the offers, with a link per kind of food; the day deals; every brand; WhatsApp; the best places by area; the app; the blog, when it has an article about food; the note to restaurants; and the FAQ. Keep anything else below the offers. The FAQ is the last section of a page (the owner's choice, December 2026).
 
 - **Top codes** are the brands marked `featured` in `brands.json` and as many restaurants, in turns, so the list is not all shopping: 12 on a computer, 8 on a phone. On phones and tablets the three hero cards are right above them, so the list leaves those out and shows the codes that follow.
 - **Search** finds the codes (in the page), the offers and the best-places pages ("pizza maadi"): `/js/offers-<language>.<hash>.json`, written by the build from `data/offers.json` and `data/places.json` and fetched when someone uses the search box. "All results" opens `/offers/?q=…`.
@@ -55,7 +55,8 @@ The website's main focus is codes and offers (the owner's choice, December 2026)
 
 - A code that ends with no new one after it: `"ended": true`, with an `offer`, `terms`, `about`, `faq` and `seo` that say so. The page keeps its address and says that there is no code now; the brand leaves every list, the search, the articles' code cards and the app's feed.
 - `"after": "CODE"`: the block works only while `CODE` is still the brand's code, so it never replaces a newer one.
-- The dashboard keeps a `next` block but has no field for it, and the share images (`static/img/og/`) are not redrawn at night: draw them again after the switch.
+- `"og": "rabbit-rabbit20"`: the new code's share images, which can't be drawn at night. With this line in the block, **Generate all** (see above) also draws `static/img/og/rabbit-rabbit20-en.png` and `-ar.png`, and the brand's pages use them from the day of the switch. Every build stops if they are missing.
+- The dashboard keeps a `next` block but has no field for it, so after the switch it still shows the old code. Move the new fields into the main ones, delete the block, and draw the share images again.
 
 ### Add a day deal (an offer that repeats on a weekday)
 

@@ -123,7 +123,10 @@ async function og(pattern, face, data) {
   for (const r of rests) logos[r.key] = await load(`/__static/img/brands/${r.logo}`);
   const CAT = data.categories;
   const jobs = sectionJobs(data.brands);   // all in art.js, shared with the dashboard
-  for (const b of data.brands) jobs.push(...ogJobs(b, "brand"));
+  for (const b of data.brands) {
+    jobs.push(...ogJobs(b, "brand"));
+    if (b.next && b.next.og) for (const j of ogJobs({ ...b, ...b.next }, "brand")) jobs.push({ ...j, file: `${b.next.og}-${j.lang}` });   // the code that takes over on a later day
+  }
   for (const r of rests) jobs.push(...ogJobs(r, "restaurant"));
   for (const j of jobs) await save(`static/img/og/${j.file}.png`, drawOg(j, pattern, face, logos, CAT), "image/png");
 }

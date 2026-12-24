@@ -252,9 +252,13 @@ my @POSTS = -f $BLOG_FILE ? @{ JSON::PP->new->utf8->decode(slurp($BLOG_FILE, 1))
 my @PUB = sort { $b->{published} cmp $a->{published} } grep { ($_->{status} // '') eq 'published' } @POSTS;   # published articles, newest first
 # A brand can carry its next code in "next" (with "from": YYYY-MM-DD): from that day its fields replace the current ones.
 # The nightly build makes the switch, so a partner's new code goes live on its first valid day. With "after" (a code) the switch
-# is only for the brand while it still has that code, so it never overwrites a newer one.
+# is only for the brand while it still has that code, so it never overwrites a newer one. "og" names the share images drawn for
+# the new code: every build looks for them, so that a missing one shows now and not on the night of the switch.
 for my $b (@BRANDS) {
   my $n = $b->{next} or next;
+  if (my $og = $n->{og}) {
+    for my $f (map { "static/img/og/$og-$_.png" } @LANGS) { -f "$ROOT/$f" or die qq{data/brands.json: "$b->{key}" has no $f for its next code (tools/assets.html draws it)\n} }
+  }
   next if ($n->{from} // "9999") gt $TODAY || ($n->{after} // $b->{code} // '') ne ($b->{code} // '');
   $b->{$_} = $n->{$_} for grep { !/^(_help|from|after)$/ } keys %$n;
   $b->{switched} = $n->{from}; delete $b->{next};
@@ -939,6 +943,7 @@ sub deal_html {
   return $l eq 'ar' ? qq{<p class="$cls"><span>$small</span><b dir="auto">$big</b></p>} : qq{<p class="$cls"><b dir="auto">$big</b><span>$small</span></p>};
 }
 sub brand_url { my ($b, $l) = @_; path_for($l, "/$b->{slug}/") }
+sub brand_og { my ($b, $l) = @_; '/img/og/' . ($b->{ended} ? 'codes' : $b->{og} // $b->{key}) . "-$l.png" }   # share image; a code that came from "next" has its own
 # Home "Every brand on Foodidu": a small tile per brand or restaurant (logo, name, discount) linking to its page.
 sub brand_tile {
   my ($url, $logo, $name, $deal, $flag) = @_;
@@ -2734,7 +2739,7 @@ HTML
       map { add_days($_->{until}, 1) } grep { ($_->{until} // '') =~ /^\d{4}-\d\d-\d\d$/ } @{ $b->{moreCodes} // [] });
     if (($b->{lastVerified} // '') =~ /^(\d{4})-(\d\d)-\d\d$/) { push @lm, ($2 == 12 ? sprintf('%04d-01-01', $1 + 1) : sprintf('%04d-%02d-01', $1, $2 + 1)), add_days($b->{lastVerified}, 46) }
     layout(lang => $l, key => "/$b->{slug}/", title => $title, desc => $b->{seo}{$l}{description}, body => $body, nav => 'codes',
-      crumbs => $crumbs, og => '/img/og/' . ($over ? 'codes' : $b->{key}) . "-$l.png", about => { '@type' => 'Brand', name => $b->{name}{en}, alternateName => $b->{name}{ar} },
+      crumbs => $crumbs, og => brand_og($b, $l), about => { '@type' => 'Brand', name => $b->{name}{en}, alternateName => $b->{name}{ar} },
       ld => [ faq_ld(@qa) ], lastmod => (sort grep { $_ && $_ le $TODAY } @lm)[-1]);
   }
 
@@ -3749,7 +3754,7 @@ $season
 </article>
 </div>
 HTML
-  layout(lang => $l, key => "/offer/$p->{slug}/", title => $p->{title}, desc => $p->{description}, body => $body, noindex => 1, nolang => 1, og => "/img/og/$b->{key}-$l.png");
+  layout(lang => $l, key => "/offer/$p->{slug}/", title => $p->{title}, desc => $p->{description}, body => $body, noindex => 1, nolang => 1, og => brand_og($b, $l));
   print 'Built ' . path_for($l, "/offer/$p->{slug}/") . " (ad landing, noindex)\n";
 }
 

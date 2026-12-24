@@ -334,7 +334,7 @@ ul, ol { margin: 0; padding: 0; }
   .hero-art { --R: 185px; }
   .orbit { display: none; }
   .stack .mini { width: 300px; }
-  .sticker { left: auto; right: -14px; top: -24px; bottom: auto; width: 100px; height: 100px; }
+  .hero-art .sticker { left: auto; right: -14px; top: -24px; bottom: auto; width: 100px; height: 100px; }   /* over the general .sticker rule further down, or Didu covers the first card's "Exclusive" */
 }
 @media (prefers-reduced-motion: reduce) { .orbit li { animation: none; } .orbit a { transition: none; } }
 [dir="rtl"] .stack .mini { --flip: -1; }
