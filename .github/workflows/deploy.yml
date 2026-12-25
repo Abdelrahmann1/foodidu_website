@@ -12,7 +12,7 @@ concurrency:
   group: deploy-live
   cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write   # only for the release "server-build"
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -33,6 +33,29 @@ jobs:
         run: perl tools/build.pl
       - name: SEO audit (a failure stops the deploy)
         run: perl tools/seo-audit.pl
+      # The same build for foodidu.com's own server: it looks for a newer latest.json every minute (web/publish.mjs of the
+      # dashboard). latest.json goes up last, so it never names an archive that is not there yet. A failure here must not
+      # stop the Firebase deployment.
+      - name: Hand the build to the own server
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          time=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          name="site-$(date -u -d "$time" +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}.tar.gz"
+          out=$(mktemp -d)
+          tar -czf "$out/$name" firebase.json public
+          printf '{"commit":"%s","time":"%s","name":"%s","size":%s,"sha256":"%s"}\n' "$GITHUB_SHA" "$time" "$name" \
+            "$(stat -c %s "$out/$name")" "$(sha256sum "$out/$name" | cut -d ' ' -f 1)" > "$out/latest.json"
+          gh release view server-build --json tagName > /dev/null 2>&1 ||
+            gh release create server-build --prerelease --title "Build for the own server" --notes "Written by the workflow Build and deploy. Not a version to download."
+          gh release upload server-build "$out/$name"
+          gh release upload server-build "$out/latest.json" --clobber
+          # The newest archives stay, in case the server is fetching the one before right now.
+          gh release view server-build --json assets --jq '.assets[].name | select(startswith("site-"))' | sort -r | tail -n +4 |
+            while read -r old; do gh release delete-asset server-build "$old" --yes; done
       - name: Check the deploy key
         env:
           KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
