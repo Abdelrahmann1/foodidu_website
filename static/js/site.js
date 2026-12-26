@@ -55,6 +55,54 @@
     onScroll();
   }
 
+  /* ---------- best places: what is open now, and the rest of a long list ---------- */
+  (function () {
+    var cut = document.querySelector(".best-list.cut"), more = document.querySelector(".best-more"), btn = document.querySelector(".best-open");
+    function all() { if (cut) cut.classList.remove("cut"); if (more) more.hidden = true; }
+    if (more) more.addEventListener("click", function () { var next = cut && cut.children[7]; all(); var a = next && next.querySelector("a"); if (a) a.focus({ preventScroll: true }); });
+    function toHash() { var el = /^#p-\w+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); if (el && cut && cut.contains(el)) { all(); el.scrollIntoView(); } }
+    toHash(); window.addEventListener("hashchange", toHash);
+    if (!btn) return;
+    var D = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"], now;
+    try {
+      now = {};
+      new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).forEach(function (x) { now[x.type] = x.value; });
+    } catch (e) { return; }
+    var today = D.indexOf(now.weekday), min = (+now.hour % 24) * 60 + +now.minute;
+    if (today < 0 || isNaN(min)) return;
+    function clock(t, half) { var m = /^(\d+)(?::(\d+))?(?: (AM|PM))?$/.exec(t); return m ? (m[1] % 12) * 60 + +(m[2] || 0) + ((m[3] || half) === "PM" ? 720 : 0) : NaN; }
+    function openNow(text) {   // "Sat – Wed 10 AM–11:30 PM · Thu 9 AM–1 AM", as tools/places/build_data.py writes the hours
+      return text.split(" · ").some(function (line) {
+        var m = /^(?:Daily |([A-Z][a-z]{2})(?:\s*–\s*([A-Z][a-z]{2}))? )?(.+)$/.exec(line);
+        if (!m) return false;
+        var a = m[1] ? D.indexOf(m[1]) : 0, b = m[1] ? D.indexOf(m[2] || m[1]) : 6;
+        function on(d) { return a <= b ? d >= a && d <= b : d >= a || d <= b; }
+        if (/^Open 24 hours$/.test(m[3])) return on(today);
+        return m[3].split(", ").some(function (span) {
+          var t = span.split("–"); if (t.length !== 2) return false;
+          var to = clock(t[1]), from = clock(t[0], (/(AM|PM)$/.exec(t[1]) || [])[1]);
+          if (isNaN(from) || isNaN(to)) return false;
+          return to > from ? on(today) && min >= from && min < to : (on(today) && min >= from) || (on((today + 6) % 7) && min < to);
+        });
+      });
+    }
+    var items = Array.prototype.slice.call(document.querySelectorAll(".best-list > li")), n = 0;
+    items.forEach(function (li) {
+      if (!li.dataset.h || !openNow(li.dataset.h)) return;
+      n++; li.classList.add("is-open");
+      var at = li.querySelector(".best-facts li > div");
+      if (at) { var tag = document.createElement("b"); tag.className = "now"; tag.textContent = btn.querySelector("span").textContent; at.insertBefore(tag, at.firstChild); }
+    });
+    if (!n || n === document.querySelectorAll(".best-list > .best").length) return;   // nothing to leave out
+    btn.querySelector("b").textContent = n;
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var on = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(on));
+      document.querySelector("main").classList.toggle("only-open", on);
+    });
+  })();
+
   /* ---------- toast ---------- */
   var toast = document.getElementById("toast");
   var toastTimer;

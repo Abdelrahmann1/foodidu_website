@@ -3289,18 +3289,18 @@ for my $l (@LANGS) {
       en => {
         crumb => 'Best places', h1 => 'Best {cat} in {place}',
         five => '{p}% of its reviews are 5 stars', five_s => '{p}% five stars', top_tag => 'First place',
-        eyebrow => 'Ranked by Google rating', st_top => 'highest rating', st_late => 'open after midnight', st_reviews => 'Google reviews behind the list',
+        eyebrow => 'By the Foodidu team, from Google ratings', st_top => 'highest rating', st_late => 'open after midnight', st_reviews => 'Google reviews behind the list',
         t_late => 'Open after midnight', t_reviews => '{v} reviews', most_days => 'Most days {h}', hours_vary => 'Hours differ by day',
         app_t => 'The same places, sorted by how close they are to you', app_p => 'The Foodidu app shows what is open near you right now, with today\'s promo codes. Free, no sign-up.',
         s1 => '{seen} places read', s1p => 'Every one Google Maps lists for {best} in {place}, read on {date}.',
         s2 => '{kept} made the cut', s2p => 'A place needs {minr} stars or more from at least {minv} reviews. A chain counts once, however many branches it has.',
-        s3 => 'Rating first, weighed by reviews', s3p => 'A 4.9 from 40 people does not beat a 4.7 from 3,000. The ratings are Google\'s; Foodidu did not rate these places and none paid to be here.',
-        lede => 'The best {best} in {place}: {places} ranked by their Google rating and by how many people rated them. Checked on {date}.',
+        s3 => 'Rating first, weighed by reviews', s3p => 'A 4.9 from 40 people does not beat a 4.7 from 3,000. The ratings are Google\'s, the order is the Foodidu team\'s, and a place our team tried says so. None paid to be here.',
+        lede => 'The Foodidu team read {seen} places in {place} and ranked the best {n} by Google rating and number of reviews. Checked on {date}.',
         updated => 'Updated {date}', reviews => '{v} Google reviews', directions => 'Directions', website => 'Website',
         call => 'Call', in_app => 'In the app', code => '{name} promo code', deal_on => '{name} deal on Foodidu',
         cats_h => 'Browse {place} by category', in_city => 'City', in_area => 'Area', all_cities => 'All {n} cities', all_areas => 'All {n} areas',
         cities_h => 'Cities and towns in {place}', areas_h => 'Areas of {place}', by_area_h => '{cat} by area', by_city_h => '{cat} by city', near_h => '{cat} in nearby areas', near_town_h => '{cat} in the nearest cities',
-        all_in => 'All of {place}', list_h => 'Top {n} by Google rating', rest_h => 'Places {a} to {b}', how_link => 'How this list is made',
+        all_in => 'All of {place}', list_h => 'The top {n}', rest_h => 'Places {a} to {b}', how_link => 'How this list is made',
         how_h => 'How this list is made',
         how_p => 'We read {seen} {best} in {place} on Google Maps. A place makes the list with {minr} stars or more from at least {minv} reviews: {kept} did. '
           . 'The order weighs each rating by the number of people behind it, so 4.9 from 40 reviews does not beat 4.7 from 3,000, and a chain appears once however many branches it has. '
@@ -3314,18 +3314,18 @@ for my $l (@LANGS) {
       ar => {
         crumb => 'أفضل الأماكن', h1 => 'أفضل {cat} في {place}',
         five => '{p}% من تقييماته 5 نجوم', five_s => '{p}% خمس نجوم', top_tag => 'المركز الأول',
-        eyebrow => 'مرتبة حسب تقييم جوجل', st_top => 'أعلى تقييم', st_late => 'مفتوح بعد منتصف الليل', st_reviews => 'تقييم على جوجل وراء القائمة',
+        eyebrow => 'إعداد فريق Foodidu من تقييمات جوجل', st_top => 'أعلى تقييم', st_late => 'مفتوح بعد منتصف الليل', st_reviews => 'تقييم على جوجل وراء القائمة',
         t_late => 'مفتوح بعد منتصف الليل', t_reviews => '{v} تقييم', most_days => 'معظم الأيام {h}', hours_vary => 'المواعيد تختلف حسب اليوم',
         app_t => 'نفس الأماكن مرتبة حسب قربها منك', app_p => 'تطبيق فوديدو يعرض المفتوح الآن بالقرب منك مع أكواد خصم اليوم. مجاني وبدون تسجيل.',
         s1 => 'راجعنا {seen} مكانًا', s1p => 'كل ما تعرضه خرائط جوجل من {best} في {place}، وقرأناه يوم {date}.',
         s2 => '{kept} دخلت القائمة', s2p => 'المكان يحتاج {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل. السلسلة تُحسب مرة واحدة مهما كان عدد فروعها.',
-        s3 => 'التقييم أولًا مع عدد المقيّمين', s3p => 'تقييم 4.9 من 40 شخصًا لا يسبق 4.7 من 3,000. التقييمات من جوجل، وفوديدو لم يقيّم هذه الأماكن ولم يدفع أي مكان ليظهر هنا.',
-        lede => 'أفضل {best} في {place}: {places} مرتبة حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.',
+        s3 => 'التقييم أولًا مع عدد المقيّمين', s3p => 'تقييم 4.9 من 40 شخصًا لا يسبق 4.7 من 3,000. التقييمات من جوجل، والترتيب من فريق فوديدو، والمكان الذي جرّبه فريقنا مكتوب عليه ذلك. لم يدفع أي مكان ليظهر هنا.',
+        lede => 'راجع فريق فوديدو {seen} مكانًا في {place}، ورتّب أفضل {n} منها حسب تقييم جوجل وعدد من قيّموا. آخر مراجعة {date}.',
         updated => 'آخر تحديث {date}', reviews => '{v} تقييم على جوجل', directions => 'الاتجاهات', website => 'الموقع',
         call => 'اتصل', in_app => 'في التطبيق', code => 'كود خصم {name}', deal_on => 'عرض {name} على فوديدو',
         cats_h => 'تصفّح {place} حسب الفئة', in_city => 'المدينة', in_area => 'المنطقة', all_cities => 'كل المدن ({n})', all_areas => 'كل المناطق ({n})',
         cities_h => 'مدن {place}', areas_h => 'مناطق {place}', by_area_h => '{cat} حسب المنطقة', by_city_h => '{cat} حسب المدينة', near_h => '{cat} في مناطق قريبة', near_town_h => '{cat} في أقرب المدن',
-        all_in => 'كل {place}', list_h => 'أفضل {places} حسب تقييم جوجل', rest_h => 'المراكز من {a} إلى {b}', how_link => 'كيف رتّبنا القائمة؟',
+        all_in => 'كل {place}', list_h => 'أفضل {places}', rest_h => 'المراكز من {a} إلى {b}', how_link => 'كيف رتّبنا القائمة؟',
         how_h => 'كيف رتّبنا القائمة',
         how_p => 'راجعنا {seen} من {best} في {place} على خرائط جوجل. المكان يدخل القائمة إذا كان تقييمه {minr} نجوم أو أكثر من {minv} تقييمًا على الأقل، وانطبق ذلك على {kept}. '
           . 'الترتيب يحسب التقييم مع عدد المقيّمين، فتقييم 4.9 من 40 شخصًا لا يسبق 4.7 من 3,000، والسلسلة تظهر مرة واحدة مهما كان عدد فروعها. '
@@ -3349,6 +3349,10 @@ for my $l (@LANGS) {
       ['x_users', 'from {n} Foodidu users', 'من {n} مستخدمين على فوديدو'],
       ['x_rate', 'Rate it', 'قيّم المكان'],
       ['x_google', 'Google', 'جوجل'],
+      ['x_pick', 'Tried by the Foodidu team', 'جرّبه فريق Foodidu بنفسه'],
+      ['x_pick_go', 'See the place', 'شوف المكان'],
+      ['x_open', 'Open now', 'مفتوح الآن'],
+      ['x_rest', 'Show the other {n}', 'اعرض باقي الأماكن ({n})'],
       ['x_q', 'Which restaurants in {place} have offers now?', 'ما المطاعم التي عليها عروض الآن في {place}؟'],
       ['x_a', '{names}. The offers were checked on {date}.', '{names}. آخر مراجعة للعروض {date}.'],
       ['x_a1', '{name} ({pct}% off)', '{name} (خصم {pct}%)'],
@@ -3365,7 +3369,8 @@ for my $l (@LANGS) {
     my %OFMORE = map { my $id = $_; ($id => scalar(grep { $_ ne 'alexandria' } @{ $OBR->{$id} }) - 1) } keys %$OBR;
     my $OFMIN = 8;   # an area with offers at fewer places than this gets no section
     for my $s (@SCOPES) {
-      my $here = $OFHERE{ $ofslug->($s) } // [];
+      my @under = $s->{kind} eq 'area' ? ($s) : ($s, map { ($_, @{ $_->{kids} // [] }) } @{ $s->{kids} });   # a city or the country: the offers of all its areas
+      my %once; my $here = [ grep { !$once{ $_->{id} }++ } map { @{ $OFHERE{ $ofslug->($_) } // [] } } @under ];
       my %n = map { ($_->{name}{en} => 1) } @$here;
       my $x = $EXTRA->{ $s->{key} };
       for my $id (keys %{ $x->{offers} // {} }) {
@@ -3480,7 +3485,7 @@ for my $l (@LANGS) {
       push @facts, '<li>' . icon('phone') . '<a class="tel" href="tel:' . esc($p->{tel}) . '" aria-label="' . $B->($l, 'call') . ' ' . esc($p->{ph}) . '"><bdi dir="ltr">' . esc($p->{ph}) . '</bdi></a></li>' if $p->{ph};
       my @acts = (qq{<a class="go" href="$maps" target="_blank" rel="noopener nofollow">} . icon('pin') . $B->($l, 'directions') . '</a>');
       push @acts, '<a class="ic" href="' . esc($p->{w}) . '" target="_blank" rel="noopener nofollow" aria-label="' . $B->($l, 'website') . '" title="' . $B->($l, 'website') . '">' . icon('globe') . '</a>' if $p->{w};
-      push @acts, qq{<a class="app" href="$SITE/place/} . esc($p->{app}) . '">' . icon('bolt') . $B->($l, $ex ? 'x_rate' : 'in_app') . '</a>' if $p->{app};
+      push @acts, qq{<a class="app" href="$SITE/place/} . esc($p->{app}) . '">' . icon('bolt') . $B->($l, $ex && !$wide ? 'x_rate' : 'in_app') . '</a>' if $p->{app};
       my $deals = '';   # what Foodidu adds: a live offer on this page, a code or a deal of the brand
       if (my $o = $xbest->($ex, $id)) {
         $deals .= qq{<a class="best-deal" href="#o$o->{id}" data-until="$o->{until}"><span class="logo-tile pct" aria-hidden="true">} . save_pct($o) . '%</span><span><b>' . $B->($l, 'x_offer', pct => save_pct($o)) . '</b><small dir="auto">' . esc($o->{offer}{$l}) . '</small></span>' . icon('gift') . '</a>';
@@ -3493,7 +3498,7 @@ for my $l (@LANGS) {
       $ours .= '<p class="best-rate fd"><img src="/img/mascot/didu-point.svg" alt="" width="22" height="22"><b>' . sprintf('%.1f', $rv->{users}{rating}) . '</b><span>' . $B->($l, 'x_users', n => $rv->{users}{count}) . '</span></p>' if ($rv->{users}{count} // 0) >= 3;
       $ours .= '<figure class="best-team"><figcaption><img src="/img/mascot/didu-party.svg" alt="" width="34" height="34" loading="lazy"><span><b>' . $B->($l, 'x_team') . '</b><small>' . ('★' x $rv->{team}{rating}) . ' · ' . fmt_date($l, $rv->{team}{date}) . '</small></span></figcaption><blockquote>' . esc($rv->{team}{text}{$l}) . '</blockquote></figure>' if $rv->{team};
       my $big = $rank <= 3;
-      qq{<li class="best} . ($big ? " r$rank" : '') . qq{" id="p-$id" style="--k:$TINT{$k}">}
+      qq{<li class="best} . ($big ? " r$rank" : '') . qq{" id="p-$id" style="--k:$TINT{$k}"} . ($p->{he} ? ' data-h="' . esc($p->{he}) . '"' : '') . '>'
         . ($big ? '<div class="best-pic' . ($ph ? ' ph"><img src="/img/of/' . $ph . '.webp" alt="" width="576" height="300" decoding="async"' . ($rank > 1 ? ' loading="lazy"' : '') . '>' : qq{"><span class="e" aria-hidden="true">$EMO{$k}</span>})
             . qq{<span class="best-rank" aria-hidden="true">$rank</span>} . ($rank == 1 ? '<span class="best-flag">' . $B->($l, 'top_tag') . '</span>' : '') . '</div>'
           : qq{<div class="best-stub" aria-hidden="true"><b>$rank</b><span class="e">$EMO{$k}</span></div>})
@@ -3597,19 +3602,20 @@ for my $l (@LANGS) {
             my @here = @{ $ex->{here} };
             my %mine = map { ($_ => 1) } map { @$_ } values %{ $ex->{offers} // {} };   # places of the guide come first, one offer per place
             # then the big savings; a chain with branches all over the city and an offer that needs one bank wallet stand back, so each area shows its own places
-            my %score = map { ($_->{id} => save_pct($_) + ($mine{ $_->{id} } ? 1000 : -3 * ($OFMORE{ $_->{id} } > 10 ? 10 : $OFMORE{ $_->{id} }) - (grep({ $_ eq 'etisalat' } @{ $_->{flags} // [] }) ? 40 : 0))) } @here;
+            my %score = map { ($_->{id} => save_pct($_) + ($mine{ $_->{id} } ? 1000 : ($wide ? 0 : -3 * ($OFMORE{ $_->{id} } > 10 ? 10 : $OFMORE{ $_->{id} })) - (grep({ $_ eq 'etisalat' } @{ $_->{flags} // [] }) ? 40 : 0))) } @here;
             my %seen; my @pick = grep { !$seen{ lc($_->{name}{en}) =~ tr/é/e/r }++ } sort { $score{ $b->{id} } <=> $score{ $a->{id} } || $a->{id} cmp $b->{id} } @here;
             # an offer a card on this page points to must be in the section
             my %need = map { ($_->{id} => 1) } grep { $_ } map { $xbest->($ex, $_) } @ids;
             @pick = ((grep { $need{ $_->{id} } } @pick), (grep { !$need{ $_->{id} } } @pick));
             splice @pick, 8 if @pick > 8;
             @pick = sort { save_pct($b) <=> save_pct($a) } @pick;
-            my %in = map { ($_->{area}{slug} => 1) } grep { $_->{area} } $s, @{ $s->{kids} };
+            my %in = map { ($_->{area}{slug} => 1) } grep { $_->{area} } $s, map { ($_, @{ $_->{kids} // [] }) } @{ $s->{kids} };
             my %b; my @codes = grep { !$b{ $_->{key} }++ } map { $BYKEY{ $_->{code} } // () } sort { $a->{n} cmp $b->{n} } grep { $_->{code} && $in{ $_->{a} } } values %P;
+            splice @codes, 8 if @codes > 8;
             if (@pick) {
               my $all = '<a class="btn btn-ink" href="' . path_for($l, '/offers/') . '">' . $B->($l, 'x_of_all') . ' ' . icon('arrow', 'flip') . '</a>';
               $offers = '<section class="wrap section-tight best-offers" aria-labelledby="best-offers"><div class="section-head"><div><p class="eyebrow">' . $B->($l, 'x_of_eyebrow') . '</p><h2 class="h2" id="best-offers">' . $B->($l, 'x_of_h', place => esc($short))
-                . '</h2><p class="section-sub">' . $B->($l, 'x_of_p', n => noffers($l, scalar @here), max => of_max(@here), place => esc($short), date => fmt_date($l, $OF->{lastChecked} =~ /^\d/ ? $OF->{lastChecked} : $OF_DATE)) . "</p></div>$all</div>" . of_rows($l, 'h3', \@pick, photo => 1, here => $short, more => sub { my $n = $OFMORE{ $_[0]{id} } // 0; $n > 0 ? $n : 0 })
+                . '</h2><p class="section-sub">' . $B->($l, 'x_of_p', n => noffers($l, scalar @here), max => of_max(@here), place => esc($short), date => fmt_date($l, $OF->{lastChecked} =~ /^\d/ ? $OF->{lastChecked} : $OF_DATE)) . "</p></div>$all</div>" . of_rows($l, 'h3', \@pick, photo => 1, here => ($wide ? undef : $short), more => sub { my $n = $OFMORE{ $_[0]{id} } // 0; $n > 0 ? $n : 0 })
                 . (@codes ? '<h3 class="best-h best-codes-h">' . $B->($l, 'x_codes_h', place => esc($short)) . '</h3><ul class="best-codes">' . join('', map { '<li><a href="' . brand_url($_, $l) . '"><span class="logo-tile">' . logo_img($_, $l, 40) . '</span><span><b>' . esc($_->{name}{$l}) . '</b><small>' . esc($_->{offer}{$l}) . '</small></span></a></li>' } @codes) . '</ul>' : '')
                 . "<p class=\"more-mobile\">$all</p></section>";
               my @top = @pick > 5 ? @pick[0 .. 4] : @pick;
@@ -3624,10 +3630,21 @@ for my $l (@LANGS) {
           my $top = '<ol class="best-list top">' . join('', @cards[0 .. 2]) . '</ol>';
           my $m = @cards - 3;
           my $gap = -$m % 3;   # the last row of three gets a card for restaurant owners when it is not full
-          my $rest = '<p class="best-h">' . $B->($l, 'rest_h', a => 4, b => $n) . '</p><ol class="best-list" start="4">' . join('', @cards[3 .. $#cards])
-            . ($gap ? '<li class="best-add' . ($m % 2 ? '' : ' even') . qq{" style="--span:$gap"><img class="didu" src="/img/mascot/didu-point.svg" alt="" width="80" height="80" loading="lazy"><div><h3>} . T($l, 'of_add') . '</h3><p>' . T($l, 'of_add_p') . '</p><a class="btn btn-ink" href="' . path_for($l, '/business/') . '">' . T($l, 'of_add_btn') . '</a></div></li>' : '') . '</ol>';
+          my $team = '';   # a city or the country shows a place our team tried in one of its areas (data/guide-extras.json)
+          if ($wide && $c eq $s->{main}) {
+            my @tried = sort { $b->[2]{date} cmp $a->[2]{date} } map { my $x = $_; my $rv = $EXTRA->{ $x->{key} }{reviews} // {}; map { [$x, $_, $rv->{$_}{team}] } grep { $rv->{$_}{team} && $P{$_} } sort keys %$rv }
+              grep { $_->{kind} eq 'area' && $EXTRA->{ $_->{key} } } map { ($_, @{ $_->{kids} // [] }) } @{ $s->{kids} };
+            if (my $t = $tried[0]) {
+              my ($x, $id, $rv) = @$t;
+              $team = '<aside class="best-tried"><img src="/img/mascot/didu-party.svg" alt="" width="72" height="72" loading="lazy"><div><p class="best-tried-k">' . $B->($l, 'x_pick') . '</p><p class="best-tried-n"><b dir="auto">' . esc(($names->($l, $P{$id}{n}))[0]) . '</b> <span>' . esc($x->{$l}) . ' · ' . ('★' x $rv->{rating}) . '</span></p><blockquote>'
+                . esc($rv->{text}{$l}) . '</blockquote><a href="' . path_for($l, $x->{key}) . "#p-$id\">" . $B->($l, 'x_pick_go') . ' ' . icon('arrow', 'flip') . '</a></div></aside>';
+            }
+          }
+          my $rest = '<p class="best-h">' . $B->($l, 'rest_h', a => 4, b => $n) . '</p><ol class="best-list' . ($m > 9 ? ' cut' : '') . '" start="4">' . join('', @cards[3 .. $#cards])
+            . ($gap ? '<li class="best-add' . ($m % 2 ? '' : ' even') . qq{" style="--span:$gap"><img class="didu" src="/img/mascot/didu-point.svg" alt="" width="80" height="80" loading="lazy"><div><h3>} . T($l, 'of_add') . '</h3><p>' . T($l, 'of_add_p') . '</p><a class="btn btn-ink" href="' . path_for($l, '/business/') . '">' . T($l, 'of_add_btn') . '</a></div></li>' : '') . '</ol>'
+            . ($m > 9 ? '<button class="btn btn-line best-more" type="button">' . $B->($l, 'x_rest', n => $m - 7) . '</button>' : '');
           # Foodidu's offers for the area stand between the first three and the others; without them the app does, on a long list
-          my $list = $offers ? "$top</section>$offers<section class=\"wrap section-tight\">$rest$band" : $m > 4 ? "$top$band$rest" : "$top$rest$band";
+          my $list = $offers ? "$top$team</section>$offers<section class=\"wrap section-tight\">$rest$band" : $m > 4 ? "$top$team$band$rest" : "$top$team$rest$band";
           my $late_n = scalar grep { $P{$_}{late} } @ids;
           my $reviews_n = 0; $reviews_n += $P{$_}{v} for @ids;
           my $best_r = sprintf('%.1f', (sort { $b <=> $a } map { $P{$_}{r} } @ids)[0]);
@@ -3657,7 +3674,7 @@ for my $l (@LANGS) {
 @{[ crumbs_html($l, \@crumbs) ]}
 <p class="eyebrow">@{[ $B->($l, 'eyebrow') ]}</p>
 <h1>$h1</h1>
-<p class="lede">@{[ $B->($l, 'lede', %v, places => $nplaces->($l, $n)) ]}</p>
+<p class="lede">@{[ $B->($l, 'lede', %v, n => $n) ]}</p>
 $stats
 </div>
 $shot
@@ -3670,7 +3687,8 @@ $hot
 <div class="scallop" aria-hidden="true"></div>
 <section class="wrap section-tight" aria-labelledby="best-list">
 <div class="section-head"><h2 class="h2" id="best-list">@{[ $B->($l, 'list_h', n => $n, places => $nplaces->($l, $n)) ]}</h2>
-<p class="best-note"><a href="#best-how">@{[ $B->($l, 'how_link') ]}</a> @{[ T($l, 'of_ph_note') ]}</p></div>
+<p class="best-note"><a href="#best-how">@{[ $B->($l, 'how_link') ]}</a> @{[ T($l, 'of_ph_note') ]}</p>
+<button class="best-open" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>@{[ $B->($l, 'x_open') ]}</span> <b></b></button></div>
 $list
 </section>
 $kids

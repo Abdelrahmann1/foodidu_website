@@ -1783,6 +1783,28 @@ main:has(> .best-hero) .h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
 .best-team b, .best-team small { display: block; }
 .best-team small { color: var(--ink-2); font-size: .8rem; }
 .best-team blockquote { margin: 6px 0 0; line-height: 1.55; }
+.best-open { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid var(--line-2); border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 .93rem/1 var(--font-body); cursor: pointer; }
+.best-open[hidden], .best-more[hidden] { display: none; }
+.best-open i { width: 9px; height: 9px; border-radius: 50%; background: #3E9B2F; }
+.best-open[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--sun); }
+.only-open .best-list > li:not(.is-open), .only-open .best-more { display: none; }
+.best-facts .now { display: inline-block; white-space: nowrap; margin-inline-end: 6px; color: var(--leaf-deep); }
+.best-tried { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; margin-block: 4px 18px; padding: 14px 16px; border-radius: 22px; background: var(--leaf-soft); }
+.best-tried > img { width: 72px; height: 72px; }
+.best-tried-k { font-size: .84rem; font-weight: 700; color: var(--leaf-deep); }
+.best-tried-n b { font-size: 1.1rem; }
+.best-tried-n span { font-size: .88rem; color: var(--ink-2); }
+.best-tried blockquote { margin: 2px 0 0; font-size: .95rem; line-height: 1.6; }
+.best-tried a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-weight: 700; }
+.best-tried a .icon { width: 1em; height: 1em; }
+.best-more { display: none; }
+@media (max-width: 760px) {   /* a phone shows the first ten, the others open on a tap */
+  main:not(.only-open) .best-list.cut > li:nth-child(n+8) { display: none; }
+  .best-more { display: flex; width: 100%; justify-content: center; margin-top: 14px; }
+  .best-more + .best-app { margin-top: 18px; }
+  .best-tried { grid-template-columns: 56px minmax(0, 1fr); }
+  .best-tried > img { width: 56px; height: 56px; }
+}
 .best-codes-h { margin-top: 22px; }
 .best-codes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .best-codes a { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 12px; align-items: center; height: 100%; padding: 12px 14px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-sm); text-decoration: none; }
