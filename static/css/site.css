@@ -370,6 +370,10 @@ ul, ol { margin: 0; padding: 0; }
   .stack { min-height: 0; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 4px 22px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
   .stack::-webkit-scrollbar { display: none; }
   .stack .mini { position: relative; inset: auto !important; top: auto !important; width: 270px; flex: none; scroll-snap-align: start; transform: rotate(calc(var(--rot) * .4 * var(--flip, 1))); }
+  /* one height for the three cards: "Exclusive" sits beside the discount, so the name keeps the whole first row */
+  .stack .mini-wrap { height: 100%; }
+  .stack .mini .flag { position: absolute; top: 92px; inset-inline-end: 20px; }
+  .stack .mini .ticket-offer { font-size: .9rem; line-height: 1.4; }
 }
 
 /* ---------- coupon ticket ---------- */
