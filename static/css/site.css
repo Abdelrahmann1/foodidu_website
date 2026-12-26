@@ -208,6 +208,20 @@ ul, ol { margin: 0; padding: 0; }
   main:has(#of-t) .section-head:has(#of-t) { margin-bottom: 10px; }
   main:has(#of-t) .section-head:has(#of-t) .section-sub { display: none; }
 }
+/* /best/ on phones: the first place shows on the first screen. The intro's facts are also in "How this list is made" */
+@media (max-width: 699px) {
+  .best-hero { padding-block: 10px 6px; }
+  .best-hero .crumbs, .best-hero .lede, .best-hero .best-stats { display: none; }
+  .best-hero .eyebrow { margin-bottom: 0; font-size: .82rem; }
+  .best-hero h1 { font-size: 1.75rem; }
+  .best-hero .best-nav { margin-top: 6px; padding-bottom: 4px; }
+  .best-hero .best-nav.where { margin-top: 0; }
+  main:has(> .best-hero) > .section-tight:has(#best-list) { padding-top: 8px; }
+  main:has(> .best-hero) .section-head:has(#best-list) { display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 2px 10px; margin-bottom: 10px; }
+  main:has(> .best-hero) .section-head:has(#best-list) h2 { font-size: 1.45rem; }
+  .section-head:has(#best-list) .best-open { order: 1; min-height: 40px; padding-inline: 13px; font-size: .88rem; }
+  .section-head:has(#best-list) .best-note { order: 2; flex: 0 0 100%; font-size: .82rem; }
+}
 @keyframes tileIn { from { opacity: 0; transform: translateY(-10px); } }
 @media (min-width: 640px) and (max-width: 1160px) { .is-home .nav { grid-template-columns: repeat(6, minmax(0, 1fr)); } .is-home .nav > a.row { grid-column: span 3; } }
 @media (prefers-reduced-motion: reduce) { .nav, .nav.open > a { transition: none !important; animation: none !important; } }

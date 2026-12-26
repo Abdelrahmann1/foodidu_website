@@ -108,7 +108,7 @@ The photos in `static/img/of/` that are not in the Business page's table (Unspla
 | `chicken-crispy` | photo-1569058242253-92a9c755a0ec |
 | `chicken-pile` | photo-1742936401708-dd1b132f06db |
 
-**The app pop-up** (`#app-pop` in `layout()`, `static/js/site.js`): a sheet at the bottom of a phone, a card with a QR code on a computer. It comes 10 seconds after arrival, after a long scroll, or 4 seconds after a copied code, never at once and never over the whole page (Google lowers pages that do that). Closed, it stays away for 3 days; after a tap on the store button, for 60. **The phone menu** (`.is-home .nav` in `site.css`): six colour tiles, then rows, then the app. **`/offers/`** opens with the biggest savings; the kinds of food come after them.
+**The app pop-up** (`#app-pop` in `layout()`, `static/js/site.js`): a sheet at the bottom of a phone, a card with a QR code on a computer. It comes 5 seconds after arrival, after a long scroll, or 4 seconds after a copied code, never at once and never over the whole page (Google lowers pages that do that). Closed, it stays away for 3 days; after a tap on the store button, for 60. **The phone menu** (`.is-home .nav` in `site.css`): six colour tiles, then rows, then the app. **`/offers/`** opens with the biggest savings; the kinds of food come after them. On a phone the top of `/offers/` and of the `/best/` pages is short, so the first cards show on the first screen (the owner's choice): keep new things below them.
 
 ### Best places pages (`/best/…`)
 

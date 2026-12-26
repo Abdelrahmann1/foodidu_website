@@ -741,7 +741,8 @@
     }
     var pop = document.getElementById("app-pop");
     if (!pop) return;
-    var closed = Number(LS.get("appPopClosed") || 0);
+    LS.del("appPopClosed");   // the small banner before 26 December 2026: closing it does not count for the new pop-up
+    var closed = Number(LS.get("appPop2Closed") || 0);
     if (closed && Date.now() - closed < (LS.get("appPopGot") ? 60 : 3) * 864e5) return;   // closed: again after 3 days; went to the store: after 60
     var phone = ios || android;
     var link = pop.querySelector("a");
@@ -757,7 +758,7 @@
       track("app_banner_view", { store: android ? "google_play" : ios ? "app_store" : "desktop" });
     }
     function close() {
-      LS.set("appPopClosed", String(Date.now()));
+      LS.set("appPop2Closed", String(Date.now()));
       pop.classList.remove("show");
       setTimeout(function () { pop.hidden = true; }, 450);
     }
@@ -765,7 +766,7 @@
     link.addEventListener("click", function () { LS.set("appPopGot", "1"); close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pop.classList.contains("show")) close(); });
     // never on arrival: Google lowers pages that cover their content for someone coming from a search
-    setTimeout(show, 10000);
+    setTimeout(show, 5000);
     var from = Date.now();
     window.addEventListener("scroll", function far() {
       if (Date.now() - from < 4000 || window.scrollY < window.innerHeight * 1.5) return;
