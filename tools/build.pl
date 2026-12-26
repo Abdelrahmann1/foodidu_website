@@ -303,7 +303,7 @@ my %S = (
   h_cats => 'Browse codes and offers', h_c_offers => 'Restaurant offers', h_c_restaurants => 'Restaurant codes', h_c_groceries => 'Grocery codes', h_c_shopping => 'Shopping codes', h_c_first => 'First order codes', h_c_link => 'Got a product link?',
   h_feat_eyebrow => 'Featured codes', h_feat_title => 'Our top codes', h_feat_sub => 'Tap a code to copy it, then paste it at checkout.', h_see_all => 'See all {n} codes',
   h_brands_eyebrow => 'Brands', h_brands_title => 'Every brand on Foodidu', h_brands_sub => 'Tap a brand to see its codes and how to use them.',
-  home_logo => 'Foodidu home', menu_more => 'Language & app',
+  home_logo => 'Foodidu home', menu_more => 'Get the app, free',
   app_desc => 'Browse restaurants and cafés around you, check opening hours and menus, and catch limited-time offers, all in one app.',
   app_eyebrow => 'Only in the app', app_title => 'Discover restaurants near you',
   app_sub => 'Restaurants and cafés in Cairo by distance, and which are open now.',
@@ -351,7 +351,7 @@ my %S = (
   nav_best => 'Best restaurants',
   of_nav => 'Restaurant offers today', of_h1 => 'Restaurant offers in Egypt', of_title => 'Restaurant Offers in Egypt: Coupons & Bank Deals',
   of_desc => '{n} from restaurants and cafés in Egypt in one place, up to {max}% off: discount coupons, bank card deals and weekly offers, each with its source and end date.',
-  of_lede => '{n} from restaurants, coupon sites and banks, up to {max}% off. Every offer has a link to its source, and expired ones are removed.',
+  of_lede => '{n}, up to {max}% off, each with a link to its source.',
   of_checked => 'Prices checked on {date}', of_eyebrow => 'Offers', of_kinds => 'What are you in the mood for?',
   of_res => 'Search results', of_res_go => 'See the offer', of_res_none => 'No offers for that yet. Try a kind of food or an area, like sushi or Maadi.',
   of_top => 'The biggest savings', of_top_sub => 'The highest discounts right now, from different places.', of_all => 'All offers',
@@ -564,7 +564,7 @@ my %S = (
   h_cats => 'تصفّح الأكواد والعروض', h_c_offers => 'عروض المطاعم', h_c_restaurants => 'أكواد مطاعم', h_c_groceries => 'أكواد بقالة', h_c_shopping => 'أكواد تسوق', h_c_first => 'أكواد أول طلب', h_c_link => 'عندك لينك منتج؟',
   h_feat_eyebrow => 'أكواد مختارة', h_feat_title => 'أقوى الأكواد عندنا', h_feat_sub => 'اضغط على الكود لنسخه، ثم الصقه عند الدفع.', h_see_all => 'عرض كل الأكواد ({n})',
   h_brands_eyebrow => 'العلامات التجارية', h_brands_title => 'كل العلامات على Foodidu', h_brands_sub => 'اضغط على أي علامة لترى أكوادها وطريقة استخدامها.',
-  home_logo => 'الصفحة الرئيسية لـ Foodidu', menu_more => 'اللغة والتطبيق',
+  home_logo => 'الصفحة الرئيسية لـ Foodidu', menu_more => 'حمّل التطبيق مجانًا',
   app_desc => 'تصفّح المطاعم والكافيهات القريبة منك، واطّلع على مواعيد العمل والمنيو، واغتنم العروض المحدودة، كل ذلك في تطبيق واحد.',
   app_eyebrow => 'في التطبيق فقط', app_title => 'اكتشف المطاعم القريبة منك',
   app_sub => 'مطاعم وكافيهات القاهرة حسب المسافة، والمفتوح منها الآن.',
@@ -612,7 +612,7 @@ my %S = (
   nav_best => 'أفضل المطاعم',
   of_nav => 'عروض المطاعم', of_h1 => 'عروض المطاعم في مصر', of_title => 'عروض المطاعم في مصر: كوبونات وعروض البنوك',
   of_desc => '{n} من مطاعم وكافيهات مصر في مكان واحد بخصم يصل إلى {max}%: كوبونات خصم وعروض كروت البنوك وعروض أسبوعية، مع مصدر كل عرض وتاريخ انتهائه.',
-  of_lede => '{n} من المطاعم ومواقع الكوبونات والبنوك، بخصم يصل إلى <bdi>{max}%</bdi>. مع كل عرض رابط مصدره، والعرض المنتهي يُحذف.',
+  of_lede => '{n} بخصم يصل إلى <bdi>{max}%</bdi>، ومع كل عرض رابط مصدره.',
   of_checked => 'راجعنا الأسعار يوم {date}', of_eyebrow => 'العروض', of_kinds => 'ماذا تريد أن تأكل؟',
   of_res => 'نتائج البحث', of_res_go => 'افتح العرض', of_res_none => 'لا توجد عروض بهذا الاسم حالياً. جرّب نوع أكل أو منطقة، مثل سوشي أو المعادي.',
   of_top => 'أكبر توفير', of_top_sub => 'أعلى الخصومات الموجودة الآن من أماكن مختلفة.', of_all => 'كل العروض',
@@ -1241,10 +1241,10 @@ sub layout {
     (@DDEALS ? [T($l, 'dd_nav'), path_for($l, '/day-deals/'), 'daydeals', 'calendar'] : ()), [T($l, 'nav_groc'), "$codes#groceries", '', 'basket'],
     [T($l, 'nav_shop'), "$codes#shopping", '', 'bag'], (-f "$ROOT/data/places.json" ? [T($l, 'nav_best'), path_for($l, '/best/'), 'best', 'pin'] : ()), (@PUB ? [T($l, 'blog_nav'), path_for($l, '/blog/'), 'blog', 'menubook'] : ()), [T($l, 'nav_partner'), path_for($l, '/business/'), 'business', 'store'],
   );
-  my $nav = join '', map { qq{<a href="$_->[1]"} . ($_->[2] && ($a{nav} // '') eq $_->[2] ? ' aria-current="page"' : '') . '><span class="nav-ic">' . icon($_->[3]) . "</span><span>$_->[0]</span>" . icon('arrow', 'nav-go flip') . '</a>' } @nav;
+  my $tile = 0;   # on phones an even number of tiles, then rows (static/css/site.css)
+  my $nav = join '', map { qq{<a href="$_->[1]"} . (++$tile > 2 * int((@nav - 2) / 2) ? ' class="row"' : '') . ($_->[2] && ($a{nav} // '') eq $_->[2] ? ' aria-current="page"' : '') . '><span class="nav-ic">' . icon($_->[3]) . "</span><span>$_->[0]</span>" . icon('arrow', 'nav-go flip') . '</a>' } @nav;
   my $other_label = $other eq 'ar' ? 'العربية' : 'English';
   $nav .= '<div class="nav-extra"><p class="nav-label">' . T($l, 'menu_more') . '</p>'
-    . ($a{nolang} ? '' : qq{<a class="nav-lang" href="} . path_for($other, $key) . qq{" hreflang="$other" lang="$other">} . icon('globe') . "<span>$other_label</span></a>")
     . store_buttons($l, 'stores-menu') . '</div>';
   # hold: a real page for visitors that Google is asked to leave out for now (noindex, not in the sitemap), but it keeps
   # the app banners that noindex pages (drafts, ad landings, 404) drop
@@ -1341,7 +1341,7 @@ $a{body}
 </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"><img class="didu" src="/img/mascot/didu-party.svg" alt="" width="48" height="48"><span></span><a class="toast-go" target="_blank" rel="nofollow sponsored noopener" data-track="brand_link_click" hidden>@{[ T($l, 'goSite') . ' ' . icon('external') ]}</a></div>
-@{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<div class="app-pop" id="app-pop" hidden><img src="/img/icon-192.png" alt="" width="48" height="48"><div class="app-pop-t"><b>} . ($l eq 'ar' ? 'تطبيق فوديدو' : 'Foodidu app') . '</b><span>' . ($l eq 'ar' ? 'أكواد خصم وأماكن قريبة منك. مجانًا.' : 'Promo codes and places near you. Free.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="@{[ $APP_PT ? "https://apps.apple.com/app/apple-store/id$APP_ID?pt=$APP_PT&amp;ct=website-banner&amp;mt=8" : $APPSTORE_URL ]}" data-android="$PLAY_URL&amp;referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dinstall_banner%26utm_campaign%3Dwebsite-banner" data-get="/get/?c=website-banner-desktop" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><div class="app-pop-qr"><img src="/img/app-qr.svg" alt="} . ($l eq 'ar' ? 'كود QR لتحميل تطبيق فوديدو' : 'QR code to download the Foodidu app') . qq{" width="96" height="96" loading="lazy"><span>} . ($l eq 'ar' ? 'صوّر الكود بكاميرا موبايلك وحمّل التطبيق على طول.' : 'Point your phone camera at the code to get the app.') . qq{</span></div><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
+@{[ $a{noindex} || ($a{skin} // '') eq 'biz' ? '' : qq{<div class="app-pop" id="app-pop" role="dialog" aria-labelledby="app-pop-h" hidden><img class="app-pop-didu" src="/img/mascot/didu-party.svg" alt="" width="92" height="92" loading="lazy"><div class="app-pop-t"><b id="app-pop-h">} . ($l eq 'ar' ? 'خصوماتك أقرب في التطبيق' : 'Your deals, closer in the app') . '</b><span>' . ($l eq 'ar' ? 'أكواد الخصم والأماكن المفتوحة قربك في القاهرة. مجاني وبدون تسجيل.' : 'Promo codes, and what is open near you in Cairo. Free, no sign-up.') . qq{</span></div><a class="btn btn-ink" href="$APPSTORE_URL" data-ios="@{[ $APP_PT ? "https://apps.apple.com/app/apple-store/id$APP_ID?pt=$APP_PT&amp;ct=website-banner&amp;mt=8" : $APPSTORE_URL ]}" data-android="$PLAY_URL&amp;referrer=utm_source%3Dfoodidu.com%26utm_medium%3Dinstall_banner%26utm_campaign%3Dwebsite-banner" data-get="/get/?c=website-banner-desktop" rel="noopener" target="_blank" data-track="app_download_click" data-store="install_banner">} . ($l eq 'ar' ? 'حمّل التطبيق' : 'Get the app') . qq{</a><div class="app-pop-qr"><img src="/img/app-qr.svg" alt="} . ($l eq 'ar' ? 'كود QR لتحميل تطبيق فوديدو' : 'QR code to download the Foodidu app') . qq{" width="96" height="96" loading="lazy"><span>} . ($l eq 'ar' ? 'صوّر الكود بكاميرا موبايلك وحمّل التطبيق على طول.' : 'Point your phone camera at the code to get the app.') . qq{</span></div><button type="button" class="app-pop-x" data-app-pop-close aria-label="} . ($l eq 'ar' ? 'إغلاق' : 'Close') . qq{">×</button></div>} ]}
 <script id="fd-data" type="application/json">$fd</script>
 </body>
 </html>
@@ -2436,8 +2436,9 @@ HTML
     my $found = qq{<section class="wrap section-tight" id="offer-results" aria-labelledby="of-r" hidden>} . $head->('of-r', T($l, 'of_res') . ': <bdi></bdi>')
       . '<ul class="ofr-list"></ul><p class="empty" hidden>' . T($l, 'of_res_none') . '</p><template><li class="ofr"><span class="ofr-pct">' . T($l, 'of_save', p => '') . '</span><h3 dir="auto"></h3><p class="ofr-what" dir="auto"></p><a class="btn btn-line">' . T($l, 'of_res_go') . '</a></li></template></section>';
     my $body = $hero->($root, T($l, 'of_h1'), T($l, 'of_lede', %v), search_form($l, 1)) . $found
+      # the offers themselves come first, to catch the eye (the owner's choice, December 2026); the kinds of food after them
+      . (@cp ? '<section class="wrap section-tight" aria-labelledby="of-t">' . $head->('of-t', T($l, 'of_top'), T($l, 'of_top_sub')) . of_rows($l, 'h3', [of_top(12)], photo => 1) . $note . '</section>' : '')
       . '<section class="wrap section-tight" aria-labelledby="of-k">' . $head->('of-k', T($l, 'of_kinds')) . "<div class=\"cats\">$cats</div></section>"
-      . (@cp ? '<section class="wrap section-tight" aria-labelledby="of-t">' . $head->('of-t', T($l, 'of_top'), T($l, 'of_top_sub')) . $note . of_rows($l, 'h3', [of_top(12)], photo => 1) . '</section>' : '')
       . (@{ $OF->{instagram} } ? '<section class="wrap section-tight" aria-labelledby="of-i">' . $head->('of-i', T($l, 'of_ig'), T($l, 'of_ig_sub')) . '<ul class="ofc-list">' . join('', map { of_ig_row($_, $l, 'h3') } @{ $OF->{instagram} }) . of_add($l, scalar @{ $OF->{instagram} }) . '</ul></section>' : '')
       . (@{ $OF->{events} } ? '<section class="wrap section-tight" aria-labelledby="of-n">' . $head->('of-n', T($l, 'of_ny'), T($l, 'of_ny_sub')) . '<ul class="ofr-list ofr-three">' . join('', map { my $e = $_;
           qq{<li class="ofr" data-until="$e->{date}"><h3 dir="auto">} . esc($e->{name}{$l}) . '</h3><p class="ofr-what">' . esc($e->{title}{$l}) . '</p><p class="ofr-price"><b>' . fmt_n($e->{price}) . '</b> ' . T($l, 'egp') . ' ' . T($l, 'of_person') . '</p><p class="ofr-meta"><span>' . icon('calendar') . fmt_date($l, $e->{date}) . '</span></p><a class="ofr-src" href="' . esc($e->{url}) . '" rel="nofollow noopener" target="_blank" data-track="offer_source_click">' . T($l, 'of_details') . ' ' . icon('external') . '</a></li>' } @{ $OF->{events} }) . '</ul></section>' : '')

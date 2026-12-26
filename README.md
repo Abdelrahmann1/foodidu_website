@@ -108,6 +108,8 @@ The photos in `static/img/of/` that are not in the Business page's table (Unspla
 | `chicken-crispy` | photo-1569058242253-92a9c755a0ec |
 | `chicken-pile` | photo-1742936401708-dd1b132f06db |
 
+**The app pop-up** (`#app-pop` in `layout()`, `static/js/site.js`): a sheet at the bottom of a phone, a card with a QR code on a computer. It comes 10 seconds after arrival, after a long scroll, or 4 seconds after a copied code, never at once and never over the whole page (Google lowers pages that do that). Closed, it stays away for 3 days; after a tap on the store button, for 60. **The phone menu** (`.is-home .nav` in `site.css`): six colour tiles, then rows, then the app. **`/offers/`** opens with the biggest savings; the kinds of food come after them.
+
 ### Best places pages (`/best/…`)
 
 `data/places.json` drives the "Best sushi in Maadi" pages: Egypt, each city, each area, and every food category in each of them, in English and Arabic. The file is generated, not edited by hand: `tools/places/` collects the places from Google Maps and builds it (steps and rules in `tools/places/README.md`). Without the file the site builds as before, with no `/best/` pages.
