@@ -1871,28 +1871,42 @@ main:has(> .best-hero) .h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
   .best-offers .ofc-list > li, .best-codes > li { scroll-snap-align: start; }
 }
 
-/* ---------- app pop-up (tools/build.pl layout(), static/js/site.js): a sheet at the bottom of a phone, a card in the corner of a
-   computer. It leaves the page readable and usable behind it, so Google does not count it as a full-screen pop-up. */
-.app-pop { position: fixed; inset-inline: 0; bottom: 0; z-index: 70; max-width: 560px; margin-inline: auto; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 20px 18px calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--sun); border: 2.5px solid var(--ink); border-bottom: 0; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 40px rgba(58, 40, 13, .3); transform: translateY(115%); transition: transform .5s var(--ease); }
+/* ---------- app install banner on phones (tools/build.pl layout(), static/js/site.js) */
+.app-pop { position: fixed; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 70; max-width: 520px; margin-inline: auto; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--paper); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 0 6px 0 var(--ink); transform: translateY(160%); transition: transform .45s var(--ease); }
 .app-pop.show { transform: none; }
 .app-pop[hidden] { display: none; }
 html.menu-open .app-pop { display: none; }
-/* the app pop-up slides away while brand search suggestions are open, so it never covers them */
-html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(115%); pointer-events: none; }
-.app-pop-didu { width: 84px; height: 84px; }
-.app-pop-t { min-width: 0; padding-inline-end: 44px; }
-.app-pop-t b { display: block; font: 400 1.45rem/1.25 var(--font-display); color: var(--ink-deep); }
-.app-pop-t span { display: block; margin-top: 4px; font-size: .92rem; line-height: 1.5; }
-.app-pop .btn { grid-column: 1 / -1; justify-content: center; min-height: 52px; margin-top: 10px; font-size: 1.08rem; }
-.app-pop-x { position: absolute; top: 10px; inset-inline-end: 10px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .55); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+/* the app banner slides away while brand search suggestions are open, so it never covers them */
+html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(160%); pointer-events: none; }
+.app-pop img { width: 48px; height: 48px; flex: none; border-radius: 12px; }
+.app-pop-t { flex: 1; min-width: 0; line-height: 1.25; }
+.app-pop-t b { display: block; font-size: 1rem; }
+.app-pop-t span { display: block; font-size: .82rem; color: var(--ink-2); }
+.app-pop .btn { flex: none; min-height: 42px; padding: .45em 1em; font-size: .92rem; white-space: nowrap; }
+.app-pop-x { position: absolute; inset-block-start: -13px; inset-inline-end: -6px; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 1.1rem; line-height: 1; cursor: pointer; }
 .app-pop-qr { display: none; }
 /* on a computer: a card in the corner with a QR code to scan */
-.app-pop.desk { inset-inline: auto 20px; bottom: 20px; width: 390px; max-width: calc(100% - 40px); margin: 0; padding: 18px; border-bottom: 2.5px solid var(--ink); border-radius: 26px; }
-.app-pop.desk:not(.show) { transform: translateY(calc(100% + 40px)); }
-.app-pop.desk .app-pop-qr { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 10px; border-radius: 18px; background: var(--paper); }
-.app-pop-qr img { width: 92px; height: 92px; flex: none; border-radius: 10px; }
+.app-pop.desk { inset-inline: auto 20px; bottom: 20px; width: 380px; max-width: calc(100% - 40px); margin: 0; flex-wrap: wrap; padding: 16px; }
+.app-pop.desk .app-pop-qr { display: flex; flex: 0 0 100%; align-items: center; gap: 14px; padding-top: 14px; border-top: 2px dashed var(--line); }
+.app-pop-qr img { width: 104px; height: 104px; flex: none; border-radius: 12px; border: 2px solid var(--line); }
 .app-pop-qr span { font-size: .9rem; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
-@media (prefers-reduced-motion: reduce) { .app-pop { transition: none; } }
+/* the big one, on the pages for finding food and places (.big): a sheet at the bottom of a phone, a card in the corner of a computer.
+   It leaves the page readable and usable behind it, so Google does not count it as a full-screen pop-up. */
+.app-pop.big:not(.show) { transform: translateY(115%); }
+.app-pop.big { position: fixed; inset-inline: 0; bottom: 0; z-index: 70; max-width: 560px; margin-inline: auto; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 20px 18px calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--sun); border: 2.5px solid var(--ink); border-bottom: 0; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 40px rgba(58, 40, 13, .3); transition: transform .5s var(--ease); }
+html:has(.search-results:not([hidden])) .app-pop.big.show { transform: translateY(115%); pointer-events: none; }
+.app-pop.big .app-pop-didu { width: 84px; height: 84px; }
+.app-pop.big .app-pop-t { min-width: 0; padding-inline-end: 44px; }
+.app-pop.big .app-pop-t b { display: block; font: 400 1.45rem/1.25 var(--font-display); color: var(--ink-deep); }
+.app-pop.big .app-pop-t span { display: block; margin-top: 4px; font-size: .92rem; line-height: 1.5; }
+.app-pop.big .btn { grid-column: 1 / -1; justify-content: center; min-height: 52px; margin-top: 10px; font-size: 1.08rem; }
+.app-pop.big .app-pop-x { position: absolute; top: 10px; inset-inline-end: 10px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .55); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.app-pop.big.desk { inset-inline: auto 20px; bottom: 20px; width: 390px; max-width: calc(100% - 40px); margin: 0; padding: 18px; border-bottom: 2.5px solid var(--ink); border-radius: 26px; }
+.app-pop.big.desk:not(.show) { transform: translateY(calc(100% + 40px)); }
+.app-pop.big.desk .app-pop-qr { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 10px; border-radius: 18px; background: var(--paper); }
+.app-pop.big .app-pop-qr img { width: 92px; height: 92px; flex: none; border-radius: 10px; }
+.app-pop.big .app-pop-qr span { font-size: .9rem; font-weight: 600; line-height: 1.4; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .app-pop, .app-pop.big { transition: none; } }
 .get-stores { margin-top: 24px; }
 @media print { .app-pop { display: none; } }
 
