@@ -1977,6 +1977,23 @@ main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height:
 .hero.xmas .sticker { bottom: -62px; }   /* the hat makes Didu taller: keep it off the copy button */
 @media (max-width: 900px) { .hero.xmas .sticker { top: -18px; bottom: auto; } }
 
+/* ---------- /ksa/: a green top with Riyadh's skyline on the sand ---------- */
+.ksa-hero { --sky: 150px; background: #17603F; color: #fff; padding-block: 26px calc(var(--sky) - 6px); }
+.ksa-hero::before { inset: auto 0 -1px; height: var(--sky); background: url("/img/ksa-skyline.svg") center bottom / auto 100% repeat-x; opacity: 1; -webkit-mask-image: none; mask-image: none; clip-path: inset(2px 0 0); }
+.ksa-hero .crumbs { margin-bottom: 14px; }
+.ksa-hero h1 { color: var(--sun); font-size: clamp(2.3rem, 5vw, 3.6rem); }
+.ksa-hero .lede { color: #fff; margin-top: 6px; }
+.ksa-tried { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 5px 14px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-size: .92rem; font-weight: 600; }
+.ksa-tried .icon { width: 18px; height: 18px; color: var(--sun); }
+.ksa-hero + .section-tight { padding-top: 14px; }
+@media (max-width: 760px) {
+  .ksa-hero { --sky: 92px; padding-block: 14px calc(var(--sky) - 8px); }
+  .ksa-hero .crumbs { display: none; }
+  .ksa-hero h1 { font-size: 2.1rem; }
+  .ksa-hero .lede { font-size: .98rem; line-height: 1.5; }
+  .ksa-tried { margin-top: 8px; font-size: .82rem; }
+  .ksa-hero + .section-tight { padding-top: 6px; }
+}
 /* ---------- /ksa/: the codes side by side ---------- */
 .cmp-wrap { overflow-x: auto; background: var(--paper); border: 2px solid var(--line); border-radius: 18px; }
 .cmp { width: 100%; border-collapse: collapse; text-align: start; }

@@ -2281,17 +2281,19 @@ HTML
     my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
     my $rows = join '', map { '<tr><th scope="row"><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></th><td><b dir="ltr">' . esc($_->{code}) . '</b></td><td>' . esc($_->{get}{$l}) . '</td><td>' . esc($_->{not}{$l}) . '</td></tr>' } @ks;
     my $sn = 0;
+    my ($tried) = sort map { $_->{lastVerified} } @ks;   # the oldest check on the page
+    $tried = undef unless fresh($tried);
     my $steps = join '', map { $sn++; '<li class="step"><span class="num" aria-hidden="true">' . ($l eq 'ar' ? (qw(١ ٢ ٣))[$sn - 1] : $sn) . '</span><h3>' . esc($_->[0]) . '</h3><p>' . esc($_->[1]) . '</p></li>' } @{ $k->{steps} };
     my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'c_h1'), $codes], [$k->{nav}, $k_url]];
     my $body = <<"HTML";
-<section class="page-hero">
+<section class="page-hero ksa-hero">
 <div class="wrap">
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ esc($k->{h1}) ]}</h1>
 <p class="lede">@{[ esc($fill->($k->{lede})) ]}</p>
+@{[ $tried ? '<p class="ksa-tried">' . icon('shield') . esc($k->{tried} =~ s/\{date\}/fmt_date($l, $tried)/er) . '</p>' : '' ]}
 </div>
 </section>
-<div class="scallop" aria-hidden="true"></div>
 <section class="wrap section-tight" aria-label="@{[ esc($k->{h1}) ]}">
 @{[ code_cards($l, 'h2', @ks) ]}
 </section>
