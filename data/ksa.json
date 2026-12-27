@@ -60,6 +60,9 @@
   "text": {
     "en": {
       "nav": "Saudi Arabia promo codes",
+      "menu": { "all": "All Saudi codes", "stores": "Store codes", "cards": "Al Rajhi card codes",
+        "posts": { "saudi-sales-2027": "Sale dates", "noon-saudi-bank-offers": "noon bank offers" }, "icons": { "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store" },
+        "blurb": "Promo codes for online stores in Saudi Arabia, with their conditions.", "egypt": "Foodidu Egypt" },
       "h1": "Saudi Arabia promo codes",
       "title": "Saudi Arabia Promo Codes: {top} & More",
       "desc": "{n} tried in a Saudi cart: {list}. See what each one leaves out.",
@@ -70,7 +73,6 @@
       "apps": "Codes for Al Rajhi cards",
       "appsP": "You need an Al Rajhi card to use them. Read on the bank's website; we have not tried them.",
       "appTitle": "{name} promo code",
-      "uae": "noon Food codes for the UAE",
       "source": "Conditions",
       "how": "How to use a code in Saudi Arabia",
       "steps": [
@@ -79,7 +81,6 @@
         ["Check the total first", "See that the discount is there before you pay. Cashback comes after the order."]
       ],
       "faq": "Questions about codes in Saudi Arabia",
-      "more": "All Foodidu codes",
       "qa": [
         { "brand": "noon", "q": "Does the noon code work on noon Minutes and noon Food?", "a": "No. It is for shopping orders on noon.com and in the noon app: 10% cashback, up to 75 SAR. noon Minutes groceries and noon Food restaurant orders are not part of it." },
         { "q": "Do Egyptian promo codes work in Saudi Arabia?", "a": "Not always. The noon Egypt code is for noon Egypt only, while the iHerb and Dr. Nutrition codes on this page work in both countries." },
@@ -91,6 +92,9 @@
     },
     "ar": {
       "nav": "أكواد خصم السعودية",
+      "menu": { "all": "كل أكواد السعودية", "stores": "أكواد المتاجر", "cards": "أكواد بطاقات الراجحي",
+        "posts": { "saudi-sales-2027": "مواعيد التخفيضات", "noon-saudi-bank-offers": "عروض البنوك على نون" }, "icons": { "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store" },
+        "blurb": "أكواد خصم لمتاجر الأونلاين في السعودية، مع شروط كل كود.", "egypt": "Foodidu مصر" },
       "h1": "أكواد خصم السعودية",
       "title": "أكواد خصم السعودية: {top} والمزيد",
       "desc": "{n} جرّبناها في سلة سعودية: {list}. اعرف قيمة كل خصم وما لا يشمله، ثم انسخ الكود.",
@@ -101,7 +105,6 @@
       "apps": "أكواد لبطاقات الراجحي",
       "appsP": "تحتاج بطاقة من مصرف الراجحي لاستخدامها. قرأناها على موقع المصرف ولم نجرّبها.",
       "appTitle": "كود خصم {name}",
-      "uae": "أكواد نون فود للإمارات",
       "source": "الشروط",
       "how": "كيف تستخدم كود الخصم في السعودية",
       "steps": [
@@ -110,7 +113,6 @@
         ["راجع الإجمالي أولاً", "تأكد من ظهور الخصم قبل الدفع. أما الكاش باك فيصلك بعد الطلب."]
       ],
       "faq": "أسئلة عن أكواد الخصم في السعودية",
-      "more": "كل أكواد Foodidu",
       "qa": [
         { "brand": "noon", "q": "هل يعمل كود نون على نون مينتس ونون فود؟", "a": "لا. الكود لطلبات التسوق من موقع وتطبيق نون: كاش باك 10% بحد أقصى 75 ريال. مقاضي نون مينتس وطلبات المطاعم من نون فود ليست ضمنه." },
         { "q": "هل تعمل أكواد مصر في السعودية؟", "a": "ليس دائماً. كود نون مصر مخصص لنون مصر فقط، أما كودا آي هيرب (ايهيرب) ودكتور نيوترشن في هذه الصفحة فيعملان في البلدين." },

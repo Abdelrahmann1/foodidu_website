@@ -23,6 +23,14 @@
     if (+el.getAttribute("data-exp") < Date.now()) el.parentNode.removeChild(el);
   });
 
+  /* ---------- the contact and legal pages, opened from a Saudi page (#sa): the Saudi header and footer (sa_chrome in tools/build.pl) ---------- */
+  var saChrome = location.hash === "#sa" && document.getElementById("sa-chrome");
+  if (saChrome) {
+    var saParts = document.importNode(saChrome.content, true);
+    ["header", "footer"].forEach(function (x) { var old = document.querySelector(".site-" + x); if (old) old.parentNode.replaceChild(saParts.querySelector(".site-" + x), old); });
+    Array.prototype.forEach.call(document.querySelectorAll("#app-pop, main .crumbs"), function (el) { el.parentNode.removeChild(el); });
+  }
+
   /* ---------- header: menu + scrolled state ---------- */
   var header = document.querySelector(".site-header");
   var menuBtn = document.querySelector(".menu-btn");

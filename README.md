@@ -136,6 +136,8 @@ The Saudi page has two more lists. `apps` in `data/ksa.json`, codes for Al Rajhi
 
 `/ksa/` and `/ar/ksa/` list the codes that work in Saudi Arabia. `data/ksa.json` holds the stores (keys of `brands.json`), their Saudi wording and the page's texts; codes, names and logos come from `brands.json`. When a listed brand gets a new code the build stops until its Saudi offer is written again and `forCode` is changed, and a brand that is `ended` leaves the page by itself. Add a store only after its code was seen working in a Saudi cart.
 
+A visitor from Saudi Arabia stays on Saudi pages: `/ksa/`, the pages of its Gulf-only brands (`"region": "gcc"`) and the posts with `"region": "gcc"` have their own menu, logo link and footer (`sa_chrome` in `tools/build.pl`, words in `menu` of `data/ksa.json`), without the app pop-up. Only "Foodidu Egypt" in the footer leads out. The contact, privacy and terms pages are shared; opened from there (`#sa` in the address) they show the Saudi menu too.
+
 ### Amazon picks (affiliate)
 
 `data/amazon-picks.json` lists products the owner chose on amazon.eg (product ID `asin`, `name` and a short `note` in English and Arabic). They show on the Amazon Egypt page. Every link gets the Associates tag and `rel="nofollow sponsored"`, with an affiliate disclosure above the list. Never add prices: Amazon allows only prices that update from Amazon itself. Edit them from the dashboard (إدارة المحتوى > اختيارات أمازون); the sections are hidden while the list is empty.
