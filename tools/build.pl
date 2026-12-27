@@ -2332,7 +2332,7 @@ $apps
 <ol class="steps">$steps</ol>
 </section>
 <section class="wrap section-tight two-col" aria-labelledby="ksa-faq">
-<div><h2 class="h2" id="ksa-faq">@{[ esc($k->{faq}) ]}</h2><p class="lede-link"><a href="$codes">@{[ icon('tag') . esc($k->{more}) . ' ' . icon('arrow', 'flip') ]}</a></p><p class="lede-link"><a href="@{[ path_for($l, '/noon-food-offers/') ]}">@{[ icon('store') . esc($k->{uae}) . ' ' . icon('arrow', 'flip') ]}</a></p></div>
+<div><h2 class="h2" id="ksa-faq">@{[ esc($k->{faq}) ]}</h2><p class="lede-link"><a href="$codes">@{[ icon('tag') . esc($k->{more}) . ' ' . icon('arrow', 'flip') ]}</a></p><p class="lede-link"><a href="@{[ path_for($l, '/noon-food-offers/') ]}">@{[ icon('store') . esc($k->{uae}) . ' ' . icon('arrow', 'flip') ]}</a></p>@{[ join '', map { '<p class="lede-link"><a href="' . post_url($_, $l) . '">' . icon('calendar') . esc($_->{h1}{$l}) . ' ' . icon('arrow', 'flip') . '</a></p>' } grep { ($_->{region} // '') eq 'gcc' && $_->{seasonEnd} ge $TODAY } @PUB ]}</div>
 @{[ faq_html(@qa) ]}
 </section>
 HTML
@@ -2483,7 +2483,7 @@ $side
 @{[ wa_cta($l, 1) ]}
 </aside>
 </div>
-@{[ $PL ? guide_more($l, T($l, 'gm_out'), T($l, 'gm_sub', date => fmt_date($l, $PL->{updated})), guide_areas($l, 8)) : '' ]}
+@{[ $PL && ($p->{region} // '') ne 'gcc' ? guide_more($l, T($l, 'gm_out'), T($l, 'gm_sub', date => fmt_date($l, $PL->{updated})), guide_areas($l, 8)) : '' ]}
 @{[ band($l) ]}
 HTML
     my $t = $p->{seo}{$l}{title};

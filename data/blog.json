@@ -2,6 +2,86 @@
   "_help": "Foodidu blog. Edit it from the dashboard (إدارة المحتوى > المدونة). status \"draft\" = built for review but hidden from Google and not linked; \"published\" = in /blog/ and the sitemap, and must pass the quality gate in tools/build.pl (words, ## sections, links to code pages). The body Markdown is described in tools/build.pl.",
   "posts": [
     {
+      "key": "saudi-sales-2027",
+      "slug": "saudi-sales-2027",
+      "status": "published",
+      "published": "2026-12-27",
+      "updated": "2026-12-27",
+      "seasonEnd": "2027-12-01",
+      "region": "gcc",
+      "brands": [
+        "noon",
+        "puma",
+        "level-shoes",
+        "crocs",
+        "bath-body-works"
+      ],
+      "seo": {
+        "en": {
+          "title": "Saudi Arabia Sales 2027: Dates and Promo Codes",
+          "description": "Saudi sales 2027: the expected dates of Ramadan, Founding Day, National Day and White Friday, how to check a discount is real, and codes that work now."
+        },
+        "ar": {
+          "title": "تخفيضات السعودية 2027: المواعيد وأكواد الخصم",
+          "description": "مواعيد تخفيضات السعودية 2027: رمضان ويوم التأسيس واليوم الوطني والجمعة البيضاء، وكيف تتأكد أن التخفيض حقيقي، وأكواد خصم جرّبناها في سلة سعودية."
+        }
+      },
+      "h1": {
+        "en": "Saudi Arabia sales 2027: dates and promo codes",
+        "ar": "تخفيضات السعودية 2027: المواعيد وأكواد الخصم"
+      },
+      "lede": {
+        "en": "Ramadan and Founding Day sales come together in February 2027. Here are the year's dates, how to check that a discount is real, and codes we tried in a Saudi cart.",
+        "ar": "تجتمع تخفيضات رمضان ويوم التأسيس في فبراير 2027. إليك مواعيد السنة، وكيف تتأكد أن التخفيض حقيقي، وأكواد جرّبناها في سلة سعودية."
+      },
+      "faq": [
+        {
+          "q": {
+            "en": "When are the Founding Day 2027 sales?",
+            "ar": "متى تخفيضات يوم التأسيس 2027؟"
+          },
+          "a": {
+            "en": "Founding Day is on Monday 22 February 2027. Stores have not announced dates yet, but in 2026 some offers were out by 29 January.",
+            "ar": "يوم التأسيس هو الاثنين 22 فبراير 2027. لم تعلن المتاجر مواعيدها بعد، لكن بعض العروض ظهرت في 2026 منذ 29 يناير."
+          }
+        },
+        {
+          "q": {
+            "en": "When does Ramadan 2027 start in Saudi Arabia?",
+            "ar": "متى يبدأ رمضان 2027 في السعودية؟"
+          },
+          "a": {
+            "en": "It is expected on Monday 8 February 2027. The official date is announced after the moon sighting.",
+            "ar": "متوقع يوم الاثنين 8 فبراير 2027، ويُعلن الموعد الرسمي بعد رؤية الهلال."
+          }
+        },
+        {
+          "q": {
+            "en": "When is White Friday 2027 in Saudi Arabia?",
+            "ar": "متى الجمعة البيضاء 2027 في السعودية؟"
+          },
+          "a": {
+            "en": "On Friday 26 November 2027, though many stores start earlier in the month.",
+            "ar": "يوم الجمعة 26 نوفمبر 2027، وتبدأ متاجر كثيرة قبل ذلك خلال الشهر."
+          }
+        },
+        {
+          "q": {
+            "en": "Does Foodidu have special codes for these sales?",
+            "ar": "هل لدى Foodidu أكواد خاصة بهذه المواسم؟"
+          },
+          "a": {
+            "en": "Not yet. The codes here work now on their usual conditions. We add a seasonal code only after we have confirmed it.",
+            "ar": "ليس بعد. الأكواد هنا تعمل الآن بشروطها المعتادة، ونضيف أي كود موسمي فقط بعد أن نتأكد منه."
+          }
+        }
+      ],
+      "body": {
+        "en": "## Saudi sale dates in 2027\n\nMost big sales in Saudi Arabia follow the calendar, so you can plan the expensive purchases. These are the days to watch. Dates that depend on the moon can move by a day.\n\n- **Ramadan:** expected to begin on Monday 8 February and end around 8 March, [by the Umm al-Qura calculation](https://blog.wego.com/saudi-arabia-ramadan-calendar/).\n- **Founding Day:** Monday 22 February, [an official holiday](https://www.officeholidays.com/countries/saudi-arabia/2027). In 2027 it falls in the middle of Ramadan, so the two sales will overlap.\n- **Eid al-Fitr:** expected on Tuesday 9 March.\n- **Eid al-Adha:** expected on Sunday 16 May.\n- **National Day:** Thursday 23 September.\n- **11.11 and White Friday:** 11 November, then Friday 26 November.\n\nStores have not announced their 2027 offers yet. We will add them here once we have read them on the store's own site.\n\n## What last year tells you\n\n**Founding Day starts early.** For 22 February 2026, Saudi stores had offers out by 29 January, on furniture, electronics, food and leather shoes, [Shbabbek reported](https://shbabbek.com/show/265433). If you need something for the house, start comparing prices at the end of January.\n\n**The long season was in late summer.** The Ministry of Commerce ran its \"Sales 2026\" season [from 1 August to 31 October](https://mc.gov.sa/ar/mediacenter/News/Pages/21-07-26-02.aspx). Stores could discount without using up their yearly allowance of sale days, and National Day fell inside it. The ministry has not announced a 2027 season yet.\n\n## How to tell a real discount from a fake one\n\n1. **Scan the licence.** A discount in Saudi Arabia needs a licence from the Ministry of Commerce. Point your phone's camera at its barcode and you see [the type, percentage and length of the sale](https://mc.gov.sa/ar/mediacenter/News/Pages/21-07-26-02.aspx), and the store's details.\n2. **Save the price now.** Take a screenshot of the item today with its date. On the day of the sale, compare with that price and not with the crossed-out one.\n3. **Compare the final total.** Delivery and tax can cancel a small discount, so look at the last number before you pay.\n\n## Codes that work in Saudi Arabia before the sales\n\nYou don't have to wait for a season. We tried these in a Saudi cart on 27 December 2026:\n\n[[codes: noon, puma, level-shoes, crocs, bath-body-works]]\n\n- **noon:** the code {{code:noon}} gives you {{offer:noon}}. [noon code details](brand:noon)\n- **PUMA:** {{code:puma}} took 78.90 SAR off running shoes at 789 SAR. Special collaborations are left out. [PUMA code details](brand:puma)\n- **Level Shoes:** {{code:level-shoes}} brought Nike sneakers from 700 to 630 SAR. [Level Shoes code details](brand:level-shoes)\n- **Crocs:** {{code:crocs}} brought a Classic Clog from 279 to 251.10 SAR. [Crocs code details](brand:crocs)\n- **Bath & Body Works:** {{code:bath-body-works}} brought a candle from 130 to 123.50 SAR. [Bath & Body Works code details](brand:bath-body-works)\n\nThe rest, including iHerb, Dr. Nutrition and codes for Al Rajhi cards, are on the [Saudi Arabia promo codes](page:/ksa/) page with their conditions.\n\n## Can you use a code on top of a sale?\n\nSometimes. Each store decides, and it can change on sale days. So try it: put the item in the cart, note the total, paste the code and see whether the total goes down. If it doesn't, choose the better of the two.\n\n## What to buy, and when\n\n- **Dates, food and kitchen things:** in the weeks before Ramadan, before the rush.\n- **Clothes, shoes and perfume for Eid:** in the first half of Ramadan, so there is time for delivery and exchanges.\n- **Phones, laptops and appliances:** if you can wait, compare National Day with White Friday.\n- **Things you buy every month:** use a code now. Waiting months for a sale rarely pays off on small amounts.",
+        "ar": "## مواعيد التخفيضات في السعودية 2027\n\nأغلب التخفيضات الكبيرة في السعودية مرتبطة بالتقويم، لذلك يمكنك التخطيط للمشتريات الغالية من الآن. هذه أهم المواعيد، وما يعتمد منها على رؤية الهلال قد يتغيّر يوماً واحداً.\n\n- **رمضان:** متوقع أن يبدأ يوم الاثنين 8 فبراير وينتهي نحو 8 مارس، [بحساب تقويم أم القرى](https://blog.wego.com/saudi-arabia-ramadan-calendar/).\n- **يوم التأسيس:** الاثنين 22 فبراير، وهو [إجازة رسمية](https://www.officeholidays.com/countries/saudi-arabia/2027). يأتي في 2027 في منتصف رمضان، فتتداخل تخفيضات المناسبتين.\n- **عيد الفطر:** متوقع يوم الثلاثاء 9 مارس.\n- **عيد الأضحى:** متوقع يوم الأحد 16 مايو.\n- **اليوم الوطني:** الخميس 23 سبتمبر.\n- **عروض 11.11 والجمعة البيضاء:** يوم 11 نوفمبر، ثم الجمعة 26 نوفمبر.\n\nلم تعلن المتاجر عروض 2027 بعد. سنضيفها هنا بعد أن نقرأها على موقع المتجر نفسه.\n\n## ماذا نتعلم من العام الماضي؟\n\n**عروض يوم التأسيس تبدأ مبكراً.** قبل 22 فبراير 2026، ظهرت عروض المتاجر السعودية منذ 29 يناير على الأثاث والإلكترونيات والأغذية والأحذية الجلدية، [بحسب شبابيك](https://shbabbek.com/show/265433). إذا كنت تحتاج شيئاً للبيت، فابدأ مقارنة الأسعار في آخر يناير.\n\n**الموسم الأطول كان في آخر الصيف.** أطلقت وزارة التجارة موسم «تخفيضات 2026» [من 1 أغسطس إلى 31 أكتوبر](https://mc.gov.sa/ar/mediacenter/News/Pages/21-07-26-02.aspx)، وفيه خفّضت المتاجر أسعارها دون أن تخسر من رصيدها السنوي لأيام التخفيضات، وكان اليوم الوطني ضمنه. لم تعلن الوزارة موسم 2027 بعد.\n\n## كيف تعرف التخفيض الحقيقي من الوهمي؟\n\n1. **امسح باركود الترخيص.** التخفيضات في السعودية تحتاج ترخيصاً من وزارة التجارة. وجّه كاميرا الجوال إلى الباركود لتظهر لك [نوع التخفيض ونسبته ومدته](https://mc.gov.sa/ar/mediacenter/News/Pages/21-07-26-02.aspx) وبيانات المنشأة.\n2. **احفظ السعر من الآن.** صوّر شاشة المنتج اليوم مع التاريخ، وقارن به يوم التخفيض بدلاً من السعر المشطوب.\n3. **قارن الإجمالي النهائي.** قد يلغي التوصيل والضريبة أثر خصم صغير، فانظر إلى آخر رقم قبل الدفع.\n\n## أكواد خصم تعمل في السعودية قبل المواسم\n\nلا تحتاج إلى انتظار موسم. جرّبنا هذه الأكواد في سلة سعودية يوم 27 ديسمبر 2026:\n\n[[codes: noon, puma, level-shoes, crocs, bath-body-works]]\n\n- **نون:** كود {{code:noon}}، {{offer:noon}}. [تفاصيل كود نون](brand:noon)\n- **بوما:** كود {{code:puma}} خصم 78.90 ريال من حذاء جري بسعر 789 ريال، ولا يشمل الإصدارات الخاصة. [تفاصيل كود بوما](brand:puma)\n- **ليفل شوز:** كود {{code:level-shoes}} خفّض حذاء نايكي من 700 إلى 630 ريال. [تفاصيل كود ليفل شوز](brand:level-shoes)\n- **كروكس:** كود {{code:crocs}} خفّض حذاء كلاسيك من 279 إلى 251.10 ريال. [تفاصيل كود كروكس](brand:crocs)\n- **باث اند بودي وركس:** كود {{code:bath-body-works}} خفّض شمعة من 130 إلى 123.50 ريال. [تفاصيل كود باث اند بودي](brand:bath-body-works)\n\nبقية الأكواد، ومنها آي هيرب ودكتور نيوترشن وأكواد بطاقات الراجحي، في صفحة [أكواد خصم السعودية](page:/ksa/) مع شروط كل كود.\n\n## هل يعمل الكود فوق التخفيض؟\n\nأحياناً. كل متجر يقرر ذلك، وقد يتغيّر في أيام المواسم. جرّب بنفسك: ضع المنتج في السلة، وسجّل الإجمالي، ثم الصق الكود وانظر هل نزل السعر. إذا لم ينزل، فاختر الأوفر من الاثنين.\n\n## ماذا تشتري ومتى؟\n\n- **التمر والأغذية وأدوات المطبخ:** في الأسابيع السابقة لرمضان، قبل الزحام.\n- **ملابس العيد والأحذية والعطور:** في النصف الأول من رمضان، ليبقى وقت للتوصيل والاستبدال.\n- **الجوالات واللابتوبات والأجهزة:** إذا كان بإمكانك الانتظار، فقارن بين اليوم الوطني والجمعة البيضاء.\n- **ما تشتريه كل شهر:** استخدم كوداً الآن، فانتظار موسم بعد أشهر نادراً ما يستحق على المبالغ الصغيرة."
+      }
+    },
+    {
       "key": "ramadan-offers",
       "slug": "ramadan-offers",
       "status": "published",
