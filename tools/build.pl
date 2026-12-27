@@ -230,6 +230,7 @@ my %BRPH = (
   '8orders' => 'chicken-rice', lavania => 'pasta-fork', tbs => 'croissant-latte', urkitchen => 'table-spread', 'buffalo-burger' => 'burger-suit burger-tower burger-cheese',
   rabbit => 'groceries-bags fruit-market', 'talabat-mart' => 'groceries-box', breadfast => 'bread-milk croissant-latte groceries-basket', instashop => 'groceries-basket', 'abu-auf' => 'nuts-mix', senem => 'cheese-board', 'zad-market' => 'veg-fresh', tazah => 'fruit-market', spinneys => 'market-aisle groceries-box', zumra => 'spices', 'coffee-and-cream' => 'coffee-roast',
   'noon-egypt' => 'phone-shop', noon => 'shop-bags', 'amazon-egypt' => 'parcel', iherb => 'capsules', waffarha => 'steak-fire', 'dr-nutrition' => 'protein',
+  puma => 'parcel', 'level-shoes' => 'shop-bags', crocs => 'parcel', 'bath-body-works' => 'shop-bags',
 );
 my %CATPH = (restaurants => 'table-spread', groceries => 'groceries-bags', shopping => 'shop-bags');
 for (map({ @$_[1 .. $#$_] } @OFPH), map({ @$_ } values %OFPH), (map { split ' ' } values %BRPH), values %CATPH) { die "tools/build.pl: there is no static/img/of/$_.webp\n" unless -f "$ROOT/static/img/of/$_.webp" }
@@ -278,7 +279,8 @@ my @KSA = map {
   die "ksa.json: $s->{brand} has the code $b->{code} now; write its Saudi offer again and set forCode\n" if $b && $s->{forCode} ne $b->{code};
   $b ? { %$b, (map { ($_ => $s->{$_}) } grep { $s->{$_} } qw(offer badge url lastVerified color)), regionLabel => { en => 'Saudi Arabia', ar => 'السعودية' } } : ();
 } @{ $KSA->{stores} };
-my @KSA_APPS = grep { $_->{until} ge $TODAY } @{ $KSA->{apps} // [] };   # bank offers of food delivery apps, each until its last day
+my @KSA_SHOWN = grep { my ($y, $m, $d) = split /-/, $_->{checked}; ($NOW - timegm(0, 0, 12, $d, $m - 1, $y)) / 86400 <= 30 } @{ $KSA->{shown} // [] };   # codes stores show on their own sites
+my @KSA_APPS = grep { $_->{until} ge $TODAY } @{ $KSA->{apps} // [] };   # codes for one bank's card holders, each until its last day
 # The noon Food page (data/noon-food.json): old codes and discounts leave it by themselves.
 my $NF_FILE = "$ROOT/data/noon-food.json";
 my $NF = JSON::PP->new->utf8->decode(slurp($NF_FILE, 1));
@@ -2286,20 +2288,27 @@ HTML
     my @names = map { $_->{name}{$l} } @KSA;
     my $last = pop @names;
     my $list = @names ? join($l eq 'ar' ? ' و' : ', ', @names) . ($l eq 'ar' ? ' و' : ' and ') . $last : $last;
-    my $fill = sub { my $s = shift; my $n = ncodes($l, scalar @KSA); $s =~ s/\{list\}/$list/g; $s =~ s/\{n\}/$n/g; $s };
+    my @t3 = map { $_->{name}{$l} } grep { defined } @KSA[0 .. 2]; my $top = $l eq 'ar' ? join(' و', @t3) : join(', ', @t3);
+    my $fill = sub { my $s = shift; my $n = ncodes($l, scalar @KSA); $s =~ s/\{list\}/$list/g; $s =~ s/\{top\}/$top/g; my $all = ncodes($l, @KSA + @KSA_SHOWN + @KSA_APPS); $s =~ s/\{all\}/$all/g; $s =~ s/\{n\}/$n/g; $s };
     my @ks = map { my $b = $_; ref $b->{url} ? { %$b, url => $b->{url}{$l} } : $b } @KSA;
-    my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !defined $q->{apps} || !$q->{apps} == !@KSA_APPS } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
+    my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !defined $q->{apps} || !$q->{apps} == !(grep { $_->{key} eq 'hungerstation' } @KSA_APPS) } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
     my $sn = 0;
     my $cards = join '', map {   # a short ticket: the discount on the store's colour, then the condition and the code
       my $n = $_->{logo} =~ s/\.webp$//r; my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
       '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><img src="/img/brands/' . $n . '-192.webp" alt="" width="44" height="44" decoding="async"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p>'
       . '<div class="ksa-in"><h2><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></h2><p>' . esc($_->{offer}{$l}) . '</p>' . code_btn($_, $l) . '</div></li>'
     } @ks;
-    my $apps = @KSA_APPS ? '<section class="wrap section-tight" aria-labelledby="ksa-apps"><div class="section-head"><h2 class="h2" id="ksa-apps">' . esc($k->{apps}) . '</h2></div><ul class="ksa-codes ksa-wide">' . join('', map {
+    my $apps = @KSA_APPS ? '<section class="wrap section-tight" aria-labelledby="ksa-apps"><div class="section-head"><h2 class="h2" id="ksa-apps">' . esc($k->{apps}) . '</h2><p>' . esc($k->{appsP}) . '</p></div><ul class="ksa-codes">' . join('', map {
       my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
       '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . esc($k->{appTitle} =~ s/\{name\}/$_->{name}{$l}/r) . '</h3><p>' . esc($_->{offer}{$l})
-      . ' <a href="' . esc($_->{source}) . '" rel="nofollow noopener" target="_blank">' . esc($k->{source}) . '</a></p>' . code_btn({ %$_, category => 'food' }, $l) . '</div></li>'
+      . ' <a href="' . esc($_->{source}) . '" rel="nofollow noopener" target="_blank">' . esc($k->{source}) . '</a></p>' . code_btn($_, $l) . '</div></li>'
     } @KSA_APPS) . '</ul></section>' : '';
+    my ($seen) = sort map { $_->{checked} } @KSA_SHOWN;
+    my $shown = @KSA_SHOWN ? '<section class="wrap section-tight" aria-labelledby="ksa-shown"><div class="section-head"><h2 class="h2" id="ksa-shown">' . esc($k->{shown}) . '</h2><p>' . esc($k->{shownP} =~ s/\{date\}/fmt_date($l, $seen)/er) . '</p></div><ul class="ksa-codes">' . join('', map {
+      my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
+      '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="auto">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . esc($_->{name}{$l}) . '</h3><p>' . esc($_->{offer}{$l}) . '</p>'
+      . code_btn({ %$_, url => $_->{url}{$l}, category => 'shopping' }, $l) . '</div></li>'
+    } @KSA_SHOWN) . '</ul></section>' : '';
     my ($tried) = sort map { $_->{lastVerified} } @ks;   # the oldest check on the page
     $tried = undef unless fresh($tried);
     my $steps = join '', map { $sn++; '<li class="step"><span class="num" aria-hidden="true">' . ($l eq 'ar' ? (qw(١ ٢ ٣))[$sn - 1] : $sn) . '</span><h3>' . esc($_->[0]) . '</h3><p>' . esc($_->[1]) . '</p></li>' } @{ $k->{steps} };
@@ -2310,12 +2319,13 @@ HTML
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ esc($k->{h1}) ]}</h1>
 <p class="lede">@{[ esc($fill->($k->{lede})) ]}</p>
-@{[ $tried ? '<p class="ksa-tried">' . icon('shield') . esc($k->{tried} =~ s/\{date\}/fmt_date($l, $tried)/er) . '</p>' : '' ]}
+@{[ $tried ? '<p class="ksa-tried">' . icon('shield') . esc($fill->($k->{tried}) =~ s/\{date\}/fmt_date($l, $tried)/er) . '</p>' : '' ]}
 </div>
 </section>
 <section class="wrap section-tight" aria-label="@{[ esc($k->{h1}) ]}">
 <ul class="ksa-codes">$cards</ul>
 </section>
+$shown
 $apps
 <section class="wrap section-tight ksa-steps" aria-labelledby="ksa-how">
 <div class="section-head"><h2 class="h2" id="ksa-how">@{[ esc($k->{how}) ]}</h2></div>
@@ -2327,7 +2337,7 @@ $apps
 </section>
 HTML
     my $i = 0;
-    layout(lang => $l, key => '/ksa/', title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->(@KSA_APPS ? $k->{descApps} =~ s/\{apps\}/join(', ', map { $_->{name}{$l} } @KSA_APPS)/er : $k->{desc}), locale => "${l}_SA", lastmod => (sort mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
+    layout(lang => $l, key => '/ksa/', title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->($k->{desc}), locale => "${l}_SA", lastmod => (sort mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
       body => $body, nav => 'codes', crumbs => $crumbs, pagetype => 'CollectionPage', og => "/img/og/ksa-$l.png", about => { '@type' => 'Country', name => $l eq 'ar' ? 'السعودية' : 'Saudi Arabia' },
       ld => [ { '@type' => 'ItemList', name => $k->{h1}, numberOfItems => scalar @ks,
         itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->{name}{$l}, url => absu(brand_url($_, $l)) } } @ks ] }, faq_ld(@qa) ]);

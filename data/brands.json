@@ -506,6 +506,260 @@
       }
     },
     {
+      "key": "puma",
+      "slug": "Puma-PromoCode",
+      "name": {
+        "en": "PUMA",
+        "ar": "بوما"
+      },
+      "logo": "puma.webp",
+      "code": "A65",
+      "category": "shopping",
+      "region": "gcc",
+      "regionLabel": {
+        "en": "Saudi Arabia & UAE",
+        "ar": "السعودية والإمارات"
+      },
+      "exclusive": false,
+      "featured": false,
+      "url": "https://sa.puma.com/",
+      "hosts": [
+        "sa.puma.com",
+        "ae.puma.com"
+      ],
+      "lastVerified": "2026-12-27",
+      "badge": {
+        "en": [
+          "10%",
+          "off"
+        ],
+        "ar": [
+          "10%",
+          "خصم"
+        ]
+      },
+      "offer": {
+        "en": "10% off PUMA shoes and clothes",
+        "ar": "خصم 10% على أحذية وملابس بوما"
+      },
+      "terms": {
+        "en": "On PUMA's own online store in Saudi Arabia and the UAE. Some items are left out, such as special collaborations: in our test a PUMA x NAHMIAS shoe got no discount.",
+        "ar": "على متجر بوما الرسمي في السعودية والإمارات. بعض المنتجات غير مشمولة، مثل الإصدارات الخاصة: في تجربتنا لم يُخصم من حذاء PUMA x NAHMIAS."
+      },
+      "where": {
+        "en": "sa.puma.com or ae.puma.com",
+        "ar": "موقع sa.puma.com أو ae.puma.com"
+      },
+      "about": {
+        "en": "PUMA's official online store sells running shoes, sneakers and sportswear for men, women and children. We tried A65 in a Saudi cart on 27 December 2026: 789 SAR running shoes dropped by 78.90 SAR.",
+        "ar": "متجر بوما (PUMA) الرسمي يبيع أحذية الجري والسنيكرز والملابس الرياضية للرجال والنساء والأطفال. جرّبنا كود A65 في سلة سعودية يوم 27 ديسمبر 2026: حذاء جري بسعر 789 ريال نزل 78.90 ريال."
+      },
+      "whyNot": {
+        "en": "Most often the item is left out of the discount: PUMA then writes \"no eligible promotions\" under the code. Try it with another product. Also check that you are on the Saudi or UAE store.",
+        "ar": "غالباً لأن المنتج غير مشمول بالخصم: يكتب الموقع تحت الكود أنه لا توجد عروض مؤهلة. جرّبه مع منتج آخر، وتأكد أنك على متجر السعودية أو الإمارات."
+      },
+      "seo": {
+        "en": {
+          "title": "PUMA Promo Code A65: 10% Off in Saudi Arabia & UAE",
+          "description": "PUMA promo code A65: 10% off shoes and sportswear on PUMA's official store in Saudi Arabia and the UAE. Tried in a Saudi cart. See what it leaves out."
+        },
+        "ar": {
+          "title": "كود خصم بوما A65: خصم 10% في السعودية والإمارات",
+          "description": "كود خصم بوما A65: خصم 10% على الأحذية والملابس الرياضية من متجر PUMA الرسمي في السعودية والإمارات. جرّبناه في سلة سعودية، واعرف ما لا يشمله قبل الدفع."
+        }
+      }
+    },
+    {
+      "key": "level-shoes",
+      "slug": "Level-Shoes-PromoCode",
+      "name": {
+        "en": "Level Shoes",
+        "ar": "ليفل شوز"
+      },
+      "logo": "level-shoes.webp",
+      "code": "AAD189",
+      "category": "shopping",
+      "region": "gcc",
+      "regionLabel": {
+        "en": "Saudi Arabia, UAE & the Gulf",
+        "ar": "السعودية والإمارات والخليج"
+      },
+      "exclusive": false,
+      "featured": false,
+      "url": "https://www.levelshoes.com/",
+      "hosts": [
+        "levelshoes.com"
+      ],
+      "lastVerified": "2026-12-27",
+      "badge": {
+        "en": [
+          "10%",
+          "off"
+        ],
+        "ar": [
+          "10%",
+          "خصم"
+        ]
+      },
+      "offer": {
+        "en": "10% off selected shoes and bags",
+        "ar": "خصم 10% على أحذية وحقائب مختارة"
+      },
+      "terms": {
+        "en": "On selected products on the Level Shoes website, for delivery in the Gulf. If a product is not included, the total in the cart stays the same.",
+        "ar": "على منتجات مختارة من موقع ليفل شوز، للتوصيل داخل الخليج. إذا كان المنتج غير مشمول فلن يتغيّر الإجمالي في السلة."
+      },
+      "where": {
+        "en": "levelshoes.com",
+        "ar": "موقع levelshoes.com"
+      },
+      "about": {
+        "en": "Level Shoes, from Chalhoub Group, sells designer shoes, sneakers and bags for women, men and children. We tried AAD189 in a Saudi cart on 27 December 2026: Nike sneakers went from 700 to 630 SAR.",
+        "ar": "ليفل شوز (Level Shoes، وتُكتب أيضاً ليفيل شوز) من مجموعة شلهوب، ويبيع أحذية وسنيكرز وحقائب من ماركات عالمية للنساء والرجال والأطفال. جرّبنا كود AAD189 في سلة سعودية يوم 27 ديسمبر 2026: حذاء نايكي نزل من 700 إلى 630 ريال."
+      },
+      "whyNot": {
+        "en": "The code covers selected products only, so another item may get the discount. Open \"Add e-Gift Card / Promo code\" in the bag and choose the Promo code tab, not the gift card one.",
+        "ar": "الكود لمنتجات مختارة فقط، فقد يعمل مع منتج آخر. افتح خانة بطاقة الهدية وكود الخصم في السلة، واختر كود الخصم وليس بطاقة الهدية."
+      },
+      "seo": {
+        "en": {
+          "title": "Level Shoes Promo Code AAD189: 10% Off",
+          "description": "Level Shoes promo code AAD189: 10% off selected designer shoes, sneakers and bags in Saudi Arabia, the UAE and the Gulf. Tried in a Saudi cart. Copy the code."
+        },
+        "ar": {
+          "title": "كود خصم ليفل شوز AAD189: خصم 10%",
+          "description": "كود خصم ليفل شوز AAD189: خصم 10% على أحذية وسنيكرز وحقائب مختارة من Level Shoes في السعودية والإمارات والخليج. جرّبناه في سلة سعودية. انسخ الكود."
+        }
+      }
+    },
+    {
+      "key": "crocs",
+      "slug": "Crocs-PromoCode",
+      "name": {
+        "en": "Crocs",
+        "ar": "كروكس"
+      },
+      "logo": "crocs.webp",
+      "code": "C48",
+      "category": "shopping",
+      "region": "gcc",
+      "regionLabel": {
+        "en": "Saudi Arabia, UAE, Qatar & more",
+        "ar": "السعودية والإمارات وقطر ودول أخرى"
+      },
+      "exclusive": false,
+      "featured": false,
+      "url": "https://en-sa.crocsgulf.com/",
+      "hosts": [
+        "crocsgulf.com"
+      ],
+      "lastVerified": "2026-12-27",
+      "badge": {
+        "en": [
+          "10%",
+          "off"
+        ],
+        "ar": [
+          "10%",
+          "خصم"
+        ]
+      },
+      "offer": {
+        "en": "10% off Crocs clogs and sandals",
+        "ar": "خصم 10% على أحذية وصنادل كروكس"
+      },
+      "terms": {
+        "en": "On the Crocs Gulf website, crocsgulf.com. We tried it on a full-price Classic Clog, not on sale items: check the total in your cart.",
+        "ar": "على موقع كروكس الخليج crocsgulf.com. جرّبناه على حذاء كلاسيك غير مخفّض، ولم نجرّبه على المنتجات المخفّضة: راجع الإجمالي في السلة."
+      },
+      "where": {
+        "en": "crocsgulf.com",
+        "ar": "موقع crocsgulf.com"
+      },
+      "about": {
+        "en": "The Crocs Gulf store sells clogs, sandals and Jibbitz charms for adults and children. We tried C48 in a Saudi cart on 27 December 2026: a Classic Clog went from 279 to 251.10 SAR.",
+        "ar": "متجر كروكس الخليج (Crocs) يبيع أحذية الكلوغ والصنادل وزينة الجيبيتز للكبار والأطفال. جرّبنا كود C48 في سلة سعودية يوم 27 ديسمبر 2026: حذاء كلاسيك نزل من 279 إلى 251.10 ريال."
+      },
+      "whyNot": {
+        "en": "Check that you are on crocsgulf.com: the code is for the Gulf store, not the Crocs sites of other countries. An item already on sale may not take it.",
+        "ar": "تأكد أنك على crocsgulf.com: الكود لمتجر الخليج وليس لمواقع كروكس في الدول الأخرى. وقد لا يعمل مع منتج مخفّض أصلاً."
+      },
+      "seo": {
+        "en": {
+          "title": "Crocs Promo Code C48: 10% Off in Saudi Arabia & UAE",
+          "description": "Crocs promo code C48: 10% off clogs and sandals on crocsgulf.com in Saudi Arabia, the UAE, Qatar and more. Tried in a Saudi cart. Copy it and pay less."
+        },
+        "ar": {
+          "title": "كود خصم كروكس C48: خصم 10% في السعودية والإمارات",
+          "description": "كود خصم كروكس C48: خصم 10% على أحذية وصنادل Crocs من موقع crocsgulf.com في السعودية والإمارات وقطر ودول أخرى. جرّبناه في سلة سعودية. انسخ الكود."
+        }
+      }
+    },
+    {
+      "key": "bath-body-works",
+      "slug": "Bath-Body-Works-PromoCode",
+      "name": {
+        "en": "Bath & Body Works",
+        "ar": "باث اند بودي وركس"
+      },
+      "logo": "bath-body-works.webp",
+      "code": "AO21",
+      "category": "shopping",
+      "region": "gcc",
+      "regionLabel": {
+        "en": "Saudi Arabia & Kuwait",
+        "ar": "السعودية والكويت"
+      },
+      "exclusive": false,
+      "featured": false,
+      "url": "https://www.bathandbodyworks.com.sa/",
+      "hosts": [
+        "bathandbodyworks.com.sa",
+        "bathandbodyworks.com.kw"
+      ],
+      "lastVerified": "2026-12-27",
+      "badge": {
+        "en": [
+          "5%",
+          "off"
+        ],
+        "ar": [
+          "5%",
+          "خصم"
+        ]
+      },
+      "offer": {
+        "en": "5% off candles, mists and body care",
+        "ar": "خصم 5% على الشموع والعطور والعناية بالجسم"
+      },
+      "terms": {
+        "en": "On the Bath & Body Works website in Saudi Arabia and Kuwait. Compare it with the store's own deals, such as 2 for a fixed price: they can save you more.",
+        "ar": "على موقع باث اند بودي وركس في السعودية والكويت. قارنه بعروض المتجر نفسه، مثل قطعتين بسعر محدد، فقد توفّر أكثر."
+      },
+      "where": {
+        "en": "bathandbodyworks.com.sa",
+        "ar": "موقع bathandbodyworks.com.sa"
+      },
+      "about": {
+        "en": "Bath & Body Works sells fragrance mists, body lotions, shower gels, hand soaps and candles. We tried AO21 in a Saudi cart on 27 December 2026: a 130 SAR candle went down to 123.50 SAR.",
+        "ar": "باث اند بودي وركس (Bath & Body Works) يبيع بخاخات العطر ولوشن الجسم وجل الاستحمام وصابون اليدين والشموع. جرّبنا كود AO21 في سلة سعودية يوم 27 ديسمبر 2026: شمعة بسعر 130 ريال نزلت إلى 123.50 ريال."
+      },
+      "whyNot": {
+        "en": "Make sure the store is set to Saudi Arabia or Kuwait. The code may also not add up with a running offer, so look at the total with and without it.",
+        "ar": "تأكد أن المتجر على السعودية أو الكويت. وقد لا يُجمع الكود مع عرض سارٍ، فقارن الإجمالي بالكود وبدونه."
+      },
+      "seo": {
+        "en": {
+          "title": "Bath & Body Works Promo Code AO21: 5% Off KSA",
+          "description": "Bath & Body Works promo code AO21: 5% off candles, mists, lotions and soaps in Saudi Arabia and Kuwait. Tried in a Saudi cart. Copy the code before you pay."
+        },
+        "ar": {
+          "title": "كود خصم باث اند بودي AO21: خصم 5% في السعودية",
+          "description": "كود خصم باث اند بودي وركس AO21: خصم 5% على الشموع وبخاخات العطر واللوشن والصابون في السعودية والكويت. جرّبناه في سلة سعودية. انسخ الكود قبل الدفع."
+        }
+      }
+    },
+    {
       "key": "talabat-mart",
       "slug": "Talabat-Mart-PromoCode",
       "name": { "en": "talabat mart", "ar": "طلبات مارت" },

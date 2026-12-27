@@ -1,5 +1,5 @@
 {
-  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia. 'apps' are offers of food delivery apps, read on the official page in 'source'; each leaves the page after its 'until' day. A question with \"apps\": true shows only while there is one, with \"apps\": false only while there is none.",
+  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia. 'apps' are codes for one bank's card holders (Al Rajhi), read on the bank's page in 'source'; each leaves the page after its 'until' day. 'shown' are codes a store shows to everyone on its own Saudi website (never from a coupon site); they bring no commission, and each leaves the page 30 days after its 'checked' day unless it is read there again. A question with \"apps\": true shows only while the HungerStation code is there, with \"apps\": false only while it is not. In the texts {n} is the number of tried codes, {all} of every code on the page, {list} all their stores, {top} the first three.",
   "stores": [
     {
       "brand": "noon", "forCode": "NROH",
@@ -8,6 +8,7 @@
       "lastVerified": "2026-12-27",
       "offer": { "en": "Up to 75 SAR on noon.com orders, until 30 April 2027", "ar": "حتى 75 ريال على طلبات نون، لغاية 30 أبريل 2027" }
     },
+    {"brand": "puma", "forCode": "A65", "color": ["#000000", "#FFFFFF"], "url": {"en": "https://sa.puma.com/sa/en", "ar": "https://sa.puma.com/sa/ar"}, "lastVerified": "2026-12-27", "offer": {"en": "Shoes and sportswear, not special collaborations", "ar": "أحذية وملابس رياضية، ما عدا الإصدارات الخاصة"}},
     {
       "brand": "iherb", "forCode": "FDDU",
       "color": ["#458500", "#FFFFFF"],
@@ -16,6 +17,9 @@
       "badge": { "en": ["10%", "off"], "ar": ["10%", "خصم"] },
       "offer": { "en": "New customers: vitamins, supplements and beauty", "ar": "للعملاء الجدد: فيتامينات ومكملات وتجميل" }
     },
+    {"brand": "level-shoes", "forCode": "AAD189", "color": ["#E6DCCB", "#1B1B1B"], "url": {"en": "https://en-saudi.levelshoes.com/", "ar": "https://ar-saudi.levelshoes.com/"}, "lastVerified": "2026-12-27", "offer": {"en": "Selected designer shoes and bags", "ar": "أحذية وحقائب مختارة من ماركات عالمية"}},
+    {"brand": "crocs", "forCode": "C48", "color": ["#4B8B1D", "#FFFFFF"], "url": {"en": "https://en-sa.crocsgulf.com/", "ar": "https://ar-sa.crocsgulf.com/"}, "lastVerified": "2026-12-27", "offer": {"en": "Tried on a full-price Classic Clog", "ar": "جرّبناه على حذاء كلاسيك غير مخفّض"}},
+    {"brand": "bath-body-works", "forCode": "AO21", "color": ["#1F4E9E", "#FFFFFF"], "url": {"en": "https://www.bathandbodyworks.com.sa/en/", "ar": "https://www.bathandbodyworks.com.sa/ar/"}, "lastVerified": "2026-12-27", "offer": {"en": "Candles, mists and body care", "ar": "شموع وعطور وعناية بالجسم"}},
     {
       "brand": "dr-nutrition", "forCode": "SS28",
       "color": ["#5B2A86", "#FFFFFF"],
@@ -24,25 +28,46 @@
       "offer": { "en": "Full-price protein, vitamins and supplements", "ar": "بروتين وفيتامينات ومكملات غير مخفّضة" }
     }
   ],
+  "shown": [
+    { "key": "nice-one", "code": "NEW20", "checked": "2026-12-27", "color": ["#111111", "#FFFFFF"],
+      "url": { "en": "https://niceonesa.com/en/", "ar": "https://niceonesa.com/" }, "name": { "en": "Nice One", "ar": "نايس ون" }, "badge": { "en": ["20%", "off"], "ar": ["20%", "خصم"] },
+      "offer": { "en": "Beauty and perfume, on your first order.", "ar": "تجميل وعطور، على أول طلب." } },
+    { "key": "namshi", "code": "FIRST", "checked": "2026-12-27", "color": ["#1B1B1B", "#FFFFFF"],
+      "url": { "en": "https://www.namshi.com/saudi-en/", "ar": "https://www.namshi.com/saudi-ar/" }, "name": { "en": "Namshi", "ar": "نمشي" }, "badge": { "en": ["20%", "off"], "ar": ["20%", "خصم"] },
+      "offer": { "en": "Fashion and shoes, on your first order in the app.", "ar": "أزياء وأحذية، على أول طلب من التطبيق." } },
+    { "key": "aivi", "code": "EXTRA10", "checked": "2026-12-27", "color": ["#8C4A66", "#FFFFFF"],
+      "url": { "en": "https://en-sa.aivi.com/", "ar": "https://ar-sa.aivi.com/" }, "name": { "en": "AIVI (was 6thStreet)", "ar": "AIVI (سيكسث ستريت سابقاً)" }, "badge": { "en": ["10%", "extra"], "ar": ["10%", "إضافي"] },
+      "offer": { "en": "Fashion and shoes, on the items the site marks with the code.", "ar": "أزياء وأحذية، على المنتجات التي يعرضها الموقع مع الكود." } },
+    { "key": "eyewa", "code": "B1G1", "checked": "2026-12-27", "color": ["#4F9E9B", "#FFFFFF"],
+      "url": { "en": "https://eyewa.com/sa-en/", "ar": "https://eyewa.com/sa-ar/" }, "name": { "en": "eyewa", "ar": "إيوا" }, "badge": { "en": ["1+1", "free"], "ar": ["1+1", "مجاناً"] },
+      "offer": { "en": "Buy one pair, get one free, on the glasses marked with the code.", "ar": "اشترِ نظارة واحصل على الثانية مجاناً، على النظارات المعلَّمة بالكود." } },
+    { "key": "vogacloset", "code": "FIRST", "checked": "2026-12-27", "color": ["#3A3A3A", "#FFFFFF"],
+      "url": { "en": "https://vogacloset.com/saudi/en/", "ar": "https://vogacloset.com/saudi/ar/" }, "name": { "en": "VogaCloset", "ar": "فوغا كلوسيت" }, "badge": { "en": ["Free", "shipping"], "ar": ["شحن", "مجاني"] },
+      "offer": { "en": "Fashion. The site shows this code with its app.", "ar": "أزياء. يعرض الموقع هذا الكود مع تطبيقه." } }
+  ],
   "apps": [
-    { "key": "hungerstation", "code": "ARBPlus", "until": "2026-12-31", "checked": "2026-12-27", "color": ["#FFD400", "#2B2B2B"],
+    { "key": "hungerstation", "category": "food", "code": "ARBPlus", "until": "2026-12-31", "checked": "2026-12-27", "color": ["#FFD400", "#2B2B2B"],
       "source": "https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Food-and-Beverage/Hungerstation",
       "name": { "en": "HungerStation", "ar": "هنقرستيشن" }, "badge": { "en": ["15%", "cashback"], "ar": ["15%", "كاش باك"] },
-      "offer": { "en": "Al Rajhi Cashback Plus Signature card only: 10% on the card, 5% in the app wallet (not with Apple Pay). Until 31 December 2026.", "ar": "لبطاقة الراجحي كاش باك بلس سيجنتشر فقط: 10% على البطاقة و5% في محفظة التطبيق (بدون Apple Pay). حتى 31 ديسمبر 2026." } }
+      "offer": { "en": "Cashback Plus Signature card only: 10% on the card, 5% in the app wallet. Until 31 December 2026.", "ar": "لبطاقة كاش باك بلس سيجنتشر فقط: 10% على البطاقة و5% في محفظة التطبيق. حتى 31 ديسمبر 2026." } },
+    {"key": "qatar-airways", "category": "shopping", "code": "ARG15", "until": "2027-03-31", "checked": "2026-12-27", "color": ["#5C0632", "#FFFFFF"], "source": "https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/Qatar-Airways", "name": {"en": "Qatar Airways", "ar": "القطرية"}, "badge": {"en": ["15%", "up to"], "ar": ["15%", "حتى"]}, "offer": {"en": "Flights from Saudi Arabia. Type it before you search. Until 31 March 2027.", "ar": "للرحلات من السعودية، ويُكتب قبل البحث. حتى 31 مارس 2027."}},
+    {"key": "makemytrip", "category": "shopping", "code": "ARBMT", "until": "2027-05-16", "checked": "2026-12-27", "color": ["#0A58C2", "#FFFFFF"], "source": "https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/MakeMyTrip", "name": {"en": "MakeMyTrip", "ar": "ميك ماي تريب"}, "badge": {"en": ["15%", "up to"], "ar": ["15%", "حتى"]}, "offer": {"en": "Hotels 15% (max 250), flights 8% (max 150). Until 16 May 2027.", "ar": "فنادق 15% (حتى 250) وطيران 8% (حتى 150). حتى 16 مايو 2027."}}
   ],
   "text": {
     "en": {
       "nav": "Saudi Arabia promo codes",
       "h1": "Saudi Arabia promo codes",
-      "title": "Saudi Arabia Promo Codes: {list}",
-      "desc": "Promo codes that work in Saudi Arabia: {list}. See each discount, what it does not cover and when we last checked it.",
-      "lede": "{list}. Copy the code and paste it at checkout.",
-      "tried": "Tried in a Saudi cart on {date}",
-      "apps": "Food delivery apps",
+      "title": "Saudi Arabia Promo Codes: {top} & More",
+      "desc": "{n} tried in a Saudi cart: {list}. See what each one leaves out.",
+      "lede": "{all} for online stores, with their conditions. Copy one and paste it at checkout.",
+      "tried": "The first {n} tried in a Saudi cart on {date}",
+      "shown": "Codes from the stores' own websites",
+      "shownP": "Read on each store's Saudi website on {date}. We have not tried them in a cart, so check the total before you pay.",
+      "apps": "Codes for Al Rajhi cards",
+      "appsP": "You need an Al Rajhi card to use them. Read on the bank's website; we have not tried them.",
       "appTitle": "{name} promo code",
-      "descApps": "Promo codes that work in Saudi Arabia: {list}, plus a {apps} code for one bank card. See each discount and its conditions.",
       "uae": "noon Food codes for the UAE",
-      "source": "The offer on the bank's site",
+      "source": "Conditions",
       "how": "How to use a code in Saudi Arabia",
       "steps": [
         ["Open the Saudi store", "Set your country to Saudi Arabia, so prices and the discount are in riyals."],
@@ -56,22 +81,24 @@
         { "q": "Do Egyptian promo codes work in Saudi Arabia?", "a": "Not always. The noon Egypt code is for noon Egypt only, while the iHerb and Dr. Nutrition codes on this page work in both countries." },
         { "apps": true, "q": "Is there a HungerStation promo code?", "a": "The one on this page, ARBPlus, is for holders of Al Rajhi's Cashback Plus Signature card. We have no confirmed code for everyone, and none for Jahez or Keeta." },
         { "apps": false, "q": "Is there a code for HungerStation, Jahez or Keeta?", "a": "Not on Foodidu right now. We list a code only when we have it with its conditions." },
-        { "q": "Why was my code refused?", "a": "Usually because of the code's conditions: Dr. Nutrition's does not cover products already on sale, and iHerb's is for new customers and leaves out some brands such as Solgar and CosRx. Check too that the store is set to Saudi Arabia." },
+        { "q": "Why was my code refused?", "a": "Usually because of the code's conditions: PUMA leaves out special collaborations, Dr. Nutrition's code does not cover products already on sale, and iHerb's is for new customers and leaves out some brands such as Solgar and CosRx. Check too that the store is set to Saudi Arabia." },
         { "q": "When are the biggest sales in Saudi Arabia?", "a": "Around Founding Day (22 February), Ramadan, National Day (23 September) and White Friday in late November. Try the code in the cart on those days too: some stores accept it on top of the sale, others do not." }
       ]
     },
     "ar": {
       "nav": "أكواد خصم السعودية",
       "h1": "أكواد خصم السعودية",
-      "title": "أكواد خصم السعودية: {list}",
-      "desc": "أكواد خصم تعمل في السعودية: {list}. اعرف قيمة الخصم بالريال، وما لا يشمله كل كود، وتاريخ آخر مراجعة، ثم انسخ الكود واستخدمه عند الدفع.",
-      "lede": "{list}. انسخ الكود والصقه عند الدفع.",
-      "tried": "جرّبناها في سلة سعودية يوم {date}",
-      "apps": "تطبيقات توصيل الطعام",
+      "title": "أكواد خصم السعودية: {top} والمزيد",
+      "desc": "{n} جرّبناها في سلة سعودية: {list}. اعرف قيمة كل خصم وما لا يشمله، ثم انسخ الكود.",
+      "lede": "{all} لمتاجر الأونلاين مع شروط كل كود. انسخ الكود والصقه عند الدفع.",
+      "tried": "أول {n} جرّبناها في سلة سعودية يوم {date}",
+      "shown": "أكواد من مواقع المتاجر نفسها",
+      "shownP": "كما ظهرت على الموقع السعودي لكل متجر يوم {date}. لم نجرّبها في السلة، فراجع الإجمالي قبل الدفع.",
+      "apps": "أكواد لبطاقات الراجحي",
+      "appsP": "تحتاج بطاقة من مصرف الراجحي لاستخدامها. قرأناها على موقع المصرف ولم نجرّبها.",
       "appTitle": "كود خصم {name}",
-      "descApps": "أكواد خصم تعمل في السعودية: {list}، وكود خصم {apps} لحاملي بطاقة بنكية محددة. اعرف قيمة الخصم وشروط كل كود وتاريخ آخر مراجعة.",
       "uae": "أكواد نون فود للإمارات",
-      "source": "العرض على موقع البنك",
+      "source": "الشروط",
       "how": "كيف تستخدم كود الخصم في السعودية",
       "steps": [
         ["افتح المتجر السعودي", "اختر السعودية في إعدادات المتجر لتظهر الأسعار والخصم بالريال."],
@@ -85,7 +112,7 @@
         { "q": "هل تعمل أكواد مصر في السعودية؟", "a": "ليس دائماً. كود نون مصر مخصص لنون مصر فقط، أما كودا آي هيرب (ايهيرب) ودكتور نيوترشن في هذه الصفحة فيعملان في البلدين." },
         { "apps": true, "q": "هل يوجد كود خصم هنقرستيشن؟", "a": "الكود الموجود في هذه الصفحة ARBPlus مخصص لحاملي بطاقة الراجحي كاش باك بلس سيجنتشر. ليس لدينا كود مؤكد للجميع، ولا كود لجاهز أو كيتا." },
         { "apps": false, "q": "هل يوجد كود خصم هنقرستيشن أو جاهز أو كيتا؟", "a": "ليس على Foodidu حالياً. نضيف الكود فقط عندما يكون لدينا مع شروطه." },
-        { "q": "لماذا رُفض الكود؟", "a": "غالباً بسبب شروط الكود: كود دكتور نيوترشن لا يشمل المنتجات المخفّضة أصلاً، وكود آي هيرب للعملاء الجدد ولا يشمل بعض العلامات مثل Solgar وCosRx. وتأكد أيضاً من اختيار السعودية في المتجر." },
+        { "q": "لماذا رُفض الكود؟", "a": "غالباً بسبب شروط الكود: كود بوما لا يشمل الإصدارات الخاصة، وكود دكتور نيوترشن لا يشمل المنتجات المخفّضة أصلاً، وكود آي هيرب للعملاء الجدد ولا يشمل بعض العلامات مثل Solgar وCosRx. وتأكد أيضاً من اختيار السعودية في المتجر." },
         { "q": "متى تكون أكبر التخفيضات في السعودية؟", "a": "حول يوم التأسيس (22 فبراير) ورمضان واليوم الوطني (23 سبتمبر) والجمعة البيضاء في آخر نوفمبر. جرّب الكود في السلة في هذه الأيام أيضاً: بعض المتاجر تقبله فوق التخفيض وبعضها لا." }
       ]
     }
