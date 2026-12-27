@@ -1946,6 +1946,10 @@ html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(16
    "Prices checked" line, standing on the edge of the yellow */
 .codes-hero .wrap, .of-hero .wrap { position: relative; }
 .xmas-didu { pointer-events: none; }
+/* /best/: in the corner of the first place's photo; on wide screens he is on the photo beside the title instead */
+.best-pic .xmas-didu, .best:hover .best-pic .xmas-didu { position: absolute; bottom: 2px; inset-inline-end: 10px; width: 84px; height: 84px; object-fit: contain; transform: none; }
+.best-pic:not(.ph) .xmas-didu { width: 58px; height: 58px; }
+@media (min-width: 960px) { .best-pic .xmas-didu { display: none; } }
 .bp-coupons .xmas-didu { position: relative; z-index: 3; align-self: flex-end; width: 80px; height: 80px; margin: -12px 0 -68px; margin-inline-end: 12px; }
 .codes-hero .xmas-didu, .of-hero .xmas-didu { position: absolute; bottom: 0; inset-inline-end: 6%; width: 230px; height: 230px; }
 main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height: 122px; }   /* one kind of food: under its long title */

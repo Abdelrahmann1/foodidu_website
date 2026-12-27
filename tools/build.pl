@@ -3503,7 +3503,7 @@ for my $l (@LANGS) {
       $ours .= '<figure class="best-team"><figcaption><img src="/img/mascot/didu-party.svg" alt="" width="34" height="34" loading="lazy"><span><b>' . $B->($l, 'x_team') . '</b><small>' . ('★' x $rv->{team}{rating}) . ' · ' . fmt_date($l, $rv->{team}{date}) . '</small></span></figcaption><blockquote>' . esc($rv->{team}{text}{$l}) . '</blockquote></figure>' if $rv->{team};
       my $big = $rank <= 3;
       qq{<li class="best} . ($big ? " r$rank" : '') . qq{" id="p-$id" style="--k:$TINT{$k}"} . ($p->{he} ? ' data-h="' . esc($p->{he}) . '"' : '') . '>'
-        . ($big ? '<div class="best-pic' . ($ph ? ' ph"><img src="/img/of/' . $ph . '.webp" alt="" width="576" height="300" decoding="async"' . ($rank > 1 ? ' loading="lazy"' : '') . '>' : qq{"><span class="e" aria-hidden="true">$EMO{$k}</span>})
+        . ($big ? '<div class="best-pic' . ($ph ? ' ph"><img src="/img/of/' . $ph . '.webp" alt="" width="576" height="300" decoding="async"' . ($rank > 1 ? ' loading="lazy"' : '') . '>' : qq{"><span class="e" aria-hidden="true">$EMO{$k}</span>}) . ($rank == 1 ? season_didu() : '')
             . qq{<span class="best-rank" aria-hidden="true">$rank</span>} . ($rank == 1 ? '<span class="best-flag">' . $B->($l, 'top_tag') . '</span>' : '') . '</div>'
           : qq{<div class="best-stub" aria-hidden="true"><b>$rank</b><span class="e">$EMO{$k}</span></div>})
         . '<div class="best-in"><h3><span dir="auto">' . esc($name) . '</span>' . (defined $other ? ' <small dir="auto">' . esc($other) . '</small>' : '') . '</h3>'
@@ -3657,7 +3657,7 @@ for my $l (@LANGS) {
           my $stats = '<ul class="best-stats">' . join('', map { "<li><b>$_->[0]</b> $_->[1]</li>" } @stats) . '</ul>';
           my @nums = $l eq 'ar' ? ('١', '٢', '٣') : (1, 2, 3);
           my $shot = '<div class="best-shot" aria-hidden="true"><picture><source media="(min-width: 960px)" srcset="/img/of/' . $hero . '.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="576" height="300"></picture>'
-            . qq{<p class="st"><b>$best_r</b> <span>★</span></p><img class="didu" src="/img/mascot/didu-party.svg" alt="" width="104" height="104" loading="lazy"></div>};
+            . qq{<p class="st"><b>$best_r</b> <span>★</span></p><img class="didu" src="/img/mascot/@{[ $SEASON ? 'didu-santa' : 'didu-party' ]}.svg" alt="" width="104" height="104" loading="lazy"></div>};
           my %v = (best => esc($best), place => esc($full), seen => fmt_n($num->{seen}), kept => fmt_n($num->{kept}), minr => $MINR, minv => $MINV, date => $date);
           my @qa;
           {
