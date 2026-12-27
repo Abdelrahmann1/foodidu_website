@@ -265,6 +265,19 @@
       },
       "seasons": [
         {
+          "post": "ramadan-offers",
+          "icon": "gift",
+          "ends": "02-17",
+          "name": {
+            "en": "Ramadan sale",
+            "ar": "تخفيضات رمضان"
+          },
+          "when": {
+            "en": "1 to 17 February in 2026, before Ramadan began",
+            "ar": "من 1 إلى 17 فبراير في 2026، قبل بداية رمضان"
+          }
+        },
+        {
           "post": "11-11-sale-2026",
           "icon": "bolt",
           "ends": "11-12",

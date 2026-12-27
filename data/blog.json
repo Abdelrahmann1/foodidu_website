@@ -2,6 +2,100 @@
   "_help": "Foodidu blog. Edit it from the dashboard (إدارة المحتوى > المدونة). status \"draft\" = built for review but hidden from Google and not linked; \"published\" = in /blog/ and the sitemap, and must pass the quality gate in tools/build.pl (words, ## sections, links to code pages). The body Markdown is described in tools/build.pl.",
   "posts": [
     {
+      "key": "ramadan-offers",
+      "slug": "ramadan-offers",
+      "status": "published",
+      "published": "2026-12-27",
+      "updated": "2026-12-27",
+      "seasonEnd": "2027-03-10",
+      "brands": [
+        "kfc",
+        "pizza-hut",
+        "rabbit",
+        "breadfast",
+        "talabat-mart",
+        "instashop",
+        "abu-auf",
+        "butchers-burger",
+        "mini-beirut",
+        "amazon-egypt"
+      ],
+      "seo": {
+        "ar": {
+          "title": "عروض رمضان 2027 في مصر: مطاعم وسوبر ماركت وأكواد خصم",
+          "description": "عروض رمضان 2027 في مصر: موعد أول رمضان، وأكواد خصم للفطار والبقالة تعمل الآن، وأسعار كرتونة رمضان العام الماضي، ومتى تبدأ عروض المحلات."
+        },
+        "en": {
+          "title": "Ramadan Offers 2027 in Egypt: Iftar, Groceries and Codes",
+          "description": "Ramadan 2027 offers in Egypt: the expected start date, promo codes for iftar and groceries that work now, last year's Ramadan box prices and when sales start."
+        }
+      },
+      "h1": {
+        "ar": "عروض رمضان 2027 في مصر: المطاعم والسوبر ماركت وأكواد الخصم",
+        "en": "Ramadan offers 2027 in Egypt: restaurants, supermarkets and promo codes"
+      },
+      "lede": {
+        "ar": "رمضان 2027 متوقع يوم 8 فبراير. إليك أكواد الفطار والبقالة التي تعمل الآن، وموعد بداية عروض المحلات، وأسعار الكراتين العام الماضي. نحدّث الصفحة مع كل عرض مؤكد.",
+        "en": "Ramadan 2027 is expected to start on 8 February. Here are the iftar and grocery codes that work now, when the shops' offers usually start, and last year's box prices. We update this page with each confirmed offer."
+      },
+      "body": {
+        "en": "## When is Ramadan 2027 in Egypt?\n\nRamadan 2027 (1448 AH) is expected to start on **Monday 8 February 2027**, according to calculations by Egypt's National Research Institute of Astronomy and Geophysics, [published by Egypt Telegraph](https://www.egypttelegraph.com/article/282392/). Dar al-Ifta announces the official date after the moon sighting on the evening of Sunday 7 February. Eid al-Fitr is expected on 9 or 10 March, depending on [the length of the month](https://elwatannews.com/news/details/8355721).\n\nSo far we have found no Ramadan 2027 offers announced by restaurants or supermarkets. Last year most of them appeared at the start of February, about two weeks before Ramadan. We will add confirmed offers to this page as they come out, and you can follow the [Foodidu channel on WhatsApp](https://whatsapp.com/channel/0029VbDn2NXK0IBiEFwKWp25) to hear about them.\n\n## Promo codes that work now for iftar\n\nYou do not have to wait for Ramadan to use these codes. Some are for a first order only, so you may want to keep one for the day you have guests:\n\n[[codes: kfc, pizza-hut, butchers-burger, mini-beirut]]\n\n- **KFC:** code {{code:kfc}}, {{offer:kfc}}. [KFC code details](brand:kfc)\n- **Pizza Hut:** code {{code:pizza-hut}}, {{offer:pizza-hut}}. [Pizza Hut code details](brand:pizza-hut)\n- **Butcher's Burger:** code {{code:butchers-burger}}, {{offer:butchers-burger}}. [Butcher's Burger code details](brand:butchers-burger)\n- **Mini Beirut:** code {{code:mini-beirut}}, {{offer:mini-beirut}}. [Mini Beirut code details](brand:mini-beirut)\n\nIf you would rather eat out, see the [restaurant offers in Egypt](page:/offers/), with coupons for meals for two or more, and the [weekly day deals](page:/day-deals/). Restaurants may pause some of their usual offers in Ramadan, so read the conditions before you pay.\n\n## Supermarket offers: Ramadan boxes, dates and nuts\n\nThese are **last year's** prices, to show you what the boxes cost before you compare. The 2027 prices will be different.\n\n- **Carrefour:** three boxes, at EGP 119.95, 189.95 and 309.95.\n- **Hyper One:** one box at EGP 200 and another at EGP 315.\n- **Ministry of Supply outlets:** boxes at EGP 150, 200 and 300 from the start of February 2026, [according to El Watan](https://www.elwatannews.com/news/details/8220796).\n\nThe Carrefour and Hyper One prices are from [Al Mal newspaper's survey](https://almalnews.com/2096933/) of 3 February 2026, which also lists prices for dates, nuts and qamar al-din.\n\nFor groceries online, these codes work now:\n\n[[codes: rabbit, breadfast, talabat-mart, instashop]]\n\n- **Rabbit:** code {{code:rabbit}}, {{offer:rabbit}}. [Rabbit code details](brand:rabbit)\n- **Breadfast:** code {{code:breadfast}}, {{offer:breadfast}}. [Breadfast code details](brand:breadfast)\n- **Talabat Mart:** code {{code:talabat-mart}}, {{offer:talabat-mart}}. [Talabat Mart code details](brand:talabat-mart)\n- **InstaShop:** code {{code:instashop}}, {{offer:instashop}}. [InstaShop code details](brand:instashop)\n- **Abu Auf, for nuts and dates:** code {{code:abu-auf}}, {{offer:abu-auf}}. [Abu Auf code details](brand:abu-auf)\n\n## Amazon and bank offers in Ramadan\n\nLast year Amazon Egypt ran its Ramadan sale from **1 to 17 February 2026**, before the month itself, with up to 45% off beauty and daily essentials and 25% off kitchen items, [according to El Sabah](https://elsabahnews.com/?p=414232). The 2027 dates are not out yet. Until then, try the code {{code:amazon-egypt}}: {{offer:amazon-egypt}}, in the Super Saver week that starts on the 25th of each month. [Amazon Egypt code details](brand:amazon-egypt)\n\nBanks gave cashback at supermarkets and sweet shops. Suez Canal Bank, for example, gave 10% cashback at Mahmoud Elfar supermarkets from 1 February to 31 March 2026, with a minimum spend, [according to Banky](https://www.bankygate.com/70316). Check your bank's app at the start of February and read the conditions: with Suez Canal Bank, customers had to call the bank to ask for the cashback. The ones running now are in [bank card offers at restaurants](page:/offers/bank-cards/).\n\n## Where to have iftar and suhoor\n\n- **Egyptian food:** the [best Egyptian restaurants](page:/best/egyptian/) and the [best grills](page:/best/grills/) in Egypt by Google rating.\n- **In Cairo:** the [best restaurants in Cairo](page:/best/cairo/), where you can pick your area.\n- **Suhoor:** the same lists show which places are open after midnight.\n- **Desserts:** the [best dessert shops](page:/best/desserts/) for konafa and qatayef after iftar.\n\nRestaurants change their hours in Ramadan, so call before you go, and book early for a group iftar.\n\n## How to save in Ramadan\n\n1. **Buy dates and nuts early:** compare the price per kilo, not per pack, because the weights differ between shops.\n2. **Add up the box:** price what is inside it separately, as the box is not always cheaper.\n3. **Order well before sunset:** delivery is busiest right before iftar.\n4. **Spread your first-order codes:** use each one in a different app, and not on a small order.\n5. **Check the minimum and the cap:** some codes have a maximum discount, shown on the code's page.",
+        "ar": "## متى رمضان 2027 في مصر؟\n\nأول أيام رمضان 2027 (1448 هجريًا) هو **الاثنين 8 فبراير 2027** بحسب حسابات المعهد القومي للبحوث الفلكية [التي نشرها تليجراف مصر](https://www.egypttelegraph.com/article/282392/). والموعد الرسمي تعلنه دار الإفتاء بعد استطلاع الهلال مساء الأحد 7 فبراير. ومن المتوقع أن يبدأ عيد الفطر يوم 9 أو 10 مارس، حسب [عدد أيام الشهر](https://elwatannews.com/news/details/8355721).\n\nحتى الآن لم نجد عروض رمضان 2027 معلنة من المطاعم أو السوبر ماركت. وفي العام الماضي ظهرت أغلب العروض في أول فبراير، قبل رمضان بأسبوعين تقريبًا. سنضيف العروض المؤكدة إلى هذه الصفحة أولًا بأول، ويمكنك متابعة [قناة Foodidu على واتساب](https://whatsapp.com/channel/0029VbDn2NXK0IBiEFwKWp25) ليصلك الجديد.\n\n## أكواد خصم تعمل الآن لفطار رمضان\n\nلا تحتاج إلى انتظار رمضان لهذه الأكواد. بعضها لأول طلب فقط، فاحتفظ به ليوم العزومة:\n\n[[codes: kfc, pizza-hut, butchers-burger, mini-beirut]]\n\n- **كنتاكي:** كود {{code:kfc}}، {{offer:kfc}}. [تفاصيل كود كنتاكي](brand:kfc)\n- **بيتزا هت:** كود {{code:pizza-hut}}، {{offer:pizza-hut}}. [تفاصيل كود بيتزا هت](brand:pizza-hut)\n- **بوتشرز برجر:** كود {{code:butchers-burger}}، {{offer:butchers-burger}}. [تفاصيل كود بوتشرز برجر](brand:butchers-burger)\n- **ميني بيروت:** كود {{code:mini-beirut}}، {{offer:mini-beirut}}. [تفاصيل كود ميني بيروت](brand:mini-beirut)\n\nولمن يفضّل الأكل في المطعم، راجع [عروض المطاعم في مصر](page:/offers/)، وفيها كوبونات لوجبات لفردين وأكثر، و[عروض الأيام](page:/day-deals/) التي تتكرر كل أسبوع. قد توقف المطاعم بعض عروضها المعتادة في رمضان، فاقرأ شروط العرض قبل أن تدفع.\n\n## عروض السوبر ماركت: كرتونة رمضان والياميش\n\nهذه أسعار **العام الماضي**، ونذكرها لتعرف حجم الكراتين وأسعارها قبل أن تقارن. أسعار 2027 ستختلف.\n\n- **كارفور:** ثلاث كراتين بأسعار 119.95 و189.95 و309.95 جنيه.\n- **هايبر وان:** كرتونة بسعر 200 جنيه وأخرى بسعر 315 جنيهًا.\n- **منافذ وزارة التموين:** كراتين بأسعار 150 و200 و300 جنيه، من أول فبراير 2026، [بحسب الوطن](https://www.elwatannews.com/news/details/8220796).\n\nأسعار كارفور وهايبر وان من [رصد جريدة المال](https://almalnews.com/2096933/) يوم 3 فبراير 2026، وفيه أيضًا أسعار التمر والمكسرات وقمر الدين.\n\nولطلبات البيت أونلاين، هذه أكواد البقالة المتاحة الآن:\n\n[[codes: rabbit, breadfast, talabat-mart, instashop]]\n\n- **رابيت:** كود {{code:rabbit}}، {{offer:rabbit}}. [تفاصيل كود رابيت](brand:rabbit)\n- **بريدفاست:** كود {{code:breadfast}}، {{offer:breadfast}}. [تفاصيل كود بريدفاست](brand:breadfast)\n- **طلبات مارت:** كود {{code:talabat-mart}}، {{offer:talabat-mart}}. [تفاصيل كود طلبات مارت](brand:talabat-mart)\n- **إنستاشوب:** كود {{code:instashop}}، {{offer:instashop}}. [تفاصيل كود إنستاشوب](brand:instashop)\n- **أبو عوف للمكسرات والتمر:** كود {{code:abu-auf}}، {{offer:abu-auf}}. [تفاصيل كود أبو عوف](brand:abu-auf)\n\n## عروض أمازون والبنوك في رمضان\n\nفي العام الماضي أقامت أمازون مصر تخفيضات رمضان من **1 إلى 17 فبراير 2026**، أي قبل الشهر نفسه، بخصم حتى 45% على مستلزمات الجمال والاحتياجات اليومية، و25% على أدوات المطبخ، [بحسب الصباح](https://elsabahnews.com/?p=414232). لم تُعلن مواعيد 2027 بعد. وحتى ذلك الوقت، جرّب كود {{code:amazon-egypt}}: {{offer:amazon-egypt}}، في أسبوع Super Saver الذي يبدأ يوم 25 من كل شهر. [تفاصيل كود أمازون مصر](brand:amazon-egypt)\n\nوقدّمت البنوك كاش باك على السوبر ماركت والحلويات. مثلًا، قدّم بنك قناة السويس كاش باك 10% في سوبر ماركت محمود الفار من 1 فبراير إلى 31 مارس 2026، بحد أدنى للشراء، [بحسب بنكي](https://www.bankygate.com/70316). راجع تطبيق بنكك في أول فبراير، واقرأ الشروط: في عرض بنك قناة السويس كان على العميل أن يتصل بالبنك ليطلب الكاش باك. وتجد العروض السارية الآن في [عروض البنوك على المطاعم](page:/offers/bank-cards/).\n\n## أين تفطر وتتسحر؟\n\n- **فطار مصري:** [أفضل مطاعم الأكل المصري](page:/best/egyptian/) و[أفضل المشويات](page:/best/grills/) في مصر حسب تقييمات جوجل.\n- **في القاهرة:** [أفضل المطاعم في القاهرة](page:/best/cairo/)، ومنها تختار منطقتك.\n- **السحور:** القوائم نفسها توضّح الأماكن المفتوحة بعد منتصف الليل.\n- **الحلويات:** [أفضل محلات الحلويات](page:/best/desserts/) للكنافة والقطايف بعد الفطار.\n\nتتغيّر مواعيد المطاعم في رمضان، فاتصل بالمكان قبل أن تذهب، واحجز مبكرًا للفطار الجماعي.\n\n## كيف توفّر في رمضان؟\n\n1. **اشترِ الياميش مبكرًا:** قارن سعر الكيلو وليس سعر العبوة، لأن الأوزان تختلف من محل لآخر.\n2. **احسب الكرتونة:** اجمع أسعار ما بداخلها منفصلًا، فقد لا تكون أرخص.\n3. **اطلب قبل المغرب بوقت كافٍ:** يزيد الضغط على التوصيل قبل الفطار مباشرة.\n4. **وزّع أكواد أول طلب:** استخدم كل كود في تطبيق مختلف بدل أن تضيعه على طلب صغير.\n5. **راجع الحد الأدنى والأقصى:** بعض الأكواد لها حد أقصى للخصم، وتجده في صفحة الكود."
+      },
+      "faq": [
+        {
+          "q": {
+            "en": "When does Ramadan 2027 start?",
+            "ar": "متى أول يوم رمضان 2027؟"
+          },
+          "a": {
+            "en": "By astronomical calculation on Monday 8 February 2027. Dar al-Ifta confirms it after the moon sighting on the evening of Sunday 7 February.",
+            "ar": "فلكيًا يوم الاثنين 8 فبراير 2027، والموعد الرسمي تعلنه دار الإفتاء بعد استطلاع الهلال مساء الأحد 7 فبراير."
+          }
+        },
+        {
+          "q": {
+            "en": "When do Ramadan 2027 offers start in Egypt?",
+            "ar": "متى تبدأ عروض رمضان 2027 في مصر؟"
+          },
+          "a": {
+            "en": "The dates are not announced yet. Last year Amazon Egypt's sale and the Ministry of Supply's boxes started at the beginning of February.",
+            "ar": "لم تُعلن المواعيد بعد. في العام الماضي بدأت عروض أمازون مصر ومنافذ وزارة التموين في أول فبراير."
+          }
+        },
+        {
+          "q": {
+            "en": "Is there a special Ramadan promo code?",
+            "ar": "هل يوجد كود خصم خاص برمضان؟"
+          },
+          "a": {
+            "en": "Not yet. The codes on this page work now on their usual conditions, and we will add any Ramadan code once we have confirmed it.",
+            "ar": "ليس بعد. الأكواد في هذه الصفحة تعمل الآن بشروطها المعتادة، وسنضيف أي كود خاص برمضان بعد أن نتأكد منه."
+          }
+        },
+        {
+          "q": {
+            "en": "How much is a Ramadan box?",
+            "ar": "كم سعر كرتونة رمضان؟"
+          },
+          "a": {
+            "en": "In February 2026 boxes started at about EGP 120 at Carrefour and EGP 150 at Ministry of Supply outlets, and reached about EGP 315 at Hyper One. The 2027 prices are not out yet.",
+            "ar": "في فبراير 2026 بدأت من نحو 120 جنيهًا في كارفور و150 جنيهًا في منافذ التموين، ووصلت إلى نحو 315 جنيهًا في هايبر وان. أسعار 2027 لم تُعلن بعد."
+          }
+        },
+        {
+          "q": {
+            "en": "Do the codes work at iftar time?",
+            "ar": "هل تعمل الأكواد وقت الفطار؟"
+          },
+          "a": {
+            "en": "The conditions on our code pages do not name a time, but delivery is busy before sunset, so order early and check that the discount shows before you pay.",
+            "ar": "لا تذكر شروط الأكواد في صفحاتنا وقتًا محددًا، لكن التوصيل يزدحم قبل المغرب، فاطلب مبكرًا وتأكد أن الخصم ظهر قبل الدفع."
+          }
+        }
+      ]
+    },
+    {
       "key": "btech-black-friday-2026",
       "slug": "btech-black-friday-2026",
       "status": "published",
