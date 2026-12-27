@@ -2418,7 +2418,7 @@ HTML
     my $root = [[T($l, 'home'), path_for($l, '/')], [T($l, 'of_h1'), $hub]];
     my $date = fmt_date($l, $OF->{lastChecked});
     my $hero = sub { my ($crumbs, $h1, $lede, $search) = @_;
-      '<section class="page-hero"><div class="wrap">' . crumbs_html($l, $crumbs) . "<h1>$h1</h1><p class=\"lede\">$lede</p>" . ($search // '') . "<p class=\"checked\">" . icon('shield') . T($l, 'of_checked', date => $date) . '</p></div></section><div class="scallop" aria-hidden="true"></div>' };
+      '<section class="page-hero of-hero"><div class="wrap">' . season_didu() . crumbs_html($l, $crumbs) . "<h1>$h1</h1><p class=\"lede\">$lede</p>" . ($search // '') . "<p class=\"checked\">" . icon('shield') . T($l, 'of_checked', date => $date) . '</p></div></section><div class="scallop" aria-hidden="true"></div>' };
     my $head = sub { my ($id, $t, $sub, $btn) = @_; qq{<div class="section-head"><div><h2 class="h2" id="$id">$t</h2>} . ($sub ? qq{<p class="section-sub">$sub</p>} : '') . '</div>' . ($btn // '') . '</div>' };
     my $note = '<p class="ofr-note">' . icon('info') . '<span>' . T($l, 'of_buy_note') . '</span></p>';
     my $og = "/img/og/codes-$l.png";
