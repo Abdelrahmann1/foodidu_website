@@ -1070,6 +1070,21 @@ body.bz-ag .ag-work-card .fw-tag { align-self: flex-start; margin-bottom: 10px; 
 body.bz-ag .ag-work-card .fw-name { margin-bottom: 8px; font-size: clamp(1.4rem, 2vw, 1.8rem); }
 .ag-work-t > p:not(.fw-tag) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .96rem; color: var(--ag-ink-2); }
 .ag-work-t .bz-btns { margin-top: auto; padding-top: 18px; gap: 10px; }
+/* a last card left alone on its row lies flat across it, the picture beside the text (the first card takes two columns) */
+@media (min-width: 901px) {
+  .ag-work-card:last-child:nth-child(3n) { grid-column: 1 / -1; flex-direction: row; }
+  .ag-work-card:last-child:nth-child(3n) .fw-shot { flex: 0 0 36%; }
+  .ag-work-card:last-child:nth-child(3n) .fw-shot img { width: 100%; height: 100%; aspect-ratio: auto; }
+  .ag-work-card:last-child:nth-child(3n) .ag-work-t { justify-content: center; padding: 26px 30px; }
+  .ag-work-card:last-child:nth-child(3n) .ag-work-t .bz-btns { margin-top: 0; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .ag-work-card:last-child:nth-child(2n) { grid-column: 1 / -1; flex-direction: row; }
+  .ag-work-card:last-child:nth-child(2n) .fw-shot { flex: 0 0 36%; }
+  .ag-work-card:last-child:nth-child(2n) .fw-shot img { width: 100%; height: 100%; aspect-ratio: auto; }
+  .ag-work-card:last-child:nth-child(2n) .ag-work-t { justify-content: center; padding: 26px 30px; }
+  .ag-work-card:last-child:nth-child(2n) .ag-work-t .bz-btns { margin-top: 0; }
+}
 .ag-work-t .bz-btn { min-height: 46px; padding-inline: 1.2em; font-size: .95rem; }
 .ag-more { margin-top: 8px; }
 

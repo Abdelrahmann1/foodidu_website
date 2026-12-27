@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KOBAYA · Fresh juice bar in Cairo</title>
+  <meta name="description" content="KOBAYA presses fresh juice when you order: mango, strawberry, sugarcane and Cairo classics, or mix your own cup. Website by Foodidu Business.">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Foodidu Business">
+  <meta property="og:title" content="KOBAYA juice bar: a website by Foodidu Business">
+  <meta property="og:description" content="A playful ordering website designed and built by Foodidu Business: a hero that changes with every drink, a machine to mix your own cup, a live order and a stamp card, in Arabic and English.">
+  <meta property="og:url" content="https://foodidu.com/business/work/kobaya/">
+  <meta property="og:image" content="https://foodidu.com/business/work/kobaya/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFC533">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="ar" href="ar/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="k-skip" href="#main">Skip to content</a>
+
+<header class="k-head">
+  <a class="k-logo" href="#top" aria-label="KOBAYA home"><span class="k-logo-cup" data-art="cup:mango"></span>KOBAYA</a>
+  <nav class="k-nav" aria-label="Sections"><a href="#top">Drinks</a><a href="#mix">Mix</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  <div class="k-head-end">
+    <a class="k-hbtn k-lang" href="ar/" hreflang="ar" lang="ar" aria-label="النسخة العربية">ع</a>
+    <a class="k-hbtn k-cart" href="#order" id="cartBtn" aria-label="Your order"><span class="k-cart-ico" data-art="cup:strawberry"></span><b id="cartCount">0</b></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="k-hero" id="top" aria-labelledby="h1">
+    <div class="k-hero-bg" id="heroBg" aria-hidden="true"></div>
+    <div class="k-slides" id="slides" aria-hidden="true"></div>
+    <div class="k-hero-copy">
+      <h1 id="h1">Fresh juice, <em>pressed</em> when you order</h1>
+      <p class="k-hero-drink"><b id="heroName">Mango Ewais</b><span id="heroPrice">EGP 75</span></p>
+      <p class="k-hero-line" id="heroLine" aria-live="polite">Ewais mango from Ismailia and nothing else. Thick enough to need the wide straw.</p>
+      <div class="k-buy" id="buy" hidden>
+        <div class="k-step"><button type="button" id="qLess" aria-label="One less">−</button><output id="qVal">1</output><button type="button" id="qMore" aria-label="One more">+</button></div>
+        <button class="k-btn k-btn-ink" id="heroAdd" type="button">Add to my order</button>
+      </div>
+    </div>
+    <div class="k-picker" id="picker" role="group" aria-label="Pick a drink"></div>
+    <div class="k-ring" aria-hidden="true"><div class="k-ring-spin" id="ring"></div></div>
+  </section>
+
+  <section class="k-how" id="how" aria-labelledby="howT">
+    <div class="k-wrap">
+      <header class="k-sec-head k-center"><span class="k-kicker">From fruit to cup</span><h2 id="howT">Nothing waits in a jug</h2></header>
+      <div class="k-road-box">
+        <svg class="k-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M50 0C90 6 92 20 50 25S8 44 50 50 92 70 50 75 10 94 50 100"/></svg>
+        <ol class="k-stops">
+          <li class="k-stop" data-in><div class="k-stop-art" data-art="pile:mango,strawberry,orange,kiwi"></div><div class="k-card"><b class="k-n">1</b><h3>The fruit comes in at 7</h3><p>From the market every morning. Whatever is not at its best does not go in the cup.</p></div></li>
+          <li class="k-stop" data-in><div class="k-stop-art" data-art="cup:cane"></div><div class="k-card c2"><b class="k-n">2</b><h3>We press when you order</h3><p>The press starts when your order lands, not an hour before.</p></div></li>
+          <li class="k-stop" data-in><div class="k-stop-art" data-art="pile:lime,ice,mint"></div><div class="k-card c3"><b class="k-n">3</b><h3>No syrup, no powder</h3><p>Fruit and ice. Sugar only if you ask for it. That is the whole recipe.</p></div></li>
+          <li class="k-stop" data-in><div class="k-stop-art" data-art="mascot:mango"></div><div class="k-card c4"><b class="k-n">4</b><h3>In your hand in 3 minutes</h3><p>Order at the window or from your phone, and pick it up cold.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="k-say" aria-label="KOBAYA">
+    <p>We press <span class="k-inl" data-art="fruit:mango"></span> real fruit, pour it <span class="k-inl k-inl-2" data-art="cup:strawberry"></span> ice cold, and hand it over before the <span class="k-inl" data-art="fruit:ice"></span> ice melts.</p>
+  </section>
+
+  <section class="k-mix" id="mix" aria-labelledby="mixT">
+    <div class="k-wrap">
+      <header class="k-sec-head"><span class="k-kicker">Your cup, your rules</span><h2 id="mixT">Mix your own</h2><p>Pick a size, press up to three fruits and pour. The cup shows your mix before you order it.</p></header>
+      <div class="k-machine">
+        <div class="k-cab">
+          <div class="k-cab-view"><div class="k-cab-cup" id="mixCup"></div><p class="k-cab-name" id="mixName" aria-live="polite"></p><p class="k-cab-price" id="mixPrice"></p></div>
+          <div class="k-cab-ctrl" id="mixCtrl"></div>
+        </div>
+        <aside class="k-slip" id="order" aria-label="Your order"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="k-menu" id="menu" aria-labelledby="menuT">
+    <div class="k-wrap">
+      <header class="k-sec-head"><span class="k-kicker">Sixteen ways to cool down</span><h2 id="menuT">The whole menu</h2><p>Prices for a medium cup. Press + to add one to your order.</p></header>
+      <div class="k-menu-cols" id="menuCols"></div>
+    </div>
+  </section>
+
+  <section class="k-spin" id="spin" aria-labelledby="spinT">
+    <header class="k-sec-head k-center k-wrap"><h2 id="spinT">Every cup, all the way round</h2><p>Give it a spin and stop on your next order.</p></header>
+    <div class="k-wheel-box"><ul class="k-wheel" id="wheel"></ul></div>
+    <p class="k-spin-hint">Drag to spin</p>
+  </section>
+
+  <section class="k-club" id="club" aria-labelledby="clubT">
+    <div class="k-wrap k-club-grid">
+      <div class="k-motto" data-in><div class="k-motto-art" data-art="mascot:strawberry"></div><p class="k-motto-t">If it is not cold and it is not fresh, it is not ours.</p><p class="k-motto-by">The rule on the wall of every KOBAYA</p></div>
+      <div data-in>
+        <div class="k-stamp-card"><p class="k-stamp-brand">KOBAYA <span>club</span></p><h2 id="clubT">The 10th cup is on us</h2><ol class="k-stamps" id="stamps"></ol><p class="k-stamp-note" id="stampNote" aria-live="polite"></p></div>
+        <p class="k-club-p">No app to download and no card to lose: your phone number is your stamp card.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="k-visit" id="visit" aria-labelledby="visitT">
+    <div class="k-wrap k-visit-grid">
+      <div class="k-visit-copy">
+        <span class="k-kicker">Come thirsty</span>
+        <h2 id="visitT">Three windows in Cairo</h2>
+        <div class="k-tabs" id="tabs"></div>
+        <p class="k-where" id="where" aria-live="polite"></p>
+        <p class="k-open" id="openNow"></p>
+        <table class="k-hours" id="hours"></table>
+        <button class="k-btn k-btn-ink" id="dir" type="button">Get directions</button>
+        <p class="k-visit-msg" id="visitMsg" role="status"></p>
+      </div>
+      <div class="k-map" id="map" data-in></div>
+    </div>
+  </section>
+</main>
+
+<footer class="k-end">
+  <div class="k-word-box"><p class="k-word" aria-hidden="true">KOBAYA</p><span class="k-stk k-stk-1">no syrup</span><span class="k-stk k-stk-2">pressed now</span><span class="k-stk k-stk-3">ice cold</span><span class="k-stk k-stk-4" lang="ar">أهلاً</span><span class="k-end-m" data-art="mascot:berry"></span></div>
+  <p class="k-end-t">See you at the window.</p>
+  <div class="k-foot"><p>© 2026 KOBAYA. Website by Foodidu Business.</p><nav aria-label="Social"><a href="#top">Instagram</a><a href="#top">TikTok</a><a href="#top">WhatsApp</a></nav></div>
+</footer>
+
+<div class="k-toast" id="toast" role="status"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/main.js"></script>
+<a class="fd-back" href="/business/">← Back to Foodidu Business</a>
+<style>.fd-back{position:fixed;z-index:75;bottom:14px;inset-inline-start:14px;display:inline-flex;align-items:center;padding:10px 15px 9px;border-radius:999px;background:#24140A;color:#FFF4D9;font:700 13px/1 'Baloo Bhaijaan 2',system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 22px -8px rgba(0,0,0,.55);transition:opacity .3s,transform .3s}.fd-back.off{opacity:0;transform:translateY(20px);pointer-events:none}.fd-back:hover{background:#E5352B}</style>
+<script>(()=>{const b=document.querySelector('.fd-back');const f=()=>{const y=scrollY,e=document.documentElement.scrollHeight-innerHeight;b.classList.toggle('off',y>220&&y<e-500)};addEventListener('scroll',f,{passive:true});f()})();</script>
+</body>
+</html>

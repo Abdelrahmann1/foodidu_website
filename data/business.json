@@ -2131,6 +2131,32 @@
       }
     },
     {
+      "key": "kobaya",
+      "service": "restaurant-website",
+      "url": { "en": "/business/work/kobaya/", "ar": "/business/work/kobaya/ar/" },
+      "img": "/business/work/kobaya/cover.webp",
+      "w": 1600,
+      "h": 1000,
+      "alt": { "en": "The KOBAYA juice bar website on a laptop and a phone", "ar": "موقع كوباية للعصير على لابتوب وموبايل" },
+      "tag": { "en": "From our work · juice bar website", "ar": "من شغلنا · موقع محل عصير" },
+      "title": { "en": "A juice bar website we designed: KOBAYA", "ar": "موقع محل عصير صمّمناه: كوباية" },
+      "example": { "en": "KOBAYA: a website we built", "ar": "كوباية: موقع صمّمناه" },
+      "text": {
+        "en": "We designed and built the KOBAYA juice bar website: the whole screen changes colour with every drink, customers mix their own cup on a machine with the price in front of them, and the order adds up on a receipt. In Arabic and English.",
+        "ar": "صمّمنا وبنينا موقع كوباية للعصير: الشاشة كلها بتغيّر لونها مع كل مشروب، والعميل بيعمل خلطته على ماكينة والسعر قدامه، والطلب بيتحسب على إيصال. بالعربي والإنجليزي."
+      },
+      "points": [
+        { "en": "A first screen that changes its colour and its drink with one tap", "ar": "أول شاشة بتغيّر لونها ومشروبها بدوسة واحدة" },
+        { "en": "Mix your own: size, fruits and extras, with a live cup and price", "ar": "اعمل خلطتك: الحجم والفواكه والإضافات، والكوباية والسعر بيتغيّروا قدامك" },
+        { "en": "A wheel of every cup to spin, and a stamp card that fills with the order", "ar": "عجلة بكل الكوبايات تلفّها، وكارت أختام بيتملي مع الطلب" },
+        { "en": "Arabic and English, with a proper right-to-left layout", "ar": "عربي وإنجليزي، والعربي من اليمين للشمال صح" }
+      ],
+      "btn": { "en": "Open the website", "ar": "افتح الموقع" },
+      "demo": { "en": "See it live: KOBAYA", "ar": "شوف الموقع لايف: كوباية" },
+      "name": { "en": "KOBAYA juice bar", "ar": "كوباية: عصير فريش" },
+      "cap": { "en": "Our work: KOBAYA", "ar": "من شغلنا: كوباية" }
+    },
+    {
       "key": "nilo",
       "service": "restaurant-website",
       "url": { "en": "/business/work/nilo/", "ar": "/business/work/nilo/ar/" },
