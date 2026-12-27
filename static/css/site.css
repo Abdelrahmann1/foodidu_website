@@ -1944,7 +1944,7 @@ html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(16
 /* Didu in the Santa hat. A brand's page: under the first code card, beside its "Conditions" button, the one spot that is free on every
    brand's page (at the top he covers long names and prices). /promo-codes/: beside the title. /offers/: on a phone at the end of the
    "Prices checked" line, standing on the edge of the yellow */
-.codes-hero .wrap, .of-hero .wrap { position: relative; }
+.codes-hero .wrap, .of-hero .wrap, .dd-hero .wrap { position: relative; }
 .xmas-didu { pointer-events: none; }
 /* /best/: in the corner of the first place's photo; on wide screens he is on the photo beside the title instead */
 .best-pic .xmas-didu, .best:hover .best-pic .xmas-didu { position: absolute; bottom: 2px; inset-inline-end: 10px; width: 84px; height: 84px; object-fit: contain; transform: none; }
@@ -1953,7 +1953,11 @@ html:has(.search-results:not([hidden])) .app-pop.show { transform: translateY(16
 .bp-coupons .xmas-didu { position: relative; z-index: 3; align-self: flex-end; width: 80px; height: 80px; margin: -12px 0 -68px; margin-inline-end: 12px; }
 .codes-hero .xmas-didu, .of-hero .xmas-didu { position: absolute; bottom: 0; inset-inline-end: 6%; width: 230px; height: 230px; }
 main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height: 122px; }   /* one kind of food: under its long title */
+/* /day-deals/: beside the title; on a phone on the edge of the yellow, under the text */
+.dd-hero .xmas-didu { position: absolute; bottom: -34px; inset-inline-end: 6%; width: 210px; height: 210px; }
 @media (max-width: 900px) {
+  .dd-hero { z-index: 1; }
+  .dd-hero .xmas-didu { bottom: -76px; inset-inline-end: 0; width: 78px; height: 78px; }
   .bp-coupons .xmas-didu { width: 74px; height: 74px; margin-bottom: -62px; }
   .of-hero { z-index: 1; }   /* over the scallops */
   .of-hero .xmas-didu, main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -62px; inset-inline-end: -8px; width: 66px; height: 66px; }

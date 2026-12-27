@@ -2491,8 +2491,8 @@ HTML
     my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'dd_h1'), path_for($l, '/day-deals/')]];
     my $social = join '', map { qq{<a class="btn btn-line" href="$_->[2]" rel="noopener" target="_blank">} . icon($_->[0]) . " $_->[1]</a>" } grep { $_->[0] =~ /^(?:facebook|instagram)$/ } @SOCIAL;
     my $body = <<"HTML";
-<section class="page-hero">
-<div class="wrap">
+<section class="page-hero dd-hero">
+<div class="wrap">@{[ season_didu() ]}
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ T($l, 'dd_h1') ]}</h1>
 <p class="lede">@{[ T($l, 'dd_lede') ]}</p>
