@@ -1,30 +1,27 @@
 {
-  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer', 'not' (what the code does not cover), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia.",
+  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia.",
   "stores": [
     {
       "brand": "noon", "forCode": "NROH",
+      "color": ["#FEEE00", "#2B2B2B"],
       "url": "https://s.noon.com/1npE6xTavXY",
       "lastVerified": "2026-12-27",
-      "offer": { "en": "10% cashback on noon.com orders, up to 75 SAR, until 30 April 2027", "ar": "كاش باك 10% على طلبات نون، بحد أقصى 75 ريال، حتى 30 أبريل 2027" },
-      "get": { "en": "10% cashback, up to 75 SAR", "ar": "كاش باك 10% حتى 75 ريال" },
-      "not": { "en": "noon Food and noon Minutes", "ar": "نون فود ونون مينتس" }
+      "offer": { "en": "Up to 75 SAR on noon.com orders, until 30 April 2027", "ar": "حتى 75 ريال على طلبات نون، لغاية 30 أبريل 2027" }
     },
     {
       "brand": "iherb", "forCode": "FDDU",
+      "color": ["#458500", "#FFFFFF"],
       "url": "https://sa.iherb.com/?rcode=FDDU",
       "lastVerified": "2026-12-27",
       "badge": { "en": ["10%", "off"], "ar": ["10%", "خصم"] },
-      "offer": { "en": "10% off for new customers: vitamins, supplements and natural beauty", "ar": "خصم 10% للعملاء الجدد على الفيتامينات والمكملات ومنتجات التجميل الطبيعية" },
-      "get": { "en": "10% off for new customers", "ar": "خصم 10% للعملاء الجدد" },
-      "not": { "en": "Existing customers, and some brands such as Solgar and CosRx", "ar": "العملاء الحاليون، وبعض العلامات مثل Solgar وCosRx" }
+      "offer": { "en": "New customers: vitamins, supplements and beauty", "ar": "للعملاء الجدد: فيتامينات ومكملات وتجميل" }
     },
     {
       "brand": "dr-nutrition", "forCode": "SS28",
+      "color": ["#5B2A86", "#FFFFFF"],
       "url": { "en": "https://drnutrition.com/en-sa", "ar": "https://drnutrition.com/ar-sa" },
       "lastVerified": "2026-12-27",
-      "offer": { "en": "5% off full-price protein, vitamins and supplements", "ar": "خصم 5% على البروتين والفيتامينات والمكملات غير المخفّضة" },
-      "get": { "en": "5% off", "ar": "خصم 5%" },
-      "not": { "en": "Products already on sale", "ar": "المنتجات المخفّضة أصلاً" }
+      "offer": { "en": "Full-price protein, vitamins and supplements", "ar": "بروتين وفيتامينات ومكملات غير مخفّضة" }
     }
   ],
   "text": {
@@ -35,8 +32,6 @@
       "desc": "Promo codes that work in Saudi Arabia: {list}. See each discount, what it does not cover and when we last checked it.",
       "lede": "{list}. Copy the code and paste it at checkout.",
       "tried": "Tried in a Saudi cart on {date}",
-      "table": "Compare the codes",
-      "th": ["Store", "Code", "You get", "Not covered"],
       "how": "How to use a code in Saudi Arabia",
       "steps": [
         ["Open the Saudi store", "Set your country to Saudi Arabia, so prices and the discount are in riyals."],
@@ -49,7 +44,7 @@
         { "brand": "noon", "q": "Does the noon code work on noon Minutes and noon Food?", "a": "No. It is for shopping orders on noon.com and in the noon app: 10% cashback, up to 75 SAR. noon Minutes groceries and noon Food restaurant orders are not part of it." },
         { "q": "Do Egyptian promo codes work in Saudi Arabia?", "a": "Not always. The noon Egypt code is for noon Egypt only, while the iHerb and Dr. Nutrition codes on this page work in both countries." },
         { "q": "Is there a code for HungerStation, Jahez or Keeta?", "a": "Not on Foodidu right now. We list a code only when we have it with its conditions." },
-        { "q": "Why was my code refused?", "a": "Usually the product is already on sale, the code is for new customers, or it does not cover that product. Check the last column of the table, and that the store is set to Saudi Arabia." },
+        { "q": "Why was my code refused?", "a": "Usually because of the code's conditions: Dr. Nutrition's does not cover products already on sale, and iHerb's is for new customers and leaves out some brands such as Solgar and CosRx. Check too that the store is set to Saudi Arabia." },
         { "q": "When are the biggest sales in Saudi Arabia?", "a": "Around Founding Day (22 February), Ramadan, National Day (23 September) and White Friday in late November. Try the code in the cart on those days too: some stores accept it on top of the sale, others do not." }
       ]
     },
@@ -60,8 +55,6 @@
       "desc": "أكواد خصم تعمل في السعودية: {list}. اعرف قيمة الخصم بالريال، وما لا يشمله كل كود، وتاريخ آخر مراجعة، ثم انسخ الكود واستخدمه عند الدفع.",
       "lede": "{list}. انسخ الكود والصقه عند الدفع.",
       "tried": "جرّبناها في سلة سعودية يوم {date}",
-      "table": "قارن بين الأكواد",
-      "th": ["المتجر", "الكود", "الخصم", "لا يشمل"],
       "how": "كيف تستخدم كود الخصم في السعودية",
       "steps": [
         ["افتح المتجر السعودي", "اختر السعودية في إعدادات المتجر لتظهر الأسعار والخصم بالريال."],
@@ -74,7 +67,7 @@
         { "brand": "noon", "q": "هل يعمل كود نون على نون مينتس ونون فود؟", "a": "لا. الكود لطلبات التسوق من موقع وتطبيق نون: كاش باك 10% بحد أقصى 75 ريال. مقاضي نون مينتس وطلبات المطاعم من نون فود ليست ضمنه." },
         { "q": "هل تعمل أكواد مصر في السعودية؟", "a": "ليس دائماً. كود نون مصر مخصص لنون مصر فقط، أما كودا آي هيرب (ايهيرب) ودكتور نيوترشن في هذه الصفحة فيعملان في البلدين." },
         { "q": "هل يوجد كود خصم هنقرستيشن أو جاهز أو كيتا؟", "a": "ليس على Foodidu حالياً. نضيف الكود فقط عندما يكون لدينا مع شروطه." },
-        { "q": "لماذا رُفض الكود؟", "a": "غالباً لأن المنتج مخفّض أصلاً، أو لأن الكود للعملاء الجدد، أو لأنه لا يشمل هذا المنتج. راجع العمود الأخير في الجدول، وتأكد من اختيار السعودية في المتجر." },
+        { "q": "لماذا رُفض الكود؟", "a": "غالباً بسبب شروط الكود: كود دكتور نيوترشن لا يشمل المنتجات المخفّضة أصلاً، وكود آي هيرب للعملاء الجدد ولا يشمل بعض العلامات مثل Solgar وCosRx. وتأكد أيضاً من اختيار السعودية في المتجر." },
         { "q": "متى تكون أكبر التخفيضات في السعودية؟", "a": "حول يوم التأسيس (22 فبراير) ورمضان واليوم الوطني (23 سبتمبر) والجمعة البيضاء في آخر نوفمبر. جرّب الكود في السلة في هذه الأيام أيضاً: بعض المتاجر تقبله فوق التخفيض وبعضها لا." }
       ]
     }

@@ -1986,6 +1986,29 @@ main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height:
 .ksa-tried { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 5px 14px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-size: .92rem; font-weight: 600; }
 .ksa-tried .icon { width: 18px; height: 18px; color: var(--sun); }
 .ksa-hero + .section-tight { padding-top: 14px; }
+.ksa-codes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ksa-code { display: grid; grid-template-columns: 112px minmax(0, 1fr); background: var(--paper); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-1); transition: transform .2s var(--ease), box-shadow .2s; }
+.ksa-code:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+.ksa-pct { margin: 0; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--k); color: var(--on); text-align: center; border-inline-end: 3px dashed var(--paper); }
+.ksa-pct img { width: 44px; height: 44px; border-radius: 12px; border: 2px solid #fff; margin-bottom: 8px; }
+.ksa-pct b { font: 400 2.3rem/1 var(--font-display); }
+.ksa-pct span { font-weight: 700; font-size: .92rem; line-height: 1.3; }
+.ksa-in { padding: 14px 16px; display: flex; flex-direction: column; }
+.ksa-in h2 { font-size: 1.45rem; line-height: 1.2; }
+.ksa-in h2 a { text-decoration: none; }
+.ksa-in h2 a:hover { text-decoration: underline; }
+.ksa-in p { margin: 2px 0 10px; font-size: .92rem; line-height: 1.45; color: var(--ink-2); }
+.ksa-in .code-btn { margin-top: auto; width: 100%; }
+.ksa-in .code-btn .code { flex: 1; justify-content: center; }
+.ksa-hero ~ .section-tight .section-head { margin-bottom: 16px; }
+.ksa-hero ~ .section-tight .h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.ksa-hero ~ .section-tight { padding-block: clamp(14px, 2vw, 26px); }
+.ksa-steps .step { padding: 18px 20px; }
+.ksa-steps .step h3 { font-size: 1.35rem; }
+.ksa-steps .step .num { width: 48px; height: 48px; border-radius: 16px; font-size: 1.6rem; margin-bottom: 10px; }
+.ksa-find { margin: 14px 0 0; text-align: center; font-weight: 600; }
+.ksa-find a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.ksa-find .icon { width: 18px; height: 18px; }
 @media (max-width: 760px) {
   .ksa-hero { --sky: 92px; padding-block: 14px calc(var(--sky) - 8px); }
   .ksa-hero .crumbs { display: none; }
@@ -1993,11 +2016,11 @@ main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height:
   .ksa-hero .lede { font-size: .98rem; line-height: 1.5; }
   .ksa-tried { margin-top: 8px; font-size: .82rem; }
   .ksa-hero + .section-tight { padding-top: 6px; }
+  .ksa-steps .steps { gap: 0; background: var(--paper); border: 2px solid var(--line); border-radius: 20px; }
+  .ksa-steps .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; padding: 14px; border: 0; border-radius: 0; background: none; }
+  .ksa-steps .step + .step { border-top: 2px dashed var(--line); }
+  .ksa-steps .step .num { position: static; grid-row: span 2; width: 40px; height: 40px; margin: 0; font-size: 1.2rem; }
+  .ksa-steps .step h3 { font-size: 1.2rem; margin: 0; }
+  .ksa-steps .step p { font-size: .92rem; line-height: 1.5; }
 }
-/* ---------- /ksa/: the codes side by side ---------- */
-.cmp-wrap { overflow-x: auto; background: var(--paper); border: 2px solid var(--line); border-radius: 18px; }
-.cmp { width: 100%; border-collapse: collapse; text-align: start; }
-.cmp th, .cmp td { padding: 14px 16px; text-align: start; vertical-align: top; }
-.cmp thead th { background: var(--sun-4); font-size: .95rem; }
-.cmp tbody tr + tr > * { border-top: 2px solid var(--line); }
-@media (max-width: 560px) { .cmp { font-size: .88rem; } .cmp th, .cmp td { padding: 10px 8px; } }
+@media (max-width: 1000px) { .ksa-codes { grid-template-columns: minmax(0, 1fr); gap: 12px; } }

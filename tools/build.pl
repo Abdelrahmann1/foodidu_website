@@ -276,7 +276,7 @@ my @KSA = map {
   my ($b) = grep { $_->{key} eq $s->{brand} } @BRANDS;
   die "ksa.json: there is no brand \"$s->{brand}\"\n" unless $b || $ENDED{ $s->{brand} };
   die "ksa.json: $s->{brand} has the code $b->{code} now; write its Saudi offer again and set forCode\n" if $b && $s->{forCode} ne $b->{code};
-  $b ? { %$b, (map { ($_ => $s->{$_}) } grep { $s->{$_} } qw(offer get not badge url lastVerified)), regionLabel => { en => 'Saudi Arabia', ar => 'السعودية' } } : ();
+  $b ? { %$b, (map { ($_ => $s->{$_}) } grep { $s->{$_} } qw(offer badge url lastVerified color)), regionLabel => { en => 'Saudi Arabia', ar => 'السعودية' } } : ();
 } @{ $KSA->{stores} };
 # Holiday look of the home page (data/season.json), only between its two dates.
 my $SEASON = -f "$ROOT/data/season.json" ? JSON::PP->new->utf8->decode(slurp("$ROOT/data/season.json", 1)) : {};
@@ -2279,8 +2279,12 @@ HTML
     my $fill = sub { my $s = shift; my $n = ncodes($l, scalar @KSA); $s =~ s/\{list\}/$list/g; $s =~ s/\{n\}/$n/g; $s };
     my @ks = map { my $b = $_; ref $b->{url} ? { %$b, url => $b->{url}{$l} } : $b } @KSA;
     my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
-    my $rows = join '', map { '<tr><th scope="row"><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></th><td><b dir="ltr">' . esc($_->{code}) . '</b></td><td>' . esc($_->{get}{$l}) . '</td><td>' . esc($_->{not}{$l}) . '</td></tr>' } @ks;
     my $sn = 0;
+    my $cards = join '', map {   # a short ticket: the discount on the store's colour, then the condition and the code
+      my $n = $_->{logo} =~ s/\.webp$//r; my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
+      '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><img src="/img/brands/' . $n . '-192.webp" alt="" width="44" height="44" decoding="async"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p>'
+      . '<div class="ksa-in"><h2><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></h2><p>' . esc($_->{offer}{$l}) . '</p>' . code_btn($_, $l) . '</div></li>'
+    } @ks;
     my ($tried) = sort map { $_->{lastVerified} } @ks;   # the oldest check on the page
     $tried = undef unless fresh($tried);
     my $steps = join '', map { $sn++; '<li class="step"><span class="num" aria-hidden="true">' . ($l eq 'ar' ? (qw(١ ٢ ٣))[$sn - 1] : $sn) . '</span><h3>' . esc($_->[0]) . '</h3><p>' . esc($_->[1]) . '</p></li>' } @{ $k->{steps} };
@@ -2295,13 +2299,10 @@ HTML
 </div>
 </section>
 <section class="wrap section-tight" aria-label="@{[ esc($k->{h1}) ]}">
-@{[ code_cards($l, 'h2', @ks) ]}
+<ul class="ksa-codes">$cards</ul>
+<p class="ksa-find"><a href="@{[ path_for($l, '/code-finder/') ]}">@{[ icon('search') . T($l, 'cf_hint') . ' ' . icon('arrow', 'flip') ]}</a></p>
 </section>
-<section class="wrap section-tight" aria-labelledby="ksa-cmp">
-<div class="section-head"><h2 class="h2" id="ksa-cmp">@{[ esc($k->{table}) ]}</h2></div>
-<div class="cmp-wrap" tabindex="0" role="region" aria-labelledby="ksa-cmp"><table class="cmp"><thead><tr>@{[ join '', map { '<th scope="col">' . esc($_) . '</th>' } @{ $k->{th} } ]}</tr></thead><tbody>$rows</tbody></table></div>
-</section>
-<section class="wrap section-tight" aria-labelledby="ksa-how">
+<section class="wrap section-tight ksa-steps" aria-labelledby="ksa-how">
 <div class="section-head"><h2 class="h2" id="ksa-how">@{[ esc($k->{how}) ]}</h2></div>
 <ol class="steps">$steps</ol>
 </section>
