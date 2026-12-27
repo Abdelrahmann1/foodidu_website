@@ -2,6 +2,85 @@
   "_help": "Foodidu blog. Edit it from the dashboard (إدارة المحتوى > المدونة). status \"draft\" = built for review but hidden from Google and not linked; \"published\" = in /blog/ and the sitemap, and must pass the quality gate in tools/build.pl (words, ## sections, links to code pages). The body Markdown is described in tools/build.pl.",
   "posts": [
     {
+      "key": "noon-saudi-bank-offers",
+      "slug": "noon-saudi-bank-offers",
+      "status": "published",
+      "published": "2026-12-27",
+      "updated": "2026-12-27",
+      "region": "gcc",
+      "seasonEnd": "2027-04-30",
+      "brands": [
+        "noon",
+        "puma",
+        "level-shoes",
+        "crocs"
+      ],
+      "seo": {
+        "en": {
+          "title": "noon Saudi Arabia Bank Offers and Discount Codes",
+          "description": "noon bank offers in Saudi Arabia: what Al Rajhi, SNB and BSF gave in 2026 and when, why a bank code fails, and the noon code that works without a bank card."
+        },
+        "ar": {
+          "title": "عروض البنوك على نون السعودية وأكواد الخصم",
+          "description": "عروض البنوك على نون السعودية: كم أعطى الراجحي والأهلي والفرنسي في 2026 ومتى، ولماذا لا يعمل كود البنك، وكود نون الذي يعمل بدون بطاقة بنك معيّن."
+        }
+      },
+      "h1": {
+        "en": "noon Saudi Arabia: bank offers and discount codes",
+        "ar": "عروض البنوك على نون السعودية وأكواد الخصم"
+      },
+      "lede": {
+        "en": "Bank discounts on noon reach 20% to 30%, but only for a few days. Here is when they came in 2026, and what to use on the other days.",
+        "ar": "تصل خصومات البنوك على نون إلى 20% و30%، لكن لأيام قليلة فقط. إليك متى جاءت في 2026، وماذا تستخدم في بقية الأيام."
+      },
+      "faq": [
+        {
+          "q": {
+            "en": "Can I use a bank code and a noon code together?",
+            "ar": "هل أجمع كود البنك مع كود نون؟"
+          },
+          "a": {
+            "en": "Not in the 2026 offers we read: SNB, BSF and Al Rajhi all ruled out combining their offer with another code.",
+            "ar": "لا، حسب عروض 2026 التي راجعناها: الأهلي والسعودي الفرنسي والراجحي منعوا جمع العرض مع أي كود آخر."
+          }
+        },
+        {
+          "q": {
+            "en": "When do banks usually have offers on noon?",
+            "ar": "متى تأتي عروض البنوك على نون عادة؟"
+          },
+          "a": {
+            "en": "In 2026 we found them in April, August, September and October. The next dates are not announced.",
+            "ar": "في 2026 وجدناها في أبريل وأغسطس وسبتمبر وأكتوبر، والمواعيد القادمة لم تُعلن."
+          }
+        },
+        {
+          "q": {
+            "en": "Does Apple Pay work with noon bank offers?",
+            "ar": "هل يعمل Apple Pay مع عروض البنوك على نون؟"
+          },
+          "a": {
+            "en": "No. The SNB, BSF and Al Rajhi offers we read excluded Apple Pay and noon credit.",
+            "ar": "لا. عروض الأهلي والسعودي الفرنسي والراجحي التي راجعناها استثنت Apple Pay ورصيد نون."
+          }
+        },
+        {
+          "q": {
+            "en": "Is there a noon code without a bank card?",
+            "ar": "هل يوجد كود نون بدون بطاقة بنك؟"
+          },
+          "a": {
+            "en": "Our noon page has the code we have now, with its limits and end date: [noon code for Saudi Arabia and the UAE](brand:noon).",
+            "ar": "تجد الكود المتاح حالياً مع حدوده وتاريخ انتهائه في [صفحة كود نون للسعودية والإمارات](brand:noon)."
+          }
+        }
+      ],
+      "body": {
+        "en": "## Is there a bank offer on noon today?\n\nWe read noon's bank pages and Al Rajhi's noon pages on 27 December 2026. Every offer we found there has ended, so don't expect the bank codes below to work now. In 2026 we found such offers in four different months, and their dates tell you when to look.\n\nUntil the next one, the code that works in Saudi Arabia is {{code:noon}}: {{offer:noon}}. It needs no particular bank card.\n\n[[codes: noon]]\n\n## Bank offers on noon Saudi Arabia in 2026\n\nAll of these are over. They show how much each bank gave, and when.\n\n- **Al Rajhi, 27 to 31 October:** 20% off up to 100 SAR on credit cards, 25% up to 150 SAR for noon One members and 15% up to 75 SAR on prepaid cards, on orders of 100 SAR or more. [Al Rajhi's page](https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Blue-week/noon).\n- **BSF, 20 to 25 September:** 23% off up to 196 SAR on credit cards from 200 SAR, and up to 50 SAR on mada and prepaid cards from 100 SAR. [noon's page](https://www.noon.com/saudi-ar/bsf-offer/).\n- **SNB, 14 to 19 August:** 20% off up to 100 SAR on credit cards from 100 SAR, and 30% up to 150 SAR for noon One members. [noon's page](https://www.noon.com/saudi-ar/SNB/).\n- **Al Rajhi Lite card, 17 and 18 April:** 25% off up to 100 SAR from 100 SAR. [Al Rajhi's page](https://www.alrajhibank.com.sa/Personal/Offers/CardsOffers/Others/noon-Lite).\n\nTwo things repeat. The offers are short, from two to six days, and each one works on a single order. So if you have a big purchase in mind, keep it in the cart and check your bank's app at the end of the month and around National Day.\n\n## Bank offer or noon code: which saves more?\n\nYou usually have to pick one. SNB's, BSF's and Al Rajhi's terms all say the offer can't be combined with another code. Here is 20% off up to 100 SAR next to 10% cashback up to 75 SAR:\n\n- **Order of 200 SAR:** the bank takes off 40 SAR, the noon code gives back 20 SAR.\n- **Order of 500 SAR:** 100 SAR off, or 50 SAR back.\n- **Order of 1,000 SAR:** 100 SAR off, or 75 SAR back.\n\nThe bank offer wins while it is on, and it lowers the price now. The noon code wins on every other day of the year, and for cards with no offer. It comes back as credit for your next order. [How noon's cashback works](brand:noon).\n\n## Why a bank code fails on noon\n\nThese conditions come from the offers above, and they catch many people:\n\n1. **You paid with Apple Pay or noon credit.** The discount needs the card itself, typed in at checkout.\n2. **The item is excluded.** Gold, jewellery and phones under 500 SAR were left out of SNB's and BSF's offers, and Al Rajhi left out mobiles.\n3. **The order is too small.** The minimum was 100 or 200 SAR.\n4. **The card is the wrong kind.** SNB's offer left out its debit cards, and BSF had a separate code for mada cards.\n5. **You already used it.** Each offer was for one order.\n\n## Is there a free delivery code for noon in Saudi Arabia?\n\nWe have none, and we don't list codes we can't confirm. {{code:noon}} gives cashback on what you buy, not on delivery. If you order often, compare what noon One costs you with what you pay for delivery in a month: members also got the higher bank discounts above.\n\nnoon Food and noon Minutes are separate, and {{code:noon}} does not cover them. For restaurants in the UAE, see [noon Food offers](page:/noon-food-offers/).\n\n## More codes for Saudi Arabia\n\nShopping for shoes or clothes? Compare noon's price with the brand's own store, where [PUMA](brand:puma), [Level Shoes](brand:level-shoes) and [Crocs](brand:crocs) each have a 10% code. All of them are on the [Saudi Arabia promo codes](page:/ksa/) page, and the year's sale dates are in [Saudi Arabia sales 2027](page:/blog/saudi-sales-2027/).",
+        "ar": "## هل يوجد عرض بنك على نون اليوم؟\n\nراجعنا صفحات البنوك على نون وصفحات نون لدى الراجحي يوم 27 ديسمبر 2026، وكل العروض التي وجدناها فيها انتهت، فلا تتوقع أن تعمل أكواد البنوك القديمة الآن. وفي 2026 وجدنا عروضاً كهذه في أربعة أشهر مختلفة، ومواعيدها تدلك متى تبحث عنها.\n\nوحتى يأتي العرض القادم، الكود الذي يعمل في السعودية هو {{code:noon}}: {{offer:noon}}، ولا يحتاج إلى بطاقة بنك معيّن.\n\n[[codes: noon]]\n\n## عروض البنوك على نون السعودية في 2026\n\nكل هذه العروض انتهت، ونذكرها لتعرف كم أعطى كل بنك ومتى.\n\n- **الراجحي، من 27 إلى 31 أكتوبر:** خصم 20% حتى 100 ريال للبطاقات الائتمانية، و25% حتى 150 ريال لمشتركي نون One، و15% حتى 75 ريال للبطاقات مسبقة الدفع، على طلب بقيمة 100 ريال فأكثر. [صفحة الراجحي](https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Blue-week/noon).\n- **السعودي الفرنسي (BSF)، من 20 إلى 25 سبتمبر:** خصم 23% حتى 196 ريال للبطاقات الائتمانية على 200 ريال فأكثر، وحتى 50 ريال لبطاقات مدى ومسبقة الدفع على 100 ريال فأكثر. [صفحة نون](https://www.noon.com/saudi-ar/bsf-offer/).\n- **الأهلي (SNB)، من 14 إلى 19 أغسطس:** خصم 20% حتى 100 ريال للبطاقات الائتمانية على 100 ريال فأكثر، و30% حتى 150 ريال لمشتركي نون One. [صفحة نون](https://www.noon.com/saudi-ar/SNB/).\n- **بطاقة لايت من الراجحي، يوما 17 و18 أبريل:** خصم 25% حتى 100 ريال على 100 ريال فأكثر. [صفحة الراجحي](https://www.alrajhibank.com.sa/Personal/Offers/CardsOffers/Others/noon-Lite).\n\nيتكرر أمران: العروض قصيرة، من يومين إلى ستة أيام، وكل عرض لطلب واحد فقط. فإذا كنت تخطط لشراء كبير، فاتركه في السلة وراجع تطبيق البنك في نهاية الشهر وقرب اليوم الوطني.\n\n## عرض البنك أم كود نون: أيهما أوفر؟\n\nغالباً ستختار واحداً منهما، لأن شروط الأهلي والسعودي الفرنسي والراجحي تنص على أن العرض لا يُجمع مع كود آخر. هذه مقارنة بين خصم بنك 20% حتى 100 ريال، وكاش باك 10% حتى 75 ريال:\n\n- **طلب بقيمة 200 ريال:** البنك يخصم 40 ريال، وكود نون يرجع لك 20 ريال.\n- **طلب بقيمة 500 ريال:** خصم 100 ريال، أو كاش باك 50 ريال.\n- **طلب بقيمة 1000 ريال:** خصم 100 ريال، أو كاش باك 75 ريال.\n\nعرض البنك أوفر أثناء سريانه، ويخفّض السعر فوراً. أما كود نون فهو الأوفر في بقية أيام السنة ولمن لا يشمل العرض بطاقته، ويصلك رصيداً لطلبك القادم. [كيف يعمل كاش باك نون](brand:noon).\n\n## لماذا لا يعمل كود البنك على نون؟\n\nهذه الشروط من العروض السابقة نفسها، ويقع فيها كثيرون:\n\n1. **الدفع بـ Apple Pay أو رصيد نون.** الخصم يحتاج البطاقة نفسها، تُدخل بياناتها عند الدفع.\n2. **المنتج مستثنى.** استثنى عرضا الأهلي والسعودي الفرنسي الذهب والمجوهرات والجوالات الأقل من 500 ريال، واستثنى الراجحي الجوالات.\n3. **الطلب أقل من الحد الأدنى.** كان الحد 100 أو 200 ريال.\n4. **نوع البطاقة مختلف.** عرض الأهلي لم يشمل بطاقات الخصم المباشر، والسعودي الفرنسي خصص كوداً منفصلاً لبطاقات مدى.\n5. **استخدمته من قبل.** كل عرض كان لطلب واحد.\n\n## هل يوجد كود توصيل مجاني من نون السعودية؟\n\nليس لدينا كود للتوصيل المجاني، ولا ننشر أكواداً لم نتأكد منها. كود {{code:noon}} يعطيك كاش باك على مشترياتك وليس على التوصيل. إذا كنت تطلب كثيراً، فقارن تكلفة اشتراك نون One بما تدفعه للتوصيل في الشهر، فالمشتركون حصلوا أيضاً على خصومات البنوك الأعلى.\n\nنون فود ونون مينتس خدمتان منفصلتان، ولا يشملهما كود {{code:noon}}. ولمطاعم الإمارات، راجع [عروض نون فود](page:/noon-food-offers/).\n\n## أكواد أخرى للسعودية\n\nتبحث عن أحذية أو ملابس؟ قارن سعر نون بمتجر الماركة نفسها، فلكل من [بوما](brand:puma) و[ليفل شوز](brand:level-shoes) و[كروكس](brand:crocs) كود خصم 10%. تجدها كلها في صفحة [أكواد خصم السعودية](page:/ksa/)، ومواعيد مواسم السنة في [تخفيضات السعودية 2027](page:/blog/saudi-sales-2027/)."
+      }
+    },
+    {
       "key": "saudi-sales-2027",
       "slug": "saudi-sales-2027",
       "status": "published",
