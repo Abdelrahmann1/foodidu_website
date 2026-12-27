@@ -24,6 +24,7 @@
     "en": {
       "nav": "noon Food offers", "h1": "noon Food promo code and offers",
       "title": "noon Food Promo Code & Offers UAE", "titleCode": "noon Food Promo Code {code}: {off} Off in the UAE",
+      "descCode": "noon Food promo code {code}: {off} off up to AED 20, on orders from AED 30 in the UAE. Plus restaurant discounts that need no code. Checked on {date}.",
       "desc": "noon Food promo codes and restaurant offers in the UAE, read on noon Food itself: the discount, the minimum order, how often you can use it and when we checked.",
       "lede": "For restaurant orders in the UAE. Copy the code, or pick a restaurant whose discount applies by itself.",
       "ledeNone": "There is no noon Food code to show today. Many restaurants there have a discount that applies by itself.",
@@ -42,6 +43,7 @@
     "ar": {
       "nav": "عروض نون فود", "h1": "كود خصم نون فود وعروضه",
       "title": "كود خصم نون فود وعروض المطاعم في الإمارات", "titleCode": "كود خصم نون فود {code}: خصم {off} في الإمارات",
+      "descCode": "كود خصم نون فود {code}: خصم {off} حتى 20 درهماً على الطلبات من 30 درهماً في الإمارات، مع خصومات مطاعم بدون كود. تمت المراجعة يوم {date}.",
       "desc": "أكواد خصم نون فود وعروض المطاعم في الإمارات كما تظهر على نون فود نفسه: قيمة الخصم والحد الأدنى للطلب وعدد مرات الاستخدام وتاريخ المراجعة.",
       "lede": "لطلبات المطاعم في الإمارات. انسخ الكود، أو اختر مطعماً خصمه يُطبَّق تلقائياً.",
       "ledeNone": "لا يوجد كود لنون فود نعرضه اليوم. كثير من المطاعم هناك لديها خصم يُطبَّق تلقائياً.",

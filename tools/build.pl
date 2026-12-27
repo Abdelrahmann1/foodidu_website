@@ -1403,6 +1403,8 @@ sub search_index {   # $biz: + the Foodidu Business pages (home page only: the c
   my ($l, $biz) = @_;
   [ (map { my $b = $_; { n => $b->{name}{$l}, s => join(' ', $b->{name}{en}, $b->{name}{ar}, map { $_->{code} } offers_of($b)), u => brand_url($b, $l), l => logo_src($b), o => offers_text($b, $l) } } @BRANDS),
     (map { my $r = $_; { n => $r->{name}{$l}, s => join(' ', $r->{name}{en}, $r->{name}{ar}, $r->{key}), u => rest_url($r, $l), l => logo_src($r), o => noffers($l, scalar @{ $r->{offers} }) . ' · ' . T($l, 'ro_from', min => fmt_n(rest_min($r))) } } @RESTS),
+    { n => $NF->{text}{$l}{nav}, s => join(' ', 'noon Food نون فود', map { $_->{code} } @NF_CODES), u => path_for($l, '/noon-food-offers/'), l => '/img/brands/noon-192.webp', o => (@NF_CODES ? $NF_CODES[0]{offer}{$l} : '') },
+    (@KSA ? { n => $KSA->{text}{$l}{nav}, s => join(' ', 'Saudi Arabia KSA السعودية', map { ($_->{name}{en}, $_->{name}{ar}, $_->{code}) } @KSA_APPS), u => path_for($l, '/ksa/'), l => '/img/brands/noon-192.webp', o => join(' · ', map { $_->{name}{$l} } @KSA, @KSA_APPS) } : ()),
     ($BIZ && $biz ? biz_search($l) : ()) ];
 }
 # Foodidu Business in the site search: the landing page, each service page and the free QR tool (their "search" words in business.json)
@@ -2206,7 +2208,7 @@ HTML
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ T($l, 'c_h1') ]}</h1>
 <p class="lede">@{[ T($l, 'c_lede', n => nbrands($l, $n)) ]}</p>
-@{[ @FO ? '<p class="lede-link"><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . icon('gift') . T($l, 'fo_all') . ' ' . icon('arrow', 'flip') . '</a>' . (@KSA ? ' <a href="' . path_for($l, '/ksa/') . '">' . icon('pin') . esc($KSA->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a>' : '') . '</p>' : '' ]}
+@{[ @FO ? '<p class="lede-link"><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . icon('gift') . T($l, 'fo_all') . ' ' . icon('arrow', 'flip') . '</a>' . (@KSA ? ' <a href="' . path_for($l, '/ksa/') . '">' . icon('pin') . esc($KSA->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a>' : '') . ' <a href="' . path_for($l, '/noon-food-offers/') . '">' . icon('store') . esc($NF->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a></p>' : '' ]}
 @{[ search_form($l) ]}
 </div>
 </section>
@@ -2295,7 +2297,7 @@ HTML
     } @ks;
     my $apps = @KSA_APPS ? '<section class="wrap section-tight" aria-labelledby="ksa-apps"><div class="section-head"><h2 class="h2" id="ksa-apps">' . esc($k->{apps}) . '</h2></div><ul class="ksa-codes ksa-wide">' . join('', map {
       my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
-      '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . esc($_->{name}{$l}) . '</h3><p>' . esc($_->{offer}{$l})
+      '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . esc($k->{appTitle} =~ s/\{name\}/$_->{name}{$l}/r) . '</h3><p>' . esc($_->{offer}{$l})
       . ' <a href="' . esc($_->{source}) . '" rel="nofollow noopener" target="_blank">' . esc($k->{source}) . '</a></p>' . code_btn({ %$_, category => 'food' }, $l) . '</div></li>'
     } @KSA_APPS) . '</ul></section>' : '';
     my ($tried) = sort map { $_->{lastVerified} } @ks;   # the oldest check on the page
@@ -2320,12 +2322,12 @@ $apps
 <ol class="steps">$steps</ol>
 </section>
 <section class="wrap section-tight two-col" aria-labelledby="ksa-faq">
-<div><h2 class="h2" id="ksa-faq">@{[ esc($k->{faq}) ]}</h2><p class="lede-link"><a href="$codes">@{[ icon('tag') . esc($k->{more}) . ' ' . icon('arrow', 'flip') ]}</a></p></div>
+<div><h2 class="h2" id="ksa-faq">@{[ esc($k->{faq}) ]}</h2><p class="lede-link"><a href="$codes">@{[ icon('tag') . esc($k->{more}) . ' ' . icon('arrow', 'flip') ]}</a></p><p class="lede-link"><a href="@{[ path_for($l, '/noon-food-offers/') ]}">@{[ icon('store') . esc($k->{uae}) . ' ' . icon('arrow', 'flip') ]}</a></p></div>
 @{[ faq_html(@qa) ]}
 </section>
 HTML
     my $i = 0;
-    layout(lang => $l, key => '/ksa/', title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->($k->{desc}), locale => "${l}_SA", lastmod => (sort mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
+    layout(lang => $l, key => '/ksa/', title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->(@KSA_APPS ? $k->{descApps} =~ s/\{apps\}/join(', ', map { $_->{name}{$l} } @KSA_APPS)/er : $k->{desc}), locale => "${l}_SA", lastmod => (sort mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
       body => $body, nav => 'codes', crumbs => $crumbs, pagetype => 'CollectionPage', og => "/img/og/ksa-$l.png", about => { '@type' => 'Country', name => $l eq 'ar' ? 'السعودية' : 'Saudi Arabia' },
       ld => [ { '@type' => 'ItemList', name => $k->{h1}, numberOfItems => scalar @ks,
         itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->{name}{$l}, url => absu(brand_url($_, $l)) } } @ks ] }, faq_ld(@qa) ]);
@@ -2353,7 +2355,7 @@ HTML
       . ($deals ? '<section class="wrap section-tight" aria-labelledby="nf-deals"><div class="section-head"><h2 class="h2" id="nf-deals">' . esc($k->{dealsH}) . '</h2><p>' . esc($k->{dealsP} =~ s/\{date\}/$on/r) . '</p></div><ul class="nf-deals">' . $deals . '</ul><p class="nf-open">' . $open . '</p></section>' : '')
       . '<section class="wrap section-tight"><div class="nf-ksa"><h2>' . esc($k->{ksaH}) . '</h2><p>' . esc($k->{ksaP}) . '</p>' . (@KSA ? '<a href="' . path_for($l, '/ksa/') . '">' . esc($k->{ksaL}) . ' ' . icon('arrow', 'flip') . '</a>' : '') . '</div></section>'
       . '<section class="wrap section-tight two-col" aria-labelledby="nf-faq"><div><h2 class="h2" id="nf-faq">' . esc($k->{faq}) . '</h2></div>' . faq_html(@qa) . '</section>';
-    layout(lang => $l, key => '/noon-food-offers/', title => "$title | Foodidu", desc => $k->{desc}, locale => "${l}_AE", lastmod => mdate($NF_FILE), body => $body, nav => 'codes', crumbs => $crumbs,
+    layout(lang => $l, key => '/noon-food-offers/', title => "$title | Foodidu", desc => (@NF_CODES && !$NF_CODES[0]{until} ? $k->{descCode} =~ s/\{code\}/$NF_CODES[0]{code}/r =~ s/\{off\}/$NF_CODES[0]{badge}{$l}[0]/r =~ s/\{date\}/$on/r : $k->{desc}), locale => "${l}_AE", lastmod => mdate($NF_FILE), body => $body, nav => 'codes', crumbs => $crumbs,
       pagetype => 'CollectionPage', og => "/img/og/noon-$l.png", about => { '@type' => 'Brand', name => 'noon Food' }, ld => [ faq_ld(@qa) ]);
   }
 

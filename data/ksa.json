@@ -39,6 +39,9 @@
       "lede": "{list}. Copy the code and paste it at checkout.",
       "tried": "Tried in a Saudi cart on {date}",
       "apps": "Food delivery apps",
+      "appTitle": "{name} promo code",
+      "descApps": "Promo codes that work in Saudi Arabia: {list}, plus a {apps} code for one bank card. See each discount and its conditions.",
+      "uae": "noon Food codes for the UAE",
       "source": "The offer on the bank's site",
       "how": "How to use a code in Saudi Arabia",
       "steps": [
@@ -65,6 +68,9 @@
       "lede": "{list}. انسخ الكود والصقه عند الدفع.",
       "tried": "جرّبناها في سلة سعودية يوم {date}",
       "apps": "تطبيقات توصيل الطعام",
+      "appTitle": "كود خصم {name}",
+      "descApps": "أكواد خصم تعمل في السعودية: {list}، وكود خصم {apps} لحاملي بطاقة بنكية محددة. اعرف قيمة الخصم وشروط كل كود وتاريخ آخر مراجعة.",
+      "uae": "أكواد نون فود للإمارات",
       "source": "العرض على موقع البنك",
       "how": "كيف تستخدم كود الخصم في السعودية",
       "steps": [
