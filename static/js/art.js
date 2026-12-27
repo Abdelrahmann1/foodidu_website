@@ -101,13 +101,15 @@ const SECTION_COPY = {
     home: ["Every bite, a better price.", "Promo codes for KFC, Pizza Hut, Rabbit, noon and more in Egypt & the GCC."],
     codes: ["All promo codes in one place", "Restaurants, grocery apps and online shopping in Egypt & the GCC."],
     partners: ["Partner with Foodidu", "Put your restaurant's promo code in front of people about to order."],
-    "day-deals": ["Weekly day deals", "Offers that come back every week, like the KFC Tuesday offer."]
+    "day-deals": ["Weekly day deals", "Offers that come back every week, like the KFC Tuesday offer."],
+    ksa: ["Saudi Arabia promo codes", "Codes that work in Saudi Arabia, with their conditions."]
   },
   ar: {
     home: ["كل أكلة… بسعر أحلى.", "أكواد خصم كنتاكي وبيتزا هت ورابيت ونون وغيرها في مصر والخليج."],
     codes: ["كل أكواد الخصم في مكان واحد", "مطاعم وتطبيقات بقالة وتسوق أونلاين في مصر والخليج."],
     partners: ["انضم لشركاء Foodidu", "اعرض كود خصم مطعمك أمام أشخاص على وشك الطلب."],
-    "day-deals": ["عروض الأيام", "عروض تتكرر كل أسبوع، مثل عرض كنتاكي يوم الثلاثاء."]
+    "day-deals": ["عروض الأيام", "عروض تتكرر كل أسبوع، مثل عرض كنتاكي يوم الثلاثاء."],
+    ksa: ["أكواد خصم السعودية", "أكواد تعمل في السعودية مع شروط كل كود."]
   }
 };
 function sectionJobs(brands) {
@@ -118,6 +120,9 @@ function sectionJobs(brands) {
   for (const lang of ["en", "ar"]) {
     for (const k of ["home", "codes", "partners"]) jobs.push({ lang, file: `${k}-${lang}`, text: SECTION_COPY[lang][k], items: two });
     jobs.push({ lang, file: `day-deals-${lang}`, text: SECTION_COPY[lang]["day-deals"], items: one });
+    const ih = byKey.iherb && { ...byKey.iherb, badge: { en: ["10%", "off"], ar: ["10%", "خصم"] } };   // its Saudi discount (data/ksa.json)
+    const sa = [byKey["dr-nutrition"], ih].filter(Boolean);   // /ksa/: two codes with no end date
+    if (sa.length) jobs.push({ lang, file: `ksa-${lang}`, text: SECTION_COPY[lang].ksa, items: sa });
   }
   return jobs;
 }

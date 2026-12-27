@@ -267,6 +267,17 @@ for my $b (@BRANDS) {
 # stays (Google and old links lead there) and says so.
 my %ENDED = map { ($_->{key} => $_) } grep { $_->{ended} } @BRANDS;
 @BRANDS = grep { !$_->{ended} } @BRANDS;
+# The Saudi Arabia page (data/ksa.json): the brands whose code works there, with their Saudi wording over brands.json.
+my $KSA_FILE = "$ROOT/data/ksa.json";
+my $KSA = JSON::PP->new->utf8->decode(slurp($KSA_FILE, 1));
+my %KSA_BRAND = map { ($_->{brand} => 1) } @{ $KSA->{stores} };   # their pages link to it, also once a code has ended
+my @KSA = map {
+  my $s = $_;
+  my ($b) = grep { $_->{key} eq $s->{brand} } @BRANDS;
+  die "ksa.json: there is no brand \"$s->{brand}\"\n" unless $b || $ENDED{ $s->{brand} };
+  die "ksa.json: $s->{brand} has the code $b->{code} now; write its Saudi offer again and set forCode\n" if $b && $s->{forCode} ne $b->{code};
+  $b ? { %$b, (map { ($_ => $s->{$_}) } grep { $s->{$_} } qw(offer get not badge url lastVerified)), regionLabel => { en => 'Saudi Arabia', ar => 'السعودية' } } : ();
+} @{ $KSA->{stores} };
 # Holiday look of the home page (data/season.json), only between its two dates.
 my $SEASON = -f "$ROOT/data/season.json" ? JSON::PP->new->utf8->decode(slurp("$ROOT/data/season.json", 1)) : {};
 $SEASON = undef unless $SEASON->{active} && ($SEASON->{from} // '') le $TODAY && ($SEASON->{until} // '') ge $TODAY;
@@ -1252,7 +1263,7 @@ sub layout {
   my $alt_links = $unlisted ? '' : join("\n", map { qq{<link rel="alternate" hreflang="$_->[0]" href="$_->[1]">} } alternates($key));
   my $lang_link = $a{nolang} ? '' : qq{<a class="lang" href="} . path_for($other, $key) . qq{" hreflang="$other" lang="$other" aria-label="$other_label">} . icon('globe') . qq{<span class="lang-long">$other_label</span></a>};
   my $robots = $unlisted ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1';
-  my $locale = $l eq 'ar' ? 'ar_EG' : 'en_US';
+  my $locale = $a{locale} // ($l eq 'ar' ? 'ar_EG' : 'en_US');
   my $olocale = $l eq 'ar' ? 'en_US' : 'ar_EG';
   my $css = asset('/css/site.css'); my $js = asset('/js/site.js');
   my $etitle = esc($title); my $edesc = esc($a{desc});
@@ -1323,6 +1334,7 @@ $a{body}
 <li><a href="@{[ path_for($l, '/contact/') ]}">@{[ T($l, 'foot_contact') ]}</a></li>
 <li><a href="$codes">@{[ T($l, 'foot_all') ]}</a></li>
 @{[ @FO ? '<li><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . T($l, 'fo_h1') . '</a></li>' : '' ]}
+@{[ @KSA ? '<li><a href="' . path_for($l, '/ksa/') . '">' . esc($KSA->{text}{$l}{nav}) . '</a></li>' : '' ]}
 <li><a href="@{[ path_for($l, '/code-finder/') ]}">@{[ T($l, 'cf_nav') ]}</a></li>
 @{[ $OF ? '<li><a href="' . path_for($l, '/offers/') . '">' . T($l, 'of_nav') . '</a></li>' : '' ]}
 @{[ @DDEALS ? '<li><a href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_nav') . '</a></li>' : '' ]}
@@ -1409,6 +1421,7 @@ for my $b (grep { $_->{regionalTwin} } @BRANDS, values %ENDED) {
 sub alternates {   # [hreflang, absolute url] for a page key, used by the page head and the sitemap
   my $key = shift;
   my $t = $TWINS{$key};
+  return ((map { [$_, absu(path_for($_, $key))] } @LANGS), (map { ["$_-SA", absu(path_for($_, $key))] } @LANGS), ['x-default', absu(path_for('en', $key))]) if $key eq '/ksa/';
   return ((map { [$_, absu(path_for($_, $key))] } @LANGS), ['x-default', absu(path_for($key eq '/meet/' ? 'ar' : 'en', $key))]) unless $t;
   my ($main, $reg) = @$t;
   my @out;
@@ -2185,7 +2198,7 @@ HTML
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ T($l, 'c_h1') ]}</h1>
 <p class="lede">@{[ T($l, 'c_lede', n => nbrands($l, $n)) ]}</p>
-@{[ @FO ? '<p class="lede-link"><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . icon('gift') . T($l, 'fo_all') . ' ' . icon('arrow', 'flip') . '</a></p>' : '' ]}
+@{[ @FO ? '<p class="lede-link"><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . icon('gift') . T($l, 'fo_all') . ' ' . icon('arrow', 'flip') . '</a>' . (@KSA ? ' <a href="' . path_for($l, '/ksa/') . '">' . icon('pin') . esc($KSA->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a>' : '') . '</p>' : '' ]}
 @{[ search_form($l) ]}
 </div>
 </section>
@@ -2255,6 +2268,51 @@ HTML
       body => $body, nav => 'codes', crumbs => $crumbs, pagetype => 'CollectionPage', og => "/img/og/codes-$l.png",
       ld => [ { '@type' => 'ItemList', name => T($l, 'fo_h1'), numberOfItems => scalar @fob,
         itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->{name}{$l}, url => absu(brand_url($_, $l)) } } @fob ] }, faq_ld(@qa) ]);
+  }
+
+  # ---------- Saudi Arabia: the codes that work there (data/ksa.json)
+  if (@KSA) {
+    my $k = $KSA->{text}{$l}; my $k_url = path_for($l, '/ksa/');
+    my @names = map { $_->{name}{$l} } @KSA;
+    my $last = pop @names;
+    my $list = @names ? join($l eq 'ar' ? ' و' : ', ', @names) . ($l eq 'ar' ? ' و' : ' and ') . $last : $last;
+    my $fill = sub { my $s = shift; my $n = ncodes($l, scalar @KSA); $s =~ s/\{list\}/$list/g; $s =~ s/\{n\}/$n/g; $s };
+    my @ks = map { my $b = $_; ref $b->{url} ? { %$b, url => $b->{url}{$l} } : $b } @KSA;
+    my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
+    my $rows = join '', map { '<tr><th scope="row"><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></th><td><b dir="ltr">' . esc($_->{code}) . '</b></td><td>' . esc($_->{get}{$l}) . '</td><td>' . esc($_->{not}{$l}) . '</td></tr>' } @ks;
+    my $sn = 0;
+    my $steps = join '', map { $sn++; '<li class="step"><span class="num" aria-hidden="true">' . ($l eq 'ar' ? (qw(١ ٢ ٣))[$sn - 1] : $sn) . '</span><h3>' . esc($_->[0]) . '</h3><p>' . esc($_->[1]) . '</p></li>' } @{ $k->{steps} };
+    my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'c_h1'), $codes], [$k->{nav}, $k_url]];
+    my $body = <<"HTML";
+<section class="page-hero">
+<div class="wrap">
+@{[ crumbs_html($l, $crumbs) ]}
+<h1>@{[ esc($k->{h1}) ]}</h1>
+<p class="lede">@{[ esc($fill->($k->{lede})) ]}</p>
+</div>
+</section>
+<div class="scallop" aria-hidden="true"></div>
+<section class="wrap section-tight" aria-label="@{[ esc($k->{h1}) ]}">
+@{[ code_cards($l, 'h2', @ks) ]}
+</section>
+<section class="wrap section-tight" aria-labelledby="ksa-cmp">
+<div class="section-head"><h2 class="h2" id="ksa-cmp">@{[ esc($k->{table}) ]}</h2></div>
+<div class="cmp-wrap" tabindex="0" role="region" aria-labelledby="ksa-cmp"><table class="cmp"><thead><tr>@{[ join '', map { '<th scope="col">' . esc($_) . '</th>' } @{ $k->{th} } ]}</tr></thead><tbody>$rows</tbody></table></div>
+</section>
+<section class="wrap section-tight" aria-labelledby="ksa-how">
+<div class="section-head"><h2 class="h2" id="ksa-how">@{[ esc($k->{how}) ]}</h2></div>
+<ol class="steps">$steps</ol>
+</section>
+<section class="wrap section-tight two-col" aria-labelledby="ksa-faq">
+<div><h2 class="h2" id="ksa-faq">@{[ esc($k->{faq}) ]}</h2><p class="lede-link"><a href="$codes">@{[ icon('tag') . esc($k->{more}) . ' ' . icon('arrow', 'flip') ]}</a></p></div>
+@{[ faq_html(@qa) ]}
+</section>
+HTML
+    my $i = 0;
+    layout(lang => $l, key => '/ksa/', title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->($k->{desc}), locale => "${l}_SA", lastmod => (sort mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
+      body => $body, nav => 'codes', crumbs => $crumbs, pagetype => 'CollectionPage', og => "/img/og/ksa-$l.png", about => { '@type' => 'Country', name => $l eq 'ar' ? 'السعودية' : 'Saudi Arabia' },
+      ld => [ { '@type' => 'ItemList', name => $k->{h1}, numberOfItems => scalar @ks,
+        itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->{name}{$l}, url => absu(brand_url($_, $l)) } } @ks ] }, faq_ld(@qa) ]);
   }
 
   # ---------- code finder: the visitor pastes a product link and sees that store's codes (static/js/code-finder.js, all in the browser).
@@ -2684,6 +2742,7 @@ HTML
     my $catlinks = join '', (map { '<li><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></li>' } grep { $_ ne $b } @cat),
       ($b->{category} eq 'restaurants' ? map { '<li><a href="' . rest_url($_, $l) . '">' . Te($l, 'ro_h1', name => $_->{name}{$l}) . '</a></li>' } @RESTS : ()),
       ((grep { $_->{firstOrder} } @offers) ? '<li><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . T($l, 'fo_all') . '</a></li>' : ()),
+      (@KSA && $KSA_BRAND{ $b->{key} } ? '<li><a href="' . path_for($l, '/ksa/') . '">' . esc($KSA->{text}{$l}{nav}) . '</a></li>' : ()),
       (map { '<li><a href="' . post_url($_, $l) . '">' . esc($_->{h1}{$l}) . '</a></li>' } grep { my $p = $_; grep { $_ eq $b->{key} } @{ $p->{brands} // [] } } @PUB);
     my $related = join '', map { ticket_li($_, $l) } @related;
     my $sidecats = join '', map { qq{<li><a href="} . path_for($l, '/promo-codes/') . qq{#$_"><span class="logo-tile">} . icon($CATICON{$_}) . '</span><span><b>' . esc($CATN{$_}{$l}) . '</b><small>' . ncodes($l, count_cat($_)) . '</small></span></a></li>' } @CATS;
@@ -3849,6 +3908,7 @@ for my $l (@LANGS) {
       . "- [About Foodidu](" . $u->('/about/') . "): what Foodidu is, the website and the app, how codes are checked, official links\n"
       . "- [All promo codes](" . $u->('/promo-codes/') . "): every code on Foodidu, by category\n"
       . (@FO ? "- [First order promo codes](" . $u->('/first-order-promo-codes/') . "): codes for a first order on an app or website\n" : '')
+      . (@KSA ? "- [Saudi Arabia promo codes](" . $u->('/ksa/') . "): the codes that work in Saudi Arabia, with the discount in riyals and what each one does not cover\n" : '')
       . ($OF ? "- [Restaurant offers in Egypt](" . $u->('/offers/') . "): coupons and bank card offers with their source and end date\n" : '')
       . (@DDEALS ? "- [Weekly day deals](" . $u->('/day-deals/') . "): offers that come back on the same weekday\n" : '')
       . "- [Code finder](" . $u->('/code-finder/') . "): paste a product link and get that store's codes\n"

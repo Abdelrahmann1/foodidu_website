@@ -122,6 +122,10 @@ The code, offer, restaurant and blog pages link to the guide (`guide_more` and `
 
 Every area and town links to the same list close by (`$nearby` in `tools/build.pl`): an area of Cairo or Alexandria to six areas around it, a town to its nearest towns and cities, and the page of a city to the towns around it. The distance is a straight line, so the Red Sea and Sinai towns are set by hand in `%NEAR_BY_HAND`; a new town there needs a line of its own.
 
+### Saudi Arabia page
+
+`/ksa/` and `/ar/ksa/` list the codes that work in Saudi Arabia. `data/ksa.json` holds the stores (keys of `brands.json`), their Saudi wording and the page's texts; codes, names and logos come from `brands.json`. When a listed brand gets a new code the build stops until its Saudi offer is written again and `forCode` is changed, and a brand that is `ended` leaves the page by itself. Add a store only after its code was seen working in a Saudi cart.
+
 ### Amazon picks (affiliate)
 
 `data/amazon-picks.json` lists products the owner chose on amazon.eg (product ID `asin`, `name` and a short `note` in English and Arabic). They show on the Amazon Egypt page. Every link gets the Associates tag and `rel="nofollow sponsored"`, with an affiliate disclosure above the list. Never add prices: Amazon allows only prices that update from Amazon itself. Edit them from the dashboard (إدارة المحتوى > اختيارات أمازون); the sections are hidden while the list is empty.
