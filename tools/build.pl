@@ -1824,6 +1824,9 @@ sub season_decor {
   return '' unless $SEASON;
   return qq{<div class="xmas-decor" aria-hidden="true" data-until="$SEASON->{until}">} . '<i></i>' x 16 . '</div>';
 }
+sub season_didu {   # Didu in the Santa hat on the promo code pages
+  return $SEASON ? qq{<img class="xmas-didu" src="/img/mascot/didu-santa.svg" alt="" width="104" height="104" data-until="$SEASON->{until}">} : '';
+}
 sub season_banner {
   my ($l, $url) = @_;
   return '' unless $SEASON;
@@ -2178,7 +2181,7 @@ HTML
     my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'c_h1'), $codes]];
     my $body = <<"HTML";
 <section class="page-hero codes-hero">
-<div class="wrap">
+<div class="wrap">@{[ season_didu() ]}
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ T($l, 'c_h1') ]}</h1>
 <p class="lede">@{[ T($l, 'c_lede', n => nbrands($l, $n)) ]}</p>
@@ -2704,7 +2707,7 @@ STEPS
 <h1>@{[ $b->{seo}{$l}{h1} ? esc($b->{seo}{$l}{h1}) : Te($l, $nc ? 'b_h1_nocode' : @coded > 1 ? 'b_h1_multi' : 'b_h1', name => $name) ]}</h1></div></div>
 @{[ $b->{note} && $b->{note}{$l} ? '<div class="bp-lede"><p class="bp-note">' . icon('info') . '<span>' . md_inline($b->{note}{$l}, $l, { links => 0 }) . '</span></p></div>' : '' ]}
 <div class="coupons bp-coupons@{[ $multi ? ' multi' : '' ]}">
-$coupons
+@{[ $coupons =~ s{(<details class="terms">)}{season_didu() . $1}er ]}
 @{[ $go ? qq{<div class="coupon-actions">$go</div>} : '' ]}
 </div>
 @{[ $over ? '' : qq{<ul class="bp-facts">$facts</ul>} ]}
