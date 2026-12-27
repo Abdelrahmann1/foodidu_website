@@ -122,6 +122,10 @@ The code, offer, restaurant and blog pages link to the guide (`guide_more` and `
 
 Every area and town links to the same list close by (`$nearby` in `tools/build.pl`): an area of Cairo or Alexandria to six areas around it, a town to its nearest towns and cities, and the page of a city to the towns around it. The distance is a straight line, so the Red Sea and Sinai towns are set by hand in `%NEAR_BY_HAND`; a new town there needs a line of its own.
 
+### Texts of a store's own (noon GCC)
+
+In `brands.json` a store with a code can replace the general texts of its page: `codeSteps` (its three steps), `whyNot` (the answer to "why isn't the code working"), `tips` with `tipsTitle`, `note` and `faq`. noon GCC uses them because its code gives cashback, not money off; how the cashback works comes from noon's help page (help.noon.com, "Coupon Cashback: How It Works"), and the tried cart in its FAQ is from 2026-12-27.
+
 ### Saudi Arabia page
 
 `/ksa/` and `/ar/ksa/` list the codes that work in Saudi Arabia. `data/ksa.json` holds the stores (keys of `brands.json`), their Saudi wording and the page's texts; codes, names and logos come from `brands.json`. When a listed brand gets a new code the build stops until its Saudi offer is written again and `forCode` is changed, and a brand that is `ended` leaves the page by itself. Add a store only after its code was seen working in a Saudi cart.

@@ -2699,7 +2699,7 @@ HTML
       [Te($l, 'b_q1', name => $name), $a1],
       [Te($l, 'b_q2', name => $name), T($l, 'b_a2', code => $codes_or, where => $where)],
       [T($l, 'b_q3'), $multi ? join(' ', map { ($_->{noCode} ? '<strong>' . T($l, 'nocode') . '</strong>' : $strong->($_)) . ': ' . esc($_->{terms}{$l}) } @offers) : $terms],
-      [Te($l, 'b_q4', name => $name), Te($l, 'b_a4', name => $name)],
+      [Te($l, 'b_q4', name => $name), $b->{whyNot} ? esc($b->{whyNot}{$l}) : Te($l, 'b_a4', name => $name)],
     );
     my @bdd = grep { ($_->{brand} // '') eq $b->{key} } @DDEALS;
     push @qa, map { [esc($_->{q}{$l}), esc($_->{a}{$l})] } @{ $b->{faq} // [] };   # the brand's own questions (brands.json "faq": [{q, a}])
@@ -2729,9 +2729,10 @@ HTML
         . ($p ? '<a class="btn btn-line" href="' . post_url($p, $l) . '">' . T($l, 'b_season_read') . ' ' . icon('arrow', 'flip') . '</a>' : '') . '</li>'
       } @ss) . '</ul></section>';
     }
-    # tips {en, ar: [[icon, title, text]]}, plus tipsPost: an article that explains them in full
+    # a store with a code can write its own three steps (codeSteps) and its own answer to "why isn't it working" (whyNot {en, ar})
+    # tips {en, ar: [[icon, title, text]]} (tipsTitle {en, ar}: their own heading), plus tipsPost: an article that explains them in full
     my $tp = $postby{ $b->{tipsPost} // '' };
-    my $tips = $b->{tips} ? '<section aria-labelledby="tips-title"><h2 id="tips-title">' . Te($l, 'b_tips', name => $name) . '</h2><ul class="tips">'
+    my $tips = $b->{tips} && !$over ? '<section aria-labelledby="tips-title"><h2 id="tips-title">' . ($b->{tipsTitle} ? esc($b->{tipsTitle}{$l}) : Te($l, 'b_tips', name => $name)) . '</h2><ul class="tips">'
       . join('', map { '<li><span class="pick-ic">' . icon($_->[0]) . '</span><div><b>' . esc($_->[1]) . '</b><span>' . esc($_->[2]) . '</span></div></li>' } @{ $b->{tips}{$l} }) . '</ul>'
       . ($tp ? '<p class="dd-more"><a href="' . post_url($tp, $l) . '">' . esc($tp->{h1}{$l}) . ' ' . icon('arrow', 'flip') . '</a></p>' : '') . '</section>' : '';
     my @cat = grep { $_->{category} eq $b->{category} } @BRANDS;
@@ -2753,7 +2754,7 @@ HTML
     my $flag = $b->{exclusive} && !$over ? '<span class="pill pill-leaf">' . icon('gift') . T($l, 'exclusive') . '</span>' : '';
     my $count = $multi ? '<span class="pill">' . icon('tag') . $nn->($l, scalar @offers) . '</span>' : '';
     my $how = $over ? '' : '<section aria-labelledby="how-title"><h2 id="how-title">' . Te($l, $nc ? 'b_how_nocode' : 'b_how', name => $name) . qq{</h2>\n<ol class="how">\n}
-      . ($nc && $b->{steps} ? join('', map { '<li><div><b>' . esc($_->[0]) . '</b><span>' . esc($_->[1]) . '</span></div></li>' } @{ $b->{steps}{$l} })
+      . (($nc ? $b->{steps} : $b->{codeSteps}) ? join('', map { '<li><div><b>' . esc($_->[0]) . '</b><span>' . esc($_->[1]) . '</span></div></li>' } @{ ($nc ? $b->{steps} : $b->{codeSteps})->{$l} })
         : $nc ? join('', map { '<li><div><b>' . T($l, "b_nst$_", where => $where) . '</b><span>' . T($l, $_ == 1 && !$b->{url} ? 'b_nst1p_self' : "b_nst${_}p") . '</span></div></li>' } 1 .. 3) : <<"STEPS") . "\n</ol></section>\n";
 <li><div><b>@{[ T($l, 'b_st1') ]}</b><span>@{[ @coded > 1 ? T($l, 'b_st1p_multi') : T($l, 'b_st1p', code => qq{<strong dir="ltr">$code</strong>}) ]}</span></div></li>
 <li><div><b>@{[ T($l, 'b_st2', where => $where) ]}</b><span>@{[ T($l, 'b_st2p') ]}</span></div></li>

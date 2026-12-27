@@ -180,15 +180,91 @@
         "ar": "كاش باك 10% على طلبات التسوق من نون، بحد أقصى 75 ريال. لا يشمل نون فود ولا نون مينتس. صالح حتى 30 أبريل 2027. تطبق شروط نون."
       },
       "where": { "en": "the noon app or noon.com", "ar": "تطبيق نون أو موقع noon.com" },
+      "note": {"en": "This code is for Saudi Arabia and the UAE. Ordering in Egypt? See [our noon Egypt page](brand:noon-egypt).", "ar": "هذا الكود للسعودية والإمارات. إذا كنت تطلب من مصر، فراجع [صفحة نون مصر](brand:noon-egypt)."},
+      "tipsTitle": { "en": "How noon cashback works", "ar": "كيف يعمل كاش باك نون؟" },
+      "tips": {
+        "en": [
+          [
+            "tag",
+            "How much you get back",
+            "10% of the order: 10 SAR on 100, 30 SAR on 300, and the full 75 SAR from 750 up."
+          ],
+          [
+            "calendar",
+            "When it arrives",
+            "noon adds it as noon credits within a few days after delivery. It is not taken off the price you pay now."
+          ],
+          [
+            "store",
+            "How to spend it",
+            "On your next noon orders, before its expiry date. Find it in your account: noon Credits, then Pending & Expiring."
+          ]
+        ],
+        "ar": [
+          [
+            "tag",
+            "كم يرجع لك؟",
+            "10% من قيمة الطلب: 10 ريال على 100، و30 ريال على 300، و75 ريال كاملة من 750 ريال فأكثر."
+          ],
+          [
+            "calendar",
+            "متى يصل؟",
+            "تضيفه نون إلى رصيدك خلال أيام قليلة بعد توصيل الطلب، ولا يُخصم من السعر الذي تدفعه الآن."
+          ],
+          [
+            "store",
+            "كيف تستخدمه؟",
+            "في طلباتك القادمة من نون قبل تاريخ انتهائه. تجده في حسابك: noon Credits ثم Pending & Expiring."
+          ]
+        ]
+      },
+      "codeSteps": {
+        "en": [
+          [
+            "Copy the code",
+            "Tap “Copy code” to copy NROH, then open noon in Saudi Arabia or the UAE."
+          ],
+          [
+            "Paste it in the cart",
+            "On the Cart page, paste NROH in the coupon field and tap Apply."
+          ],
+          [
+            "See the cashback first",
+            "Check that the 10% cashback shows in the order summary, then go to checkout."
+          ]
+        ],
+        "ar": [
+          [
+            "انسخ الكود",
+            "اضغط على «انسخ الكود» لنسخ NROH، ثم افتح نون السعودية أو الإمارات."
+          ],
+          [
+            "الصقه في السلة",
+            "في صفحة السلة، الصق NROH في خانة الكوبون واضغط «تطبيق»."
+          ],
+          [
+            "تأكد من ظهور الكاش باك",
+            "راجع ظهور كاش باك 10% في ملخص الطلب، ثم أكمل الدفع."
+          ]
+        ]
+      },
+      "whyNot": {"en": "Check three things: your country on noon is Saudi Arabia or the UAE, your cart is a noon.com order and not noon Food or noon Minutes, and the code is typed as NROH. The code gives cashback, so the price you pay does not drop: look for the cashback line in the order summary.", "ar": "راجع ثلاثة أشياء: أن الدولة على نون هي السعودية أو الإمارات، وأن سلتك من نون نفسه وليست من نون فود أو نون مينتس، وأن الكود مكتوب NROH. الكود يعطيك كاش باك، فلن ينقص السعر الذي تدفعه الآن: ابحث عن سطر الكاش باك في ملخص الطلب."},
       "faq": [
-        { "q": { "en": "Does the noon code NROH work on noon Food or noon Minutes?", "ar": "هل كود نون NROH يعمل على نون فود أو نون مينتس؟" },
-          "a": { "en": "No. NROH is a noon.com shopping code for Saudi Arabia and the UAE: it covers products you buy on noon.com and in the noon app, such as fashion, beauty, electronics, home and groceries sold on noon. noon Food restaurant orders and noon Minutes deliveries are not part of it.", "ar": "لا. كود NROH كود تسوق من نون في السعودية والإمارات: يشمل المنتجات التي تشتريها من موقع noon.com وتطبيق نون، مثل الأزياء والتجميل والإلكترونيات والمنزل والبقالة المباعة على نون. طلبات المطاعم من نون فود وتوصيلات نون مينتس ليست ضمنه." } }
+        { "q": {"en": "Does the noon code work on noon grocery, noon Food or noon Minutes?", "ar": "هل يعمل كود نون على البقالة ونون فود ونون مينتس؟"},
+          "a": {"en": "NROH covers groceries sold on noon.com, like the rest of noon's shopping. It does not cover noon Food restaurant orders or noon Minutes deliveries, and Foodidu has no code for those two right now.", "ar": "يشمل NROH البقالة المباعة على نون نفسه مثل باقي منتجات نون. ولا يشمل طلبات المطاعم من نون فود ولا توصيلات نون مينتس، وليس لدى Foodidu كود لهما حالياً."} },
+        { "q": {"en": "Is there a noon coupon code for 75 off?", "ar": "هل يوجد كود نون خصم 75 ريال؟"},
+          "a": {"en": "NROH gives you up to 75 SAR back, not 75 off every order. You get the full 75 SAR when the order is 750 SAR or more; on a smaller order you get 10% of it.", "ar": "كود NROH يرجع لك حتى 75 ريال، وليس خصم 75 على كل طلب. تحصل على 75 ريال كاملة إذا كان طلبك 750 ريال أو أكثر، وعلى 10% من قيمته إذا كان أقل."} },
+        { "q": {"en": "Is there a noon first order or free delivery code?", "ar": "هل يوجد كود نون لأول طلب أو توصيل مجاني؟"},
+          "a": {"en": "Foodidu has no separate code for a first order or for free delivery on noon in Saudi Arabia and the UAE. NROH gives cashback, and the conditions we have for it do not ask for a first order.", "ar": "ليس لدى Foodidu كود خاص بأول طلب أو بالتوصيل المجاني على نون السعودية والإمارات. كود NROH يعطيك كاش باك، والشروط التي لدينا لا تشترط أن يكون أول طلب."} },
+        { "q": {"en": "Did Foodidu try the noon code?", "ar": "هل جرّب Foodidu كود نون؟"},
+          "a": {"en": "Yes. On 27 December 2026 we added NROH to a cart on noon Saudi Arabia: it showed 7.99 SAR cashback on 79.88 SAR.", "ar": "نعم. يوم 27 ديسمبر 2026 أضفنا NROH إلى سلة على نون السعودية، فظهر كاش باك 7.99 ريال على 79.88 ريال."} }
       ],
       "next": {
         "_help": "NROH is valid until 2027-04-30 (noon's affiliate dashboard) and no code after it is known. From this day the page says there is no code now, and noon GCC leaves the lists, the articles and the app (see \"ended\" in README). A new code goes in \"code\" above, with its texts; this block then no longer applies, because it only follows NROH. If noon extends NROH itself, delete this block.",
         "from": "2027-05-01",
         "after": "NROH",
         "ended": true,
+        "note": { "en": "Ordering in Egypt? See [our noon Egypt page](brand:noon-egypt).", "ar": "إذا كنت تطلب من مصر، فراجع [صفحة نون مصر](brand:noon-egypt)." },
         "offer": { "en": "No noon code for Saudi Arabia and the GCC right now", "ar": "لا يوجد كود لنون في السعودية والخليج حالياً" },
         "terms": {
           "en": "Our last code ended on 30 April 2027. When we have a new one, you will find it here with its conditions.",
@@ -223,12 +299,12 @@
       },
       "seo": {
         "en": {
-          "title": "noon Promo Code Saudi Arabia & UAE: 10% Cashback", "h1": "noon promo code Saudi Arabia & UAE",
-          "description": "noon promo code NROH: 10% cashback on your noon orders, up to 75 SAR, valid until 30 April 2027. Copy the code and apply it at checkout."
+          "title": "noon Promo Code KSA & UAE | NROH 10% Cashback Coupon", "h1": "noon promo code Saudi Arabia & UAE",
+          "description": "noon coupon code NROH for Saudi Arabia (KSA) and the UAE: 10% cashback up to 75 SAR, until 30 April 2027. Tried in a Saudi cart. Copy it and paste it in the cart."
         },
         "ar": {
-          "title": "كود خصم وكوبون نون السعودية والخليج: كاش باك 10%", "h1": "كود خصم نون السعودية والإمارات",
-          "description": "كود خصم نون NROH: كاش باك 10% على طلباتك من نون بحد أقصى 75 ريال، وصالح حتى 30 أبريل 2027. انسخ الكود واستخدمه عند الدفع في التطبيق أو الموقع."
+          "title": "كود خصم نون السعودية NROH | كوبون كاش باك 10%", "h1": "كود خصم نون السعودية والإمارات",
+          "description": "كود نون NROH للسعودية والإمارات: كاش باك 10% حتى 75 ريال، صالح حتى 30 أبريل 2027 ومجرّب في سلة سعودية. انسخ الكود والصقه في سلة نون."
         }
       }
     },
