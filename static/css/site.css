@@ -1152,7 +1152,7 @@ main:has(> .home-feat) .section-head { margin-bottom: clamp(18px, 2.2vw, 26px); 
 .ofc-add .didu { flex: none; width: 96px; height: 96px; }
 .ofc-add h3 { font: 400 1.5rem/1.35 var(--font-display); }
 .ofc-add p { max-width: 30em; margin-top: 2px; color: var(--ink-2); line-height: 1.6; }
-.ofc-add .btn { margin-top: 12px; }
+.ofc-add .btn { margin-top: 12px; max-width: 100%; padding-inline: 14px; }
 @media (max-width: 1099px) {
   .ofc-add { gap: 14px; padding: 14px; }
   .ofc-add .didu { width: 72px; height: 72px; }
@@ -1984,5 +1984,3 @@ main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height:
 .cmp thead th { background: var(--sun-4); font-size: .95rem; }
 .cmp tbody tr + tr > * { border-top: 2px solid var(--line); }
 @media (max-width: 560px) { .cmp { font-size: .88rem; } .cmp th, .cmp td { padding: 10px 8px; } }
-.ofc-add > div { min-width: 0; }
-.ofc-add .btn { max-width: 100%; padding-inline: 14px; }
