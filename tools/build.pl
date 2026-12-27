@@ -278,6 +278,13 @@ my @KSA = map {
   die "ksa.json: $s->{brand} has the code $b->{code} now; write its Saudi offer again and set forCode\n" if $b && $s->{forCode} ne $b->{code};
   $b ? { %$b, (map { ($_ => $s->{$_}) } grep { $s->{$_} } qw(offer badge url lastVerified color)), regionLabel => { en => 'Saudi Arabia', ar => 'السعودية' } } : ();
 } @{ $KSA->{stores} };
+my @KSA_APPS = grep { $_->{until} ge $TODAY } @{ $KSA->{apps} // [] };   # bank offers of food delivery apps, each until its last day
+# The noon Food page (data/noon-food.json): old codes and discounts leave it by themselves.
+my $NF_FILE = "$ROOT/data/noon-food.json";
+my $NF = JSON::PP->new->utf8->decode(slurp($NF_FILE, 1));
+my $NF_AGE = do { my ($y, $m, $d) = split /-/, $NF->{checked}; ($NOW - timegm(0, 0, 12, $d, $m - 1, $y)) / 86400 };
+my @NF_CODES = grep { $_->{until} ? $_->{until} ge $TODAY : $NF_AGE <= 30 } @{ $NF->{codes} };
+my @NF_DEALS = $NF_AGE <= 14 ? @{ $NF->{deals} } : ();
 # Holiday look of the home page (data/season.json), only between its two dates.
 my $SEASON = -f "$ROOT/data/season.json" ? JSON::PP->new->utf8->decode(slurp("$ROOT/data/season.json", 1)) : {};
 $SEASON = undef unless $SEASON->{active} && ($SEASON->{from} // '') le $TODAY && ($SEASON->{until} // '') ge $TODAY;
@@ -1335,6 +1342,7 @@ $a{body}
 <li><a href="$codes">@{[ T($l, 'foot_all') ]}</a></li>
 @{[ @FO ? '<li><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . T($l, 'fo_h1') . '</a></li>' : '' ]}
 @{[ @KSA ? '<li><a href="' . path_for($l, '/ksa/') . '">' . esc($KSA->{text}{$l}{nav}) . '</a></li>' : '' ]}
+<li><a href="@{[ path_for($l, '/noon-food-offers/') ]}">@{[ esc($NF->{text}{$l}{nav}) ]}</a></li>
 <li><a href="@{[ path_for($l, '/code-finder/') ]}">@{[ T($l, 'cf_nav') ]}</a></li>
 @{[ $OF ? '<li><a href="' . path_for($l, '/offers/') . '">' . T($l, 'of_nav') . '</a></li>' : '' ]}
 @{[ @DDEALS ? '<li><a href="' . path_for($l, '/day-deals/') . '">' . T($l, 'dd_nav') . '</a></li>' : '' ]}
@@ -2278,13 +2286,18 @@ HTML
     my $list = @names ? join($l eq 'ar' ? ' و' : ', ', @names) . ($l eq 'ar' ? ' و' : ' and ') . $last : $last;
     my $fill = sub { my $s = shift; my $n = ncodes($l, scalar @KSA); $s =~ s/\{list\}/$list/g; $s =~ s/\{n\}/$n/g; $s };
     my @ks = map { my $b = $_; ref $b->{url} ? { %$b, url => $b->{url}{$l} } : $b } @KSA;
-    my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
+    my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !defined $q->{apps} || !$q->{apps} == !@KSA_APPS } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
     my $sn = 0;
     my $cards = join '', map {   # a short ticket: the discount on the store's colour, then the condition and the code
       my $n = $_->{logo} =~ s/\.webp$//r; my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
       '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><img src="/img/brands/' . $n . '-192.webp" alt="" width="44" height="44" decoding="async"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p>'
       . '<div class="ksa-in"><h2><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></h2><p>' . esc($_->{offer}{$l}) . '</p>' . code_btn($_, $l) . '</div></li>'
     } @ks;
+    my $apps = @KSA_APPS ? '<section class="wrap section-tight" aria-labelledby="ksa-apps"><div class="section-head"><h2 class="h2" id="ksa-apps">' . esc($k->{apps}) . '</h2></div><ul class="ksa-codes ksa-wide">' . join('', map {
+      my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
+      '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . esc($_->{name}{$l}) . '</h3><p>' . esc($_->{offer}{$l})
+      . ' <a href="' . esc($_->{source}) . '" rel="nofollow noopener" target="_blank">' . esc($k->{source}) . '</a></p>' . code_btn({ %$_, category => 'food' }, $l) . '</div></li>'
+    } @KSA_APPS) . '</ul></section>' : '';
     my ($tried) = sort map { $_->{lastVerified} } @ks;   # the oldest check on the page
     $tried = undef unless fresh($tried);
     my $steps = join '', map { $sn++; '<li class="step"><span class="num" aria-hidden="true">' . ($l eq 'ar' ? (qw(١ ٢ ٣))[$sn - 1] : $sn) . '</span><h3>' . esc($_->[0]) . '</h3><p>' . esc($_->[1]) . '</p></li>' } @{ $k->{steps} };
@@ -2300,8 +2313,8 @@ HTML
 </section>
 <section class="wrap section-tight" aria-label="@{[ esc($k->{h1}) ]}">
 <ul class="ksa-codes">$cards</ul>
-<p class="ksa-find"><a href="@{[ path_for($l, '/code-finder/') ]}">@{[ icon('search') . T($l, 'cf_hint') . ' ' . icon('arrow', 'flip') ]}</a></p>
 </section>
+$apps
 <section class="wrap section-tight ksa-steps" aria-labelledby="ksa-how">
 <div class="section-head"><h2 class="h2" id="ksa-how">@{[ esc($k->{how}) ]}</h2></div>
 <ol class="steps">$steps</ol>
@@ -2316,6 +2329,32 @@ HTML
       body => $body, nav => 'codes', crumbs => $crumbs, pagetype => 'CollectionPage', og => "/img/og/ksa-$l.png", about => { '@type' => 'Country', name => $l eq 'ar' ? 'السعودية' : 'Saudi Arabia' },
       ld => [ { '@type' => 'ItemList', name => $k->{h1}, numberOfItems => scalar @ks,
         itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->{name}{$l}, url => absu(brand_url($_, $l)) } } @ks ] }, faq_ld(@qa) ]);
+  }
+
+  # ---------- noon Food in the UAE: the codes and discounts noon Food itself shows (data/noon-food.json)
+  {
+    my $k = $NF->{text}{$l}; my $n_url = path_for($l, '/noon-food-offers/'); my $go = esc($NF->{url}{$l});
+    my $on = fmt_date($l, $NF->{checked});
+    my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !$q->{code} || grep { $_->{code} eq $q->{code} } @NF_CODES } @{ $k->{qa} };
+    my $cards = join '', map {
+      my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
+      '<li class="ksa-code" style="--k:#FEEE00;--on:#2B2B2B"><p class="ksa-pct"><img src="/img/brands/noon-192.webp" alt="" width="44" height="44" decoding="async"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h2>' . esc($_->{title}{$l}) . '</h2><p>' . esc($_->{offer}{$l}) . '</p>'
+      . code_btn({ key => 'noon-food', code => $_->{code}, url => $NF->{url}{$l}, category => 'food' }, $l) . '</div></li>'
+    } @NF_CODES;
+    my $deals = join '', map {
+      '<li><b>' . esc($_->{name}) . '</b><span><bdi>' . $_->{off} . '</bdi> ' . esc($_->{max} ? $k->{max} =~ s/\{n\}/$_->{max}/r : $k->{items}) . '</span></li>'
+    } @NF_DEALS;
+    my $title = @NF_CODES && !$NF_CODES[0]{until} ? $k->{titleCode} =~ s/\{code\}/$NF_CODES[0]{code}/r =~ s/\{off\}/$NF_CODES[0]{badge}{$l}[0]/r : $k->{title};
+    my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'c_h1'), $codes], [$k->{nav}, $n_url]];
+    my $open = qq{<a class="btn btn-ink" href="$go" rel="nofollow noopener" target="_blank">} . esc($k->{open}) . ' ' . icon('external') . '</a>';
+    my $body = '<section class="page-hero nf-hero"><div class="wrap">' . crumbs_html($l, $crumbs) . '<h1>' . esc($k->{h1}) . '</h1><p class="lede">' . esc(@NF_CODES ? $k->{lede} : $k->{ledeNone}) . '</p>'
+      . (@NF_CODES || @NF_DEALS ? '<p class="nf-seen">' . icon('shield') . esc($k->{seen} =~ s/\{date\}/$on/r) . '</p>' : $open) . '</div></section><div class="scallop" aria-hidden="true"></div>'
+      . ($cards ? '<section class="wrap section-tight" aria-label="' . esc($k->{h1}) . '"><ul class="ksa-codes ksa-wide">' . $cards . '</ul></section>' : '')
+      . ($deals ? '<section class="wrap section-tight" aria-labelledby="nf-deals"><div class="section-head"><h2 class="h2" id="nf-deals">' . esc($k->{dealsH}) . '</h2><p>' . esc($k->{dealsP} =~ s/\{date\}/$on/r) . '</p></div><ul class="nf-deals">' . $deals . '</ul><p class="nf-open">' . $open . '</p></section>' : '')
+      . '<section class="wrap section-tight"><div class="nf-ksa"><h2>' . esc($k->{ksaH}) . '</h2><p>' . esc($k->{ksaP}) . '</p>' . (@KSA ? '<a href="' . path_for($l, '/ksa/') . '">' . esc($k->{ksaL}) . ' ' . icon('arrow', 'flip') . '</a>' : '') . '</div></section>'
+      . '<section class="wrap section-tight two-col" aria-labelledby="nf-faq"><div><h2 class="h2" id="nf-faq">' . esc($k->{faq}) . '</h2></div>' . faq_html(@qa) . '</section>';
+    layout(lang => $l, key => '/noon-food-offers/', title => "$title | Foodidu", desc => $k->{desc}, locale => "${l}_AE", lastmod => mdate($NF_FILE), body => $body, nav => 'codes', crumbs => $crumbs,
+      pagetype => 'CollectionPage', og => "/img/og/noon-$l.png", about => { '@type' => 'Brand', name => 'noon Food' }, ld => [ faq_ld(@qa) ]);
   }
 
   # ---------- code finder: the visitor pastes a product link and sees that store's codes (static/js/code-finder.js, all in the browser).
@@ -2746,6 +2785,7 @@ HTML
     my $catlinks = join '', (map { '<li><a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a></li>' } grep { $_ ne $b } @cat),
       ($b->{category} eq 'restaurants' ? map { '<li><a href="' . rest_url($_, $l) . '">' . Te($l, 'ro_h1', name => $_->{name}{$l}) . '</a></li>' } @RESTS : ()),
       ((grep { $_->{firstOrder} } @offers) ? '<li><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . T($l, 'fo_all') . '</a></li>' : ()),
+      ($b->{key} eq 'noon' ? '<li><a href="' . path_for($l, '/noon-food-offers/') . '">' . esc($NF->{text}{$l}{nav}) . '</a></li>' : ()),
       (@KSA && $KSA_BRAND{ $b->{key} } ? '<li><a href="' . path_for($l, '/ksa/') . '">' . esc($KSA->{text}{$l}{nav}) . '</a></li>' : ()),
       (map { '<li><a href="' . post_url($_, $l) . '">' . esc($_->{h1}{$l}) . '</a></li>' } grep { my $p = $_; grep { $_ eq $b->{key} } @{ $p->{brands} // [] } } @PUB);
     my $related = join '', map { ticket_li($_, $l) } @related;
@@ -3913,6 +3953,7 @@ for my $l (@LANGS) {
       . "- [All promo codes](" . $u->('/promo-codes/') . "): every code on Foodidu, by category\n"
       . (@FO ? "- [First order promo codes](" . $u->('/first-order-promo-codes/') . "): codes for a first order on an app or website\n" : '')
       . (@KSA ? "- [Saudi Arabia promo codes](" . $u->('/ksa/') . "): the codes that work in Saudi Arabia, with the discount in riyals and what each one does not cover\n" : '')
+      . "- [noon Food offers](" . $u->('/noon-food-offers/') . "): noon Food promo codes and restaurant discounts in the UAE, with their conditions and the day we read them\n"
       . ($OF ? "- [Restaurant offers in Egypt](" . $u->('/offers/') . "): coupons and bank card offers with their source and end date\n" : '')
       . (@DDEALS ? "- [Weekly day deals](" . $u->('/day-deals/') . "): offers that come back on the same weekday\n" : '')
       . "- [Code finder](" . $u->('/code-finder/') . "): paste a product link and get that store's codes\n"

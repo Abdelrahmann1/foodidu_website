@@ -1,0 +1,61 @@
+{
+  "_help": "The noon Food page, /noon-food-offers/ and /ar/noon-food-offers/. Everything here was read on noon Food's own website (food.noon.com/uae-en/, a Dubai address) on the day in 'checked'. A code leaves the page after its 'until' day; codes without one leave 30 days after 'checked', and the restaurant list 14 days after it. To keep them, open noon Food again, correct what changed and set 'checked' to that day. Never add a code from a coupon site. These are noon's public codes, not Foodidu's: they bring no commission.",
+  "checked": "2026-12-27",
+  "url": { "en": "https://food.noon.com/uae-en/", "ar": "https://food.noon.com/uae-ar/" },
+  "codes": [
+    { "code": "TASTY30", "badge": { "en": ["30%", "off"], "ar": ["30%", "خصم"] },
+      "title": { "en": "noon Food code", "ar": "كود نون فود" },
+      "offer": { "en": "Up to AED 20 off, on orders from AED 30. Up to 3 times per customer.", "ar": "حتى 20 درهماً على طلب من 30 درهماً، وحتى 3 مرات لكل عميل." } },
+    { "code": "AB20", "until": "2026-12-31", "badge": { "en": ["20%", "off"], "ar": ["20%", "خصم"] },
+      "title": { "en": "Ajman Bank cards", "ar": "بطاقات بنك عجمان" },
+      "offer": { "en": "BRight Platinum and World cards: up to AED 20 off, from AED 30. Twice per customer, until 31 December 2026.", "ar": "بطاقات BRight بلاتينيوم وورلد: حتى 20 درهماً على طلب من 30 درهماً. مرتان لكل عميل، حتى 31 ديسمبر 2026." } }
+  ],
+  "deals": [
+    { "name": "KFC", "off": "55%", "on": "items" },
+    { "name": "Pizza Hut", "off": "55%", "on": "items" },
+    { "name": "Operation: Falafel", "off": "50%", "on": "items" },
+    { "name": "Maraheb", "off": "50%", "max": 30 },
+    { "name": "Papa Johns", "off": "50%", "max": 20 },
+    { "name": "Domino's", "off": "50%", "max": 20 },
+    { "name": "Tato De Burger", "off": "35%", "max": 50 },
+    { "name": "Amritsr", "off": "30%", "max": 20 }
+  ],
+  "text": {
+    "en": {
+      "nav": "noon Food offers", "h1": "noon Food promo code and offers",
+      "title": "noon Food Promo Code & Offers UAE", "titleCode": "noon Food Promo Code {code}: {off} Off in the UAE",
+      "desc": "noon Food promo codes and restaurant offers in the UAE, read on noon Food itself: the discount, the minimum order, how often you can use it and when we checked.",
+      "lede": "For restaurant orders in the UAE. Copy the code, or pick a restaurant whose discount applies by itself.",
+      "ledeNone": "There is no noon Food code to show today. Many restaurants there have a discount that applies by itself.",
+      "seen": "Read on noon Food on {date}", "open": "Open noon Food",
+      "dealsH": "Restaurant discounts without a code", "dealsP": "Seen on {date} for an address in Dubai Marina. They change by area and day.",
+      "items": "on selected items", "max": "up to AED {n}",
+      "ksaH": "Ordering in Saudi Arabia?", "ksaP": "The noon Food website does not take orders there. noon and Jahez have announced Jahez restaurant delivery inside the noon app for Saudi Arabia, so these codes are for the UAE only.", "ksaL": "Codes that work in Saudi Arabia",
+      "faq": "Questions about noon Food codes",
+      "qa": [
+        { "code": "TASTY30", "q": "What is the noon Food promo code?", "a": "noon Food shows TASTY30 on its restaurant pages in the UAE: 30% off, up to AED 20, on orders of AED 30 or more, up to 3 times per customer. noon can end it at any time, so check the total before you pay." },
+        { "q": "Does the noon code NROH work on noon Food?", "a": "No. NROH gives cashback on noon.com shopping orders. Restaurant orders on noon Food are not part of it." },
+        { "q": "How do I get free delivery on noon Food?", "a": "Some restaurants show free delivery with no minimum order, and it applies by itself. noon One, noon's paid subscription, also offers free delivery and a free trial." },
+        { "q": "Why was the code refused?", "a": "Check that the order reaches the minimum, that you have not used the code as many times as allowed, and that the code is listed on that restaurant's page." }
+      ]
+    },
+    "ar": {
+      "nav": "عروض نون فود", "h1": "كود خصم نون فود وعروضه",
+      "title": "كود خصم نون فود وعروض المطاعم في الإمارات", "titleCode": "كود خصم نون فود {code}: خصم {off} في الإمارات",
+      "desc": "أكواد خصم نون فود وعروض المطاعم في الإمارات كما تظهر على نون فود نفسه: قيمة الخصم والحد الأدنى للطلب وعدد مرات الاستخدام وتاريخ المراجعة.",
+      "lede": "لطلبات المطاعم في الإمارات. انسخ الكود، أو اختر مطعماً خصمه يُطبَّق تلقائياً.",
+      "ledeNone": "لا يوجد كود لنون فود نعرضه اليوم. كثير من المطاعم هناك لديها خصم يُطبَّق تلقائياً.",
+      "seen": "من موقع نون فود يوم {date}", "open": "افتح نون فود",
+      "dealsH": "خصومات مطاعم بدون كود", "dealsP": "ظهرت يوم {date} لعنوان في دبي مارينا، وتختلف حسب المنطقة واليوم.",
+      "items": "على أصناف مختارة", "max": "حتى {n} درهماً",
+      "ksaH": "تطلب من السعودية؟", "ksaP": "موقع نون فود لا يستقبل طلبات هناك. وقد أعلنت نون وجاهز عن توصيل المطاعم من جاهز داخل تطبيق نون في السعودية، لذلك هذه الأكواد للإمارات فقط.", "ksaL": "أكواد تعمل في السعودية",
+      "faq": "أسئلة عن أكواد نون فود",
+      "qa": [
+        { "code": "TASTY30", "q": "ما هو كود خصم نون فود؟", "a": "يعرض نون فود كود TASTY30 في صفحات المطاعم في الإمارات: خصم 30% حتى 20 درهماً على الطلبات من 30 درهماً، وحتى 3 مرات لكل عميل. وقد توقفه نون في أي وقت، فراجع الإجمالي قبل الدفع." },
+        { "q": "هل يعمل كود نون NROH على نون فود؟", "a": "لا. كود NROH يعطي كاش باك على طلبات التسوق من نون، ولا يشمل طلبات المطاعم من نون فود." },
+        { "q": "كيف أحصل على توصيل مجاني من نون فود؟", "a": "بعض المطاعم تعرض توصيلاً مجانياً بدون حد أدنى للطلب ويُطبَّق تلقائياً. كما يقدم اشتراك نون ون المدفوع توصيلاً مجانياً مع فترة تجربة مجانية." },
+        { "q": "لماذا رُفض الكود؟", "a": "تأكد من أن الطلب وصل إلى الحد الأدنى، وأنك لم تستخدم الكود العدد المسموح به، وأن الكود ظاهر في صفحة المطعم نفسه." }
+      ]
+    }
+  }
+}

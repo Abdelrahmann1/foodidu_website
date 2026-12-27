@@ -1,5 +1,5 @@
 {
-  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia.",
+  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia. 'apps' are offers of food delivery apps, read on the official page in 'source'; each leaves the page after its 'until' day. A question with \"apps\": true shows only while there is one, with \"apps\": false only while there is none.",
   "stores": [
     {
       "brand": "noon", "forCode": "NROH",
@@ -24,6 +24,12 @@
       "offer": { "en": "Full-price protein, vitamins and supplements", "ar": "بروتين وفيتامينات ومكملات غير مخفّضة" }
     }
   ],
+  "apps": [
+    { "key": "hungerstation", "code": "ARBPlus", "until": "2026-12-31", "checked": "2026-12-27", "color": ["#FFD400", "#2B2B2B"],
+      "source": "https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Food-and-Beverage/Hungerstation",
+      "name": { "en": "HungerStation", "ar": "هنقرستيشن" }, "badge": { "en": ["15%", "cashback"], "ar": ["15%", "كاش باك"] },
+      "offer": { "en": "Al Rajhi Cashback Plus Signature card only: 10% on the card, 5% in the app wallet (not with Apple Pay). Until 31 December 2026.", "ar": "لبطاقة الراجحي كاش باك بلس سيجنتشر فقط: 10% على البطاقة و5% في محفظة التطبيق (بدون Apple Pay). حتى 31 ديسمبر 2026." } }
+  ],
   "text": {
     "en": {
       "nav": "Saudi Arabia promo codes",
@@ -32,6 +38,8 @@
       "desc": "Promo codes that work in Saudi Arabia: {list}. See each discount, what it does not cover and when we last checked it.",
       "lede": "{list}. Copy the code and paste it at checkout.",
       "tried": "Tried in a Saudi cart on {date}",
+      "apps": "Food delivery apps",
+      "source": "The offer on the bank's site",
       "how": "How to use a code in Saudi Arabia",
       "steps": [
         ["Open the Saudi store", "Set your country to Saudi Arabia, so prices and the discount are in riyals."],
@@ -43,7 +51,8 @@
       "qa": [
         { "brand": "noon", "q": "Does the noon code work on noon Minutes and noon Food?", "a": "No. It is for shopping orders on noon.com and in the noon app: 10% cashback, up to 75 SAR. noon Minutes groceries and noon Food restaurant orders are not part of it." },
         { "q": "Do Egyptian promo codes work in Saudi Arabia?", "a": "Not always. The noon Egypt code is for noon Egypt only, while the iHerb and Dr. Nutrition codes on this page work in both countries." },
-        { "q": "Is there a code for HungerStation, Jahez or Keeta?", "a": "Not on Foodidu right now. We list a code only when we have it with its conditions." },
+        { "apps": true, "q": "Is there a HungerStation promo code?", "a": "The one on this page, ARBPlus, is for holders of Al Rajhi's Cashback Plus Signature card. We have no confirmed code for everyone, and none for Jahez or Keeta." },
+        { "apps": false, "q": "Is there a code for HungerStation, Jahez or Keeta?", "a": "Not on Foodidu right now. We list a code only when we have it with its conditions." },
         { "q": "Why was my code refused?", "a": "Usually because of the code's conditions: Dr. Nutrition's does not cover products already on sale, and iHerb's is for new customers and leaves out some brands such as Solgar and CosRx. Check too that the store is set to Saudi Arabia." },
         { "q": "When are the biggest sales in Saudi Arabia?", "a": "Around Founding Day (22 February), Ramadan, National Day (23 September) and White Friday in late November. Try the code in the cart on those days too: some stores accept it on top of the sale, others do not." }
       ]
@@ -55,6 +64,8 @@
       "desc": "أكواد خصم تعمل في السعودية: {list}. اعرف قيمة الخصم بالريال، وما لا يشمله كل كود، وتاريخ آخر مراجعة، ثم انسخ الكود واستخدمه عند الدفع.",
       "lede": "{list}. انسخ الكود والصقه عند الدفع.",
       "tried": "جرّبناها في سلة سعودية يوم {date}",
+      "apps": "تطبيقات توصيل الطعام",
+      "source": "العرض على موقع البنك",
       "how": "كيف تستخدم كود الخصم في السعودية",
       "steps": [
         ["افتح المتجر السعودي", "اختر السعودية في إعدادات المتجر لتظهر الأسعار والخصم بالريال."],
@@ -66,7 +77,8 @@
       "qa": [
         { "brand": "noon", "q": "هل يعمل كود نون على نون مينتس ونون فود؟", "a": "لا. الكود لطلبات التسوق من موقع وتطبيق نون: كاش باك 10% بحد أقصى 75 ريال. مقاضي نون مينتس وطلبات المطاعم من نون فود ليست ضمنه." },
         { "q": "هل تعمل أكواد مصر في السعودية؟", "a": "ليس دائماً. كود نون مصر مخصص لنون مصر فقط، أما كودا آي هيرب (ايهيرب) ودكتور نيوترشن في هذه الصفحة فيعملان في البلدين." },
-        { "q": "هل يوجد كود خصم هنقرستيشن أو جاهز أو كيتا؟", "a": "ليس على Foodidu حالياً. نضيف الكود فقط عندما يكون لدينا مع شروطه." },
+        { "apps": true, "q": "هل يوجد كود خصم هنقرستيشن؟", "a": "الكود الموجود في هذه الصفحة ARBPlus مخصص لحاملي بطاقة الراجحي كاش باك بلس سيجنتشر. ليس لدينا كود مؤكد للجميع، ولا كود لجاهز أو كيتا." },
+        { "apps": false, "q": "هل يوجد كود خصم هنقرستيشن أو جاهز أو كيتا؟", "a": "ليس على Foodidu حالياً. نضيف الكود فقط عندما يكون لدينا مع شروطه." },
         { "q": "لماذا رُفض الكود؟", "a": "غالباً بسبب شروط الكود: كود دكتور نيوترشن لا يشمل المنتجات المخفّضة أصلاً، وكود آي هيرب للعملاء الجدد ولا يشمل بعض العلامات مثل Solgar وCosRx. وتأكد أيضاً من اختيار السعودية في المتجر." },
         { "q": "متى تكون أكبر التخفيضات في السعودية؟", "a": "حول يوم التأسيس (22 فبراير) ورمضان واليوم الوطني (23 سبتمبر) والجمعة البيضاء في آخر نوفمبر. جرّب الكود في السلة في هذه الأيام أيضاً: بعض المتاجر تقبله فوق التخفيض وبعضها لا." }
       ]

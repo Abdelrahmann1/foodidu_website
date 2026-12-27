@@ -126,6 +126,12 @@ Every area and town links to the same list close by (`$nearby` in `tools/build.p
 
 In `brands.json` a store with a code can replace the general texts of its page: `codeSteps` (its three steps), `whyNot` (the answer to "why isn't the code working"), `tips` with `tipsTitle`, `note` and `faq`. noon GCC uses them because its code gives cashback, not money off; how the cashback works comes from noon's help page (help.noon.com, "Coupon Cashback: How It Works"), and the tried cart in its FAQ is from 2026-12-27.
 
+### noon Food page
+
+`/noon-food-offers/` (and Arabic) comes from `data/noon-food.json`: codes and restaurant discounts read on noon Food's own site for a Dubai address, never from a coupon site. A code leaves after its `until` day, codes without one 30 days after `checked`, the restaurant list 14 days after it. To renew: open noon Food, correct the file, set `checked`. noon Food's site does not serve Saudi Arabia (its server answers "unserviceable country: sa", 2026-12-27).
+
+The Saudi page has the same kind of list for delivery apps: `apps` in `data/ksa.json`, each with its official `source` and an `until` day.
+
 ### Saudi Arabia page
 
 `/ksa/` and `/ar/ksa/` list the codes that work in Saudi Arabia. `data/ksa.json` holds the stores (keys of `brands.json`), their Saudi wording and the page's texts; codes, names and logos come from `brands.json`. When a listed brand gets a new code the build stops until its Saudi offer is written again and `forCode` is changed, and a brand that is `ended` leaves the page by itself. Add a store only after its code was seen working in a Saudi cart.
