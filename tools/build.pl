@@ -2311,8 +2311,6 @@ HTML
       '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="auto">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . esc($_->{name}{$l}) . '</h3><p>' . esc($_->{offer}{$l}) . '</p>'
       . code_btn({ %$_, url => $_->{url}{$l}, category => 'shopping' }, $l) . '</div></li>'
     } @KSA_SHOWN) . '</ul></section>' : '';
-    my ($tried) = sort map { $_->{lastVerified} } @ks;   # the oldest check on the page
-    $tried = undef unless fresh($tried);
     my $steps = join '', map { $sn++; '<li class="step"><span class="num" aria-hidden="true">' . ($l eq 'ar' ? (qw(١ ٢ ٣))[$sn - 1] : $sn) . '</span><h3>' . esc($_->[0]) . '</h3><p>' . esc($_->[1]) . '</p></li>' } @{ $k->{steps} };
     my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, 'c_h1'), $codes], [$k->{nav}, $k_url]];
     my $body = <<"HTML";
@@ -2321,7 +2319,6 @@ HTML
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ esc($k->{h1}) ]}</h1>
 <p class="lede">@{[ esc($fill->($k->{lede})) ]}</p>
-@{[ $tried ? '<p class="ksa-tried">' . icon('shield') . esc($fill->($k->{tried}) =~ s/\{date\}/fmt_date($l, $tried)/er) . '</p>' : '' ]}
 </div>
 </section>
 <section class="wrap section-tight" aria-label="@{[ esc($k->{h1}) ]}">
@@ -2339,7 +2336,7 @@ $apps
 </section>
 HTML
     my $i = 0;
-    layout(lang => $l, key => '/ksa/', title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->($k->{desc}), locale => "${l}_SA", lastmod => (sort mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
+    layout(lang => $l, key => '/ksa/', title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->($k->{desc}), locale => "${l}_SA", lastmod => (sort { $a cmp $b } mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
       body => $body, nav => 'codes', crumbs => $crumbs, pagetype => 'CollectionPage', og => "/img/og/ksa-$l.png", about => { '@type' => 'Country', name => $l eq 'ar' ? 'السعودية' : 'Saudi Arabia' },
       ld => [ { '@type' => 'ItemList', name => $k->{h1}, numberOfItems => scalar @ks,
         itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->{name}{$l}, url => absu(brand_url($_, $l)) } } @ks ] }, faq_ld(@qa) ]);

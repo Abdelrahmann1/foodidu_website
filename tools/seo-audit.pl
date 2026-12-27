@@ -127,6 +127,7 @@ if (-f "$PUB/sitemap.xml") {
   my $sm = slurp("$PUB/sitemap.xml");
   my %in = map { (substr($_, length $SITE) => 1) } $sm =~ /<loc>([^<]+)<\/loc>/g;
   for my $p (grep { !$pages{$_}{noindex} } keys %pages) { E($p, 'indexable page missing from sitemap') unless $in{$p} }
+  while ($sm =~ m{<lastmod>([^<]*)</lastmod>}g) { my $d = $1; E('sitemap', "lastmod '$d' is not a date") unless $d =~ /^\d{4}-\d\d-\d\d$/ }
   for my $p (keys %in) { E('sitemap', "lists $p which is missing or noindex") if !$pages{$p} || $pages{$p}{noindex} }
 } else { E('sitemap', 'public/sitemap.xml missing') }
 # URLs with capitals need a 301 from their lowercase spelling (Firebase matches paths case-sensitively)
