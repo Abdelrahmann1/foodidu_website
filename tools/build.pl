@@ -1825,12 +1825,12 @@ sub season_decor {
   return qq{<div class="xmas-decor" aria-hidden="true" data-until="$SEASON->{until}">} . '<i></i>' x 16 . '</div>';
 }
 sub season_didu {   # Didu in the Santa hat on the promo code pages
-  return $SEASON ? qq{<img class="xmas-didu" src="/img/mascot/didu-santa.svg" alt="" width="104" height="104" data-until="$SEASON->{until}">} : '';
+  return $SEASON ? qq{<img class="xmas-didu" src="/img/mascot/didu-santa-2.svg" alt="" width="104" height="104" data-until="$SEASON->{until}">} : '';
 }
 sub season_banner {
   my ($l, $url) = @_;
   return '' unless $SEASON;
-  return qq{<aside class="wrap xmas-slot" data-until="$SEASON->{until}"><a class="xmas-banner" href="$url" data-track="season_click"><img src="/img/mascot/didu-santa.svg" alt="" width="104" height="104">}
+  return qq{<aside class="wrap xmas-slot" data-until="$SEASON->{until}"><a class="xmas-banner" href="$url" data-track="season_click"><img src="/img/mascot/didu-santa-2.svg" alt="" width="104" height="104">}
     . '<span class="xmas-txt"><b>' . esc($SEASON->{title}{$l}) . '</b><span>' . esc($SEASON->{text}{$l}) . '</span></span>'
     . '<span class="btn btn-sun">' . esc($SEASON->{cta}{$l}) . ' ' . icon('arrow', 'flip') . '</span></a></aside>';
 }
@@ -2130,7 +2130,7 @@ for my $l (@LANGS) {
 <div class="hero-art">
 <p class="stack-label" aria-hidden="true">@{[ T($l, 'h_top') ]}</p>
 <div class="stack" role="group" aria-label="@{[ T($l, 'h_top') ]}">$stack</div>
-<img class="sticker" src="/img/mascot/@{[ $SEASON ? 'didu-santa' : 'didu-party' ]}.svg" alt="" width="170" height="170">
+<img class="sticker" src="/img/mascot/@{[ $SEASON ? 'didu-santa-2' : 'didu-party' ]}.svg" alt="" width="170" height="170">
 <ul class="orbit" aria-label="@{[ T($l, 'h_orbit') ]}">$orbit</ul>
 </div>
 </div>
@@ -3657,7 +3657,7 @@ for my $l (@LANGS) {
           my $stats = '<ul class="best-stats">' . join('', map { "<li><b>$_->[0]</b> $_->[1]</li>" } @stats) . '</ul>';
           my @nums = $l eq 'ar' ? ('١', '٢', '٣') : (1, 2, 3);
           my $shot = '<div class="best-shot" aria-hidden="true"><picture><source media="(min-width: 960px)" srcset="/img/of/' . $hero . '.webp"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="576" height="300"></picture>'
-            . qq{<p class="st"><b>$best_r</b> <span>★</span></p><img class="didu" src="/img/mascot/@{[ $SEASON ? 'didu-santa' : 'didu-party' ]}.svg" alt="" width="104" height="104" loading="lazy"></div>};
+            . qq{<p class="st"><b>$best_r</b> <span>★</span></p><img class="didu" src="/img/mascot/@{[ $SEASON ? 'didu-santa-2' : 'didu-party' ]}.svg" alt="" width="104" height="104" loading="lazy"></div>};
           my %v = (best => esc($best), place => esc($full), seen => fmt_n($num->{seen}), kept => fmt_n($num->{kept}), minr => $MINR, minv => $MINV, date => $date);
           my @qa;
           {

@@ -1956,10 +1956,10 @@ main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height:
 /* /day-deals/: beside the title; on a phone on the edge of the yellow, under the text */
 .dd-hero .xmas-didu { position: absolute; bottom: -34px; inset-inline-end: 6%; width: 210px; height: 210px; }
 @media (max-width: 900px) {
-  .dd-hero { z-index: 1; }
+  .dd-hero { z-index: 2; }   /* over the scallops, which come later with z-index 1 */
   .dd-hero .xmas-didu { bottom: -76px; inset-inline-end: 0; width: 78px; height: 78px; }
   .bp-coupons .xmas-didu { width: 74px; height: 74px; margin-bottom: -62px; }
-  .of-hero { z-index: 1; }   /* over the scallops */
+  .of-hero { z-index: 2; }   /* over the scallops, which come later with z-index 1 */
   .of-hero .xmas-didu, main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -62px; inset-inline-end: -8px; width: 66px; height: 66px; }
   main:has(#of-t) .of-hero .xmas-didu { bottom: -44px; }
   .codes-hero .xmas-didu { top: -6px; bottom: auto; inset-inline-end: 14px; width: 84px; height: 84px; }
