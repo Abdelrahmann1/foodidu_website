@@ -2208,7 +2208,7 @@ HTML
 @{[ crumbs_html($l, $crumbs) ]}
 <h1>@{[ T($l, 'c_h1') ]}</h1>
 <p class="lede">@{[ T($l, 'c_lede', n => nbrands($l, $n)) ]}</p>
-@{[ @FO ? '<p class="lede-link"><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . icon('gift') . T($l, 'fo_all') . ' ' . icon('arrow', 'flip') . '</a>' . (@KSA ? ' <a href="' . path_for($l, '/ksa/') . '">' . icon('pin') . esc($KSA->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a>' : '') . ' <a href="' . path_for($l, '/noon-food-offers/') . '">' . icon('store') . esc($NF->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a></p>' : '' ]}
+@{[ @FO ? '<p class="lede-link codes-links"><a href="' . path_for($l, '/first-order-promo-codes/') . '">' . icon('gift') . T($l, 'fo_all') . ' ' . icon('arrow', 'flip') . '</a>' . (@KSA ? ' <a href="' . path_for($l, '/ksa/') . '">' . icon('pin') . esc($KSA->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a>' : '') . ' <a href="' . path_for($l, '/noon-food-offers/') . '">' . icon('store') . esc($NF->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a></p>' : '' ]}
 @{[ search_form($l) ]}
 </div>
 </section>
