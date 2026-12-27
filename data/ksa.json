@@ -1,5 +1,5 @@
 {
-  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia. 'apps' are codes for one bank's card holders (Al Rajhi), read on the bank's page in 'source'; each leaves the page after its 'until' day. 'shown' are codes a store shows to everyone on its own Saudi website (never from a coupon site); they bring no commission, and each leaves the page 30 days after its 'checked' day unless it is read there again. A question with \"apps\": true shows only while the HungerStation code is there, with \"apps\": false only while it is not. In the texts {n} is the number of tried codes, {all} of every code on the page, {list} all their stores, {top} the first three.",
+  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia. 'apps' are codes for one bank's card holders (Al Rajhi), read on the bank's page in 'source'; each leaves the page after its 'until' day. 'shown' are codes a store shows to everyone on its own Saudi website (never from a coupon site); they bring no commission, and each leaves the page 30 days after its 'checked' day unless it is read there again; \"tried\": true, first in the list, for one that worked in a Saudi cart that day. A question with \"apps\": true shows only while the HungerStation code is there, with \"apps\": false only while it is not. In the texts {n} is the number of tried codes, {all} of every code on the page, {list} all their stores, {top} the first three.",
   "stores": [
     {
       "brand": "noon", "forCode": "NROH",
@@ -29,6 +29,10 @@
     }
   ],
   "shown": [
+    {"key": "shader", "code": "sh10", "tried": true, "checked": "2026-12-27", "color": ["#000000", "#FFFFFF"], "url": {"en": "https://shader.sa/", "ar": "https://shader.sa/"}, "name": {"en": "Shader", "ar": "شادر"}, "badge": {"en": ["10%", "off"], "ar": ["10%", "خصم"]}, "offer": {"en": "Abayas. The store lists it for a second order; it worked in our new cart.", "ar": "عبايات. يذكره المتجر للطلب الثاني، وعمل معنا في سلة جديدة."}},
+    {"key": "fzah", "code": "D10", "tried": true, "checked": "2026-12-27", "color": ["#DED6E0", "#1B1B1B"], "url": {"en": "https://fzahabaya.com/", "ar": "https://fzahabaya.com/"}, "name": {"en": "Fzah", "ar": "عبايات فزة"}, "badge": {"en": ["10%", "off"], "ar": ["10%", "خصم"]}, "offer": {"en": "Abayas, for a limited time says the store.", "ar": "عبايات، ويذكر المتجر أنه لفترة محدودة."}},
+    {"key": "vanilla", "code": "VS7", "tried": true, "checked": "2026-12-27", "color": ["#6E3535", "#FFFFFF"], "url": {"en": "https://vanilla.sa/", "ar": "https://vanilla.sa/ar"}, "name": {"en": "Vanilla", "ar": "فانيلا"}, "badge": {"en": ["7%", "off"], "ar": ["7%", "خصم"]}, "offer": {"en": "Perfume and beauty. The code field is on the checkout page.", "ar": "عطور وتجميل. خانة الكود في صفحة إتمام الطلب."}},
+    {"key": "sultan-aleasl", "code": "سعودي", "tried": true, "checked": "2026-12-27", "color": ["#244A2E", "#FFFFFF"], "url": {"en": "https://sultanaleasl.com/en", "ar": "https://sultanaleasl.com/ar"}, "name": {"en": "Sultan Aleasl", "ar": "سلطان العسل"}, "badge": {"en": ["5%", "off"], "ar": ["5%", "خصم"]}, "offer": {"en": "Honey. Free shipping needs 299 SAR after the discount.", "ar": "عسل. الشحن المجاني من 299 ريال بعد الخصم."}},
     { "key": "nice-one", "code": "NEW20", "checked": "2026-12-27", "color": ["#111111", "#FFFFFF"],
       "url": { "en": "https://niceonesa.com/en/", "ar": "https://niceonesa.com/" }, "name": { "en": "Nice One", "ar": "نايس ون" }, "badge": { "en": ["20%", "off"], "ar": ["20%", "خصم"] },
       "offer": { "en": "Beauty and perfume, on your first order.", "ar": "تجميل وعطور، على أول طلب." } },
@@ -63,6 +67,7 @@
       "tried": "The first {n} tried in a Saudi cart on {date}",
       "shown": "Codes from the stores' own websites",
       "shownP": "Read on each store's Saudi website on {date}. We have not tried them in a cart, so check the total before you pay.",
+      "shownT": "The first {m} worked in our Saudi cart on {date}. We have not tried the others, so check the total before you pay.",
       "apps": "Codes for Al Rajhi cards",
       "appsP": "You need an Al Rajhi card to use them. Read on the bank's website; we have not tried them.",
       "appTitle": "{name} promo code",
@@ -94,6 +99,7 @@
       "tried": "أول {n} جرّبناها في سلة سعودية يوم {date}",
       "shown": "أكواد من مواقع المتاجر نفسها",
       "shownP": "كما ظهرت على الموقع السعودي لكل متجر يوم {date}. لم نجرّبها في السلة، فراجع الإجمالي قبل الدفع.",
+      "shownT": "أول {m} عملت في سلتنا السعودية يوم {date}. لم نجرّب الباقي، فراجع الإجمالي قبل الدفع.",
       "apps": "أكواد لبطاقات الراجحي",
       "appsP": "تحتاج بطاقة من مصرف الراجحي لاستخدامها. قرأناها على موقع المصرف ولم نجرّبها.",
       "appTitle": "كود خصم {name}",

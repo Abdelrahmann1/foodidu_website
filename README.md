@@ -130,7 +130,7 @@ In `brands.json` a store with a code can replace the general texts of its page: 
 
 `/noon-food-offers/` (and Arabic) comes from `data/noon-food.json`: codes and restaurant discounts read on noon Food's own site for a Dubai address, never from a coupon site. A code leaves after its `until` day, codes without one 30 days after `checked`, the restaurant list 14 days after it. To renew: open noon Food, correct the file, set `checked`. noon Food's site does not serve Saudi Arabia (its server answers "unserviceable country: sa", 2026-12-27).
 
-The Saudi page has two more lists. `apps` in `data/ksa.json`, codes for Al Rajhi card holders, each with its official `source` and an `until` day. `shown`: codes the stores show on their own Saudi sites (no commission, not tried); each leaves 30 days after its `checked` day, so read them again before that.
+The Saudi page has two more lists. `apps` in `data/ksa.json`, codes for Al Rajhi card holders, each with its official `source` and an `until` day. `shown`: codes the stores show on their own Saudi sites (no commission; `"tried": true` for the ones that worked in a Saudi cart, and those come first); each leaves 30 days after its `checked` day, so read them again before that.
 
 ### Saudi Arabia page
 
