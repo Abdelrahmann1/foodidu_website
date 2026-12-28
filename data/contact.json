@@ -1,0 +1,8 @@
+{
+  "_help": "Email and postal address on /contact/, /refund-policy/ and the pay page. XPay wants the address to be the same as in the papers sent to it. While an address is empty, no address is shown.",
+  "email": "support@foodidu.com",
+  "address": {
+    "en": "1 El Gameya Street, off El Horreya Street, Hadayek El Maadi, Cairo, Egypt",
+    "ar": "1 شارع الجمعية، متفرع من شارع الحرية، حدائق المعادي، القاهرة، مصر"
+  }
+}

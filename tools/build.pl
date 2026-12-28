@@ -241,6 +241,7 @@ my @FO;   # first-order codes, filled once the brands are loaded (used by the fo
 my $FEAT = -f $FT_FILE ? JSON::PP->new->utf8->decode(slurp($FT_FILE, 1)) : {};
 my $HOME_FILE = "$ROOT/data/home.json";
 my $HOME = -f $HOME_FILE ? JSON::PP->new->utf8->decode(slurp($HOME_FILE, 1)) : {};
+my $CONTACT = JSON::PP->new->utf8->decode(slurp("$ROOT/data/contact.json", 1));   # email and address: /contact/, /refund-policy/, the pay page
 my $BIZ_FILE = "$ROOT/data/business.json";
 my $BIZ = -f $BIZ_FILE ? JSON::PP->new->utf8->decode(slurp($BIZ_FILE, 1)) : undef;   # Foodidu Business: /business/ and its service pages
 # A business page's date: its own entry (service, audience, guide or the QR tool), the menu demo it links to, and the
@@ -550,6 +551,9 @@ my %S = (
   pr_title => 'Privacy Policy', pr_desc => 'How Foodidu collects, uses and protects your information, which services we use, and the choices you have about your data. The site itself sets no cookies.',
   te_seo => 'Foodidu Terms & Conditions for Using the Site',
   te_title => 'Terms & Conditions', te_desc => 'The terms that apply when you use Foodidu and its promo codes, including code availability, accuracy and your responsibilities.',
+  rf_seo => 'Foodidu Refund and Exchange Policy', rf_nav => 'Refund policy',
+  rf_title => 'Refund & Exchange Policy', rf_desc => 'When a business that paid for a Foodidu Business service gets its money back or can change the service, how to ask, and how long it takes.',
+  ct_mail_h => 'Email', ct_mail_p => 'Write to us at', ct_addr_h => 'Address',
   updated => 'Last updated: {date}',
   # home faq
   q1 => 'What is Foodidu?', a1 => 'Foodidu (فوديدو) is a free website and app. The website collects promo codes and discounts for restaurants, grocery apps and online shopping in Egypt and the GCC, in Arabic and English. The app, for iPhone and Android, shows restaurants, cafés and deals near you in Cairo.',
@@ -807,6 +811,9 @@ my %S = (
   pr_title => 'سياسة الخصوصية', pr_desc => 'تعرّف على كيفية جمع Foodidu لمعلوماتك واستخدامها وحمايتها، والخدمات التي نستخدمها، وخياراتك بشأن بياناتك. والموقع نفسه لا يضع أي ملفات تعريف ارتباط.',
   te_seo => 'الشروط والأحكام لاستخدام موقع Foodidu',
   te_title => 'الشروط والأحكام', te_desc => 'الشروط التي تنطبق عند استخدامك Foodidu وأكواد الخصم، بما في ذلك توفّر الأكواد ودقتها ومسؤولياتك كمستخدم.',
+  rf_seo => 'سياسة الاسترجاع والاستبدال في Foodidu', rf_nav => 'سياسة الاسترجاع',
+  rf_title => 'سياسة الاسترجاع والاستبدال', rf_desc => 'متى يسترجع النشاط التجاري ما دفعه مقابل خدمات Foodidu Business، ومتى يمكنه استبدال الخدمة، وكيف يطلب ذلك وكم يستغرق.',
+  ct_mail_h => 'البريد الإلكتروني', ct_mail_p => 'راسلنا على', ct_addr_h => 'العنوان',
   updated => 'آخر تحديث: {date}',
   q1 => 'ما هو Foodidu؟', a1 => 'Foodidu (فوديدو) موقع وتطبيق مجانيان. الموقع يجمع أكواد وكوبونات الخصم للمطاعم وتطبيقات البقالة والتسوق أونلاين في مصر والخليج، باللغتين العربية والإنجليزية. والتطبيق، لآيفون وأندرويد، يعرض المطاعم والكافيهات والعروض القريبة منك في القاهرة.',
   q2 => 'هل Foodidu مجاني؟', a2 => 'نعم، لا تحتاج إلى حساب. انسخ أي كود واستخدمه مباشرة في تطبيق أو موقع العلامة التجارية.',
@@ -1208,7 +1215,7 @@ sub biz_chrome {
     . join('', map { '<li><a href="' . path_for($l, "/business/$_->{key}/") . '">' . esc($_->{name}{$l}) . '</a></li>' } @{ $BIZ->{audiences} // [] }, @{ $BIZ->{guides} // [] })
     . qq{<li><a href="$b#plans">} . T($l, 'biz_nav_plans') . '</a></li><li><a href="' . path_for($l, '/business/pay/') . '" rel="nofollow">' . ($l eq 'ar' ? 'ادفع بكود الدفع' : 'Pay with a code') . '</a></li></ul></nav>'
     . '<nav aria-label="Foodidu"><h2>Foodidu</h2><ul><li><a href="' . path_for($l, '/') . '">' . T($l, 'biz_foot_main') . '</a></li><li><a href="' . path_for($l, '/privacy-policy/') . '">' . T($l, 'privacy') . '</a></li>'
-    . '<li><a href="' . path_for($l, '/terms-and-conditions/') . '">' . T($l, 'terms') . '</a></li></ul></nav>'
+    . '<li><a href="' . path_for($l, '/terms-and-conditions/') . '">' . T($l, 'terms') . '</a></li><li><a href="' . path_for($l, '/refund-policy/') . '">' . T($l, 'rf_nav') . '</a></li></ul></nav>'
     . qq{</div><p class="bz-foot-bottom">© $YEAR Foodidu Business} . ($lastmod ? '<span class="bz-updated">' . T($l, 'updated', date => qq{<time datetime="$lastmod">} . fmt_date($l, $lastmod) . '</time>') . '</span>' : '') . '</p></div></footer>'
     . ($BIZ->{whatsapp} ? '<a class="bz-float-wa" href="' . biz_wa($l, 'info') . '" target="_blank" rel="noopener" data-track="business_whatsapp_click" aria-label="' . T($l, 'biz_wa_float') . '">' . icon('whatsapp') . '</a>' : '');
   ($header, $footer);
@@ -1383,6 +1390,7 @@ $a{body}
 @{[ $BIZ && $BIZ->{whatsapp} ? qq{<li><a href="https://wa.me/$BIZ->{whatsapp}{number}" target="_blank" rel="noopener" data-track="business_whatsapp_click">} . T($l, 'foot_biz_wa') . ' <bdi dir="ltr">' . esc($BIZ->{whatsapp}{display}) . '</bdi></a></li>' : '' ]}
 <li><a href="@{[ path_for($l, '/privacy-policy/') ]}">@{[ T($l, 'privacy') ]}</a></li>
 <li><a href="@{[ path_for($l, '/terms-and-conditions/') ]}">@{[ T($l, 'terms') ]}</a></li>
+<li><a href="@{[ path_for($l, '/refund-policy/') ]}">@{[ T($l, 'rf_nav') ]}</a></li>
 </ul></details></nav>
 </div>
 <div class="foot-bottom"><span>© $YEAR Foodidu. @{[ T($l, 'made') ]}</span><span>@{[ T($l, 'disclaimer') ]}</span></div>
@@ -3317,7 +3325,7 @@ $cats
         . '<div class="field"><label for="pay-code">' . ($ar ? 'كود الدفع' : 'Payment code') . '</label><input id="pay-code" name="code" type="text" dir="ltr" required maxlength="200" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="pay-hint"><span class="hint" id="pay-hint">'
         . ($ar ? 'الكود 16 حرف ورقم. تقدر كمان تلصق اللينك كله.' : 'The code has 16 letters and numbers. You can also paste the whole link.') . '</span></div>'
         . '<button class="bz-btn bz-pri" type="submit">' . ($ar ? 'كمّل للدفع' : 'Continue to payment') . '</button>'
-        . '<p class="qr-private">' . icon('shield') . '<span>' . ($ar ? 'الدفع بيتم على صفحة XPay الآمنة. فوديدو مش بتشوف ولا بتحفظ بيانات كارتك.' : 'You pay on XPay’s secure page. Foodidu never sees or stores your card details.') . '</span></p></form></div></section>';
+        . '<p class="qr-private">' . icon('shield') . '<span>' . ($ar ? 'الدفع بيتم على صفحة XPay الآمنة. فوديدو مش بتشوف ولا بتحفظ بيانات كارتك.' : 'You pay on XPay’s secure page. Foodidu never sees or stores your card details.') . '</span></p><p class="hint"><a href="' . path_for($l, '/refund-policy/') . '">' . T($l, 'rf_title') . '</a> · <a href="mailto:' . esc($CONTACT->{email}) . '"><bdi dir="ltr">' . esc($CONTACT->{email}) . '</bdi></a></p></form></div></section>';
       layout(lang => $l, key => '/business/pay/', title => "$h1 | Foodidu", desc => $lede, body => $body, skin => 'biz', noindex => 1, crumbs => $crumbs, og => "/img/og/biz-qr-menu-$l.jpg");
     }
 
@@ -3375,14 +3383,17 @@ HTML
   }
 
   # ---------- legal
-  for my $doc (['privacy-policy', 'privacy', 'pr'], ['terms-and-conditions', 'terms', 'te']) {
+  for my $doc (['privacy-policy', 'privacy', 'pr'], ['terms-and-conditions', 'terms', 'te'], ['refund-policy', 'refund', 'rf']) {
     my ($slug, $file, $p) = @$doc;
     my $src = "$ROOT/content/$file.$l.html";
     my $content = slurp($src);
+    my $addr = $CONTACT->{address}{$l};
+    $content =~ s/\{email\}/esc($CONTACT->{email})/ge;
+    $content =~ s/\{address\}/$addr ? '<br>' . T($l, 'ct_addr_h') . ': ' . esc($addr) : ''/ge;
     $content =~ s/\{privacy\}/path_for($l, '\/privacy-policy\/')/ge;
     my $crumbs = [[T($l, 'home'), path_for($l, '/')], [T($l, "${p}_title"), path_for($l, "/$slug/")]];
     my $body = qq{<section class="page-hero"><div class="wrap">} . crumbs_html($l, $crumbs) . '<h1>' . T($l, "${p}_title") . '</h1><p class="updated">'
-      . T($l, 'updated', date => ($p eq 'pr' ? fmt_date($l, '2026-12-26') : $l eq 'en' ? 'October 2026' : 'أكتوبر 2026')) . qq{</p></div></section><div class="scallop" aria-hidden="true"></div><div class="wrap legal">$content</div>};
+      . T($l, 'updated', date => ($p eq 'pr' ? fmt_date($l, '2026-12-26') : $p eq 'rf' ? fmt_date($l, '2026-12-28') : $l eq 'en' ? 'October 2026' : 'أكتوبر 2026')) . qq{</p></div></section><div class="scallop" aria-hidden="true"></div><div class="wrap legal">$content</div>};
     layout(lang => $l, key => "/$slug/", title => T($l, "${p}_seo"), desc => T($l, "${p}_desc"), body => $body, crumbs => $crumbs, lastmod => mdate($src));
   }
 
@@ -3427,13 +3438,15 @@ for my $l (@LANGS) {
   my $body = qq{<section class="page-hero"><div class="wrap">} . crumbs_html($l, $crumbs) . '<h1>' . T($l, 'ct_h1') . '</h1><p class="lede">' . T($l, 'ct_lead') . '</p></div></section>'
     . '<div class="scallop" aria-hidden="true"></div><div class="wrap legal about">'
     . $chat
+    . '<h2>' . T($l, 'ct_mail_h') . '</h2><p>' . T($l, 'ct_mail_p') . ' <a href="mailto:' . esc($CONTACT->{email}) . '"><bdi dir="ltr">' . esc($CONTACT->{email}) . '</bdi></a></p>'
+    . ($CONTACT->{address}{$l} ? '<h2>' . T($l, 'ct_addr_h') . '</h2><p>' . esc($CONTACT->{address}{$l}) . '</p>' : '')
     . '<h2>' . T($l, 'ct_social_h') . '</h2><p>' . T($l, 'ct_social_p') . "</p>$social"
     . '<h2>' . T($l, 'ct_code_h') . '</h2><p>' . T($l, 'ct_code_p') . '</p>'
     . '<h2>' . T($l, 'ct_biz_h') . '</h2><p>' . T($l, 'ct_biz_p', link => $biz) . '</p>'
     . ($WA ? '<h2>' . T($l, 'ct_news_h') . '</h2><p>' . T($l, 'ct_news_p') . qq{</p><p><a class="btn btn-line" href="$WA" rel="noopener" target="_blank" data-track="whatsapp_channel_click">} . icon('whatsapp') . ' ' . T($l, 'wa_btn') . '</a></p>' : '')
     . '</div>';
   layout(lang => $l, key => $key, title => T($l, 'ct_seo'), desc => T($l, 'ct_desc'), body => $body, crumbs => $crumbs, pagetype => 'ContactPage',
-    about => { '@id' => "$SITE/#org" }, lastmod => '2026-12-17');
+    about => { '@id' => "$SITE/#org" }, lastmod => '2026-12-28');
 }
 
 # ------------------------------------------------------------------ best places by area and category (data/places.json)

@@ -7,7 +7,8 @@ Static, pre-rendered site for [foodidu.com](https://foodidu.com): promo codes fo
 | Path | What it is |
 |---|---|
 | `data/brands.json` | **All codes and offers** (English + Arabic). Edit this file to change a code. |
-| `content/` | Privacy policy and terms, one file per language. |
+| `content/` | Privacy policy, terms and refund policy, one file per language. |
+| `data/contact.json` | The email and address on the contact, refund and pay pages. |
 | `static/` | CSS, JS and images, copied into `public/` on build (CSS/JS get a content hash for long caching). |
 | `tools/build.pl` | Generates every page, `sitemap.xml`, `robots.txt` and `site.webmanifest` into `public/`. |
 | `tools/seo-audit.pl` | Checks every built page for SEO problems. |
