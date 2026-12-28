@@ -1356,6 +1356,1014 @@
      }
     }
    ]
+  },
+  "wtr": {
+   "slug": "WTR-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    119.13,
+    83.39
+   ],
+   "h1": {
+    "en": "WTR Coffee promo code",
+    "ar": "كود خصم وتر للقهوة المختصة"
+   },
+   "title": {
+    "en": "WTR Coffee Promo Code KSA: KH30, 30% Off",
+    "ar": "كود خصم وتر KH30: خصم 30% على القهوة المختصة"
+   },
+   "desc": {
+    "en": "WTR promo code KH30 takes 30% off specialty coffee in Saudi Arabia: 119.13 SAR became 83.39 in our cart. Delivery is free above 299 SAR.",
+    "ar": "كود خصم وتر KH30 يعطيك 30% على القهوة المختصة في السعودية: من 119.13 إلى 83.39 ريال في سلتنا. الشحن مجاني فوق 299 ريال. اعرف شروط الإرجاع."
+   },
+   "about": {
+    "en": "WTR is a Saudi roastery in Buraydah that sells specialty coffee beans, cups and brewing tools.",
+    "ar": "وتر محمصة سعودية في بريدة تبيع محاصيل القهوة المختصة والأكواب وأدوات التحضير."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "Free above 299 SAR, or 199 SAR in Buraydah",
+     "ar": "مجاني فوق 299 ريال، وفوق 199 ريال في بريدة"
+    },
+    {
+     "k": "time",
+     "en": "1 to 3 working days to prepare, then 1 to 5 days",
+     "ar": "1 إلى 3 أيام عمل للتجهيز، ثم 1 إلى 5 أيام"
+    },
+    {
+     "k": "returns",
+     "en": "Within 5 days, unopened. You pay the shipping",
+     "ar": "خلال 5 أيام وبتغليفه الأصلي، والشحن عليك"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "gift",
+     "title": {
+      "en": "Buying 4 bags? Compare",
+      "ar": "تشتري 4 محاصيل؟ قارن"
+     },
+     "text": {
+      "en": "The app gives the fourth bag free without a code, and any code switches that offer off.",
+      "ar": "التطبيق يعطيك الرابع مجاناً دون كود، وأي كود يلغي هذا العرض."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Order before Friday",
+      "ar": "اطلب قبل الجمعة"
+     },
+     "text": {
+      "en": "Friday orders leave on Saturday.",
+      "ar": "طلبات الجمعة تُشحن يوم السبت."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "When does the WTR code KH30 end?",
+      "ar": "متى ينتهي كود وتر KH30؟"
+     },
+     "a": {
+      "en": "The store shows it at the top of its site without an end date.",
+      "ar": "يعرضه المتجر أعلى موقعه دون تاريخ انتهاء."
+     }
+    },
+    {
+     "q": {
+      "en": "Does KH30 work with the other WTR offers?",
+      "ar": "هل يعمل KH30 مع عروض وتر الأخرى؟"
+     },
+     "a": {
+      "en": "Not with the free fourth bag or cup: those offers stop when a code is added.",
+      "ar": "ليس مع عرض المحصول أو الكوب الرابع المجاني، فهو يتوقف عند إضافة أي كود."
+     }
+    }
+   ]
+  },
+  "sorrah": {
+   "slug": "Sorrah-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    186,
+    148.8
+   ],
+   "h1": {
+    "en": "Sorrah promo code",
+    "ar": "كود خصم صرّة للبهارات"
+   },
+   "title": {
+    "en": "Sorrah Promo Code KSA: 20% Extra Off Bundles",
+    "ar": "كود خصم صرّة (رمضان): خصم 20% على الباقات"
+   },
+   "desc": {
+    "en": "Sorrah's promo code takes an extra 20% off spice bundles in Saudi Arabia: 186 SAR became 148.80 in our cart. See the return fee before you order.",
+    "ar": "كود خصم صرّة (رمضان) يعطيك 20% إضافية على باقات البهارات في السعودية: من 186 إلى 148.80 ريال في سلتنا. اعرف رسوم الإرجاع قبل الطلب."
+   },
+   "about": {
+    "en": "Sorrah is a Saudi store for spices, crispy toppings, olive oil and additions for Saudi coffee.",
+    "ar": "صرّة متجر سعودي للبهارات والكرسبيات وزيت الزيتون وإضافات القهوة السعودية."
+   },
+   "rows": [
+    {
+     "k": "where",
+     "en": "Bundles, on the store's website",
+     "ar": "الباقات، من موقع المتجر"
+    },
+    {
+     "k": "returns",
+     "en": "Within 7 days, unused and in its packaging",
+     "ar": "خلال 7 أيام، غير مستخدم وبتغليفه"
+    },
+    {
+     "k": "fees",
+     "en": "Return 30 SAR, cancelling 18.40 SAR",
+     "ar": "الإرجاع 30 ريال، والإلغاء 18.40 ريال"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Start with a bundle",
+      "ar": "ابدأ بباقة"
+     },
+     "text": {
+      "en": "The store offers the code on bundles, not on single items.",
+      "ar": "المتجر يعرض الكود على الباقات وليس المنتجات المفردة."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Stock up before Ramadan",
+      "ar": "جهّز لرمضان مبكراً"
+     },
+     "text": {
+      "en": "Ramadan is expected around 8 February 2027.",
+      "ar": "يُتوقع أن يبدأ حوالي 8 فبراير 2027."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "How do I type the Sorrah code?",
+      "ar": "كيف أكتب كود صرّة؟"
+     },
+     "a": {
+      "en": "In Arabic letters: رمضان. Tap it above to copy it.",
+      "ar": "بالعربي: رمضان. اضغط عليه في الأعلى لنسخه."
+     }
+    },
+    {
+     "q": {
+      "en": "Is the discount on top of the sale price?",
+      "ar": "هل الخصم فوق سعر التخفيض؟"
+     },
+     "a": {
+      "en": "Yes. The bundle we tried was already down from 220 to 186 SAR, and the code took 20% off that.",
+      "ar": "نعم. الباقة التي جرّبناها كانت مخفّضة من 220 إلى 186 ريال، وخصم الكود 20% منها."
+     }
+    }
+   ]
+  },
+  "actan": {
+   "slug": "Actan-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    1137,
+    1023.31
+   ],
+   "h1": {
+    "en": "Actan promo code",
+    "ar": "كود خصم أكتان للفساتين"
+   },
+   "title": {
+    "en": "Actan Promo Code KSA: Actan, 10% Off Dresses",
+    "ar": "كود خصم أكتان Actan: خصم 10% على الفساتين"
+   },
+   "desc": {
+    "en": "Actan promo code Actan takes 10% off dresses in Saudi Arabia: 1,137 SAR became 1,023.31 in our cart. Delivery is free above 599 SAR. See returns.",
+    "ar": "كود خصم أكتان Actan يعطيك 10% على الفساتين والجلابيات في السعودية: من 1137 إلى 1023.31 ريال في سلتنا. التوصيل مجاني فوق 599 ريال."
+   },
+   "about": {
+    "en": "Actan is a Saudi women's fashion store for evening dresses, sets and jalabiyas, with branches in the Kingdom.",
+    "ar": "أكتان متجر أزياء نسائي سعودي لفساتين السهرة والأطقم والجلابيات، وله فروع في المملكة."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "Free above 599 SAR",
+     "ar": "مجاني فوق 599 ريال"
+    },
+    {
+     "k": "time",
+     "en": "3 to 7 working days",
+     "ar": "3 إلى 7 أيام عمل"
+    },
+    {
+     "k": "returns",
+     "en": "Within 7 days, you pay the shipping. No exchange",
+     "ar": "خلال 7 أيام والشحن عليك. ولا يوجد استبدال"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "info",
+     "title": {
+      "en": "Be sure of the size",
+      "ar": "تأكدي من المقاس"
+     },
+     "text": {
+      "en": "Online orders cannot be exchanged, only returned.",
+      "ar": "طلبات الموقع لا تُستبدل، بل تُرجع فقط."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Order early for an occasion",
+      "ar": "اطلبي مبكراً للمناسبات"
+     },
+     "text": {
+      "en": "Delivery can take 7 working days.",
+      "ar": "قد يصل التوصيل إلى 7 أيام عمل."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Can I return an online order at an Actan branch?",
+      "ar": "هل أرجع طلب الموقع في فرع أكتان؟"
+     },
+     "a": {
+      "en": "No, branches do not take website orders back.",
+      "ar": "لا، الفروع لا تستقبل إرجاع طلبات الموقع."
+     }
+    },
+    {
+     "q": {
+      "en": "What happens if I cancel a return request?",
+      "ar": "ماذا لو ألغيت طلب الإرجاع؟"
+     },
+     "a": {
+      "en": "You cannot open a second one for the same order, says the store.",
+      "ar": "يذكر المتجر أنه لا يمكنك فتح طلب إرجاع جديد للطلب نفسه."
+     }
+    }
+   ]
+  },
+  "koma": {
+   "slug": "KOMA-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    1528.63,
+    1406.34
+   ],
+   "h1": {
+    "en": "KOMA promo code",
+    "ar": "كود خصم كوما للعناية بالبشرة"
+   },
+   "title": {
+    "en": "KOMA Promo Code KSA: NEW10, 8% Off First Order",
+    "ar": "كود خصم كوما NEW10: خصم 8% على أول طلب"
+   },
+   "desc": {
+    "en": "KOMA promo code NEW10 took 8% off skincare and makeup in Saudi Arabia: 1,528.63 SAR became 1,406.34 in our cart. See delivery times and returns.",
+    "ar": "كود خصم كوما NEW10 خصم 8% على العناية والمكياج في السعودية: من 1528.63 إلى 1406.34 ريال في سلتنا. اعرف مدة التوصيل وشروط الإرجاع."
+   },
+   "about": {
+    "en": "KOMA is a Saudi store for skincare, makeup and personal care, Korean brands included.",
+    "ar": "كوما متجر سعودي للعناية بالبشرة والمكياج والعناية الشخصية، ومنها ماركات كورية."
+   },
+   "rows": [
+    {
+     "k": "time",
+     "en": "1 to 3 working days in Jeddah, 2 to 5 elsewhere",
+     "ar": "1 إلى 3 أيام عمل في جدة، و2 إلى 5 لغيرها"
+    },
+    {
+     "k": "returns",
+     "en": "Within 7 days, unused. You pay the costs",
+     "ar": "خلال 7 أيام، غير مستخدم، والتكلفة عليك"
+    },
+    {
+     "k": "pay",
+     "en": "Tabby and Tamara are available",
+     "ar": "تابي وتمارا متوفران"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "It works on sale items too",
+      "ar": "يعمل على المخفّض أيضاً"
+     },
+     "text": {
+      "en": "A reduced lip balm in our cart got the 8% as well.",
+      "ar": "منتج مخفّض في سلتنا أخذ الـ8% أيضاً."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "Expect 8%, not 10%",
+      "ar": "توقّع 8% وليس 10%"
+     },
+     "text": {
+      "en": "That is what our total showed, whatever the code's name says.",
+      "ar": "هذا ما ظهر في الإجمالي عندنا رغم اسم الكود."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Is NEW10 only for new customers?",
+      "ar": "هل NEW10 للعملاء الجدد فقط؟"
+     },
+     "a": {
+      "en": "The store lists it for a first order. We tried it in a new cart.",
+      "ar": "يذكره المتجر لأول طلب، وجرّبناه في سلة جديدة."
+     }
+    }
+   ]
+  },
+  "paris-corner": {
+   "slug": "Paris-Corner-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    1109,
+    1068.74
+   ],
+   "h1": {
+    "en": "Paris Corner promo code",
+    "ar": "كود خصم ركن باريس للعطور"
+   },
+   "title": {
+    "en": "Paris Corner Promo Code KSA: PC10, 8% Off",
+    "ar": "كود خصم ركن باريس PC10: خصم 8% على العطور"
+   },
+   "desc": {
+    "en": "Paris Corner promo code PC10 gives 8% off perfume in Saudi Arabia when you pay online. It took 40.25 SAR off a 1,109 SAR cart. See the limits.",
+    "ar": "كود خصم ركن باريس PC10 يعطيك 8% على العطور في السعودية عند الدفع المسبق. خصم 40.25 ريال من سلة بـ1109 ريال. اعرف حدود الخصم وشروط الإرجاع."
+   },
+   "about": {
+    "en": "Paris Corner is a Saudi store for perfume, makeup and skincare.",
+    "ar": "ركن باريس متجر في السعودية للعطور والمكياج والعناية بالبشرة."
+   },
+   "rows": [
+    {
+     "k": "pay",
+     "en": "Online payment for the code. Cash on delivery is there too",
+     "ar": "الدفع المسبق للكود، ويتوفر الدفع عند الاستلام"
+    },
+    {
+     "k": "time",
+     "en": "Within 24 hours in Jeddah, says the store",
+     "ar": "خلال 24 ساعة في جدة حسب المتجر"
+    },
+    {
+     "k": "max",
+     "en": "40.25 SAR in our cart",
+     "ar": "40.25 ريال في سلتنا"
+    },
+    {
+     "k": "returns",
+     "en": "Only complete: box, cap and any gift",
+     "ar": "كاملاً فقط: بالعلبة والغطاء وأي هدية"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Best below about 500 SAR",
+      "ar": "الأفضل تحت 500 ريال تقريباً"
+     },
+     "text": {
+      "en": "Above that our discount stopped growing.",
+      "ar": "فوق ذلك لم يزد الخصم معنا."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "Keep the box and cap",
+      "ar": "احتفظ بالعلبة والغطاء"
+     },
+     "text": {
+      "en": "Without them nothing is taken back.",
+      "ar": "بدونهما لا يُقبل الإرجاع."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Does PC10 work with cash on delivery?",
+      "ar": "هل يعمل PC10 مع الدفع عند الاستلام؟"
+     },
+     "a": {
+      "en": "The store lists it for paying in advance.",
+      "ar": "يذكره المتجر للدفع المسبق."
+     }
+    },
+    {
+     "q": {
+      "en": "Does PC10 work on reduced perfumes?",
+      "ar": "هل يعمل PC10 على العطور المخفّضة؟"
+     },
+     "a": {
+      "en": "Yes, both perfumes in our cart were already reduced.",
+      "ar": "نعم، العطران في سلتنا كانا مخفّضين."
+     }
+    }
+   ]
+  },
+  "pet-shop": {
+   "slug": "Pet-Shop-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    186.38,
+    174.94
+   ],
+   "h1": {
+    "en": "Pet Shop promo code",
+    "ar": "كود خصم دكان الحيوان"
+   },
+   "title": {
+    "en": "Pet Shop Promo Code KSA: Saudi, 11 SAR Off",
+    "ar": "كود خصم دكان الحيوان Saudi: خصم 11 ريال"
+   },
+   "desc": {
+    "en": "Pet Shop promo code Saudi took 11.44 SAR off cat food in Saudi Arabia: 186.38 SAR became 174.94 in our cart. The cart must pass 100 SAR before tax.",
+    "ar": "كود خصم دكان الحيوان Saudi خصم 11.44 ريال على طعام القطط في السعودية: من 186.38 إلى 174.94 ريال في سلتنا. اعرف الحد الأدنى وشروط الإرجاع."
+   },
+   "about": {
+    "en": "Pet Shop is a Saudi store for cat, dog, bird, fish and small animal food and supplies.",
+    "ar": "دكان الحيوان متجر سعودي لطعام ومستلزمات القطط والكلاب والطيور والأسماك والقوارض."
+   },
+   "rows": [
+    {
+     "k": "min",
+     "en": "Above 100 SAR before tax",
+     "ar": "فوق 100 ريال قبل الضريبة"
+    },
+    {
+     "k": "max",
+     "en": "11.44 SAR in our cart",
+     "ar": "11.44 ريال في سلتنا"
+    },
+    {
+     "k": "time",
+     "en": "Same day in Riyadh",
+     "ar": "في اليوم نفسه داخل الرياض"
+    },
+    {
+     "k": "returns",
+     "en": "Within 3 days, unopened",
+     "ar": "خلال 3 أيام وبدون فتح"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Do not fill the cart for the code",
+      "ar": "لا تكبّر السلة لأجل الكود"
+     },
+     "text": {
+      "en": "At 316 SAR the discount was the same 11.44 SAR.",
+      "ar": "عند 316 ريال بقي الخصم 11.44 ريال."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "Check the parcel at once",
+      "ar": "افحص الطلب فوراً"
+     },
+     "text": {
+      "en": "A fault has to be told within 24 hours, with a photo.",
+      "ar": "العيب يُبلَّغ خلال 24 ساعة مع صورة."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Why was the Pet Shop code refused?",
+      "ar": "لماذا رُفض كود دكان الحيوان؟"
+     },
+     "a": {
+      "en": "It refused our first cart because it was under 100 SAR without tax.",
+      "ar": "رفض أول سلة لنا لأنها أقل من 100 ريال بدون الضريبة."
+     }
+    }
+   ]
+  },
+  "nad": {
+   "slug": "NAD-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "NAD promo code",
+    "ar": "كود خصم نَد للأحذية الشرقية"
+   },
+   "title": {
+    "en": "NAD Promo Code KSA: 2027, Free Shipping",
+    "ar": "كود نَد 2027: شحن مجاني للأحذية الشرقية"
+   },
+   "desc": {
+    "en": "NAD promo code 2027 gives free shipping on men's oriental sandals in Saudi Arabia until 16 January 2027. The cart accepted it. See return fees.",
+    "ar": "كود نَد 2027 يعطيك شحناً مجانياً على الأحذية الشرقية الرجالية في السعودية حتى 16 يناير 2027. قبلته السلة معنا. اعرف رسوم الإرجاع والاستبدال."
+   },
+   "about": {
+    "en": "NAD is a Saudi store for men's oriental sandals, shemaghs and ghutras.",
+    "ar": "نَد متجر سعودي للأحذية الشرقية الرجالية والأشمغة والغتر."
+   },
+   "rows": [
+    {
+     "k": "until",
+     "en": "16 January 2027",
+     "ar": "16 يناير 2027"
+    },
+    {
+     "k": "returns",
+     "en": "Within 7 days, 32 SAR. Exchange is free",
+     "ar": "خلال 7 أيام مقابل 32 ريال، والاستبدال مجاني"
+    },
+    {
+     "k": "fees",
+     "en": "Cancelling an instalment order: 17 SAR",
+     "ar": "إلغاء طلب التقسيط: 17 ريال"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Exchange before you return",
+      "ar": "استبدل بدل أن تُرجع"
+     },
+     "text": {
+      "en": "A different size costs nothing, a refund costs 32 SAR.",
+      "ar": "تغيير المقاس مجاني، والاسترجاع مقابل 32 ريال."
+     }
+    },
+    {
+     "icon": "store",
+     "title": {
+      "en": "Look at the shipping line",
+      "ar": "راجع سطر الشحن"
+     },
+     "text": {
+      "en": "The code changes the shipping, not the price of the sandals.",
+      "ar": "الكود يخفّض الشحن وليس سعر الحذاء."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Does the NAD code lower the price?",
+      "ar": "هل يخفّض كود نَد السعر؟"
+     },
+     "a": {
+      "en": "No, it only makes shipping free.",
+      "ar": "لا، يجعل الشحن مجانياً فقط."
+     }
+    }
+   ]
+  },
+  "flyin": {
+   "slug": "Flyin-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "Flyin promo code",
+    "ar": "كود خصم فلاي إن"
+   },
+   "title": {
+    "en": "Flyin Promo Code KSA: FLIGHTS and HOTELS26",
+    "ar": "كود خصم فلاي إن: FLIGHTS للطيران وHOTELS26"
+   },
+   "desc": {
+    "en": "Flyin promo codes on its Saudi offers page: FLIGHTS for up to 30 SAR off flights, HOTELS26 for 10% off hotels up to 100 SAR, and an app code.",
+    "ar": "أكواد خصم فلاي إن من صفحة عروضه السعودية: FLIGHTS حتى 30 ريال على الطيران، وHOTELS26 خصم 10% على الفنادق حتى 100 ريال، وكود للتطبيق."
+   },
+   "about": {
+    "en": "Flyin is a Saudi site and app for booking flights, hotels and packages.",
+    "ar": "فلاي إن موقع وتطبيق سعودي لحجز الطيران والفنادق والباقات."
+   },
+   "rows": [
+    {
+     "k": "max",
+     "en": "30 SAR",
+     "ar": "30 ريال"
+    },
+    {
+     "k": "where",
+     "en": "Domestic and international flights",
+     "ar": "الرحلات المحلية والدولية"
+    },
+    {
+     "k": "until",
+     "en": "31 December 2027, says the offers page",
+     "ar": "31 ديسمبر 2027 حسب صفحة العروض"
+    }
+   ],
+   "steps": {
+    "en": [
+     [
+      "Copy FLIGHTS",
+      "Tap the code above."
+     ],
+     [
+      "Choose your flight",
+      "On Flyin, with prices in riyals."
+     ],
+     [
+      "Add the code and check",
+      "The total should go down before you pay."
+     ]
+    ],
+    "ar": [
+     [
+      "انسخ FLIGHTS",
+      "اضغط على الكود في الأعلى."
+     ],
+     [
+      "اختر رحلتك",
+      "من فلاي إن والأسعار بالريال."
+     ],
+     [
+      "أضف الكود وراجع",
+      "يجب أن ينخفض الإجمالي قبل الدفع."
+     ]
+    ]
+   },
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Booking a hotel? Use HOTELS26",
+      "ar": "تحجز فندقاً؟ استخدم HOTELS26"
+     },
+     "text": {
+      "en": "10% off, up to 100 SAR.",
+      "ar": "خصم 10% حتى 100 ريال."
+     }
+    },
+    {
+     "icon": "bag",
+     "title": {
+      "en": "In the app, try BOOKONAPP",
+      "ar": "في التطبيق جرّب BOOKONAPP"
+     },
+     "text": {
+      "en": "The site lists it for up to 70 SAR off.",
+      "ar": "يذكره الموقع لخصم حتى 70 ريال."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "Compare the final price",
+      "ar": "قارن السعر النهائي"
+     },
+     "text": {
+      "en": "Look at the airline's own site as well.",
+      "ar": "راجع موقع شركة الطيران أيضاً."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Is there a Flyin code for Dubai?",
+      "ar": "هل يوجد كود فلاي إن لدبي؟"
+     },
+     "a": {
+      "en": "Yes, the offers page lists DUBAI for 15% off trips to Dubai.",
+      "ar": "نعم، تذكر صفحة العروض كود DUBAI لخصم 15% على رحلات دبي."
+     }
+    },
+    {
+     "q": {
+      "en": "Did you try the Flyin codes?",
+      "ar": "هل جرّبتم أكواد فلاي إن؟"
+     },
+     "a": {
+      "en": "No. We read them on Flyin's offers page on 28 December 2026.",
+      "ar": "لا. قرأناها في صفحة عروض فلاي إن يوم 28 ديسمبر 2026."
+     }
+    }
+   ]
+  },
+  "abyat": {
+   "slug": "Abyat-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "Abyat promo code",
+    "ar": "كود خصم أبيات السعودية"
+   },
+   "title": {
+    "en": "Abyat Promo Code KSA: APP5, 50 SAR First App Order",
+    "ar": "كود خصم أبيات APP5: خصم 50 ريال أول طلب"
+   },
+   "desc": {
+    "en": "Abyat promo code APP5 gives 50 SAR off your first order in the app in Saudi Arabia. See delivery, return fees and what cannot go back.",
+    "ar": "كود خصم أبيات APP5 يعطيك 50 ريال على أول طلب من التطبيق في السعودية. اعرف طريقة التوصيل ورسوم نقل المرتجعات وما لا يمكن إرجاعه."
+   },
+   "about": {
+    "en": "Abyat sells furniture, bathrooms, kitchens, flooring and home accessories.",
+    "ar": "أبيات متجر للأثاث والحمامات والمطابخ والأرضيات وإكسسوارات المنزل."
+   },
+   "rows": [
+    {
+     "k": "where",
+     "en": "The app, first order",
+     "ar": "التطبيق، لأول طلب"
+    },
+    {
+     "k": "ship",
+     "en": "One fee per order, however many items",
+     "ar": "رسوم واحدة لكل طلب مهما كان عدد المنتجات"
+    },
+    {
+     "k": "fees",
+     "en": "Return pickup from 19 SAR for accessories, 59 SAR for the rest",
+     "ar": "نقل المرتجعات من 19 ريال للإكسسوارات و59 ريال لغيرها"
+    },
+    {
+     "k": "not",
+     "en": "No return once used, fitted or made to order",
+     "ar": "لا إرجاع للمستخدم أو المركّب أو المفصّل"
+    }
+   ],
+   "steps": {
+    "en": [
+     [
+      "Copy APP5",
+      "Tap the code above."
+     ],
+     [
+      "Order in the Abyat app",
+      "It is for the first order there."
+     ],
+     [
+      "Add the code and check",
+      "50 SAR should come off before you pay."
+     ]
+    ],
+    "ar": [
+     [
+      "انسخ APP5",
+      "اضغط على الكود في الأعلى."
+     ],
+     [
+      "اطلب من تطبيق أبيات",
+      "الكود لأول طلب من التطبيق."
+     ],
+     [
+      "أضف الكود وراجع",
+      "يُفترض أن ينقص 50 ريال قبل الدفع."
+     ]
+    ]
+   },
+   "tips": [
+    {
+     "icon": "bag",
+     "title": {
+      "en": "Put it all in one order",
+      "ar": "اجمعها في طلب واحد"
+     },
+     "text": {
+      "en": "You pay delivery once.",
+      "ar": "تدفع التوصيل مرة واحدة."
+     }
+    },
+    {
+     "icon": "shield",
+     "title": {
+      "en": "Check it at the door",
+      "ar": "افحصها عند الباب"
+     },
+     "text": {
+      "en": "Damage has to be told within 48 hours.",
+      "ar": "أي تلف يُبلَّغ خلال 48 ساعة."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Does APP5 work on the Abyat website?",
+      "ar": "هل يعمل APP5 على موقع أبيات؟"
+     },
+     "a": {
+      "en": "Abyat words it for the first order in the app. We did not try it.",
+      "ar": "أبيات تذكره لأول طلب من التطبيق. ولم نجرّبه."
+     }
+    }
+   ]
+  },
+  "speedi": {
+   "slug": "Speedi-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "Speedi promo code",
+    "ar": "كود خصم سبيدي للمقاضي"
+   },
+   "title": {
+    "en": "Speedi Promo Code KSA: HALA, 20 SAR Off Groceries",
+    "ar": "كود خصم سبيدي HALA: 20 ريال وتوصيل مجاني"
+   },
+   "desc": {
+    "en": "Speedi promo code HALA gives 20 SAR off and free delivery on your first grocery order in Saudi Arabia. See the cities, delivery times and returns.",
+    "ar": "كود خصم سبيدي HALA يعطيك 20 ريال وتوصيلاً مجانياً على أول طلب مقاضي في السعودية. اعرف المدن ومدة التوصيل وشروط الإرجاع."
+   },
+   "about": {
+    "en": "Speedi is a Saudi app that delivers groceries from Othaim Markets at the shelf price.",
+    "ar": "سبيدي تطبيق سعودي يوصّل المقاضي من أسواق العثيم بسعر الرف."
+   },
+   "rows": [
+    {
+     "k": "where",
+     "en": "The app, first order",
+     "ar": "التطبيق، لأول طلب"
+    },
+    {
+     "k": "time",
+     "en": "Within 90 minutes, or a time you choose",
+     "ar": "خلال 90 دقيقة، أو موعد تختاره"
+    },
+    {
+     "k": "ship",
+     "en": "More than 60 cities",
+     "ar": "أكثر من 60 مدينة"
+    },
+    {
+     "k": "returns",
+     "en": "Damaged or wrong items, told within 24 hours",
+     "ar": "للتالف أو المختلف، وتبلّغ خلال 24 ساعة"
+    }
+   ],
+   "steps": {
+    "en": [
+     [
+      "Copy HALA",
+      "Tap the code above."
+     ],
+     [
+      "Fill your cart in the app",
+      "Orders are taken in the app only."
+     ],
+     [
+      "Add the code and check",
+      "20 SAR should come off before you pay."
+     ]
+    ],
+    "ar": [
+     [
+      "انسخ HALA",
+      "اضغط على الكود في الأعلى."
+     ],
+     [
+      "املأ السلة في التطبيق",
+      "الطلب من التطبيق فقط."
+     ],
+     [
+      "أضف الكود وراجع",
+      "يُفترض أن ينقص 20 ريال قبل الدفع."
+     ]
+    ]
+   },
+   "tips": [
+    {
+     "icon": "bag",
+     "title": {
+      "en": "Make the first order count",
+      "ar": "استفد من أول طلب"
+     },
+     "text": {
+      "en": "The code is for one order, so do the bigger shop with it.",
+      "ar": "الكود لطلب واحد، فاجعله للمقاضي الأكبر."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Be home for it",
+      "ar": "كن موجوداً وقت الوصول"
+     },
+     "text": {
+      "en": "A missed delivery is cancelled, not moved.",
+      "ar": "الطلب الذي لا تستلمه يُلغى ولا يؤجَّل."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Is there a minimum order for HALA?",
+      "ar": "هل يوجد حد أدنى لكود HALA؟"
+     },
+     "a": {
+      "en": "Speedi's website does not name one. We did not try the code.",
+      "ar": "لا يذكر موقع سبيدي حداً أدنى. ولم نجرّب الكود."
+     }
+    }
+   ]
+  },
+  "decathlon": {
+   "slug": "Decathlon-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "Decathlon promo code",
+    "ar": "كود خصم ديكاتلون السعودية"
+   },
+   "title": {
+    "en": "Decathlon Promo Code KSA: SUBWAY15, 15% Off",
+    "ar": "كود خصم ديكاتلون SUBWAY15: خصم 15% أونلاين"
+   },
+   "desc": {
+    "en": "Decathlon promo code SUBWAY15 gives 15% off online in Saudi Arabia after you buy a Subway meal, until 28 February 2027. No minimum order.",
+    "ar": "كود خصم ديكاتلون SUBWAY15 يعطيك 15% أونلاين في السعودية بعد شراء وجبة من صب واي، حتى 28 فبراير 2027 وبدون حد أدنى. اعرف الشروط."
+   },
+   "about": {
+    "en": "Decathlon sells sportswear, shoes and equipment for many sports, online and in Riyadh and Jeddah.",
+    "ar": "ديكاتلون متجر لملابس وأحذية ومعدات الرياضة، أونلاين وفي الرياض وجدة."
+   },
+   "rows": [
+    {
+     "k": "min",
+     "en": "None",
+     "ar": "لا يوجد"
+    },
+    {
+     "k": "until",
+     "en": "28 February 2027, 11:30 pm",
+     "ar": "28 فبراير 2027، الساعة 11:30 مساءً"
+    },
+    {
+     "k": "not",
+     "en": "Other discounts",
+     "ar": "الخصومات الأخرى"
+    },
+    {
+     "k": "ship",
+     "en": "Free above 299 SAR, heavy items excluded",
+     "ar": "مجاني فوق 299 ريال، ما عدا المنتجات الثقيلة"
+    },
+    {
+     "k": "pay",
+     "en": "Visa, Mastercard, mada, Tabby, Tamara",
+     "ar": "فيزا وماستركارد ومدى وتابي وتمارا"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Keep it for full-price items",
+      "ar": "وفّره لغير المخفّض"
+     },
+     "text": {
+      "en": "It does not add up with other discounts, and the season sale is on.",
+      "ar": "لا يُجمع مع خصومات أخرى، والتخفيضات الموسمية قائمة الآن."
+     }
+    },
+    {
+     "icon": "store",
+     "title": {
+      "en": "Collect it for free",
+      "ar": "استلم مجاناً"
+     },
+     "text": {
+      "en": "Pickup from the store is free within 24 hours.",
+      "ar": "الاستلام من الفرع مجاني خلال 24 ساعة."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Do I need a Subway meal for SUBWAY15?",
+      "ar": "هل أحتاج وجبة صب واي لكود SUBWAY15؟"
+     },
+     "a": {
+      "en": "Yes, that is Decathlon's condition. Its website does not say how it checks, and we did not try the code.",
+      "ar": "نعم، هذا شرط ديكاتلون. ولا يذكر الموقع كيف يتأكد من ذلك، ولم نجرّب الكود."
+     }
+    }
+   ]
   }
  }
 }

@@ -294,7 +294,7 @@ my @KSA_PAGES = map {
     seo => { en => { %{ $b->{seo}{en} }, title => "$b->{seo}{en}{title} (KSA)", description => "Saudi Arabia: $b->{seo}{en}{description}" }, ar => { %{ $b->{seo}{ar} }, title => "$b->{seo}{ar}{title} - السعودية", description => "في السعودية: $b->{seo}{ar}{description}" } } };
 } grep { $_->{ksaPage} } @BRANDS, values %ENDED;
 my %KSA_VER = map { ($_->{key} => $_) } @KSA_PAGES;
-my @KSA_SHOWN = grep { my ($y, $m, $d) = split /-/, $_->{checked}; ($NOW - timegm(0, 0, 12, $d, $m - 1, $y)) / 86400 <= 30 } @{ $KSA->{shown} // [] };   # codes stores show on their own sites
+my @KSA_SHOWN = grep { !$_->{until} || $_->{until} ge $TODAY } grep { my ($y, $m, $d) = split /-/, $_->{checked}; ($NOW - timegm(0, 0, 12, $d, $m - 1, $y)) / 86400 <= 30 } @{ $KSA->{shown} // [] };   # codes stores show on their own sites
 my @KSA_APPS = grep { $_->{until} ge $TODAY } @{ $KSA->{apps} // [] };   # codes for one bank's card holders, each until its last day
 # One page for each of those stores (data/ksa-pages.json): @KSA_SP, with what ksa.json says about it, "live" while its code is on /ksa/
 my $KSP_FILE = "$ROOT/data/ksa-pages.json";
@@ -2435,10 +2435,11 @@ HTML
       '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . sp_link($_, $l, esc($k->{appTitle} =~ s/\{name\}/$_->{name}{$l}/r)) . '</h3><p>' . esc($_->{offer}{$l})
       . ' <a href="' . esc($_->{source}) . '" rel="nofollow noopener" target="_blank">' . esc($k->{source}) . '</a></p>' . code_btn($_, $l) . '</div></li>'
     } @KSA_APPS) . '</ul></section>' : '';
-    my ($seen) = sort map { $_->{checked} } @KSA_SHOWN;
+    my $ntry = grep { $_->{tried} } @KSA_SHOWN; my @seen = sort map { $_->{checked} } $ntry ? (grep { $_->{tried} } @KSA_SHOWN) : @KSA_SHOWN;   # one day, or the first and the last
+    my $seen = @seen ? join(' - ', map { fmt_date($l, $_) } $seen[0], ($seen[-1] ne $seen[0] ? $seen[-1] : ())) : '';
     my $ntried = grep { $_->{tried} } @KSA_SHOWN;
     die "ksa.json: in \"shown\" the tried codes come first\n" if grep { !$_->{tried} } @KSA_SHOWN[0 .. $ntried - 1];
-    my $shown = @KSA_SHOWN ? '<section class="wrap section-tight" aria-labelledby="ksa-shown"><div class="section-head"><h2 class="h2" id="ksa-shown">' . esc($k->{shown}) . '</h2><p>' . esc(($ntried ? $k->{shownT} : $k->{shownP}) =~ s/\{date\}/fmt_date($l, $seen)/er =~ s/\{m\}/$ntried/r) . '</p></div><ul class="ksa-codes">' . join('', map {
+    my $shown = @KSA_SHOWN ? '<section class="wrap section-tight" aria-labelledby="ksa-shown"><div class="section-head"><h2 class="h2" id="ksa-shown">' . esc($k->{shown}) . '</h2><p>' . esc(($ntried ? $k->{shownT} : $k->{shownP}) =~ s/\{date\}/$seen/r =~ s/\{m\}/$ntried/r) . '</p></div><ul class="ksa-codes">' . join('', map {
       my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
       '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="auto">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . sp_link($_, $l, esc($_->{name}{$l})) . '</h3><p>' . esc($_->{offer}{$l}) . '</p>'
       . code_btn({ %$_, url => $_->{url}{$l}, category => 'shopping' }, $l) . '</div></li>'
