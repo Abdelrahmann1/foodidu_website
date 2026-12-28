@@ -273,6 +273,7 @@ One-time setup:
 
 `.github/workflows/watch.yml` opens the website and app.foodidu.com from outside about every 15 minutes (`tools/watch.py`): home page, sitemap, robots.txt, www, the dashboard, the app's codes, offers and places. When something is still down after four tries in 2.5 minutes, it opens an issue that names the owner, and GitHub sends that as an e-mail. When everything answers again, it closes the issue: one more e-mail. While it stays down, a reminder every 3 hours. It also warns when a certificate has less than 14 days left or no new build has come for 3 days.
 
+- **The nightly build:** each look also starts "Build and deploy" when none has run yet that day in Cairo (`tools/nightly.py`), so codes and offers change within half an hour after midnight. The schedule in `deploy.yml` stays as the second way; GitHub brings it 5 hours late on average.
 - GitHub starts scheduled jobs of this repository hours late, so each run starts the next one after 15 minutes (the wait timer of the environment `watch-pause` in the repo's Settings > Environments). The schedule in the file only sets the chain going again if it breaks.
 - Test the e-mail: `gh workflow run watch.yml -f test_alarm=true`, or Actions > Watch foodidu.com > Run workflow with the box ticked. The test closes by itself with the next look.
 - Stop it: Actions > Watch foodidu.com > ... > Disable workflow.

@@ -1,5 +1,6 @@
 # Is foodidu.com up? Opens the website and the app's address from outside about every 15 minutes and sends the owner an
-# e-mail when one of them is down (tools/watch.py; README > Watch).
+# e-mail when one of them is down (tools/watch.py; README > Watch). It also starts the nightly build soon after midnight in
+# Cairo (tools/nightly.py), because the schedule in deploy.yml comes hours late.
 #
 # GitHub starts the "schedule" jobs of this repository hours late (5 hours on average in November and December 2026), so
 # the runs start each other instead: the job "next" waits 15 minutes in the environment "watch-pause" (its wait timer; no
@@ -12,9 +13,13 @@ on:
         description: Send a test e-mail (nothing is down)
         type: boolean
         default: false
+      nightly_now:
+        description: Test the nightly build, as if it were this time (2027-01-01T00:05:00+02:00); empty = the real time
+        type: string
+        default: ""
   push:
     branches: [main]
-    paths: [".github/workflows/watch.yml", "tools/watch.py"]
+    paths: [".github/workflows/watch.yml", "tools/watch.py", "tools/nightly.py"]
   schedule:
     - cron: "11 * * * *"
 permissions: {}
@@ -25,16 +30,25 @@ jobs:
     permissions:
       contents: read
       issues: write   # the alarm is an issue that names the owner: GitHub sends it as an e-mail
+      actions: write   # to start the nightly build
     steps:
       - uses: actions/checkout@v7
         with:
-          sparse-checkout: tools/watch.py
+          sparse-checkout: |
+            tools/watch.py
+            tools/nightly.py
           sparse-checkout-cone-mode: false
       - name: Open the website and the app
         env:
           GITHUB_TOKEN: ${{ github.token }}
           TEST_ALARM: ${{ inputs.test_alarm }}
         run: python3 tools/watch.py
+      - name: Start the nightly build, if none has run yet today in Cairo
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NIGHTLY_NOW: ${{ inputs.nightly_now }}
+        run: python3 tools/nightly.py
   next:
     needs: look
     if: ${{ !cancelled() }}
