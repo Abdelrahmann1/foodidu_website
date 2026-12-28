@@ -1,7 +1,6 @@
 # Builds the static site with Perl on every push to main, including edits saved from the dashboard, and hands it to
-# foodidu.com's own server, which visitors have reached since 27 December 2026. Firebase Hosting gets the same build as a
-# standby: when it refuses (its free storage was full on 28 December 2026), foodidu.com is not touched and the run stays
-# green. The standby needs the FIREBASE_SERVICE_ACCOUNT secret (see README).
+# foodidu.com's own server, which visitors have reached since 27 December 2026. Firebase Hosting, the place before, gets
+# no builds any more (28 December 2026).
 name: Build and deploy
 on:
   push:
@@ -64,22 +63,3 @@ jobs:
         run: |
           gh release view server-build --json assets --jq '.assets[].name | select(startswith("site-"))' | sort -r | tail -n +4 |
             while read -r old; do gh release delete-asset server-build "$old" --yes; done
-      # The standby on Firebase: neither of the next two steps can fail the run.
-      - name: Check the deploy key of the standby
-        continue-on-error: true
-        env:
-          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: |
-          if [ -z "$KEY" ]; then
-            echo "::error::The FIREBASE_SERVICE_ACCOUNT secret is missing: GitHub repo > Settings > Secrets and variables > Actions. See README > Dashboard."
-            exit 1
-          fi
-      - name: Deploy to Firebase Hosting (standby)
-        continue-on-error: true
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: foodidu-website
-          channelId: live
-          firebaseToolsVersion: 15.34.0   # 15.34.1 (21 Oct 2026) fails every deploy; move up once a newer release works

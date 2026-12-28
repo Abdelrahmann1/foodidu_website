@@ -111,7 +111,7 @@ window.FoodiduAdmin = (() => {
       if (!run) continue;
       if (run.status !== "completed") { show("warning", run.status === "queued" ? "في الطابور..." : "بيبني الموقع وبيرفعه...", run.html_url); continue; }
       if (run.conclusion === "success") { show("good", "اتنشر على foodidu.com", run.html_url); toast("التعديلات بقت على الموقع."); }
-      else show("critical", "النشر وقف. افتح التفاصيل: لو الغلط في خطوة Deploy يبقى مفتاح Firebase لسه مش متضاف في GitHub.", run.html_url);
+      else show("critical", "النشر وقف، والموقع زي ما هو على النسخة اللي قبلها. افتح التفاصيل وشوف أنهي خطوة وقفت.", run.html_url);
       return;
     }
     show("warning", "النشر بياخد وقت أكتر من العادي.", `https://github.com/${REPO}/actions`);

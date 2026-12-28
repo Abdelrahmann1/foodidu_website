@@ -12,11 +12,11 @@ Static, pre-rendered site for [foodidu.com](https://foodidu.com): promo codes fo
 | `static/` | CSS, JS and images, copied into `public/` on build (CSS/JS get a content hash for long caching). |
 | `tools/build.pl` | Generates every page, `sitemap.xml`, `robots.txt` and `site.webmanifest` into `public/`. |
 | `tools/seo-audit.pl` | Checks every built page for SEO problems. |
-| `tools/serve.pl` | Local preview server that behaves like Firebase Hosting. |
+| `tools/serve.pl` | Local preview server that behaves like foodidu.com (redirects, headers, 404). |
 | `tools/assets.html` | Browser tool that renders brand logos, app icons and social-share (Open Graph) images. |
 | `tools/banners.html` | Browser tool that renders partner banners and ad creatives into `banners/` (not in git, not deployed). |
 | `tools/art.js` | Canvas helpers (tickets, colours, saving) shared by the two browser tools. |
-| `public/` | Build output. This is what Firebase deploys. Don't edit by hand. |
+| `public/` | Build output, made by every build. Don't edit by hand. |
 | `legacy/` | Snapshot of the old live site, kept for reference only. Not deployed. |
 
 Only Perl is needed (Git for Windows ships it). No Node, no npm packages.
@@ -30,7 +30,7 @@ perl tools/serve.pl        # preview at http://localhost:5000/
 git push                   # publishes, see below
 ```
 
-**Publishing:** every push to `main` that touches the site starts "Build and deploy" at GitHub (`.github/workflows/deploy.yml`): build, SEO audit, then foodidu.com's own server fetches the build, 1 to 3 minutes later. https://foodidu.com/.well-known/build.json says which commit is shown. Firebase Hosting gets the same build as a standby; when it refuses, only that step is red and foodidu.com is not touched.
+**Publishing:** every push to `main` that touches the site starts "Build and deploy" at GitHub (`.github/workflows/deploy.yml`): build, SEO audit, then foodidu.com's own server fetches the build, 1 to 3 minutes later. https://foodidu.com/.well-known/build.json says which commit is shown. Firebase Hosting gets nothing any more since 28 December 2026; `firebase.json` kept its name and is what our server reads its redirects and headers from. Should the server be lost: the release `server-build` holds the newest three builds as archives (`public/` and `firebase.json`), which any host for static files can show.
 
 While designing, `QUICK=1 perl tools/build.pl` builds everything but the best-places pages, in a fraction of the time. It is for previews only: the audit and the deploy need the full build.
 
@@ -261,15 +261,14 @@ Google's sign-in token lasts an hour; after that the dashboard shows "Reconnect 
 
 ### Manage content (إدارة المحتوى)
 
-Add, edit and delete codes (with extra codes), restaurant offers, day deals, the featured slot and the 3 home code cards from the dashboard, no code editor needed. `static/js/admin.js` reads `data/*.json` and `firebase.json` from GitHub, checks every field (required English and Arabic text, unique key and URL, Google title and description lengths, no duplicate titles), draws the logo tile and the share images in the browser with `static/js/art.js`, and saves all changes as one commit on `main`. The **Build and deploy** GitHub Action (`.github/workflows/deploy.yml`) then builds, runs the SEO audit and deploys; the dashboard shows when it is live (about 2 minutes). If the audit fails, nothing is deployed.
+Add, edit and delete codes (with extra codes), restaurant offers, day deals, the featured slot and the 3 home code cards from the dashboard, no code editor needed. `static/js/admin.js` reads `data/*.json` and `firebase.json` from GitHub, checks every field (required English and Arabic text, unique key and URL, Google title and description lengths, no duplicate titles), draws the logo tile and the share images in the browser with `static/js/art.js`, and saves all changes as one commit on `main`. The **Build and deploy** GitHub Action (`.github/workflows/deploy.yml`) then builds, runs the SEO audit and hands the build to foodidu.com's own server; the dashboard shows when it is live (about 2 minutes). If the audit fails, nothing is deployed.
 
 - A page's `key` and URL never change after it is added (Google rankings). Deleting a brand or restaurant adds 301 redirects for its old URLs to the codes page; something still used by a day deal, the featured slot or the home cards cannot be deleted until that is changed.
 - Uploaded logos get a new file name each time (`kfc-1a2b3c.webp`), because browsers keep `/img/` files for 30 days.
 - The data files are written in one format (short objects on one line). Local edits are fine; **run `git pull` before editing locally**, because the dashboard commits to `main` too.
 
 One-time setup:
-1. **Deploy key for GitHub:** Firebase console > Project settings > Service accounts > Generate new private key (a JSON file). In GitHub: the repo > Settings > Secrets and variables > Actions > New repository secret, name `FIREBASE_SERVICE_ACCOUNT`, paste the whole JSON. Then delete the downloaded file.
-2. **GitHub token for the dashboard (per browser):** github.com/settings/personal-access-tokens/new, Repository access: only `foodidu_website`, Permissions: Contents = Read and write, Actions = Read-only. Paste it in the dashboard under إدارة المحتوى. It stays in that browser only; **Disconnect GitHub** removes it.
+- **GitHub token for the dashboard (per browser):** github.com/settings/personal-access-tokens/new, Repository access: only `foodidu_website`, Permissions: Contents = Read and write, Actions = Read-only. Paste it in the dashboard under إدارة المحتوى. It stays in that browser only; **Disconnect GitHub** removes it.
 
 ## Watch: is foodidu.com up?
 
