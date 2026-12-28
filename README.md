@@ -27,8 +27,10 @@ Only Perl is needed (Git for Windows ships it). No Node, no npm packages.
 perl tools/build.pl        # rebuild public/
 perl tools/seo-audit.pl    # must say "All checks passed."
 perl tools/serve.pl        # preview at http://localhost:5000/
-firebase deploy --only hosting
+git push                   # publishes, see below
 ```
+
+**Publishing:** every push to `main` that touches the site starts "Build and deploy" at GitHub (`.github/workflows/deploy.yml`): build, SEO audit, then foodidu.com's own server fetches the build, 1 to 3 minutes later. https://foodidu.com/.well-known/build.json says which commit is shown. Firebase Hosting gets the same build as a standby; when it refuses, only that step is red and foodidu.com is not touched.
 
 While designing, `QUICK=1 perl tools/build.pl` builds everything but the best-places pages, in a fraction of the time. It is for previews only: the audit and the deploy need the full build.
 

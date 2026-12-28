@@ -1,5 +1,7 @@
-# Builds the static site with Perl and deploys it to Firebase Hosting on every push to main,
-# including edits saved from foodidu.com/dashboard/ (إدارة المحتوى). Needs the FIREBASE_SERVICE_ACCOUNT secret (see README).
+# Builds the static site with Perl on every push to main, including edits saved from the dashboard, and hands it to
+# foodidu.com's own server, which visitors have reached since 27 December 2026. Firebase Hosting gets the same build as a
+# standby: when it refuses (its free storage was full on 28 December 2026), foodidu.com is not touched and the run stays
+# green. The standby needs the FIREBASE_SERVICE_ACCOUNT secret (see README).
 name: Build and deploy
 on:
   push:
@@ -7,7 +9,7 @@ on:
     paths: ["data/**", "static/**", "content/**", "tools/build.pl", "tools/seo-audit.pl", "tools/amazon-live.js", "firebase.json", ".github/workflows/deploy.yml"]
   workflow_dispatch:
   schedule:
-    - cron: "5 22 * * *"   # every night after midnight in Cairo: offers and banners past their end date drop off
+    - cron: "5 22 * * *"   # every night after midnight in Cairo: offers and banners past their end date drop off. GitHub brings it hours late: tools/nightly.py starts it on time
 concurrency:
   group: deploy-live
   cancel-in-progress: false
@@ -33,30 +35,38 @@ jobs:
         run: perl tools/build.pl
       - name: SEO audit (a failure stops the deploy)
         run: perl tools/seo-audit.pl
-      # The same build for foodidu.com's own server: it looks for a newer latest.json every minute (web/publish.mjs of the
-      # dashboard). latest.json goes up last, so it never names an archive that is not there yet. A failure here must not
-      # stop the Firebase deployment.
+      # What visitors see: foodidu.com's own server looks for a newer latest.json every minute (web/publish.mjs of the
+      # dashboard). latest.json goes up last, so it never names an archive that is not there yet.
       - name: Hand the build to the own server
-        continue-on-error: true
         timeout-minutes: 4
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          again() { for pause in 5 15 0; do "$@" && return 0; sleep "$pause"; done; return 1; }   # a hiccup of GitHub is no failure
+          release() {
+            gh release view server-build --json tagName > /dev/null 2>&1 ||
+              gh release create server-build --prerelease --title "Build for the own server" --notes "Written by the workflow Build and deploy. Not a version to download."
+          }
           time=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           name="site-$(date -u -d "$time" +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}.tar.gz"
           out=$(mktemp -d)
           tar -czf "$out/$name" firebase.json public
           printf '{"commit":"%s","time":"%s","name":"%s","size":%s,"sha256":"%s"}\n' "$GITHUB_SHA" "$time" "$name" \
             "$(stat -c %s "$out/$name")" "$(sha256sum "$out/$name" | cut -d ' ' -f 1)" > "$out/latest.json"
-          gh release view server-build --json tagName > /dev/null 2>&1 ||
-            gh release create server-build --prerelease --title "Build for the own server" --notes "Written by the workflow Build and deploy. Not a version to download."
-          gh release upload server-build "$out/$name"
-          gh release upload server-build "$out/latest.json" --clobber
-          # The newest archives stay, in case the server is fetching the one before right now.
+          again release
+          again gh release upload server-build "$out/$name" --clobber
+          again gh release upload server-build "$out/latest.json" --clobber
+      - name: Remove older builds (the newest three stay, the server may be fetching one right now)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           gh release view server-build --json assets --jq '.assets[].name | select(startswith("site-"))' | sort -r | tail -n +4 |
             while read -r old; do gh release delete-asset server-build "$old" --yes; done
-      - name: Check the deploy key
+      # The standby on Firebase: neither of the next two steps can fail the run.
+      - name: Check the deploy key of the standby
+        continue-on-error: true
         env:
           KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
@@ -64,7 +74,8 @@ jobs:
             echo "::error::The FIREBASE_SERVICE_ACCOUNT secret is missing: GitHub repo > Settings > Secrets and variables > Actions. See README > Dashboard."
             exit 1
           fi
-      - name: Deploy to Firebase Hosting
+      - name: Deploy to Firebase Hosting (standby)
+        continue-on-error: true
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
