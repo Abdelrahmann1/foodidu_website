@@ -21,7 +21,7 @@ my @LANGS = ('en', 'ar');
 my $NOW   = time;
 my $TODAY = strftime('%Y-%m-%d', localtime $NOW);
 my $YEAR  = strftime('%Y', gmtime $NOW);
-my $FORM_URL = 'https://script.google.com/macros/s/AKfycbyxKza22srkcMWv5bFGp4ZzQ0ulZaVc29RV_8brZ6l_Zih_rxz0tdMCHrM_CDvQ84-d/exec';
+my $FORM_URL = $ENV{FORM_URL} || 'https://script.google.com/macros/s/AKfycbyxKza22srkcMWv5bFGp4ZzQ0ulZaVc29RV_8brZ6l_Zih_rxz0tdMCHrM_CDvQ84-d/exec';
 # foodidu.com's own server: partner requests, and the shared order of the demo menu (docs/WEBSITE.md of the dashboard)
 my $SITE_API = $ENV{SITE_API} || 'https://app.foodidu.com/api/site/v1';
 my @SOCIAL = (

@@ -245,7 +245,10 @@
   /* ---------- group order ---------- */
   // The server's side: docs/WEBSITE.md of the dashboard. Without a body the order is read; null = there is none (any more).
   function ask(id, body, how) {
-    return fetch(PAGE.api + "/orders/" + id + (how || ""), body ? { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) } : { cache: "no-store" })
+    var stop = new AbortController(), options = body ? { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) } : { cache: "no-store" };
+    options.signal = stop.signal;
+    setTimeout(function () { stop.abort(); }, 8000);   // a connection that hangs must not hold up what comes after it
+    return fetch(PAGE.api + "/orders/" + id + (how || ""), options)
       .then(function (r) {
         if (r.status === 404) return null;
         if (!r.ok) throw new Error("order " + r.status);
@@ -262,7 +265,7 @@
   function show(g, d) {
     if (group !== g || g.open) return;   // left meanwhile, or more changes are on their way
     if (!d) { leave(); toast(U.err); return; }
-    if (d.rev === g.rev) return;
+    if (d.rev <= g.rev) return;   // seen already, or an answer that was on its way while this phone changed something
     g.rev = d.rev; g.people = d.people; g.items = d.dishes; render();
   }
   function listen(g) {   // the other phones at the table, while the menu is on the screen
