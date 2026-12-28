@@ -22,6 +22,8 @@ my $NOW   = time;
 my $TODAY = strftime('%Y-%m-%d', localtime $NOW);
 my $YEAR  = strftime('%Y', gmtime $NOW);
 my $FORM_URL = 'https://script.google.com/macros/s/AKfycbyxKza22srkcMWv5bFGp4ZzQ0ulZaVc29RV_8brZ6l_Zih_rxz0tdMCHrM_CDvQ84-d/exec';
+# foodidu.com's own server: partner requests, and the shared order of the demo menu (docs/WEBSITE.md of the dashboard)
+my $SITE_API = $ENV{SITE_API} || 'https://app.foodidu.com/api/site/v1';
 my @SOCIAL = (
   ['whatsapp',  'WhatsApp',  'https://whatsapp.com/channel/0029VbDn2NXK0IBiEFwKWp25'],
   ['facebook',  'Facebook',  'https://www.facebook.com/Foodidu.EG'],
@@ -3113,7 +3115,7 @@ $plans_note
 @{[ $faq->('bfaq-title', $num->(7), @qa) ]}
 HTML
       layout(lang => $l, key => '/business/', title => $BIZ->{seo}{$l}{title}, desc => $BIZ->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => mdate($BIZ_FILE), bodyclass => 'bz-home',
-        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL },
+        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL, api => $SITE_API },
         ld => [ { '@type' => 'ItemList', name => 'Foodidu Business', itemListElement => [ map { my $i = $_; { '@type' => 'ListItem', position => $i + 1, name => $svc[$i]{name}{$l}, ($has_page->($svc[$i]) ? (url => absu($surl->($svc[$i]))) : ()) } } 0 .. $#svc ] },
           { '@type' => 'OfferCatalog', '@id' => absu($burl) . '#plans', name => 'Foodidu Business: ' . T($l, 'biz_plans_eyebrow'), itemListElement => [ map { my $p = $_;
             +{ '@type' => 'Offer', name => $p->{name}{$l}, description => "$p->{price}{$l}. $p->{note}{$l}", ($p->{price}{en} =~ /^free$/i ? (price => '0', priceCurrency => 'EGP') : ()),
@@ -3216,7 +3218,7 @@ $more
 @{[ $faq->('afaq-title', @qa) ]}
 HTML2
       layout(lang => $l, key => "/business/$au->{key}/", title => $au->{seo}{$l}{title}, desc => $au->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => biz_date($l, "audiences:$au->{key}"),
-        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
+        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL, api => $SITE_API, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
         ld => [ { '@type' => 'Service', name => "Foodidu Business " . ($l eq 'en' ? lcfirst $au->{name}{$l} : $au->{name}{$l}), serviceType => 'Restaurant marketing', description => $au->{seo}{$l}{description}, url => absu($url),
           audience => { '@type' => 'BusinessAudience', audienceType => $au->{name}{en} =~ s/^For //r }, provider => { '@id' => "$SITE/business/#org" }, areaServed => { '@type' => 'Country', name => 'Egypt' } }, faq_ld(@qa) ]);
     }
@@ -3262,7 +3264,7 @@ HTML2
       my $body = $hero->($crumbs, $g->{pill}{$l}, $g->{h1}{$l}, $g->{lede}{$l}, $visual, undef, $quick->()) . "$parts\n$types\n$more\n$cta\n" . $faq->('gfaq-title', $num->(@secs + 1), @qa);
       my $t = $g->{seo}{$l}{title};
       layout(lang => $l, key => "/business/$g->{key}/", title => (length($t) + 10 <= 65 ? "$t | Foodidu" : $t), desc => $g->{seo}{$l}{description}, body => $body, skin => 'biz', lastmod => (sort $g->{published}, biz_date($l, "guides:$g->{key}"))[-1],
-        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
+        crumbs => $crumbs, og => "/img/og/biz-home-$l.jpg", fd => { formUrl => $FORM_URL, api => $SITE_API, quickNote => ($BIZ->{quick} ? $BIZ->{quick}{note}{$l} : '') },
         ld => [ { '@type' => 'Article', headline => $g->{h1}{$l}, description => $g->{seo}{$l}{description}, inLanguage => $l, datePublished => $g->{published}, dateModified => (sort $g->{published}, biz_date($l, "guides:$g->{key}"))[-1],
           author => { '@id' => "$SITE/business/#org" }, publisher => { '@id' => "$SITE/business/#org" }, mainEntityOfPage => { '@id' => absu($url) . '#webpage' }, image => absu("/img/og/biz-home-$l.jpg") }, faq_ld(@qa) ]);
     }
@@ -3315,7 +3317,7 @@ $cats
 <p class="md-toast" role="status" aria-live="polite"></p>};
       layout(lang => $l, key => '/business/menu-demo/', title => $M->{seo}{$l}{title}, desc => $M->{seo}{$l}{description}, body => $body, skin => 'biz', bare => 1, noindex => 1, lastmod => mdate("$ROOT/data/menu-demo.json"),
         og => "/img/og/biz-qr-menu-$l.jpg", styles => [asset('/css/menu-demo.css')], scripts => [asset('/js/qr.js'), asset('/js/menu-demo.js')],
-        fd => { md => { items => \%items, suggestions => { map { my $k = $_; ($k => { add => $M->{suggestions}{$k}{add}, t => $M->{suggestions}{$k}{title}{$l}, x => $M->{suggestions}{$k}{text}{$l} }) } keys %{ $M->{suggestions} } },
+        fd => { api => $SITE_API, md => { items => \%items, suggestions => { map { my $k = $_; ($k => { add => $M->{suggestions}{$k}{add}, t => $M->{suggestions}{$k}{title}{$l}, x => $M->{suggestions}{$k}{text}{$l} }) } keys %{ $M->{suggestions} } },
           ui => { map { ($_ => $M->{ui}{$_}{$l}) } grep { $_ ne 'tags' } keys %{ $M->{ui} } }, stamps => $lo->{stamps}, start => $lo->{start} + 0, lang => $l } });
     }
 
@@ -4060,7 +4062,6 @@ for my $l (@LANGS) {
 # in static/js/dashboard.js only after the owner signs in with Google.
 {
   my $T = JSON::PP::true; my $F = JSON::PP::false;
-  my ($appcheck) = slurp("$ROOT/static/js/site.js") =~ /APP_CHECK_SITE_KEY = "([^"]*)"/;
   my ($measurement) = slurp("$ROOT/static/js/site.js") =~ /GA_ID = "([^"]+)"/;
   my @codes = map { my $b = $_; map { +{
       brand => $b->{name}{ar}, brandEn => $b->{name}{en}, key => $b->{key}, code => ($_->{noCode} ? 'بدون كود' : $_->{code}), offer => $_->{offer}{ar},
@@ -4079,7 +4080,7 @@ for my $l (@LANGS) {
     codes => \@codes, restaurants => \@rests, deals => \@deals,
     featured => ($fp ? { active => ($FEAT->{active} ? $T : $F), partner => join('، ', map { $_->[1]{name}{ar} } @fps), until => $FEAT->{until}, sponsored => ($FEAT->{sponsored} ? $T : $F),
       page => ($fr ? rest_url($fr, 'ar') : brand_url($fp, 'ar')) } : undef),
-    appCheck => ($appcheck ? $T : $F), ga => { measurementId => $measurement }, gsc => { site => "$SITE/" }, play => $PLAY_URL, appStore => $APPSTORE_URL,
+    ga => { measurementId => $measurement }, gsc => { site => "$SITE/" }, play => $PLAY_URL, appStore => $APPSTORE_URL,
     assets => { admin => asset('/js/admin.js'), art => asset('/js/art.js') }, repo => 'Abdelrahmann1/foodidu_website',
   );
   my $json = JSON::PP->new->canonical->encode(\%data); $json =~ s{</}{<\\/}g;

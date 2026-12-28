@@ -1,5 +1,5 @@
 {
-  "_help": "The demo QR menu at /business/menu-demo/ (noindex): a made-up restaurant that shows every QR menu feature (photos (static/img/menu-demo/, free Unsplash photos, no brand logos), prices, Arabic and English, offer at the top, table number from ?t=, suggestions that complete the order, group order with split bill, loyalty stamps, 'Rate us'). Names and prices are not real, and the page says so. Group orders sync between phones through Firestore 'demoGroups' (firestore.rules); without it they work on one phone. Built by tools/build.pl, run by static/js/menu-demo.js.",
+  "_help": "The demo QR menu at /business/menu-demo/ (noindex): a made-up restaurant that shows every QR menu feature (photos (static/img/menu-demo/, free Unsplash photos, no brand logos), prices, Arabic and English, offer at the top, table number from ?t=, suggestions that complete the order, group order with split bill, loyalty stamps, 'Rate us'). Names and prices are not real, and the page says so. A group order is kept on our own server for a day (README); without it a group works on one phone. Built by tools/build.pl, run by static/js/menu-demo.js.",
   "restaurant": {
     "name": { "en": "Didu Grill", "ar": "ديدو جريل" },
     "tagline": { "en": "Burgers & charcoal grills", "ar": "برجر ومشويات على الفحم" },

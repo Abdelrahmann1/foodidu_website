@@ -1,6 +1,6 @@
 /* Foodidu Business: an email for every new request in the "Vendor Requests" Google Sheet.
    The site sends each request (the full form and the quick one) to this sheet through the Apps Script web app, and also to
-   Firestore (foodidu.com/dashboard/ > طلبات الشراكة). This script checks the sheet every 5 minutes and emails each new row.
+   our own server (app.foodidu.com > Partner requests). This script checks the sheet every 5 minutes and emails each new row.
 
    Setup, once:
    1. Open the "Vendor Requests" sheet > Extensions > Apps Script.

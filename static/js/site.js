@@ -2,7 +2,6 @@
 (function () {
   "use strict";
   window.FoodiduCore = {   // for the other scripts
-    loadCore: function () { return loadCore(); },   // Firebase (the demo menu's group order)
     track: function (name, params) { track(name, params); }
   };
 
@@ -477,24 +476,25 @@
   }
 
   /* ---------- Foodidu Business request forms: the full one (#join) and the quick one in the hero ---------- */
-  // Two independent copies, so a request is never lost: the Google Sheet (Apps Script) and Firestore (see firestore.rules).
+  // Two independent copies, so a request is never lost: our own server (the dashboard shows it) and the Google Sheet (Apps Script).
   function sendLead(form, status, data, kind, extra) {
     var btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
     btn.disabled = true; btn.textContent = T.sending || "Sending…";
     status.hidden = true;
     data.language = doc.lang;
-    var body = new URLSearchParams();
-    Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
-    var toSheet = fetch(DATA.formUrl, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
-      .then(function (r) { if (!r.ok) throw new Error("sheet " + r.status); });
-    var toDb = withTimeout(loadCore().then(function (db) {
-      return db.collection("vendorApplications").add(Object.assign({}, data, { page: location.pathname, createdAt: window.firebase.firestore.FieldValue.serverTimestamp() }));
-    }), 15000);
-    settle([toSheet, toDb]).then(function (ok) {
+    var post = function (url, fields) {
+      var body = new URLSearchParams();
+      Object.keys(fields).forEach(function (k) { body.append(k, fields[k]); });
+      return fetch(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
+        .then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); });
+    };
+    var toSheet = post(DATA.formUrl, data);
+    var toServer = withTimeout(post(DATA.api + "/requests", Object.assign({}, data, { page: location.pathname })), 15000);
+    settle([toSheet, toServer]).then(function (ok) {
       if (ok[0] || ok[1]) {
         status.className = "form-status ok"; status.textContent = T.formOk || "Thanks!";
         form.reset();
-        track("vendor_application_submitted", Object.assign({ form: kind, business_type: data.businessType || "", saved_to: [ok[0] ? "sheet" : "", ok[1] ? "firestore" : ""].filter(Boolean).join("+") }, extra));
+        track("vendor_application_submitted", Object.assign({ form: kind, business_type: data.businessType || "", saved_to: [ok[0] ? "sheet" : "", ok[1] ? "server" : ""].filter(Boolean).join("+") }, extra));
       } else {
         status.className = "form-status err"; status.textContent = T.formErr || "Something went wrong.";
       }
@@ -521,7 +521,7 @@
       if (!vform.reportValidity()) return;
       var data = {}, fd = new FormData(vform);
       fd.forEach(function (v, k) { data[k] = String(v).trim(); });
-      // the chosen services and plan go at the top of the description (the saved fields are fixed by firestore.rules)
+      // the chosen services and plan go at the top of the description (the server keeps the fields it knows)
       var services = fd.getAll("services"), chosen = planIn && planIn.value ? planIn.value : "";
       var extra = (services.length ? (vform.querySelector(".checks legend").getAttribute("data-name") + ": " + services.join("، ")) + "\n" : "")
         + (chosen && chip ? (chip.querySelector("span").textContent.trim() + ": " + (planIn.getAttribute("data-label") || chosen)) + "\n" : "");
@@ -599,22 +599,8 @@
      Microsoft Clarity runs in its own no-cookie mode, where every page opened is a session of its own.
      Not counted: a preview (localhost), a browser with Global Privacy Control on, and whoever pressed "don't count my
      visits" on the privacy page. */
-  var FIREBASE = {
-    apiKey: "AIzaSyCvKDqPjERac1yh0O4BcARsuag6hNN9_1A",
-    authDomain: "foodidu-website.firebaseapp.com",
-    projectId: "foodidu-website",
-    storageBucket: "foodidu-website.appspot.com",
-    messagingSenderId: "515131692962",
-    appId: "1:515131692962:web:5d81b9e165181ec80bc4fb"
-  };
-  // Google Analytics 4 web stream "Foodidu" in the owner's own Analytics account. (The property linked to this Firebase
-  // project is in an account the owner cannot reach, so the Firebase Analytics SDK is not used.)
+  // Google Analytics 4 web stream "Foodidu" in the owner's own Analytics account
   var GA_ID = "G-L576K4KB23";
-  // App Check (reCAPTCHA v3) proves database writes come from foodidu.com. Paste the reCAPTCHA v3 *site* key here
-  // once it is registered in Firebase console > App Check; while empty, App Check stays off.
-  var APP_CHECK_SITE_KEY = "";
-  var SDK = "https://www.gstatic.com/firebasejs/9.22.0/";
-  var coreLoading = null;
 
   function settle(ps) {   // like Promise.allSettled, as true/false per promise
     return Promise.all(ps.map(function (p) { return p.then(function () { return true; }, function () { return false; }); }));
@@ -623,13 +609,6 @@
     return Promise.race([p, new Promise(function (_, reject) { setTimeout(function () { reject(new Error("timeout")); }, ms); })]);
   }
 
-  function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement("script");
-      s.src = src; s.async = true; s.onload = resolve; s.onerror = reject;
-      document.head.appendChild(s);
-    });
-  }
   function whenIdle(fn) { ("requestIdleCallback" in window) ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2500); }
 
   // What the old cookie banner left in browsers that come back: a "no" stays a "no", the rest is deleted.
@@ -692,24 +671,6 @@
     shownAt = 0;
     if (counted && gaViewed && shownFor > 1000) hit("user_engagement", { page_language: doc.lang });
   });
-
-  // Firebase app + Firestore (+ App Check): loaded only when a request form is sent (or the demo menu's group order opens).
-  function loadCore() {
-    if (coreLoading) return coreLoading;
-    coreLoading = loadScript(SDK + "firebase-app-compat.js")
-      .then(function () {
-        var more = [loadScript(SDK + "firebase-firestore-compat.js")];
-        if (APP_CHECK_SITE_KEY) more.push(loadScript(SDK + "firebase-app-check-compat.js"));
-        return Promise.all(more);
-      })
-      .then(function () {
-        window.firebase.initializeApp(FIREBASE);
-        if (APP_CHECK_SITE_KEY) window.firebase.appCheck().activate(new window.firebase.appCheck.ReCaptchaV3Provider(APP_CHECK_SITE_KEY), true);
-        return window.firebase.firestore();
-      });
-    coreLoading.catch(function () { coreLoading = null; });   // a failed load (offline) can be retried
-    return coreLoading;
-  }
 
   function track(name, params) {
     if (!counted) return;

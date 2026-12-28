@@ -1,13 +1,13 @@
 /* Foodidu Business demo QR menu (/business/menu-demo/, built by tools/build.pl from data/menu-demo.json).
    A made-up restaurant that shows every QR menu feature: dish details, the order, a suggestion that completes it,
-   the table number from ?t=, a group order with split bill (synced between phones through Firestore "demoGroups",
-   or on one phone when that is not possible), "show the order to the waiter", loyalty stamps and "Rate us".
+   the table number from ?t=, a group order with split bill (kept on our own server for a day, so that all phones at the
+   table see it; on one phone when the server cannot be reached), "show the order to the waiter", loyalty stamps and "Rate us".
    Nothing is paid and nothing goes to a kitchen: it is a demo, and the page says so. */
 (function () {
   "use strict";
   var root = document.querySelector(".md");
   if (!root) return;
-  var DATA = JSON.parse(document.getElementById("fd-data").textContent).md;
+  var PAGE = JSON.parse(document.getElementById("fd-data").textContent), DATA = PAGE.md;
   var U = DATA.ui, ITEMS = DATA.items;
   var sheet = document.querySelector(".md-sheet"), back = document.querySelector(".md-back"), toastEl = document.querySelector(".md-toast");
   var SVG = {
@@ -36,7 +36,7 @@
   }
   function photo(id, cls) { return el("img", { src: ITEMS[id].img, alt: "", class: cls || null, loading: "lazy", width: "600", height: "600" }); }
   function rid(n) { var a = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789", s = "", r = new Uint8Array(n); window.crypto.getRandomValues(r); for (var i = 0; i < n; i++) s += a[r[i] % a.length]; return s; }
-  function cleanName(v) { return String(v || "").replace(/\s+/g, " ").trim().slice(0, 20); }
+  function cleanName(v) { return String(v || "").replace(/\s+/g, " ").trim().slice(0, 20).replace(/[\uD800-\uDBFF]$/, "").trim(); }   // no half emoji
   var toastT;
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 2600); }
 
@@ -48,7 +48,7 @@
 
   /* ---------- the order: alone (solo) or with friends (group) ---------- */
   var solo = {};          // item id -> quantity
-  var group = null;       // { id, local, ref, me, people: [], items: [{ k, id, by }] }
+  var group = null;       // { id, local, me, people: [], items: [{ k, id, by }] }, and for an order on the server: rev, open, last, timer
   var offered = {};       // suggestions already shown
 
   function myQty(id) {
@@ -70,15 +70,14 @@
     return p;
   }
 
-  function FV() { return window.firebase.firestore.FieldValue; }
   function add(id, quiet, n) {
     n = n || 1;
     if (!group) solo[id] = (solo[id] || 0) + n;
     else {
       var es = [];
       for (var i = 0; i < n; i++) es.push({ k: rid(8), id: id, by: group.me });
-      if (group.local) group.items = group.items.concat(es);
-      else group.ref.update({ items: FV().arrayUnion.apply(null, es) }).catch(function () { toast(U.err); });
+      group.items = group.items.concat(es);
+      if (!group.local) tell({ add: es });
     }
     render();
     if (!quiet) suggest(id);
@@ -88,8 +87,8 @@
     else {
       var mine = group.items.filter(function (e) { return e.id === id && e.by === group.me; }), e = mine[mine.length - 1];
       if (!e) return;
-      if (group.local) group.items.splice(group.items.indexOf(e), 1);
-      else group.ref.update({ items: FV().arrayRemove(e) }).catch(function () { toast(U.err); });
+      group.items.splice(group.items.indexOf(e), 1);
+      if (!group.local) tell({ remove: e.k });
     }
     render();
   }
@@ -244,7 +243,34 @@
   document.querySelector(".md-rate").addEventListener("click", function () { toast(U.rateDemo); });
 
   /* ---------- group order ---------- */
-  function core() { return window.FoodiduCore ? window.FoodiduCore.loadCore() : Promise.reject(new Error("no core")); }
+  // The server's side: docs/WEBSITE.md of the dashboard. Without a body the order is read; null = there is none (any more).
+  function ask(id, body, how) {
+    return fetch(PAGE.api + "/orders/" + id + (how || ""), body ? { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) } : { cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error("order " + r.status);
+        return r.json();
+      });
+  }
+  // This phone shows a change at once, the others when they ask next. One after the other, so that none overtakes another.
+  function tell(change) {
+    var g = group;
+    g.open++;
+    g.last = g.last.then(function () { return ask(g.id, change); })
+      .then(function (d) { g.open--; show(g, d); }, function () { g.open--; g.rev = 0; if (group === g) toast(U.err); });   // rev 0: what the server says next is shown in any case
+  }
+  function show(g, d) {
+    if (group !== g || g.open) return;   // left meanwhile, or more changes are on their way
+    if (!d) { leave(); toast(U.err); return; }
+    if (d.rev === g.rev) return;
+    g.rev = d.rev; g.people = d.people; g.items = d.dishes; render();
+  }
+  function listen(g) {   // the other phones at the table, while the menu is on the screen
+    g.timer = setTimeout(function () {
+      if (document.hidden || g.open) { listen(g); return; }
+      ask(g.id).then(function (d) { show(g, d); }, function () {}).then(function () { if (group === g) listen(g); });
+    }, 2500);
+  }
   function groupUrl(id) { return location.origin + location.pathname + (table ? "?t=" + table : "") + "#g=" + id; }
   function nameForm(title, text, btn, done) {
     var input = el("input", { id: "md-name", type: "text", maxlength: "20", autocomplete: "given-name", placeholder: U.yourName, required: "" });
@@ -263,30 +289,25 @@
       var mine = [];
       Object.keys(solo).forEach(function (id) { for (var i = 0; i < solo[id]; i++) mine.push({ k: rid(8), id: id, by: name }); });
       var id = rid(16);
-      core().then(function (db) {
-        var ref = db.collection("demoGroups").doc(id), fs = window.firebase.firestore;
-        return ref.set({ createdAt: fs.FieldValue.serverTimestamp(), expireAt: fs.Timestamp.fromDate(new Date(Date.now() + 864e5)), lang: DATA.lang, table: table, people: [name], items: mine })
-          .then(function () { solo = {}; attach(id, ref, name); openShare(); });
-      }).catch(function () {   // no connection or no access: the group lives on this phone
+      ask(id, { person: name, add: mine }, "?new").then(function (d) {
+        if (!d) throw new Error("no order");
+        solo = {}; attach(id, name, d); openShare();
+      }).catch(function () {   // no connection: the group lives on this phone
         solo = {}; group = { local: true, me: name, people: [name], items: mine };
         render(); openShare();
       }).then(fail, fail);
     });
   }
-  function attach(id, ref, me) {
-    if (group && group.unsub) group.unsub();
-    group = { id: id, ref: ref, me: me, people: [me], items: [], local: false };
+  function attach(id, me, d) {
+    if (group) clearTimeout(group.timer);
+    group = { id: id, me: me, people: d.people, items: d.dishes, local: false, rev: d.rev, open: 0, last: Promise.resolve(), timer: 0 };
     store.sset("md-me-" + id, me);
     history.replaceState(null, "", location.pathname + location.search + "#g=" + id);
-    group.unsub = ref.onSnapshot(function (s) {
-      if (!group || group.id !== id) return;
-      if (!s.exists) { leave(); toast(U.err); return; }
-      var d = s.data(); group.people = d.people || []; group.items = d.items || []; render();
-    }, function () { toast(U.err); });
+    listen(group);
     render();
   }
   function leave() {
-    if (group && group.unsub) group.unsub();
+    if (group) clearTimeout(group.timer);
     var me = group && group.me, items = group ? group.items : [];
     group = null; solo = {};
     items.forEach(function (e) { if (e.by === me) solo[e.id] = (solo[e.id] || 0) + 1; });   // keep my dishes
@@ -340,15 +361,15 @@
   var gm = location.hash.match(/^#g=([A-Za-z0-9]{16})$/);
   if (gm) {
     var gid = gm[1];
-    core().then(function (db) {
-      var ref = db.collection("demoGroups").doc(gid);
-      return ref.get().then(function (s) {
-        if (!s.exists) throw new Error("gone");
-        var me = store.sget("md-me-" + gid);
-        if (me) { attach(gid, ref, me); return; }
-        nameForm(U.joinTitle, U.joinText, U.join, function (name, fail) {
-          ref.update({ people: FV().arrayUnion(name) }).then(function () { attach(gid, ref, name); closeSheet(); toast(U.live); }, function () { toast(U.err); fail(); });
-        });
+    ask(gid).then(function (found) {
+      if (!found) throw new Error("gone");
+      var me = store.sget("md-me-" + gid);
+      if (me) { attach(gid, me, found); return; }
+      nameForm(U.joinTitle, U.joinText, U.join, function (name, fail) {
+        ask(gid, { person: name }).then(function (d) {
+          if (!d) throw new Error("gone");
+          attach(gid, name, d); closeSheet(); toast(U.live);
+        }).catch(function () { toast(U.err); fail(); });
       });
     }).catch(function () { history.replaceState(null, "", location.pathname + location.search); toast(U.err); });
   }

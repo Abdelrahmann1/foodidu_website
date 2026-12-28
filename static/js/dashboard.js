@@ -1,7 +1,7 @@
 /* Foodidu dashboard (/dashboard/).
    - Content and health: from the data the build embeds (#dash-data), shown to anyone who has the link.
-   - Visitors (Google Analytics 4), Google search (Search Console) and partner applications (Firestore): only after the owner
-     signs in with Google. Google's own permissions protect GA/GSC data; firestore.rules lets only the admin read applications. */
+   - Visitors (Google Analytics 4) and Google search (Search Console): only after the owner signs in with Google. Google's
+     own permissions protect that data. Partner applications are on app.foodidu.com. */
 (() => {
   "use strict";
   const D = JSON.parse(document.getElementById("dash-data").textContent);
@@ -163,7 +163,6 @@
       else if (left != null && left < 0) out.push({ s: "info", t: "مساحة \"عرض مميز\" فاضية", d: `عرض ${D.featured.partner} خلص في ${arDate(D.featured.until)} واتشال لوحده. المساحة متاحة لشريك جديد.` });
       else if (left != null && left <= 7) out.push({ s: "warning", t: `عرض مميز: ${D.featured.partner} بيخلص بعد ${left} يوم`, d: "جهّز الشريك اللي بعده." });
     }
-    if (!D.appCheck) out.push({ s: "warning", t: "حماية App Check لسه مش شغالة", d: "محتاجة مفتاح reCAPTCHA v3. التفاصيل في قسم الأدوات." });
     out.sort((a, b) => ["critical", "serious", "warning", "info", "good"].indexOf(a.s) - ["critical", "serious", "warning", "info", "good"].indexOf(b.s));
     if (!out.length) out.push({ s: "good", t: "كل حاجة تمام", d: "مفيش أكواد قديمة ولا عروض قربت تخلص." });
     return out;
@@ -227,7 +226,7 @@
   async function loadFb() {
     if (fb) return fb;
     await loadScript(SDK + "firebase-app-compat.js");
-    await Promise.all([loadScript(SDK + "firebase-auth-compat.js"), loadScript(SDK + "firebase-firestore-compat.js")]);
+    await loadScript(SDK + "firebase-auth-compat.js");   // only for "Sign in with Google"
     window.firebase.initializeApp(FIREBASE);
     fb = window.firebase;
     return fb;
@@ -271,7 +270,6 @@
   function renderGates() {
     gate("visitors", "الزوار", "من Google Analytics.", "سجّل دخول بحساب جوجل اللي عليه Google Analytics بتاع Foodidu عشان تشوف الزوار ونسخ الأكواد والضغطات على كل براند.");
     gate("google", "جوجل", "من Google Search Console.", "سجّل دخول بنفس الحساب اللي عليه Search Console عشان تشوف كلمات البحث وترتيب صفحاتنا.");
-    if (!user) gate("applications", "طلبات الشراكة", "من فورم Foodidu Business (الكامل والسريع).", "طلبات الشراكة فيها بيانات تواصل، فبتظهر بس لحساب الأدمن بعد تسجيل الدخول.");
   }
 
   /* ---------- date range ---------- */
@@ -498,115 +496,10 @@
     sec.classList.remove("dash-loading");
   }
 
-  /* ---------- 5. partner applications: Firestore (admin only) ---------- */
-  async function loadApplications() {
-    const sec = $("#applications");
-    const f = await loadFb();
-    let docs;
-    try { docs = (await f.firestore().collection("vendorApplications").orderBy("createdAt", "desc").limit(200).get()).docs.map((d) => d.data()); } catch (e) {
-      sec.replaceChildren(head("applications", "طلبات الشراكة", "من فورم Foodidu Business (الكامل والسريع)."),
-        el("p", { class: "dash-note", text: e.code === "permission-denied" ? "الحساب ده مش أدمن، فمش مسموح له يشوف طلبات الشراكة. الأدمن بيتحدد في firestore.rules." : "ما قدرناش نجيب الطلبات: " + e.message }));
-      return;
-    }
-    const when = (d) => (d.createdAt && d.createdAt.toDate ? d.createdAt.toDate() : null);
-    // "new": came in since the last time this browser opened the requests (an email also goes out for each one, see tools/apps-script-notify.gs)
-    const seen = Number(store.get("dash-apps-seen") || 0), isNew = (d) => seen && when(d) && when(d).getTime() > seen;
-    const fresh = docs.filter(isNew).length;
-    store.set("dash-apps-seen", String(Date.now()));
-    // per page: all, last 30 days, and how many came from the quick form (it has no email)
-    const since = Date.now() - 30 * 864e5, src = {};
-    docs.forEach((d) => { const k = d.page || "–", r = src[k] || (src[k] = { page: k, all: 0, d30: 0, quick: 0 }); const w = when(d);
-      r.all++; if (w && w.getTime() >= since) r.d30++; if (/^(طلب سريع|Quick request)/.test(d.description || "")) r.quick++; });   // the quick form's fixed note
-    const bySource = Object.values(src).sort((a, b) => b.d30 - a.d30 || b.all - a.all);
-    const csv = () => {
-      const cols = ["createdAt", "businessName", "contactPerson", "phone", "email", "location", "businessType", "website", "language", "page", "description"];
-      const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const body = [cols.join(","), ...docs.map((d) => cols.map((c) => q(c === "createdAt" ? (when(d) ? when(d).toISOString() : "") : d[c])).join(","))].join("\r\n");
-      const a = el("a", { href: URL.createObjectURL(new Blob(["﻿" + body], { type: "text/csv;charset=utf-8" })), download: `foodidu-partner-applications-${today()}.csv` });
-      document.body.append(a); a.click(); a.remove();
-    };
-    sec.replaceChildren(
-      head("applications", "طلبات الشراكة", `${docs.length} طلب${fresh ? ` · ${fresh} جديد من آخر مرة فتحت فيها اللوحة` : ""} · نسخة من كل طلب بتروح كمان لشيت Vendor Requests، وإيميل بكل طلب.`),
-      docs.length ? el("p", null, el("button", { class: "dash-btn ghost", type: "button", onclick: csv, text: "تحميل الطلبات CSV" })) : null,
-      docs.length ? el("h3", { text: "الطلبات جت منين" }) : null,
-      docs.length ? table([{ label: "الصفحة", get: (r) => el("span", { class: "ltr", text: r.page }) }, { label: "آخر 30 يوم", get: (r) => num(r.d30) }, { label: "الكل", get: (r) => num(r.all) },
-        { label: "سريع", get: (r) => num(r.quick) }, { label: "كامل", get: (r) => num(r.all - r.quick) }], bySource) : null,
-      docs.length ? el("h3", { class: "dash-sub", text: "الطلبات" }) : null,
-      appList(docs, when, isNew));
-  }
-
-  /* One card per request instead of a nine-column table: the name, type and date on top, then ways to reach them
-     (call, WhatsApp, email), the services and plan they picked as chips, and their own message. Free text gets dir="auto",
-     so an English request reads left to right inside the Arabic page. */
-  const APP_TYPES = { restaurant: "مطعم", cafe: "كافيه", "cloud-kitchen": "مطبخ سحابي", "food-truck": "عربة طعام", bakery: "مخبز", other: "نشاط تاني" };
-  const QUICK_RE = /^(طلب سريع|Quick request)/;
-  function appParts(d) {   // the form puts "Services: a، b" and "Plan: x" on their own lines above the message (static/js/site.js)
-    const out = { services: [], plan: "", quick: QUICK_RE.test(d.description || ""), msg: [] };
-    for (const line of String(d.description || "").split(/\r?\n/)) {
-      const s = line.match(/^\s*(?:Services you are interested in|الخدمات اللي تهمك)\s*:\s*(.+)$/), p = line.match(/^\s*(?:Plan|الباقة)\s*:\s*(.+)$/);
-      if (s) out.services.push(...s[1].split(/\s*[،,]\s*/).filter(Boolean));
-      else if (p) out.plan = p[1].trim();
-      else if (!QUICK_RE.test(line)) out.msg.push(line);
-    }
-    out.msg = out.msg.join("\n").trim();
-    return out;
-  }
-  function waNumber(phone) {   // an Egyptian mobile "010…" becomes "2010…" for wa.me
-    let n = String(phone || "").replace(/\D/g, "").replace(/^00/, "");
-    if (/^0\d{10}$/.test(n)) n = "2" + n;
-    return n.length >= 10 ? n : "";
-  }
-  function appList(docs, when, isNew) {
-    if (!docs.length) return el("p", { class: "empty", text: "مفيش طلبات شراكة لسه." });
-    const time = (w) => { try { return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(w); } catch (e) { return ""; } };
-    const items = docs.map((d) => {
-      const w = when(d), x = appParts(d), wa = waNumber(d.phone), fresh = isNew(d);
-      const contact = el("div", { class: "app-contact" },
-        d.contactPerson ? el("span", { class: "app-person", dir: "auto", text: d.contactPerson }) : null,
-        d.phone ? el("a", { class: "app-act", href: "tel:" + d.phone }, el("span", { dir: "ltr", text: d.phone })) : null,
-        wa ? el("a", { class: "app-act wa", href: "https://wa.me/" + wa, target: "_blank", rel: "noopener", text: "واتساب" }) : null,
-        d.email ? el("a", { class: "app-act", href: "mailto:" + d.email }, el("span", { dir: "ltr", text: d.email })) : null,
-        d.website ? el("a", { class: "app-act", href: /^https?:\/\//i.test(d.website) ? d.website : "https://" + d.website, target: "_blank", rel: "noopener" }, el("span", { dir: "ltr", text: d.website.replace(/^https?:\/\/(www\.)?/i, "") })) : null);
-      const chips = (x.services.length || x.plan) ? el("div", { class: "app-chips" },
-        x.services.map((s) => el("span", { class: "app-chip", dir: "auto", text: s })),
-        x.plan ? el("span", { class: "app-chip plan", dir: "auto", text: x.plan }) : null) : null;
-      const card = el("li", { class: "app" + (fresh ? " is-new" : "") },
-        el("div", { class: "app-top" },
-          el("div", { class: "app-title" },
-            el("b", { dir: "auto", text: d.businessName || "–" }),
-            d.businessType ? chip("info", APP_TYPES[d.businessType] || d.businessType) : null,
-            chip(x.quick ? "warning" : "good", x.quick ? "طلب سريع: عايز مكالمة" : "طلب كامل"),
-            fresh ? chip("critical", "جديد") : null),
-          el("span", { class: "app-when" }, el("bdi", { text: w ? `${w.getDate()} ${MONTHS[w.getMonth()]} ${w.getFullYear()}` : "–" }), w ? " · " : null, w ? el("bdi", { dir: "ltr", text: time(w) }) : null)),
-        contact, chips,
-        x.msg ? el("p", { class: "app-msg", dir: "auto", text: x.msg }) : null,
-        el("div", { class: "app-meta" },
-          d.location ? el("span", null, "المكان: ", el("bdi", { text: d.location })) : null,
-          d.page ? el("span", null, "من صفحة ", el("span", { dir: "ltr", text: d.page })) : null));
-      card._text = [d.businessName, d.contactPerson, d.phone, d.email, d.location, d.description].join(" ").toLowerCase();
-      card._kind = x.quick ? "quick" : "full";
-      card._new = fresh;
-      return card;
-    });
-    // filters: all / new / full / quick, and a search over the name, person, phone, email, place and message
-    const nNew = items.filter((i) => i._new).length, nQuick = items.filter((i) => i._kind === "quick").length;
-    const kinds = [["all", "الكل", items.length], nNew ? ["new", "جديد", nNew] : null, ["full", "كامل", items.length - nQuick], ["quick", "سريع", nQuick]].filter(Boolean);
-    let kind = "all", q = "";
-    const list = el("ul", { class: "apps" }, items);
-    const none = el("p", { class: "empty", hidden: true, text: "مفيش طلبات بالشكل ده." });
-    const apply = () => {
-      let shown = 0;
-      for (const i of items) {
-        const ok = (kind === "all" || (kind === "new" ? i._new : i._kind === kind)) && (!q || i._text.includes(q));
-        i.hidden = !ok; if (ok) shown++;
-      }
-      none.hidden = shown > 0;
-    };
-    const btns = kinds.map(([k, label, n]) => el("button", { type: "button", "aria-pressed": k === kind ? "true" : "false",
-      onclick: (e) => { kind = k; btns.forEach((b) => b.setAttribute("aria-pressed", b === e.currentTarget ? "true" : "false")); apply(); } }, label + " ", el("span", { class: "n", text: num(n) })));
-    const search = el("input", { type: "search", class: "app-search", placeholder: "دوّر باسم أو تليفون أو إيميل…", "aria-label": "دوّر في الطلبات",
-      oninput: (e) => { q = e.target.value.trim().toLowerCase(); apply(); } });
-    return el("div", null, el("div", { class: "app-filters" }, el("div", { class: "app-kinds", role: "group", "aria-label": "نوع الطلب" }, btns), search), list, none);
+  /* ---------- 5. partner applications: on our own server since December 2026 ---------- */
+  function renderApplications() {
+    $("#applications").replaceChildren(head("applications", "طلبات الشراكة", "من فورم Foodidu Business (الكامل والسريع)."),
+      el("p", null, el("a", { class: "dash-btn", href: "https://app.foodidu.com/website/requests", target: "_blank", rel: "noopener", text: "افتح الطلبات في لوحة التحكم الجديدة" })));
   }
 
   /* ---------- 5b. Microsoft Clarity: visitor behaviour from its Data Export API ----------
@@ -726,8 +619,7 @@
     const links = [
       ["Google Search Console", "الظهور في جوجل والفهرسة", "https://search.google.com/search-console?resource_id=" + encodeURIComponent(D.gsc.site)],
       ["Google Analytics", "كل تقارير الزوار", "https://analytics.google.com/"],
-      ["Firebase", "الاستضافة والدومينات", `https://console.firebase.google.com/project/${PROJECT}/hosting/sites/${PROJECT}`],
-      ["Firestore", "طلبات الشراكة", `https://console.firebase.google.com/project/${PROJECT}/firestore`],
+      ["لوحة التحكم الجديدة", "المحتوى والتطبيق وطلبات الشراكة", "https://app.foodidu.com/"],
       ["Microsoft Clarity", "تسجيلات الشاشة وخرائط الضغط", CL_URL("dashboard")],
       ["PageSpeed Insights", "سرعة الموقع على الموبايل", "https://pagespeed.web.dev/analysis?url=" + encodeURIComponent(D.site + "/ar/")],
       ["Google Play", "صفحة التطبيق", D.play],
@@ -737,8 +629,7 @@
     const setup = [
       [!!user, "تسجيل الدخول بجوجل في Firebase", "Authentication > Sign-in method > Google > Enable، وبعدين Settings > Authorized domains > Add domain: foodidu.com"],
       [null, "تفعيل واجهات جوجل (مرة واحدة)", null, ["analyticsdata.googleapis.com", "analyticsadmin.googleapis.com", "searchconsole.googleapis.com"]],
-      [null, "خانات تقرير البراندات في Google Analytics", "Admin > Custom definitions: brand, placement, code, sponsored, store, deal, search_term"],
-      [D.appCheck, "حماية App Check", "مفتاح reCAPTCHA v3 للدومين foodidu.com، والـ Secret يتحط في Firebase > App Check، والـ Site key يتحط في static/js/site.js"]
+      [null, "خانات تقرير البراندات في Google Analytics", "Admin > Custom definitions: brand, placement, code, sponsored, store, deal, search_term"]
     ];
     $("#tools").replaceChildren(
       head("tools", "الأدوات", "روابط سريعة، والأدوات اللي على جهازك، وخطوات الإعداد."),
@@ -789,9 +680,9 @@
     loadVisitors().catch((e) => { $("#visitors").classList.remove("dash-loading"); $("#visitors").replaceChildren(head("visitors", "الزوار", ""), apiProblem(e, "ga")); });
     loadGoogle().catch((e) => { $("#google").classList.remove("dash-loading"); $("#google").replaceChildren(head("google", "جوجل", ""), apiProblem(e, "gsc")); });
   }
-  renderOverview(); renderContent(); renderManage(); renderRange(); renderClarity(); renderTools(); renderAuth(); renderGates();
+  renderOverview(); renderContent(); renderManage(); renderRange(); renderClarity(); renderTools(); renderApplications(); renderAuth(); renderGates();
   loadFb().then((f) => f.auth().onAuthStateChanged((u) => {
     user = u; renderAuth(); renderTools();
-    if (u) { loadApplications(); loadLive(); } else renderGates();
+    if (u) loadLive(); else renderGates();
   })).catch(() => {});
 })();

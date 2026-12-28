@@ -40,7 +40,7 @@
 /* Yellow with an ink edge (a solid dark brown button was too heavy); white on the yellow top bar. */
 .dash-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px;
-  border-radius: 999px; border: 2px solid var(--ink); background: var(--sun); color: var(--ink); font: inherit; font-weight: 700; font-size: .9rem; cursor: pointer;
+  border-radius: 999px; border: 2px solid var(--ink); background: var(--sun); color: var(--ink); font: inherit; font-weight: 700; font-size: .9rem; text-decoration: none; cursor: pointer;
   transition: background-color .2s, transform .2s var(--ease);
 }
 .dash-btn:hover { background: var(--sun-2); transform: translateY(-1px); }
