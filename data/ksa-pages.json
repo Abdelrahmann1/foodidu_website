@@ -1,0 +1,1361 @@
+{
+ "_help": "One page for each store of 'shown' and 'apps' in ksa.json (same key): /<slug>/ and /ar/<slug>/. The code, badge, colour, offer and store address come from ksa.json. 'read' is the day the facts were read on the store's or bank's own site; leave out what it does not say. 'cart' [before, after] in SAR only for a code tried in a Saudi cart. 'rows' k: ship, time, returns, pay, fees, where, card, cashback, max, min, until, not. When the code leaves /ksa/ the page stays, says there is no confirmed code and is not indexed. Every slug needs its lowercase 301s in firebase.json.",
+ "text": {
+  "en": {
+   "facts": "Before you order",
+   "factsBank": "The offer in short",
+   "read": "Read on the store's own site on {date}.",
+   "readBank": "Read on Al Rajhi Bank's site on {date}.",
+   "terms": "Offer terms",
+   "checked": "Last checked {date}",
+   "tried": "Worked in our cart on {date}",
+   "untried": "On the store's own site, {date}. We did not try it.",
+   "bank": "For Al Rajhi cards. We did not try it.",
+   "cart": "In our cart",
+   "before": "Before",
+   "after": "After",
+   "saved": "{n} SAR less",
+   "currency": "SAR",
+   "how": "How to use it",
+   "tips": "Get more from the code",
+   "strip": "More Saudi codes",
+   "all": "All Saudi codes",
+   "go": "Shop at {name}",
+   "goBank": "Open the offer",
+   "steps": [
+    [
+     "Copy {code}",
+     "Tap the code above."
+    ],
+    [
+     "Fill your cart",
+     "On the store's Saudi site, in riyals."
+    ],
+    [
+     "Paste it and check",
+     "The total should go down before you pay."
+    ]
+   ],
+   "q1": "What is the {name} promo code in Saudi Arabia?",
+   "a1": "{code}. {offer}",
+   "over": "No confirmed code now",
+   "overP": "The code we had for {name} is no longer confirmed, so we took it down. These Saudi codes are on the site now.",
+   "overTitle": "{name} promo code in Saudi Arabia: none confirmed now",
+   "overDesc": "We have no confirmed {name} promo code for Saudi Arabia at the moment. See the other codes for Saudi stores, each with its conditions.",
+   "k": {
+    "ship": "Delivery",
+    "time": "Arrives in",
+    "returns": "Returns",
+    "pay": "Payment",
+    "fees": "Extra fees",
+    "where": "Works on",
+    "card": "Card",
+    "cashback": "Cashback",
+    "max": "Limit",
+    "min": "Minimum",
+    "until": "Ends",
+    "not": "Not with"
+   }
+  },
+  "ar": {
+   "facts": "قبل أن تطلب",
+   "factsBank": "العرض باختصار",
+   "read": "قرأناها على موقع المتجر يوم {date}.",
+   "readBank": "قرأناها على موقع مصرف الراجحي يوم {date}.",
+   "terms": "شروط العرض",
+   "checked": "آخر فحص {date}",
+   "tried": "عمل في سلتنا يوم {date}",
+   "untried": "من موقع المتجر نفسه، {date}. لم نجرّبه.",
+   "bank": "لبطاقات الراجحي. لم نجرّبه.",
+   "cart": "في سلتنا",
+   "before": "قبل الكود",
+   "after": "بعد الكود",
+   "saved": "أقل بـ{n} ريال",
+   "currency": "ريال",
+   "how": "طريقة الاستخدام",
+   "tips": "استفد أكثر من الكود",
+   "strip": "أكواد سعودية أخرى",
+   "all": "كل أكواد السعودية",
+   "go": "تسوّق من {name}",
+   "goBank": "افتح العرض",
+   "steps": [
+    [
+     "انسخ {code}",
+     "اضغط على الكود في الأعلى."
+    ],
+    [
+     "املأ السلة",
+     "من موقع المتجر السعودي وبالريال."
+    ],
+    [
+     "الصقه وراجع",
+     "يجب أن ينخفض الإجمالي قبل الدفع."
+    ]
+   ],
+   "q1": "ما هو كود خصم {name} في السعودية؟",
+   "a1": "{code}. {offer}",
+   "over": "لا يوجد كود مؤكد الآن",
+   "overP": "كود {name} الذي كان هنا لم يعد مؤكداً فأزلناه. هذه أكواد سعودية موجودة على الموقع الآن.",
+   "overTitle": "كود خصم {name} في السعودية: لا يوجد كود مؤكد الآن",
+   "overDesc": "ليس لدينا كود خصم مؤكد من {name} في السعودية حالياً. شاهد أكواد المتاجر السعودية الأخرى مع شروط كل كود.",
+   "k": {
+    "ship": "التوصيل",
+    "time": "مدة الوصول",
+    "returns": "الإرجاع",
+    "pay": "الدفع",
+    "fees": "رسوم إضافية",
+    "where": "يعمل على",
+    "card": "البطاقة",
+    "cashback": "الكاش باك",
+    "max": "الحد الأقصى",
+    "min": "الحد الأدنى",
+    "until": "ينتهي",
+    "not": "لا يعمل مع"
+   }
+  }
+ },
+ "pages": {
+  "shader": {
+   "slug": "Shader-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    336,
+    302.4
+   ],
+   "h1": {
+    "en": "Shader promo code",
+    "ar": "كود خصم شادر للعبايات"
+   },
+   "title": {
+    "en": "Shader Promo Code KSA: sh10, 10% Off Abayas",
+    "ar": "كود خصم شادر sh10: خصم 10% على العبايات"
+   },
+   "desc": {
+    "en": "Shader promo code sh10 takes 10% off abayas in Saudi Arabia: 336 SAR became 302.40 in our cart. Delivery is free from 200 SAR. See fees and returns.",
+    "ar": "كود خصم شادر sh10 يعطيك 10% على العبايات في السعودية: من 336 إلى 302.40 ريال في سلتنا. التوصيل مجاني من 200 ريال. اعرف الرسوم وشروط الإرجاع."
+   },
+   "about": {
+    "en": "Shader is a Saudi abaya store: plain, coloured, head and travel abayas, with scarves and niqabs. It also has shops in the Kingdom.",
+    "ar": "شادر متجر سعودي للعبايات النسائية: سادة وملونة وعبايات رأس وسفر، مع الطرح والنقابات. وله فروع في المملكة."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "18 SAR, free from 200 SAR",
+     "ar": "18 ريال، ومجاني من 200 ريال"
+    },
+    {
+     "k": "time",
+     "en": "About 3 to 7 days with Aramex",
+     "ar": "3 إلى 7 أيام تقريباً مع أرامكس"
+    },
+    {
+     "k": "returns",
+     "en": "Within 3 days, unused, tag on",
+     "ar": "خلال 3 أيام، غير مستخدمة وببطاقة السعر"
+    },
+    {
+     "k": "fees",
+     "en": "Cash on delivery: 15 SAR",
+     "ar": "الدفع عند الاستلام: 15 ريال"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "bag",
+     "title": {
+      "en": "Reach 200 SAR",
+      "ar": "اطلب بـ200 ريال أو أكثر"
+     },
+     "text": {
+      "en": "Delivery becomes free, 18 SAR less.",
+      "ar": "يصبح التوصيل مجانياً وتوفّر 18 ريال."
+     }
+    },
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Pay online",
+      "ar": "ادفع أونلاين"
+     },
+     "text": {
+      "en": "You skip the 15 SAR cash on delivery fee.",
+      "ar": "فلا تدفع رسوم الاستلام وهي 15 ريال."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Try it on the same day",
+      "ar": "جرّب العباية يوم وصولها"
+     },
+     "text": {
+      "en": "The return window is only 3 days.",
+      "ar": "مدة الإرجاع 3 أيام فقط."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Does the Shader code sh40 work?",
+      "ar": "هل يعمل كود شادر sh40؟"
+     },
+     "a": {
+      "en": "The store lists sh40 for 40% off a first order, but its website refused it when we tried it on 27 December 2026 and said it was not available on this platform. We do not know if it works in the app.",
+      "ar": "يعرضه المتجر لخصم 40% على أول طلب، لكن الموقع رفضه عندما جرّبناه يوم 27 ديسمبر 2026 وكتب أنه غير متاح في هذه المنصة. ولا نعرف إن كان يعمل في التطبيق."
+     }
+    },
+    {
+     "q": {
+      "en": "Is sh10 only for a second order?",
+      "ar": "هل كود sh10 للطلب الثاني فقط؟"
+     },
+     "a": {
+      "en": "That is how the store lists it. It still worked for us in a new cart.",
+      "ar": "هكذا يذكره المتجر، لكنه عمل معنا في سلة جديدة."
+     }
+    },
+    {
+     "q": {
+      "en": "Does an exchange cost anything?",
+      "ar": "هل للاستبدال رسوم؟"
+     },
+     "a": {
+      "en": "Returning is free, says the store. If you want a different item in its place, delivery is 18 SAR.",
+      "ar": "يذكر المتجر أن شحن الإرجاع مجاني. وإذا أردت منتجاً مختلفاً بدلاً منه فالشحن 18 ريال."
+     }
+    }
+   ]
+  },
+  "fzah": {
+   "slug": "Fzah-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    384,
+    345.6
+   ],
+   "h1": {
+    "en": "Fzah Abaya promo code",
+    "ar": "كود خصم عبايات فزة"
+   },
+   "title": {
+    "en": "Fzah Abaya Promo Code KSA: D10, 10% Off",
+    "ar": "كود خصم عبايات فزة D10: خصم 10% في السعودية"
+   },
+   "desc": {
+    "en": "Fzah Abaya promo code D10 takes 10% off in Saudi Arabia: 384 SAR became 345.60 in our cart. Abayas are made to order, so check sizes and returns first.",
+    "ar": "كود خصم عبايات فزة D10 يعطيك 10% في السعودية: من 384 إلى 345.60 ريال في سلتنا. العبايات تُفصَّل حسب الطلب، فاعرف مدة التفصيل وشروط الإرجاع أولاً."
+   },
+   "about": {
+    "en": "Fzah is a Saudi store that sews its abayas to order, with black, coloured and winter collections.",
+    "ar": "فزة متجر سعودي يفصّل العبايات حسب الطلب، وعنده تشكيلات سوداء وملونة وشتوية."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "28.80 SAR Aramex, 34.50 SAR Fastlo. The store says D10 brings free delivery",
+     "ar": "أرامكس 28.80 ريال، فاستلو 34.50 ريال. ويذكر المتجر أن D10 معه شحن مجاني"
+    },
+    {
+     "k": "time",
+     "en": "2 to 7 working days to sew, then 1 to 7 days to deliver",
+     "ar": "2 إلى 7 أيام عمل للتفصيل، ثم 1 إلى 7 أيام للتوصيل"
+    },
+    {
+     "k": "returns",
+     "en": "Only for a fault or a mistake, told within 24 hours",
+     "ar": "للعيب أو الخطأ فقط، وتبلّغ خلال 24 ساعة"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "info",
+     "title": {
+      "en": "Measure before you order",
+      "ar": "قِس قبل أن تطلب"
+     },
+     "text": {
+      "en": "A wrong size is not taken back. The store can change the length by one inch.",
+      "ar": "المقاس الخطأ لا يُرجع. ويمكن تعديل الطول إنشاً واحداً."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Order early for an occasion",
+      "ar": "اطلب مبكراً للمناسبات"
+     },
+     "text": {
+      "en": "In sale seasons sewing can take 17 working days.",
+      "ar": "في مواسم العروض قد يصل التفصيل إلى 17 يوم عمل."
+     }
+    },
+    {
+     "icon": "store",
+     "title": {
+      "en": "Look at the delivery line",
+      "ar": "راجع سطر الشحن"
+     },
+     "text": {
+      "en": "It should be zero once D10 is in.",
+      "ar": "يُفترض أن يصبح مجانياً بعد إضافة D10."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "When does the Fzah code D10 end?",
+      "ar": "متى ينتهي كود فزة D10؟"
+     },
+     "a": {
+      "en": "The store says it is for a limited time and gives no date.",
+      "ar": "يذكر المتجر أنه لفترة محدودة دون تحديد تاريخ."
+     }
+    },
+    {
+     "q": {
+      "en": "Can I change my Fzah order after paying?",
+      "ar": "هل أستطيع تعديل طلبي من فزة؟"
+     },
+     "a": {
+      "en": "Write to the store within 6 hours of ordering.",
+      "ar": "تواصل مع المتجر خلال 6 ساعات من إتمام الطلب."
+     }
+    }
+   ]
+  },
+  "vanilla": {
+   "slug": "Vanilla-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    169.08,
+    157.25
+   ],
+   "h1": {
+    "en": "Vanilla perfumes promo code",
+    "ar": "كود خصم فانيلا للعطور"
+   },
+   "title": {
+    "en": "Vanilla Perfumes Promo Code KSA: VS7, 7% Off",
+    "ar": "كود خصم فانيلا للعطور VS7: خصم 7% في السعودية"
+   },
+   "desc": {
+    "en": "Vanilla promo code VS7 took 7% off perfume in our Saudi cart, from 169.08 to 157.25 SAR. Delivery is free above 399 SAR. See where to type the code.",
+    "ar": "كود خصم فانيلا VS7 أعطانا 7% على العطور في السعودية: من 169.08 إلى 157.25 ريال. الشحن مجاني فوق 399 ريال. اعرف أين تكتب الكود وتكلفة كل شحن."
+   },
+   "about": {
+    "en": "Vanilla is a Saudi perfume and beauty store: women's, men's, hair and niche perfumes, and samples.",
+    "ar": "فانيلا متجر سعودي للعطور ومستحضرات التجميل: عطور نسائية ورجالية وللشعر ونيش، وعينات."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "11 SAR in Riyadh, 12 to 20 SAR elsewhere, free above 399 SAR",
+     "ar": "11 ريال في الرياض، ومن 12 إلى 20 ريال لغيرها، ومجاني فوق 399 ريال"
+    },
+    {
+     "k": "time",
+     "en": "24 to 36 working hours in Riyadh, 2 to 5 days elsewhere",
+     "ar": "24 إلى 36 ساعة عمل في الرياض، و2 إلى 5 أيام لغيرها"
+    },
+    {
+     "k": "returns",
+     "en": "Within 7 days, sealed. Costs 24 SAR if you changed your mind",
+     "ar": "خلال 7 أيام والمنتج مغلق. وبرسوم 24 ريال إن لم يكن فيه عيب"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "info",
+     "title": {
+      "en": "The code field comes late",
+      "ar": "خانة الكود تظهر متأخرة"
+     },
+     "text": {
+      "en": "It is on the checkout page, not in the cart.",
+      "ar": "ستجدها في صفحة إتمام الطلب، لا في السلة."
+     }
+    },
+    {
+     "icon": "store",
+     "title": {
+      "en": "RedBox lockers cost 12 SAR",
+      "ar": "خزائن ريدبوكس بـ12 ريال"
+     },
+     "text": {
+      "en": "Aramex to your door is 20 SAR.",
+      "ar": "أما أرامكس إلى الباب فبـ20 ريال."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Order before 6 pm",
+      "ar": "اطلب قبل 6 مساءً"
+     },
+     "text": {
+      "en": "Later orders are prepared the next working day.",
+      "ar": "ما بعدها يُجهَّز في يوم العمل التالي."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "How much does the Vanilla code VS7 take off?",
+      "ar": "كم خصم كود فانيلا VS7؟"
+     },
+     "a": {
+      "en": "The store does not write the percentage. In our cart on 27 December 2026 it was 7%.",
+      "ar": "المتجر لا يكتب النسبة. وفي سلتنا يوم 27 ديسمبر 2026 كانت 7%."
+     }
+    },
+    {
+     "q": {
+      "en": "Can I return an opened perfume to Vanilla?",
+      "ar": "هل يمكن إرجاع عطر مفتوح لفانيلا؟"
+     },
+     "a": {
+      "en": "No, unless it is faulty or not what you ordered.",
+      "ar": "لا، إلا إذا كان فيه عيب أو وصلك منتج غير الذي طلبته."
+     }
+    }
+   ]
+  },
+  "sultan-aleasl": {
+   "slug": "Sultan-Aleasl-KSA-PromoCode",
+   "read": "2026-12-28",
+   "cart": [
+    299,
+    284.05
+   ],
+   "h1": {
+    "en": "Sultan Aleasl honey promo code",
+    "ar": "كود خصم سلطان العسل"
+   },
+   "title": {
+    "en": "Sultan Aleasl Promo Code KSA: 5% Off Honey",
+    "ar": "كود خصم سلطان العسل: خصم 5% بكود سعودي"
+   },
+   "desc": {
+    "en": "The Sultan Aleasl promo code سعودي takes 5% more off Saudi honey: 299 SAR became 284.05 in our cart. See how to keep free delivery with the code.",
+    "ar": "كود خصم سلطان العسل هو سعودي، ويعطيك 5% فوق الخصم: من 299 إلى 284.05 ريال في سلتنا. اعرف كيف تحافظ على الشحن المجاني مع الكود وطرق الدفع."
+   },
+   "about": {
+    "en": "Sultan Aleasl sells natural Saudi honey from its own apiaries, and ghee.",
+    "ar": "سلطان العسل متجر سعودي للعسل الطبيعي من مناحله، وعنده سمن بلدي أيضاً."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "Free from 299 SAR",
+     "ar": "مجاني من 299 ريال"
+    },
+    {
+     "k": "time",
+     "en": "Same day to 2 working days in Abha and Riyadh, 3 to 5 elsewhere",
+     "ar": "من نفس اليوم إلى يومي عمل في أبها والرياض، و3 إلى 5 لغيرها"
+    },
+    {
+     "k": "returns",
+     "en": "Within 7 days if it arrives damaged or wrong",
+     "ar": "خلال 7 أيام إذا وصل تالفاً أو مختلفاً"
+    },
+    {
+     "k": "pay",
+     "en": "mada, Visa, Mastercard, Apple Pay, Tabby, Tamara",
+     "ar": "مدى وفيزا وماستركارد وApple Pay وتابي وتمارا"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "bag",
+     "title": {
+      "en": "Fill the cart to 315 SAR",
+      "ar": "اجعل السلة 315 ريالاً"
+     },
+     "text": {
+      "en": "The code brings it to 299.25, still enough for free delivery.",
+      "ar": "بعد الكود تصبح 299.25، فيبقى الشحن مجانياً."
+     }
+    },
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Copy it as it is",
+      "ar": "انسخه كما هو"
+     },
+     "text": {
+      "en": "The code is the Arabic word سعودي.",
+      "ar": "الكود كلمة عربية: سعودي."
+     }
+    },
+    {
+     "icon": "store",
+     "title": {
+      "en": "Cash on delivery",
+      "ar": "الدفع عند الاستلام"
+     },
+     "text": {
+      "en": "Only in Abha and Riyadh.",
+      "ar": "في أبها والرياض فقط."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Does the code work on discounted honey?",
+      "ar": "هل يعمل الكود على العسل المخفّض؟"
+     },
+     "a": {
+      "en": "The store words it as 5% on top of the discount.",
+      "ar": "يصفه المتجر بأنه خصم 5% فوق الخصم."
+     }
+    },
+    {
+     "q": {
+      "en": "What if a jar arrives broken?",
+      "ar": "ماذا لو وصلت العبوة مكسورة؟"
+     },
+     "a": {
+      "en": "Send the store photos within 24 hours of receiving it.",
+      "ar": "أرسل الصور للمتجر خلال 24 ساعة من الاستلام."
+     }
+    }
+   ]
+  },
+  "nice-one": {
+   "slug": "Nice-One-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "Nice One promo code",
+    "ar": "كود خصم نايس ون"
+   },
+   "title": {
+    "en": "Nice One Promo Code KSA: NEW20, 20% First Order",
+    "ar": "كود خصم نايس ون NEW20: خصم 20% على أول طلب"
+   },
+   "desc": {
+    "en": "Nice One promo code NEW20 gives 20% off your first order in Saudi Arabia. It is not for sale items. Delivery is free above 300 SAR. See returns too.",
+    "ar": "كود خصم نايس ون NEW20 يعطيك 20% على أول طلب في السعودية، ولا يشمل المنتجات المخفّضة. الشحن مجاني فوق 300 ريال. اعرف شروط الإرجاع قبل الطلب."
+   },
+   "about": {
+    "en": "Nice One is a Saudi beauty store: makeup, perfume, skincare, lenses, nails and devices.",
+    "ar": "نايس ون متجر سعودي للجمال: مكياج وعطور وعناية وعدسات وأظافر وأجهزة."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "Free above 300 SAR",
+     "ar": "مجاني فوق 300 ريال"
+    },
+    {
+     "k": "time",
+     "en": "Once shipped: 48 hours in Riyadh, up to 8 days elsewhere",
+     "ar": "بعد الشحن: 48 ساعة في الرياض، وحتى 8 أيام لغيرها"
+    },
+    {
+     "k": "returns",
+     "en": "Unopened devices only, for 19 SAR. No makeup, perfume or lenses",
+     "ar": "الأجهزة غير المفتوحة فقط وبـ19 ريال. لا مكياج ولا عطور ولا عدسات"
+    },
+    {
+     "k": "pay",
+     "en": "mada, cards, Apple Pay, Tabby, Tamara",
+     "ar": "مدى والبطاقات وApple Pay وتابي وتمارا"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Pick full-price products",
+      "ar": "اختر منتجات غير مخفّضة"
+     },
+     "text": {
+      "en": "Nice One coupons leave out offers and sale items.",
+      "ar": "قسائم نايس ون لا تشمل العروض والمنتجات المخفّضة."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "One discount at a time",
+      "ar": "خصم واحد في الطلب"
+     },
+     "text": {
+      "en": "No adding a Visa, Apple Pay or Qitaf discount to it.",
+      "ar": "لا يُجمع مع خصم فيزا أو أبل باي أو قطاف."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Check the box at once",
+      "ar": "افحص الطلب فور وصوله"
+     },
+     "text": {
+      "en": "A damaged product goes back within 7 days of buying.",
+      "ar": "المنتج التالف يُرجع خلال 7 أيام من الشراء."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Why did Nice One refuse NEW20?",
+      "ar": "لماذا رفض نايس ون كود NEW20؟"
+     },
+     "a": {
+      "en": "It is for a first order, and coupons there do not apply to offers or sale items.",
+      "ar": "لأنه لأول طلب، ولأن القسائم هناك لا تشمل العروض والمنتجات المخفّضة."
+     }
+    },
+    {
+     "q": {
+      "en": "Is there a Nice One code for old customers?",
+      "ar": "هل يوجد كود نايس ون للعملاء الحاليين؟"
+     },
+     "a": {
+      "en": "We have no confirmed one now.",
+      "ar": "ليس لدينا كود مؤكد لهم حالياً."
+     }
+    }
+   ]
+  },
+  "namshi": {
+   "slug": "Namshi-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "Namshi promo code",
+    "ar": "كود خصم نمشي السعودية"
+   },
+   "title": {
+    "en": "Namshi Promo Code KSA: FIRST, 20% First App Order",
+    "ar": "كود خصم نمشي السعودية FIRST: خصم 20% أول طلب"
+   },
+   "desc": {
+    "en": "Namshi promo code FIRST gives 20% off your first app order in Saudi Arabia. Returns are free within 14 days. See what can lower your refund.",
+    "ar": "كود خصم نمشي FIRST يعطيك 20% على أول طلب من التطبيق في السعودية. الإرجاع مجاني خلال 14 يوماً. اعرف طرق الدفع وما الذي يقلّل المبلغ المسترد."
+   },
+   "about": {
+    "en": "Namshi is an online fashion store for women, men and kids: clothes, shoes, sports, beauty and home.",
+    "ar": "نمشي متجر أزياء أونلاين للنساء والرجال والأطفال: ملابس وأحذية ورياضة وجمال ومنزل."
+   },
+   "rows": [
+    {
+     "k": "where",
+     "en": "The app, first order",
+     "ar": "التطبيق، لأول طلب"
+    },
+    {
+     "k": "returns",
+     "en": "Free within 14 days, all tags on",
+     "ar": "مجاني خلال 14 يوماً بكل البطاقات الأصلية"
+    },
+    {
+     "k": "pay",
+     "en": "Cards, Tabby, Tamara, cash on delivery",
+     "ar": "البطاقات وتابي وتمارا وعند الاستلام"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "bag",
+     "title": {
+      "en": "Order from the app",
+      "ar": "اطلب من التطبيق"
+     },
+     "text": {
+      "en": "Namshi words the code for the first app order.",
+      "ar": "نمشي يذكر الكود لأول طلب من التطبيق."
+     }
+    },
+    {
+     "icon": "shield",
+     "title": {
+      "en": "Leave the security loop on",
+      "ar": "لا تنزع قفل الأمان"
+     },
+     "text": {
+      "en": "Without it up to 70% of the price can be held back.",
+      "ar": "بدونه قد يُخصم حتى 70% من السعر عند الإرجاع."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "Paid cash?",
+      "ar": "دفعت عند الاستلام؟"
+     },
+     "text": {
+      "en": "The refund goes to your Namshi wallet.",
+      "ar": "يعود المبلغ إلى محفظة نمشي."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Does the Namshi code FIRST work on the website?",
+      "ar": "هل يعمل كود نمشي FIRST على الموقع؟"
+     },
+     "a": {
+      "en": "Namshi says it is for the first order in the app. We did not try it.",
+      "ar": "يذكر نمشي أنه لأول طلب من التطبيق. ولم نجرّبه."
+     }
+    },
+    {
+     "q": {
+      "en": "Can I return beauty products to Namshi?",
+      "ar": "هل أرجع منتجات الجمال إلى نمشي؟"
+     },
+     "a": {
+      "en": "No. For hygiene reasons beauty products are not taken back.",
+      "ar": "لا. منتجات الجمال لا تُسترجع لأسباب صحية."
+     }
+    }
+   ]
+  },
+  "aivi": {
+   "short": "AIVI",
+   "slug": "AIVI-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "AIVI promo code (6thStreet)",
+    "ar": "كود خصم AIVI (سيكست ستريت)"
+   },
+   "title": {
+    "en": "AIVI (6thStreet) Promo Code KSA: EXTRA10, 10% Off",
+    "ar": "كود خصم سيكست ستريت (AIVI): خصم 10% إضافي"
+   },
+   "desc": {
+    "en": "6thStreet is now AIVI. Its promo code EXTRA10 takes an extra 10% off marked items in Saudi Arabia. See delivery, cash on delivery and return rules.",
+    "ar": "سيكست ستريت (6thStreet) أصبح AIVI. كود الخصم EXTRA10 يعطيك 10% إضافية على المنتجات المعلَّمة في السعودية. اعرف رسوم التوصيل والدفع عند الاستلام."
+   },
+   "about": {
+    "en": "AIVI, called 6thStreet before, sells shoes, clothes, bags and sportswear for women, men and kids.",
+    "ar": "AIVI، وكان اسمه 6thStreet، متجر للأحذية والملابس والشنط والرياضة للنساء والرجال والأطفال."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "9 SAR, free from 100 SAR",
+     "ar": "9 ريال، ومجاني من 100 ريال"
+    },
+    {
+     "k": "fees",
+     "en": "3 SAR platform fee, 30 SAR for cash on delivery",
+     "ar": "3 ريال رسوم منصة، و30 ريال للدفع عند الاستلام"
+    },
+    {
+     "k": "time",
+     "en": "5 to 7 working days in most places",
+     "ar": "5 إلى 7 أيام عمل لأغلب المناطق"
+    },
+    {
+     "k": "returns",
+     "en": "Within 14 days, unused, tags on",
+     "ar": "خلال 14 يوماً، غير مستخدمة وببطاقاتها"
+    },
+    {
+     "k": "pay",
+     "en": "Cards, Apple Pay, Tabby, Tamara, cash on delivery",
+     "ar": "البطاقات وApple Pay وتابي وتمارا وعند الاستلام"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Look for EXTRA10",
+      "ar": "ابحث عن EXTRA10"
+     },
+     "text": {
+      "en": "The site showed it above Puma and Nike items.",
+      "ar": "كان ظاهراً على الموقع فوق منتجات بوما ونايكي."
+     }
+    },
+    {
+     "icon": "bag",
+     "title": {
+      "en": "Pay by card",
+      "ar": "ادفع بالبطاقة"
+     },
+     "text": {
+      "en": "Cash on delivery adds 30 SAR.",
+      "ar": "الدفع عند الاستلام يزيد 30 ريالاً."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "See “International Shipment”?",
+      "ar": "ترى International Shipment؟"
+     },
+     "text": {
+      "en": "It adds a 30 SAR delivery fee.",
+      "ar": "هذه العلامة تعني رسوم شحن دولي 30 ريالاً."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Is AIVI the same as 6thStreet?",
+      "ar": "هل AIVI هو سيكست ستريت؟"
+     },
+     "a": {
+      "en": "Yes. The site itself writes “AIVI (ex 6thStreet)”.",
+      "ar": "نعم. الموقع نفسه يكتب أنه 6thStreet سابقاً."
+     }
+    },
+    {
+     "q": {
+      "en": "Can I exchange an item I bought with an offer?",
+      "ar": "هل أستبدل منتجاً اشتريته بعرض؟"
+     },
+     "a": {
+      "en": "AIVI says products bought under a promotion cannot be exchanged.",
+      "ar": "يذكر AIVI أن المنتجات المشتراة ضمن عرض لا تُستبدل."
+     }
+    }
+   ]
+  },
+  "eyewa": {
+   "slug": "Eyewa-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "eyewa promo code",
+    "ar": "كود خصم إيوا للنظارات"
+   },
+   "title": {
+    "en": "eyewa Promo Code KSA: B1G1, Buy 1 Get 1 Free",
+    "ar": "كود خصم إيوا B1G1: نظارة والثانية مجاناً"
+   },
+   "desc": {
+    "en": "eyewa promo code B1G1 gives you a second pair free on marked glasses in Saudi Arabia. Delivery is free from 149 SAR. See how returns work with the offer.",
+    "ar": "كود خصم إيوا B1G1 يعطيك النظارة الثانية مجاناً على النظارات المعلَّمة في السعودية. التوصيل مجاني من 149 ريال. اعرف كيف يعمل الإرجاع مع العرض."
+   },
+   "about": {
+    "en": "eyewa sells glasses, sunglasses and contact lenses online and in its shops.",
+    "ar": "إيوا (eyewa) متجر للنظارات الطبية والشمسية والعدسات، أونلاين وفي فروعه."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "9 SAR, free from 149 SAR",
+     "ar": "9 ريال، ومجاني من 149 ريال"
+    },
+    {
+     "k": "time",
+     "en": "1 to 2 working days",
+     "ar": "1 إلى 2 يوم عمل"
+    },
+    {
+     "k": "returns",
+     "en": "Within 30 days of the invoice",
+     "ar": "خلال 30 يوماً من تاريخ الفاتورة"
+    },
+    {
+     "k": "pay",
+     "en": "Cards, Tabby, Tamara",
+     "ar": "البطاقات وتابي وتمارا"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Pick two marked pairs",
+      "ar": "اختر نظارتين معلَّمتين"
+     },
+     "text": {
+      "en": "The offer is on items that show “Code: B1G1”.",
+      "ar": "العرض على المنتجات التي يظهر عليها Code: B1G1."
+     }
+    },
+    {
+     "icon": "gift",
+     "title": {
+      "en": "Share the free one",
+      "ar": "اطلب مع شخص آخر"
+     },
+     "text": {
+      "en": "Two people, one order.",
+      "ar": "نظارتان لشخصين في طلب واحد."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "Returning? Send both",
+      "ar": "عند الإرجاع أعد الاثنتين"
+     },
+     "text": {
+      "en": "eyewa does not take one item of the offer alone.",
+      "ar": "إيوا لا تقبل إرجاع قطعة واحدة من العرض."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Does B1G1 work on all eyewa glasses?",
+      "ar": "هل يعمل B1G1 على كل نظارات إيوا؟"
+     },
+     "a": {
+      "en": "Only look for it on products that carry the code on the site.",
+      "ar": "لا تعتمد عليه إلا مع المنتجات التي يظهر عليها الكود في الموقع."
+     }
+    },
+    {
+     "q": {
+      "en": "Can I return contact lenses to eyewa?",
+      "ar": "هل يمكن إرجاع العدسات إلى إيوا؟"
+     },
+     "a": {
+      "en": "Yes, if the boxes are unopened and as you received them.",
+      "ar": "نعم، إذا كانت العلب مغلقة وبحالتها الأصلية."
+     }
+    }
+   ]
+  },
+  "vogacloset": {
+   "slug": "VogaCloset-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "VogaCloset promo code",
+    "ar": "كود خصم فوغا كلوسيت"
+   },
+   "title": {
+    "en": "VogaCloset Promo Code KSA: FIRST, Free Shipping",
+    "ar": "كود خصم فوغا كلوسيت FIRST: شحن مجاني للسعودية"
+   },
+   "desc": {
+    "en": "VogaCloset promo code FIRST gives free shipping to Saudi Arabia, where delivery is 43 SAR per order. See returns, customs and ways to pay.",
+    "ar": "كود خصم فوغا كلوسيت FIRST يعطيك شحناً مجانياً إلى السعودية بدلاً من 43 ريالاً لكل طلب. اعرف شروط الإرجاع والجمارك وطرق الدفع قبل أن تطلب."
+   },
+   "about": {
+    "en": "VogaCloset sells fashion, shoes and bags, and ships from the UK.",
+    "ar": "فوغا كلوسيت متجر للأزياء والأحذية والشنط، ويشحن من بريطانيا."
+   },
+   "rows": [
+    {
+     "k": "ship",
+     "en": "43 SAR per order, any number of items",
+     "ar": "43 ريالاً لكل طلب مهما كان عدد القطع"
+    },
+    {
+     "k": "returns",
+     "en": "Within 14 days, dropped at an SMSA branch",
+     "ar": "خلال 14 يوماً، وتسلّمها لفرع سمسا"
+    },
+    {
+     "k": "pay",
+     "en": "Visa, Mastercard, PayPal, Apple Pay, Tabby, Tamara. Cash below 2,215 SAR",
+     "ar": "فيزا وماستركارد وPayPal وApple Pay وتابي وتمارا. وعند الاستلام تحت 2,215 ريال"
+    }
+   ],
+   "tips": [
+    {
+     "icon": "bag",
+     "title": {
+      "en": "Put it all in one order",
+      "ar": "اجمع مشترياتك في طلب واحد"
+     },
+     "text": {
+      "en": "Delivery is charged per order, not per item.",
+      "ar": "الشحن يُحسب على الطلب لا على القطعة."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "Choose sizes with care",
+      "ar": "اختر المقاس بعناية"
+     },
+     "text": {
+      "en": "There is no exchange, and paid shipping is not refunded.",
+      "ar": "لا يوجد استبدال، والشحن المدفوع لا يُسترد."
+     }
+    },
+    {
+     "icon": "tag",
+     "title": {
+      "en": "VAT is in the price",
+      "ar": "الضريبة ضمن السعر"
+     },
+     "text": {
+      "en": "Any customs on a large order show at checkout.",
+      "ar": "وجمارك الطلبات الكبيرة إن وُجدت تظهر عند الدفع."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "What can I not return to VogaCloset?",
+      "ar": "ما الذي لا يُرجع إلى فوغا كلوسيت؟"
+     },
+     "a": {
+      "en": "Beauty products, lingerie, swimwear and earrings.",
+      "ar": "منتجات الجمال والملابس الداخلية وملابس السباحة والأقراط."
+     }
+    },
+    {
+     "q": {
+      "en": "How do I get my money back if I paid cash?",
+      "ar": "كيف أسترد المبلغ إذا دفعت عند الاستلام؟"
+     },
+     "a": {
+      "en": "As store credit, or a coupon if you ordered without an account.",
+      "ar": "كرصيد في المتجر، أو كوبون إذا طلبت بدون حساب."
+     }
+    }
+   ]
+  },
+  "hungerstation": {
+   "slug": "HungerStation-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "HungerStation promo code",
+    "ar": "كود خصم هنقرستيشن"
+   },
+   "title": {
+    "en": "HungerStation Code ARBPlus: Up to 15% Cashback",
+    "ar": "كود خصم هنقرستيشن ARBPlus: كاش باك حتى 15%"
+   },
+   "desc": {
+    "en": "HungerStation code ARBPlus is for Al Rajhi Cashback Plus Signature cards: up to 15% cashback until 31 December 2026. See the limits before you order.",
+    "ar": "كود هنقرستيشن ARBPlus لحاملي بطاقة الراجحي كاش باك بلس سيجنتشر: كاش باك حتى 15% لغاية 31 ديسمبر 2026. اعرف الحد الأقصى وشروط العرض قبل الطلب."
+   },
+   "about": {
+    "en": "HungerStation is a Saudi app for food and grocery delivery.",
+    "ar": "هنقرستيشن تطبيق سعودي لتوصيل طلبات المطاعم والبقالة."
+   },
+   "rows": [
+    {
+     "k": "card",
+     "en": "Al Rajhi Cashback Plus Signature",
+     "ar": "الراجحي كاش باك بلس سيجنتشر"
+    },
+    {
+     "k": "cashback",
+     "en": "10% on the card, 5% on food in the HungerStation wallet",
+     "ar": "10% على البطاقة، و5% على المطاعم في محفظة هنقرستيشن"
+    },
+    {
+     "k": "max",
+     "en": "200 SAR a month on the card for delivery apps, 50 SAR per order in the wallet",
+     "ar": "200 ريال شهرياً على البطاقة لتطبيقات التوصيل، و50 ريال لكل طلب في المحفظة"
+    },
+    {
+     "k": "not",
+     "en": "The 5% does not count with Apple Pay and other digital wallets",
+     "ar": "لا تُحسب الـ5% مع Apple Pay والمحافظ الرقمية"
+    },
+    {
+     "k": "until",
+     "en": "31 December 2026",
+     "ar": "31 ديسمبر 2026"
+    }
+   ],
+   "steps": {
+    "en": [
+     [
+      "Open the app",
+      "Choose the code ARBPlus in HungerStation."
+     ],
+     [
+      "Pay with the card itself",
+      "Not through Apple Pay."
+     ],
+     [
+      "Get the cashback",
+      "Part on the card, part in the app wallet."
+     ]
+    ],
+    "ar": [
+     [
+      "افتح التطبيق",
+      "واختر كود ARBPlus في هنقرستيشن."
+     ],
+     [
+      "ادفع بالبطاقة مباشرة",
+      "وليس عبر Apple Pay."
+     ],
+     [
+      "استلم الكاش باك",
+      "جزء على البطاقة وجزء في محفظة التطبيق."
+     ]
+    ]
+   },
+   "tips": [
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Spend it in 30 days",
+      "ar": "استخدم الرصيد خلال 30 يوماً"
+     },
+     "text": {
+      "en": "Wallet cashback ends after that.",
+      "ar": "رصيد المحفظة ينتهي بعدها."
+     }
+    },
+    {
+     "icon": "bag",
+     "title": {
+      "en": "Groceries count too",
+      "ar": "البقالة محسوبة أيضاً"
+     },
+     "text": {
+      "en": "The 10% covers groceries and H Market.",
+      "ar": "الـ10% تشمل البقالة وH Market."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Is there a HungerStation code for everyone?",
+      "ar": "هل يوجد كود هنقرستيشن للجميع؟"
+     },
+     "a": {
+      "en": "We have no confirmed one. This code is only for holders of that card.",
+      "ar": "ليس لدينا كود مؤكد للجميع. هذا الكود لحاملي هذه البطاقة فقط."
+     }
+    }
+   ]
+  },
+  "qatar-airways": {
+   "slug": "Qatar-Airways-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "Qatar Airways promo code",
+    "ar": "كود خصم القطرية من السعودية"
+   },
+   "title": {
+    "en": "Qatar Airways Promo Code KSA: ARG15, Up to 15% Off",
+    "ar": "كود خصم الخطوط القطرية ARG15: حتى 15% بالراجحي"
+   },
+   "desc": {
+    "en": "Qatar Airways promo code ARG15 gives Al Rajhi card holders up to 15% off the base fare on flights from Saudi Arabia, until 31 March 2027.",
+    "ar": "كود خصم الخطوط القطرية ARG15 يعطي حاملي بطاقات الراجحي حتى 15% من السعر الأساسي للرحلات من السعودية لغاية 31 مارس 2027. اعرف متى تكتبه."
+   },
+   "about": {
+    "en": "The offer is for flights that leave from Saudi Arabia to any Qatar Airways destination, in economy, business and first class.",
+    "ar": "العرض للرحلات المغادرة من السعودية إلى كل وجهات القطرية، في السياحية ورجال الأعمال والأولى."
+   },
+   "rows": [
+    {
+     "k": "card",
+     "en": "All Al Rajhi Bank cards",
+     "ar": "كل بطاقات مصرف الراجحي"
+    },
+    {
+     "k": "where",
+     "en": "qatarairways.com and the app",
+     "ar": "موقع القطرية وتطبيقها"
+    },
+    {
+     "k": "min",
+     "en": "None",
+     "ar": "لا يوجد"
+    },
+    {
+     "k": "not",
+     "en": "Apple Pay, mada Pay, Samsung Pay and other digital wallets",
+     "ar": "Apple Pay وmada Pay وSamsung Pay والمحافظ الرقمية"
+    },
+    {
+     "k": "until",
+     "en": "31 March 2027",
+     "ar": "31 مارس 2027"
+    }
+   ],
+   "steps": {
+    "en": [
+     [
+      "Type ARG15 first",
+      "Before you search for a flight."
+     ],
+     [
+      "Choose the flight",
+      "It has to leave from Saudi Arabia."
+     ],
+     [
+      "Pay with the card itself",
+      "Not through a digital wallet."
+     ]
+    ],
+    "ar": [
+     [
+      "اكتب ARG15 أولاً",
+      "قبل البحث عن الرحلة."
+     ],
+     [
+      "اختر الرحلة",
+      "بشرط أن تغادر من السعودية."
+     ],
+     [
+      "ادفع بالبطاقة مباشرة",
+      "وليس عبر محفظة رقمية."
+     ]
+    ]
+   },
+   "tips": [
+    {
+     "icon": "info",
+     "title": {
+      "en": "It is off the base fare",
+      "ar": "الخصم على السعر الأساسي"
+     },
+     "text": {
+      "en": "Taxes and fees are not part of the 15%.",
+      "ar": "الضرائب والرسوم ليست ضمن الـ15%."
+     }
+    },
+    {
+     "icon": "calendar",
+     "title": {
+      "en": "Watch for airline sales",
+      "ar": "انتبه لعروض القطرية"
+     },
+     "text": {
+      "en": "During a sale the bank code adds 1% more, says the bank.",
+      "ar": "يذكر المصرف أن الكود يعطي 1% إضافية وقت التخفيضات."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Can I use the Qatar Airways code more than once?",
+      "ar": "هل أستخدم كود القطرية أكثر من مرة؟"
+     },
+     "a": {
+      "en": "Yes, the bank says so.",
+      "ar": "نعم، هذا ما يذكره المصرف."
+     }
+    }
+   ]
+  },
+  "makemytrip": {
+   "slug": "MakeMyTrip-KSA-PromoCode",
+   "read": "2026-12-28",
+   "h1": {
+    "en": "MakeMyTrip promo code",
+    "ar": "كود خصم ميك ماي تريب"
+   },
+   "title": {
+    "en": "MakeMyTrip Promo Code KSA: ARBMT, Up to 15% Off",
+    "ar": "كود خصم MakeMyTrip: حتى 15% على الفنادق"
+   },
+   "desc": {
+    "en": "MakeMyTrip promo code ARBMT gives Al Rajhi card holders up to 15% off hotels and 8% off flights until 16 May 2027. See limits and conditions.",
+    "ar": "كود خصم ميك ماي تريب ARBMT يعطي حاملي بطاقات الراجحي حتى 15% على الفنادق و8% على الطيران لغاية 16 مايو 2027. اعرف الحد الأقصى والشروط."
+   },
+   "about": {
+    "en": "MakeMyTrip is a site and app for booking hotels and flights.",
+    "ar": "ميك ماي تريب موقع وتطبيق لحجز الفنادق والطيران."
+   },
+   "rows": [
+    {
+     "k": "card",
+     "en": "Eligible Al Rajhi Bank cards",
+     "ar": "بطاقات مصرف الراجحي المؤهلة"
+    },
+    {
+     "k": "max",
+     "en": "250 on a hotel, 150 on a flight",
+     "ar": "250 للفندق و150 للطيران"
+    },
+    {
+     "k": "min",
+     "en": "None",
+     "ar": "لا يوجد"
+    },
+    {
+     "k": "not",
+     "en": "Pay at hotel, pay later and other codes",
+     "ar": "الدفع في الفندق والدفع لاحقاً والأكواد الأخرى"
+    },
+    {
+     "k": "until",
+     "en": "16 May 2027",
+     "ar": "16 مايو 2027"
+    }
+   ],
+   "steps": {
+    "en": [
+     [
+      "Log in",
+      "The code needs a MakeMyTrip account."
+     ],
+     [
+      "Choose a prepaid booking",
+      "A hotel or a flight."
+     ],
+     [
+      "Type ARBMT at checkout",
+      "And pay with the Al Rajhi card."
+     ]
+    ],
+    "ar": [
+     [
+      "سجّل الدخول",
+      "الكود يحتاج حساباً في MakeMyTrip."
+     ],
+     [
+      "اختر حجزاً مدفوعاً مسبقاً",
+      "فندق أو طيران."
+     ],
+     [
+      "اكتب ARBMT عند الدفع",
+      "وادفع ببطاقة الراجحي."
+     ]
+    ]
+   },
+   "tips": [
+    {
+     "icon": "tag",
+     "title": {
+      "en": "Keep it for a bigger booking",
+      "ar": "وفّره للحجز الأكبر"
+     },
+     "text": {
+      "en": "You get it once for a hotel and once for a flight.",
+      "ar": "لك مرة واحدة للفندق ومرة للطيران."
+     }
+    },
+    {
+     "icon": "info",
+     "title": {
+      "en": "Be sure of your dates",
+      "ar": "تأكد من مواعيدك"
+     },
+     "text": {
+      "en": "If you cancel, the discount is lost.",
+      "ar": "إذا ألغيت الحجز خسرت الخصم."
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "en": "Does ARBMT work on every hotel?",
+      "ar": "هل يعمل ARBMT على كل الفنادق؟"
+     },
+     "a": {
+      "en": "No, only on the hotels, airlines and routes that MakeMyTrip picks.",
+      "ar": "لا، على الفنادق وشركات الطيران والرحلات التي تحددها MakeMyTrip."
+     }
+    }
+   ]
+  }
+ }
+}

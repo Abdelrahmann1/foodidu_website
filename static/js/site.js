@@ -160,6 +160,12 @@
     viewed.forEach(function (el) { seen.observe(el); });
   }
 
+  /* ---------- Saudi code pages: the small bar with the code, once the ticket is out of sight ---------- */
+  var spBar = document.getElementById("sp-bar"), spTickets = document.getElementById("sp-tickets");
+  if (spBar && spTickets && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) { spBar.classList.toggle("on", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(spTickets);
+  }
+
   /* ---------- copy code ---------- */
   function legacyCopy(text) {
     return new Promise(function (resolve, reject) {

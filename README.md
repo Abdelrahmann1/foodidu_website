@@ -129,6 +129,10 @@ Every area and town links to the same list close by (`$nearby` in `tools/build.p
 
 In `brands.json` a store with a code can replace the general texts of its page: `codeSteps` (its three steps), `whyNot` (the answer to "why isn't the code working"), `tips` with `tipsTitle`, `note` and `faq`. `saudi` (`title`, `points`, `btn`) is a short section for shoppers in Saudi Arabia on a page shared with other countries (iHerb, Dr. Nutrition); its button opens the address in `ksa.json`, so it shows only while the store is on `/ksa/`. noon GCC uses them because its code gives cashback, not money off; how the cashback works comes from noon's help page (help.noon.com, "Coupon Cashback: How It Works"), and the tried cart in its FAQ is from 2026-12-27.
 
+### Saudi code pages
+
+Every code page with the Saudi header has one design (`sa_body` in `tools/build.pl`, `.sp-` in `site.css`): the brands of `/ksa/`, and one page for each store and bank code of `shown` and `apps` in `ksa.json`. The words of the latter are in `data/ksa-pages.json` (its `_help` explains the fields); only facts read on the store's or bank's own site, `short` where the name in `ksa.json` is too long for a button, and `cart` only for a code tried in a Saudi cart. When the code leaves `/ksa/` the page stays, says there is no confirmed code and gets `noindex`. `ksaPage` in `brands.json` gives a brand shared with Egypt (iHerb, Dr. Nutrition) a second page for Saudi Arabia, tied to the main one by hreflang. A new address needs its lowercase 301s in `firebase.json`.
+
 ### noon Food page
 
 `/noon-food-offers/` (and Arabic) comes from `data/noon-food.json`: codes and restaurant discounts read on noon Food's own site for a Dubai address, never from a coupon site. A code leaves after its `until` day, codes without one 30 days after `checked`, the restaurant list 14 days after it. To renew: open noon Food, correct the file, set `checked`. noon Food's site does not serve Saudi Arabia (its server answers "unserviceable country: sa", 2026-12-27).

@@ -400,6 +400,182 @@
     },
     {
       "key": "iherb",
+      "ksaPage": {
+        "slug": "iHerb-KSA-PromoCode",
+        "offer": {
+          "en": "10% off for new customers, 5% if you ordered before",
+          "ar": "خصم 10% للعملاء الجدد، و5% إذا سبق لك الطلب"
+        },
+        "terms": {
+          "en": "On eligible products at iHerb Saudi Arabia. Some brands are left out, such as Solgar and CosRx. The discount shows in the cart before you pay.",
+          "ar": "على المنتجات المشمولة في آي هيرب السعودية. بعض العلامات غير مشمولة، مثل Solgar وCosRx. يظهر الخصم في السلة قبل الدفع."
+        },
+        "about": {
+          "en": "iHerb sells vitamins, supplements, natural beauty and healthy food, and has a Saudi site with prices in riyals. It lists SMSA, Aramex and Shipa for standard delivery.",
+          "ar": "آي هيرب (ويكتبه كثيرون ايهيرب) متجر للفيتامينات والمكملات ومنتجات التجميل الطبيعية والأكل الصحي، وله موقع سعودي بأسعار بالريال. ويذكر سمسا وأرامكس وShipa للتوصيل العادي."
+        },
+        "codeSteps": {
+          "en": [
+            [
+              "Choose Saudi Arabia",
+              "Check the country and SAR at the top of iHerb."
+            ],
+            [
+              "Paste FDDU in the cart",
+              "In the promo code box, then apply it."
+            ],
+            [
+              "Look for “Rewards Discount”",
+              "That line shows what the code took off."
+            ]
+          ],
+          "ar": [
+            [
+              "اختر السعودية",
+              "تأكد من الدولة والعملة أعلى موقع آي هيرب."
+            ],
+            [
+              "الصق FDDU في السلة",
+              "في خانة الكود الترويجي، ثم طبّقه."
+            ],
+            [
+              "ابحث عن «Rewards Discount»",
+              "هذا السطر يوضح كم خصم الكود."
+            ]
+          ]
+        },
+        "saudi": {
+          "title": {
+            "en": "What you pay in Saudi Arabia",
+            "ar": "كم تدفع في السعودية؟"
+          },
+          "points": {
+            "en": [
+              [
+                "tag",
+                "The code: 10.47 SAR off 104.74",
+                "In our cart on 28 December 2026, with no account signed in."
+              ],
+              [
+                "store",
+                "Delivery: free over 150 SAR",
+                "Standard delivery costs 30 SAR below that."
+              ],
+              [
+                "info",
+                "Customs service fee: added at checkout",
+                "It was 17.25 SAR in our cart. VAT is already in the price."
+              ]
+            ],
+            "ar": [
+              [
+                "tag",
+                "الكود: خصم 10.47 من 104.74 ريال",
+                "في سلتنا يوم 28 ديسمبر 2026، بدون تسجيل دخول."
+              ],
+              [
+                "store",
+                "التوصيل: مجاني فوق 150 ريال",
+                "وتكلفة التوصيل العادي 30 ريال لأقل من ذلك."
+              ],
+              [
+                "info",
+                "رسوم الخدمة الجمركية: تُضاف عند الدفع",
+                "كانت 17.25 ريال في سلتنا. والضريبة داخل السعر أصلاً."
+              ]
+            ]
+          },
+          "btn": {
+            "en": "Shop on iHerb Saudi Arabia",
+            "ar": "تسوّق من آي هيرب السعودية"
+          }
+        },
+        "tipsTitle": {
+          "en": "When iHerb is cheapest in Saudi Arabia",
+          "ar": "متى يكون آي هيرب أرخص في السعودية؟"
+        },
+        "tips": {
+          "en": [
+            [
+              "bag",
+              "Order over 300 SAR",
+              "On 28 December the Saudi site showed 20% off orders over 300 SAR. Try it and the code, and keep the lower total."
+            ],
+            [
+              "calendar",
+              "During a bank offer",
+              "Al Rajhi cards got 40% in August 2026 and 30% at the end of October, up to 300 SAR. Both are over."
+            ],
+            [
+              "store",
+              "Compare before protein",
+              "Dr. Nutrition was cheaper on four sports products we compared, and iHerb on the vitamin."
+            ]
+          ],
+          "ar": [
+            [
+              "bag",
+              "طلب فوق 300 ريال",
+              "يوم 28 ديسمبر عرض الموقع السعودي خصم 20% على الطلبات فوق 300 ريال. جرّبه وجرّب الكود، واختر الأقل."
+            ],
+            [
+              "calendar",
+              "أثناء عروض البنوك",
+              "حصلت بطاقات الراجحي على 40% في أغسطس 2026 و30% في نهاية أكتوبر، حتى 300 ريال. وانتهى العرضان."
+            ],
+            [
+              "store",
+              "قارن قبل شراء البروتين",
+              "كان دكتور نيوترشن أرخص في أربعة منتجات رياضية قارنّاها، وآي هيرب أرخص في الفيتامين."
+            ]
+          ]
+        },
+        "tipsPost": "saudi-supplement-codes",
+        "faq": [
+          {
+            "q": {
+              "en": "Is there an iHerb Al Rajhi code now?",
+              "ar": "هل يوجد كود ايهيرب الراجحي الآن؟"
+            },
+            "a": {
+              "en": "We found none on 28 December 2026. The bank's last iHerb offer we read ended on 31 October 2026, and it could not be combined with another code.",
+              "ar": "لم نجد عرضاً سارياً يوم 28 ديسمبر 2026. آخر عرض قرأناه للبنك على آي هيرب انتهى في 31 أكتوبر 2026، ولم يكن يُجمع مع كود آخر."
+            }
+          },
+          {
+            "q": {
+              "en": "How much can I order from iHerb to Saudi Arabia?",
+              "ar": "كم الكمية المسموحة من آي هيرب إلى السعودية؟"
+            },
+            "a": {
+              "en": "iHerb limits supplements to a three-month supply of each product, for personal use.",
+              "ar": "يحدد آي هيرب المكملات بكمية تكفي ثلاثة أشهر من كل منتج، للاستخدام الشخصي."
+            }
+          },
+          {
+            "q": {
+              "en": "Can I return an iHerb order from Saudi Arabia?",
+              "ar": "هل يمكن إرجاع طلب آي هيرب من السعودية؟"
+            },
+            "a": {
+              "en": "Yes, for most products, if you ask within 30 days of delivery. iHerb sends no prepaid label for international orders, so you may pay for the return.",
+              "ar": "نعم لمعظم المنتجات، إذا طلبت ذلك خلال 30 يوماً من الاستلام. لا يرسل آي هيرب بوليصة مدفوعة للطلبات الدولية، فقد تدفع تكلفة الإرجاع."
+            }
+          }
+        ],
+        "seo": {
+          "en": {
+            "title": "iHerb Promo Code KSA: FDDU, Up to 10% Off",
+            "h1": "iHerb promo code Saudi Arabia",
+            "description": "iHerb code FDDU for Saudi Arabia, tried in a riyal cart: 10% for new customers, 5% if you ordered before. Delivery, customs fee and return rules. Copy the code."
+          },
+          "ar": {
+            "title": "كود خصم ايهيرب السعودية FDDU: خصم حتى 10%",
+            "h1": "كود خصم ايهيرب السعودية",
+            "description": "كود اي هيرب السعودية FDDU مجرّب في سلة بالريال: 10% للعملاء الجدد و5% لمن سبق له الطلب. مع التوصيل المجاني والرسوم الجمركية والإرجاع. انسخ الكود."
+          }
+        }
+      },
       "slug": "iHerb-PromoCode",
       "name": { "en": "iHerb", "ar": "آي هيرب" },
       "logo": "iherb.webp",
@@ -529,6 +705,182 @@
     },
     {
       "key": "dr-nutrition",
+      "ksaPage": {
+        "slug": "Dr-Nutrition-KSA-PromoCode",
+        "offer": {
+          "en": "5% off full-price products",
+          "ar": "خصم 5% على المنتجات غير المخفّضة"
+        },
+        "terms": {
+          "en": "On full-price products only, on the Saudi Dr. Nutrition website and app. A product with a crossed-out price gets nothing more off.",
+          "ar": "على المنتجات غير المخفّضة فقط، من موقع وتطبيق دكتور نيوترشن في السعودية. المنتج الذي عليه سعر مشطوب لا يُخصم منه أكثر."
+        },
+        "about": {
+          "en": "Dr. Nutrition sells sports nutrition, vitamins and healthy food, and has a Saudi site with prices in riyals. It carries its own brands next to names such as Optimum Nutrition, MuscleTech and Applied Nutrition.",
+          "ar": "دكتور نيوترشن متجر للمكملات الرياضية والفيتامينات والأكل الصحي، وله موقع سعودي بأسعار بالريال. ويبيع علامات مثل Optimum Nutrition وMuscleTech وApplied Nutrition."
+        },
+        "codeSteps": {
+          "en": [
+            [
+              "Open the Saudi site",
+              "Prices should show in SAR."
+            ],
+            [
+              "Pick a full-price product",
+              "No crossed-out price next to it."
+            ],
+            [
+              "Paste SS28 in the cart",
+              "Check that the total went down before you pay."
+            ]
+          ],
+          "ar": [
+            [
+              "افتح الموقع السعودي",
+              "يجب أن تظهر الأسعار بالريال."
+            ],
+            [
+              "اختر منتجاً غير مخفّض",
+              "أي بدون سعر مشطوب بجانبه."
+            ],
+            [
+              "الصق SS28 في السلة",
+              "وتأكد أن الإجمالي انخفض قبل الدفع."
+            ]
+          ]
+        },
+        "saudi": {
+          "title": {
+            "en": "What you pay in Saudi Arabia",
+            "ar": "كم تدفع في السعودية؟"
+          },
+          "points": {
+            "en": [
+              [
+                "tag",
+                "The code: 8.18 SAR off 163.48",
+                "On a full-price protein, tried on 27 December 2026."
+              ],
+              [
+                "store",
+                "Delivery: shown at checkout",
+                "It depends on your city. Some products carry a free delivery label."
+              ],
+              [
+                "info",
+                "Payment: card, Apple Pay, Tabby or Tamara",
+                "Tabby and Tamara open above a certain amount."
+              ]
+            ],
+            "ar": [
+              [
+                "tag",
+                "الكود: خصم 8.18 من 163.48 ريال",
+                "على بروتين غير مخفّض، جرّبناه يوم 27 ديسمبر 2026."
+              ],
+              [
+                "store",
+                "التوصيل: يظهر عند الدفع",
+                "يختلف حسب مدينتك. وبعض المنتجات عليها علامة توصيل مجاني."
+              ],
+              [
+                "info",
+                "الدفع: بطاقة أو Apple Pay أو تابي أو تمارا",
+                "تابي وتمارا متاحان فوق مبلغ معيّن."
+              ]
+            ]
+          },
+          "btn": {
+            "en": "Shop on Dr. Nutrition Saudi Arabia",
+            "ar": "تسوّق من دكتور نيوترشن السعودية"
+          }
+        },
+        "tipsTitle": {
+          "en": "Sale price or code?",
+          "ar": "التخفيض أم الكود؟"
+        },
+        "tips": {
+          "en": [
+            [
+              "tag",
+              "Look for the sale first",
+              "Many products are on sale already, often by far more than 5%. Creatine powder was 94.23 SAR in place of 133.51 on 28 December 2026."
+            ],
+            [
+              "bag",
+              "Keep the code for the rest",
+              "SS28 is for what is not on sale, and it works on proteins and vitamins alike."
+            ],
+            [
+              "store",
+              "Check vitamins elsewhere too",
+              "A NOW vitamin D3 and K2 was 123.75 SAR here and 38.32 SAR on iHerb that day."
+            ]
+          ],
+          "ar": [
+            [
+              "tag",
+              "ابحث عن التخفيض أولاً",
+              "منتجات كثيرة عليها تخفيض أصلاً، وغالباً أكبر من 5%. كان الكرياتين البودرة بسعر 94.23 بدلاً من 133.51 ريال يوم 28 ديسمبر 2026."
+            ],
+            [
+              "bag",
+              "استخدم الكود لبقية المنتجات",
+              "كود SS28 للمنتجات التي ليس عليها تخفيض، من البروتين والفيتامينات."
+            ],
+            [
+              "store",
+              "قارن أسعار الفيتامينات",
+              "كان فيتامين د3 مع ك2 من NOW بسعر 123.75 ريال هنا و38.32 ريال في آي هيرب في اليوم نفسه."
+            ]
+          ]
+        },
+        "tipsPost": "saudi-supplement-codes",
+        "faq": [
+          {
+            "q": {
+              "en": "Is there a Dr Nutrition first order code in Saudi Arabia?",
+              "ar": "هل يوجد كود خصم دكتور نيوترشن أول طلب في السعودية؟"
+            },
+            "a": {
+              "en": "We have no separate one. The conditions we have for SS28 do not ask for a first order.",
+              "ar": "ليس لدينا كود خاص بأول طلب. والشروط التي لدينا لكود SS28 لا تشترط أن يكون أول طلب."
+            }
+          },
+          {
+            "q": {
+              "en": "Are there customs fees on a Dr Nutrition order to Saudi Arabia?",
+              "ar": "هل توجد جمارك على طلب دكتور نيوترشن في السعودية؟"
+            },
+            "a": {
+              "en": "There may be. The store says that customs and clearance fees outside the UAE are paid by the customer. Ask its customer service before a large order.",
+              "ar": "ربما. يذكر المتجر أن رسوم الجمارك والتخليص خارج الإمارات يدفعها العميل. اسأل خدمة العملاء قبل طلب كبير."
+            }
+          },
+          {
+            "q": {
+              "en": "How long do I have to return a Dr Nutrition order?",
+              "ar": "ما مدة إرجاع طلب دكتور نيوترشن؟"
+            },
+            "a": {
+              "en": "48 hours from delivery to return it, or 5 days to exchange it. The pack must be unopened and you need the receipt.",
+              "ar": "48 ساعة من الاستلام للإرجاع، أو 5 أيام للاستبدال، بشرط أن تكون العبوة غير مفتوحة ومعها الإيصال."
+            }
+          }
+        ],
+        "seo": {
+          "en": {
+            "title": "Dr Nutrition Promo Code KSA: SS28, 5% Off",
+            "h1": "Dr Nutrition promo code Saudi Arabia",
+            "description": "Dr Nutrition code SS28 for Saudi Arabia: 5% off full-price protein and vitamins, tried in a riyal cart. Delivery, Tabby and Tamara, customs and returns. Copy it."
+          },
+          "ar": {
+            "title": "كود خصم دكتور نيوترشن السعودية SS28: خصم 5%",
+            "h1": "كود خصم دكتور نيوترشن السعودية",
+            "description": "كوبون خصم دكتور نيوترشن السعودية SS28: خصم 5% على البروتين والفيتامينات غير المخفّضة، مجرّب في سلة بالريال. مع التوصيل وتابي وتمارا والإرجاع. انسخ الكود."
+          }
+        }
+      },
       "slug": "Dr-Nutrition-PromoCode",
       "name": { "en": "Dr. Nutrition", "ar": "دكتور نيوترشن" },
       "logo": "dr-nutrition.webp",
