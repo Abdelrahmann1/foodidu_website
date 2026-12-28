@@ -2832,6 +2832,13 @@ HTML
     my $tips = $b->{tips} && !$over ? '<section aria-labelledby="tips-title"><h2 id="tips-title">' . ($b->{tipsTitle} ? esc($b->{tipsTitle}{$l}) : Te($l, 'b_tips', name => $name)) . '</h2><ul class="tips">'
       . join('', map { '<li><span class="pick-ic">' . icon($_->[0]) . '</span><div><b>' . esc($_->[1]) . '</b><span>' . esc($_->[2]) . '</span></div></li>' } @{ $b->{tips}{$l} }) . '</ul>'
       . ($tp ? '<p class="dd-more"><a href="' . post_url($tp, $l) . '">' . esc($tp->{h1}{$l}) . ' ' . icon('arrow', 'flip') . '</a></p>' : '') . '</section>' : '';
+    # saudi {title, points {en, ar: [[icon, title, text]]}, btn}: what a shopper in Saudi Arabia needs, on a page shared with other countries;
+    # the button opens the store's Saudi address (ksa.json "url"), so the section shows only while the code is on /ksa/
+    my ($sk) = $b->{saudi} && !$over ? grep { $_->{key} eq $b->{key} } @KSA : ();
+    my $saudi = $sk ? '<section aria-labelledby="saudi-title"><h2 id="saudi-title">' . esc($b->{saudi}{title}{$l}) . '</h2><ul class="tips">'
+      . join('', map { '<li><span class="pick-ic">' . icon($_->[0]) . '</span><div><b>' . esc($_->[1]) . '</b><span>' . esc($_->[2]) . '</span></div></li>' } @{ $b->{saudi}{points}{$l} }) . '</ul>'
+      . '<p class="saudi-go"><a class="btn btn-leaf" href="' . esc(ref $sk->{url} ? $sk->{url}{$l} : $sk->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}">} . esc($b->{saudi}{btn}{$l}) . ' ' . icon('external') . '</a>'
+      . '<a href="' . path_for($l, '/ksa/') . '">' . esc($KSA->{text}{$l}{nav}) . ' ' . icon('arrow', 'flip') . '</a></p></section>' : '';
     my @cat = grep { $_->{category} eq $b->{category} } @BRANDS;
     my @top = grep { ($_->{priority} // '') ne 'low' } @cat;   # low-priority codes are never the suggested ones
     my ($pos) = grep { $top[$_] eq $b } 0 .. $#top;
@@ -2885,6 +2892,7 @@ STEPS
 <div class="wrap brand-body">
 <article class="prose">
 $seasons
+$saudi
 $tips
 $how<section aria-labelledby="about-title"><h2 id="about-title">@{[ Te($l, 'b_about', name => $name) ]}</h2><p>@{[ esc($b->{about}{$l}) ]}</p></section>
 $bdd

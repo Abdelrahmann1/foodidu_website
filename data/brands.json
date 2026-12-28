@@ -412,7 +412,7 @@
       "url": "",
       "hosts": ["iherb.com"],
       "refParam": "rcode",
-      "lastVerified": "2026-11-18",
+      "lastVerified": "2026-12-28",
       "badge": { "en": ["5%", "off"], "ar": ["5%", "خصم"] },
       "offer": { "en": "5% off eligible products, in every country", "ar": "خصم 5% على المنتجات المشمولة في كل الدول" },
       "terms": { "en": "5% off eligible products on iHerb, in any country iHerb ships to.", "ar": "خصم 5% على المنتجات المشمولة في آي هيرب، في أي دولة يشحن لها." },
@@ -421,14 +421,72 @@
         "en": "iHerb is an online store for vitamins, supplements, natural beauty and healthy food that ships to customers around the world, and Saudi Arabia is one of the top countries for this code. Add FDDU at checkout for 5% off eligible products.",
         "ar": "آي هيرب (iHerb، ويكتبها كثيرون ايهيرب) متجر أونلاين للفيتامينات والمكملات الغذائية ومنتجات التجميل الطبيعية والأكل الصحي، ويشحن للعملاء حول العالم، والسعودية من أكثر الدول استخداماً لهذا الكود. أضف FDDU عند الدفع لتحصل على خصم 5% على المنتجات المشمولة."
       },
+      "saudi": {
+        "title": { "en": "iHerb code in Saudi Arabia", "ar": "كود آي هيرب في السعودية" },
+        "points": {
+          "en": [
+            ["tag", "10% off in our Saudi cart", "On 28 December 2026 FDDU took 10.47 SAR off 104.74 SAR, in a cart with no account signed in. If you have ordered from iHerb before, expect 5%."],
+            ["store", "Free delivery over 150 SAR", "With standard delivery. Under 150 SAR it costs 30 SAR."],
+            ["info", "A customs service fee is added", "VAT is already in the price. The customs service fee was 17.25 SAR in our cart, so look at the total before you pay."]
+          ],
+          "ar": [
+            ["tag", "خصم 10% في سلتنا السعودية", "يوم 28 ديسمبر 2026 خصم FDDU مبلغ 10.47 ريال من 104.74 ريال، في سلة بدون تسجيل دخول. إذا سبق لك الطلب من آي هيرب، فتوقع خصم 5%."],
+            ["store", "توصيل مجاني فوق 150 ريال", "مع التوصيل العادي. وأقل من 150 ريال تكلفته 30 ريال."],
+            ["info", "تُضاف رسوم خدمة جمركية", "الضريبة داخل السعر. رسوم الخدمة الجمركية كانت 17.25 ريال في سلتنا، فراجع الإجمالي قبل الدفع."]
+          ]
+        },
+        "btn": { "en": "Shop on iHerb Saudi Arabia", "ar": "تسوّق من آي هيرب السعودية" }
+      },
+      "tipsTitle": { "en": "How to pay less on iHerb", "ar": "كيف توفّر أكثر من آي هيرب؟" },
+      "tips": {
+        "en": [
+          ["bag", "Put it all in one order", "One order over the free delivery limit is cheaper than two small ones that each pay for delivery."],
+          ["tag", "Compare with iHerb's own offer", "iHerb often shows an offer at the top of its site. Try both and keep the one with the lower total."],
+          ["calendar", "Do not overstock", "In Saudi Arabia, iHerb limits supplements to a three-month supply per product, for personal use."]
+        ],
+        "ar": [
+          ["bag", "اجمع طلبك في مرة واحدة", "طلب واحد فوق حد التوصيل المجاني أوفر من طلبين صغيرين تدفع التوصيل في كل منهما."],
+          ["tag", "قارن بعرض آي هيرب نفسه", "يعرض آي هيرب غالباً عرضاً أعلى موقعه. جرّب الاثنين واختر الأقل في الإجمالي."],
+          ["calendar", "لا تطلب كمية كبيرة", "في السعودية، يحدد آي هيرب المكملات بكمية تكفي ثلاثة أشهر من كل منتج، للاستخدام الشخصي."]
+        ]
+      },
+      "whyNot": {
+        "en": "Some brands are left out, such as Solgar and CosRx. Check that the code is typed as FDDU, then look for the “Rewards Discount” line in the order summary: that is where iHerb shows it.",
+        "ar": "بعض العلامات غير مشمولة، مثل Solgar وCosRx. تأكد أن الكود مكتوب FDDU، ثم ابحث عن سطر الخصم «Rewards Discount» في ملخص الطلب، فهناك يظهر خصم الكود."
+      },
+      "faq": [
+        {
+          "q": { "en": "Is the iHerb code 5% or 10%?", "ar": "هل كود اي هيرب خصم 5% أم 10%؟" },
+          "a": {
+            "en": "Count on 5% on eligible products. In a Saudi cart with no account signed in, we saw 10% on 28 December 2026. Your own discount shows in the cart before you pay.",
+            "ar": "الأساس 5% على المنتجات المشمولة. وفي سلة سعودية بدون تسجيل دخول ظهر لنا خصم 10% يوم 28 ديسمبر 2026. خصمك أنت يظهر في السلة قبل الدفع."
+          }
+        },
+        {
+          "q": { "en": "Does iHerb deliver to Saudi Arabia?", "ar": "هل يوصّل آي هيرب إلى السعودية؟" },
+          "a": {
+            "en": "Yes. iHerb has a Saudi site with prices in riyals. It lists SMSA, Aramex and Shipa for standard delivery, and shows the expected date at checkout.",
+            "ar": "نعم. لآي هيرب موقع سعودي بأسعار بالريال، ويذكر سمسا وأرامكس وShipa للتوصيل العادي، ويظهر لك الموعد المتوقع عند الدفع."
+          }
+        },
+        {
+          "q": { "en": "Can I return an iHerb order?", "ar": "هل يمكن إرجاع طلب آي هيرب؟" },
+          "a": {
+            "en": "iHerb accepts return requests within 30 days of delivery for most products. It does not send a prepaid return label for international orders, so you may pay for the return.",
+            "ar": "يقبل آي هيرب طلبات الإرجاع خلال 30 يوماً من الاستلام لمعظم المنتجات. ولا يرسل بوليصة إرجاع مدفوعة للطلبات الدولية، فقد تدفع تكلفة الإرجاع بنفسك."
+          }
+        }
+      ],
       "seo": {
         "en": {
-          "title": "iHerb Promo Code FDDU: 5% Off | Coupon Code",
-          "description": "iHerb promo code FDDU: 5% off eligible vitamins, supplements and natural beauty products, in Saudi Arabia and every country iHerb ships to. Copy the code."
+          "title": "iHerb Promo Code FDDU: Up to 10% Off in Saudi Arabia",
+          "h1": "iHerb promo code",
+          "description": "iHerb code FDDU: 5% off eligible vitamins and supplements, and 10% in our Saudi cart. Delivery and customs fees in Saudi Arabia, tips and answers. Copy the code."
         },
         "ar": {
-          "title": "كود خصم ايهيرب FDDU | كوبون آي هيرب 5% في السعودية",
-          "description": "كود خصم ايهيرب (آي هيرب) FDDU: خصم 5% على الفيتامينات والمكملات ومنتجات التجميل الطبيعية المشمولة، في السعودية وكل الدول. انسخ الكود واستخدمه عند الدفع."
+          "title": "كود خصم ايهيرب FDDU | كود اي هيرب السعودية حتى 10%",
+          "h1": "كود خصم ايهيرب (آي هيرب)",
+          "description": "كود اي هيرب FDDU: خصم 5% على الفيتامينات والمكملات المشمولة، و10% في سلة سعودية جرّبناها. مع رسوم التوصيل والجمارك في السعودية. انسخ كوبون ايهيرب."
         }
       }
     },
@@ -482,7 +540,7 @@
       "featured": false,
       "priority": "top",
       "url": "https://drnutrition.com/",
-      "lastVerified": "2026-10-22",
+      "lastVerified": "2026-12-27",
       "badge": { "en": ["5%", "off"], "ar": ["5%", "خصم"] },
       "offer": { "en": "5% off full-price products", "ar": "خصم 5% على المنتجات غير المخفّضة" },
       "terms": {
@@ -494,14 +552,72 @@
         "en": "Dr. Nutrition (also written Dr Nutrition) is one of the largest nutrition stores in the Middle East, specialising in sports nutrition supplements, natural products and diet plans. It has more than 200 branches in 10 countries, including Egypt, the UAE and Saudi Arabia, and sells more than 250 international brands. Use SS28 for 5% off full-price products.",
         "ar": "دكتور نيوترشن (Dr Nutrition) من أكبر متاجر التغذية في الشرق الأوسط، متخصص في مكملات التغذية الرياضية والمنتجات الطبيعية وأنظمة الغذاء. له أكثر من 200 فرع في 10 دول منها مصر والإمارات والسعودية، ويبيع أكثر من 250 علامة تجارية عالمية. استخدم كود SS28 لخصم 5% على المنتجات غير المخفّضة."
       },
+      "saudi": {
+        "title": { "en": "Dr. Nutrition code in Saudi Arabia", "ar": "كود دكتور نيوترشن في السعودية" },
+        "points": {
+          "en": [
+            ["tag", "Tried in a Saudi cart", "On 27 December 2026 SS28 took 8.18 SAR off a full-price protein at 163.48 SAR: 5%."],
+            ["info", "Pay by card, Apple Pay, Tabby or Tamara", "The Saudi site shows all four. Tabby and Tamara open above a certain amount."],
+            ["store", "Delivery cost shows at checkout", "It depends on your city and the courier. Look for the free delivery label on the product's page."]
+          ],
+          "ar": [
+            ["tag", "مجرّب في سلة سعودية", "يوم 27 ديسمبر 2026 خصم SS28 مبلغ 8.18 ريال من بروتين غير مخفّض سعره 163.48 ريال، أي 5%."],
+            ["info", "بطاقة أو Apple Pay أو تابي أو تمارا", "يعرض الموقع السعودي الطرق الأربع. وتابي وتمارا متاحان فوق مبلغ معيّن."],
+            ["store", "تكلفة التوصيل تظهر عند الدفع", "تختلف حسب مدينتك وشركة الشحن. ابحث عن علامة التوصيل المجاني في صفحة المنتج."]
+          ]
+        },
+        "btn": { "en": "Shop on Dr. Nutrition Saudi Arabia", "ar": "تسوّق من دكتور نيوترشن السعودية" }
+      },
+      "tipsTitle": { "en": "How to pay less at Dr. Nutrition", "ar": "كيف توفّر أكثر من دكتور نيوترشن؟" },
+      "tips": {
+        "en": [
+          ["tag", "Use the code on full-price products", "A product with a crossed-out price is already on sale, and SS28 takes nothing more off it."],
+          ["bag", "Compare with the ready bundles", "The store sells sets at a lower price than their parts. Compare the set with single products plus the code."],
+          ["shield", "Check before you open the pack", "Returns are accepted within 48 hours of delivery and exchanges within 5 days, only if the product is unopened."]
+        ],
+        "ar": [
+          ["tag", "استخدم الكود على المنتجات غير المخفّضة", "المنتج الذي عليه سعر مشطوب مخفّض أصلاً، ولا يخصم SS28 منه أكثر."],
+          ["bag", "قارن بالمجموعات الجاهزة", "يبيع المتجر مجموعات بسعر أقل من منتجاتها منفصلة. قارنها بشراء المنتجات وحدها مع الكود."],
+          ["shield", "راجع المنتج قبل فتحه", "الإرجاع خلال 48 ساعة من الاستلام والاستبدال خلال 5 أيام، بشرط أن يكون المنتج غير مفتوح."]
+        ]
+      },
+      "whyNot": {
+        "en": "The usual reason is a product already on sale: SS28 works on full-price products only. Check too that the code is typed as SS28, then look for the discount in the cart.",
+        "ar": "السبب المعتاد أن المنتج مخفّض أصلاً: يعمل SS28 على المنتجات غير المخفّضة فقط. تأكد أيضاً أن الكود مكتوب SS28، ثم راجع الخصم في السلة."
+      },
+      "faq": [
+        {
+          "q": { "en": "Is there a Dr Nutrition first order code?", "ar": "هل يوجد كود خصم دكتور نيوترشن أول طلب؟" },
+          "a": {
+            "en": "Foodidu has no separate code for a first order. SS28 gives 5% off full-price products, and the conditions we have for it do not ask for a first order.",
+            "ar": "ليس لدى Foodidu كود خاص بأول طلب. كود SS28 يخصم 5% على المنتجات غير المخفّضة، والشروط التي لدينا لا تشترط أن يكون أول طلب."
+          }
+        },
+        {
+          "q": { "en": "Do I pay customs on a Dr Nutrition order?", "ar": "هل أدفع جمارك على طلب دكتور نيوترشن؟" },
+          "a": {
+            "en": "You may. The store says customs duties and clearance fees outside the UAE are not in its prices and are paid by the customer. Ask its customer service before a large order.",
+            "ar": "ربما. يذكر المتجر أن الجمارك ورسوم التخليص خارج الإمارات ليست ضمن أسعاره ويدفعها العميل. اسأل خدمة العملاء قبل طلب كبير."
+          }
+        },
+        {
+          "q": { "en": "Can I return a Dr Nutrition order?", "ar": "هل يمكن إرجاع طلب دكتور نيوترشن؟" },
+          "a": {
+            "en": "Yes, within 48 hours of delivery, or exchange it within 5 days. The product must be unopened, in its original pack and with the receipt. Return costs may be taken off, and clearance items cannot be exchanged.",
+            "ar": "نعم، خلال 48 ساعة من الاستلام، أو الاستبدال خلال 5 أيام. يجب أن يكون المنتج غير مفتوح وفي عبوته الأصلية ومعه الإيصال. قد تُخصم تكلفة الإرجاع، ومنتجات التصفية لا تُستبدل."
+          }
+        }
+      ],
       "seo": {
         "en": {
-          "title": "Dr Nutrition Promo Code SS28: 5% Off Supplements",
-          "description": "Dr Nutrition promo code SS28, tested by Foodidu: 5% off full-price supplements on the Dr. Nutrition website and app in Saudi Arabia, the UAE, Egypt and more."
+          "title": "Dr Nutrition Promo Code SS28: 5% Off KSA, UAE & Egypt",
+          "h1": "Dr Nutrition promo code",
+          "description": "Dr Nutrition discount code SS28: 5% off full-price supplements, tried in a Saudi cart. Delivery, Tabby and Tamara, customs and returns explained. Copy the code."
         },
         "ar": {
-          "title": "كود خصم دكتور نيوترشن SS28: كوبون 5% على المكملات",
-          "description": "كود خصم دكتور نيوترشن SS28 مُجرَّب من Foodidu: خصم 5% على المكملات غير المخفّضة من موقع وتطبيق Dr Nutrition في السعودية والإمارات ومصر ودول أخرى."
+          "title": "كود خصم دكتور نيوترشن SS28: السعودية والإمارات ومصر",
+          "h1": "كود خصم دكتور نيوترشن",
+          "description": "كوبون خصم دكتور نيوترشن SS28: خصم 5% على المكملات غير المخفّضة، مجرّب في سلة سعودية. مع التوصيل وتابي وتمارا والجمارك والإرجاع. انسخ الكود."
         }
       }
     },

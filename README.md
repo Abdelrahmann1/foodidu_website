@@ -125,7 +125,7 @@ Every area and town links to the same list close by (`$nearby` in `tools/build.p
 
 ### Texts of a store's own (noon GCC)
 
-In `brands.json` a store with a code can replace the general texts of its page: `codeSteps` (its three steps), `whyNot` (the answer to "why isn't the code working"), `tips` with `tipsTitle`, `note` and `faq`. noon GCC uses them because its code gives cashback, not money off; how the cashback works comes from noon's help page (help.noon.com, "Coupon Cashback: How It Works"), and the tried cart in its FAQ is from 2026-12-27.
+In `brands.json` a store with a code can replace the general texts of its page: `codeSteps` (its three steps), `whyNot` (the answer to "why isn't the code working"), `tips` with `tipsTitle`, `note` and `faq`. `saudi` (`title`, `points`, `btn`) is a short section for shoppers in Saudi Arabia on a page shared with other countries (iHerb, Dr. Nutrition); its button opens the address in `ksa.json`, so it shows only while the store is on `/ksa/`. noon GCC uses them because its code gives cashback, not money off; how the cashback works comes from noon's help page (help.noon.com, "Coupon Cashback: How It Works"), and the tried cart in its FAQ is from 2026-12-27.
 
 ### noon Food page
 
