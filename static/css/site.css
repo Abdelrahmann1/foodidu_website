@@ -2036,6 +2036,10 @@ main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height:
 .nf-hero ~ .section-tight .h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
 @media (max-width: 760px) { .nf-deals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1000px) { .ksa-codes { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+.prose ul.post-ksa { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 18px 0 24px; padding: 0; }
+.prose .post-ksa > li { margin: 0; }
+.post-ksa h3 svg { display: inline-block; width: 16px; height: 16px; vertical-align: -1px; }
+@media (max-width: 640px) { .prose ul.post-ksa { grid-template-columns: minmax(0, 1fr); } }
 
 /* the links under the codes page title stay clear of the mascot */
 .codes-links { max-width: 640px; }

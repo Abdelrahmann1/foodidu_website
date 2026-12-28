@@ -433,13 +433,13 @@ window.FoodiduAdmin = (() => {
       else if (!/^https:\/\//.test(h)) errors.push(`${label}: اللينك ${h} لازم يبدأ بـ brand: أو page:/ أو https://`);
     }
     for (const m of s.matchAll(/\{\{(?:code|offer):([a-z0-9-]+)\}\}/g)) if (!findBrand(m[1])) errors.push(`${label}: مفيش كود اسمه ${m[1]}`);
-    for (const m of s.matchAll(/^\[\[codes:\s*([a-z0-9,\s-]+)\]\]\s*$/gm)) for (const k of m[1].split(/[\s,]+/).filter(Boolean)) { links++; if (!findBrand(k)) errors.push(`${label}: مفيش كود اسمه ${k}`); }
+    for (const m of s.matchAll(/^\[\[(?:codes|ksa):\s*([a-z0-9,\s-]+)\]\]\s*$/gm)) for (const k of m[1].split(/[\s,]+/).filter(Boolean)) { links++; if (!findBrand(k)) errors.push(`${label}: مفيش كود اسمه ${k}`); }
     for (const m of s.matchAll(/^\[\[amazon(?::\s*([A-Za-z0-9,\s]+))?\]\]\s*$/gm)) for (const a of (m[1] || "").split(/[\s,]+/).filter(Boolean)) if (!S.data.picks.items.some((x) => x.asin === a.toUpperCase())) errors.push(`${label}: مفيش منتج في اختيارات أمازون بالـ ASIN ده: ${a}`);
     const words = (s.replace(/\[\[(?:codes|amazon)[^\]]*\]\]/g, "").replace(/\{\{[^}]*\}\}/g, "x").replace(/\]\([^)]*\)/g, "]").match(/[\p{L}\p{N}]+/gu) || []).length;
     return { words, sections: (s.match(/^## /gm) || []).length, links, errors };
   }
   const postUses = (p, key) => (p.brands || []).includes(key) || [p.body.ar, p.body.en, ...(p.faq || []).flatMap((q) => [q.a.ar, q.a.en])]
-    .some((s) => new RegExp(`(?:brand:|\\{\\{(?:code|offer):)${key}(?![a-z0-9-])|\\[\\[codes:[^\\]]*(?<![a-z0-9-])${key}(?![a-z0-9-])`).test(s || ""));
+    .some((s) => new RegExp(`(?:brand:|\\{\\{(?:code|offer):)${key}(?![a-z0-9-])|\\[\\[(?:codes|ksa):[^\\]]*(?<![a-z0-9-])${key}(?![a-z0-9-])`).test(s || ""));
   function blogForm(isNew) {
     return {
       slug: text("لينك المقال", { req: true, dir: "ltr", pattern: /^[a-z0-9]+(-[a-z0-9]+)*$/, patternMsg: "حروف إنجليزي صغيرة وأرقام وشَرطة - بس",

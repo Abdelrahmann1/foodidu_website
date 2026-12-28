@@ -2,6 +2,82 @@
   "_help": "Foodidu blog. Edit it from the dashboard (إدارة المحتوى > المدونة). status \"draft\" = built for review but hidden from Google and not linked; \"published\" = in /blog/ and the sitemap, and must pass the quality gate in tools/build.pl (words, ## sections, links to code pages). The body Markdown is described in tools/build.pl.",
   "posts": [
     {
+      "key": "saudi-supplement-codes",
+      "slug": "saudi-supplement-codes",
+      "status": "published",
+      "published": "2026-12-28",
+      "updated": "2026-12-28",
+      "region": "gcc",
+      "brands": [
+        "iherb",
+        "dr-nutrition"
+      ],
+      "seo": {
+        "en": {
+          "title": "Vitamin and Supplement Promo Codes in Saudi Arabia",
+          "description": "iHerb or Dr. Nutrition in Saudi Arabia? Two codes tried in a Saudi cart, five prices compared in riyals, delivery and customs fees, and when banks give 30% to 40%."
+        },
+        "ar": {
+          "title": "كود خصم فيتامينات ومكملات غذائية في السعودية",
+          "description": "آي هيرب أم دكتور نيوترشن؟ كودان مجرّبان في سلة سعودية، ومقارنة أسعار خمسة منتجات بالريال، ورسوم التوصيل والجمارك، ومتى تخصم البنوك 30% و40%."
+        }
+      },
+      "h1": {
+        "en": "Vitamin and supplement codes in Saudi Arabia",
+        "ar": "أكواد خصم الفيتامينات والمكملات في السعودية"
+      },
+      "lede": {
+        "en": "iHerb or Dr. Nutrition? We tried both codes and compared five prices, so you know where to start.",
+        "ar": "آي هيرب أم دكتور نيوترشن؟ جرّبنا الكودين وقارنّا أسعار خمسة منتجات، لتعرف من أين تبدأ."
+      },
+      "faq": [
+        {
+          "q": {
+            "en": "Is iHerb or Dr. Nutrition cheaper in Saudi Arabia?",
+            "ar": "أيهما أرخص في السعودية: آي هيرب أم دكتور نيوترشن؟"
+          },
+          "a": {
+            "en": "It depends on the product. On 28 December 2026 iHerb was cheaper on one of the five products we compared and Dr. Nutrition on the four that it had on sale, before codes and delivery.",
+            "ar": "يختلف حسب المنتج. يوم 28 ديسمبر 2026 كان آي هيرب أرخص في منتج واحد من خمسة قارنّاها، ودكتور نيوترشن أرخص في الأربعة التي عليها تخفيض، قبل الأكواد والتوصيل."
+          }
+        },
+        {
+          "q": {
+            "en": "Which code works on protein and creatine?",
+            "ar": "أي كود يعمل على البروتين والكرياتين؟"
+          },
+          "a": {
+            "en": "{{code:dr-nutrition}} takes 5% off full-price protein and creatine at Dr. Nutrition. On iHerb, {{code:iherb}} works on eligible products, and the discount shows in the cart.",
+            "ar": "يخصم {{code:dr-nutrition}} نسبة 5% من البروتين والكرياتين غير المخفّضين في دكتور نيوترشن. وفي آي هيرب يعمل {{code:iherb}} على المنتجات المشمولة، ويظهر الخصم في السلة."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I use a bank offer and a code together on iHerb?",
+            "ar": "هل أجمع عرض البنك مع كود آي هيرب؟"
+          },
+          "a": {
+            "en": "Not in the two Al Rajhi offers we read: both ruled out another promo code.",
+            "ar": "لا، حسب عرضي الراجحي اللذين راجعناهما: كلاهما يمنع استخدام كود آخر معه."
+          }
+        },
+        {
+          "q": {
+            "en": "Is there a code for Al Nahdi or Al Dawaa pharmacies?",
+            "ar": "هل يوجد كود خصم لصيدليات النهدي أو الدواء؟"
+          },
+          "a": {
+            "en": "Not on Foodidu now. We only add a code once we have it with its conditions.",
+            "ar": "ليس على Foodidu حالياً. نضيف الكود فقط عندما يكون لدينا مع شروطه."
+          }
+        }
+      ],
+      "body": {
+        "en": "## The two codes, tried in Saudi Arabia\n\nBoth codes worked in our Saudi carts at the end of December 2026. The conditions differ, and they decide which store is cheaper for you.\n\n[[ksa: iherb, dr-nutrition]]\n\n- **iHerb, {{code:iherb}}:** 10.47 SAR off a cart of 104.74 SAR with no account signed in, which is 10%. If you have ordered from iHerb before, expect 5%. Some brands are left out, such as Solgar and CosRx.\n- **Dr. Nutrition, {{code:dr-nutrition}}:** 8.18 SAR off a protein at 163.48 SAR, which is 5%. It takes nothing off a product with a crossed-out price.\n\n## The same product in both stores\n\nWe looked up five products sold by both Saudi sites on 28 December 2026. These are the prices before any code or delivery fee. They change often, so use them as a guide.\n\n- **NOW Vitamin D3 & K2, 120 capsules:** iHerb 38.32 SAR, Dr. Nutrition 123.75 SAR.\n- **Optimum Nutrition Opti-Women, 120 capsules:** iHerb 140.43 SAR, Dr. Nutrition 101.67 SAR on sale.\n- **Optimum Nutrition creatine powder, 300 g:** iHerb 106.25 SAR, Dr. Nutrition 94.23 SAR on sale.\n- **Optimum Nutrition creatine, 200 capsules:** iHerb 170.38 SAR, Dr. Nutrition 164.59 SAR on sale.\n- **Optimum Nutrition Gold Standard Pre-Workout, 300 g:** iHerb 131.33 SAR, Dr. Nutrition 122.62 SAR on sale.\n\nDr. Nutrition was cheaper on the four sports products, and all four were on sale, so {{code:dr-nutrition}} adds nothing there. iHerb was far cheaper on the vitamin. Five products don't prove a rule, but they show why it pays to check both.\n\n> A small gap can turn around at checkout. With 10% off, the creatine capsules on iHerb come to 153.34 SAR, below Dr. Nutrition's sale price, before delivery and fees.\n\n## What delivery and fees add\n\n- **iHerb:** standard delivery is free over 150 SAR and costs 30 SAR below that. A customs service fee is added too: it was 17.25 SAR in our cart.\n- **Dr. Nutrition:** the delivery cost shows at checkout and depends on your city. The store says customs fees outside the UAE are paid by the customer, so ask before a large order.\n\nSo one small bottle can cost more in fees than the code saves. Put what you need in one order, then compare the last number in both carts.\n\n## When banks discount iHerb\n\nIn 2026 Al Rajhi had two offers on iHerb that beat any code we have. Both are over, but they show what to wait for:\n\n- **18 to 20 August:** 40% off up to 300 SAR, on orders of 350 SAR or more. [Al Rajhi's page](https://www.alrajhibank.com.sa/ar/Personal/Offers/CardsOffers/Health-and-Wellness/iHerb).\n- **28 to 31 October:** 30% off up to 300 SAR, on orders of 400 SAR or more. [Al Rajhi's page](https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Blue-week/iHerb).\n\nThey were for the bank's credit and prepaid cards. They did not work with Apple Pay, with another code or on products already on sale. If your vitamins can wait, look at your bank's app before a large order.\n\niHerb runs its own offers as well. On 28 December its Saudi site showed 20% off orders over 300 SAR. Try that and {{code:iherb}}, and keep the one with the lower total.\n\n## Before you order supplements\n\n1. **Compare the price per serving.** A bigger pack is not always cheaper, and the number of capsules says little without the dose.\n2. **Don't stock up.** iHerb limits supplements to a three-month supply of each product for Saudi Arabia.\n3. **Check the returns.** iHerb takes requests within 30 days for most products. Dr. Nutrition gives you 48 hours, and the pack must be unopened.\n4. **Ask a doctor or pharmacist first.** The Saudi Food and Drug Authority says supplements [do not replace prescribed medicine](https://www.sfda.gov.sa/ar/node/15664), and that too much of them can do harm.\n\nMore stores are on the [Saudi Arabia promo codes](page:/ksa/) page, and the year's sale dates are in [Saudi Arabia sales 2027](page:/blog/saudi-sales-2027/).",
+        "ar": "## الكودان بعد تجربتهما في السعودية\n\nعمل الكودان في سلتنا السعودية في نهاية ديسمبر 2026، لكن شروطهما مختلفة، وهي التي تحدد أي متجر أوفر لك.\n\n[[ksa: iherb, dr-nutrition]]\n\n- **آي هيرب، {{code:iherb}}:** خصم 10.47 ريال من سلة بقيمة 104.74 ريال بدون تسجيل دخول، أي 10%. إذا سبق لك الطلب من آي هيرب، فتوقع 5%. وبعض العلامات غير مشمولة، مثل Solgar وCosRx.\n- **دكتور نيوترشن، {{code:dr-nutrition}}:** خصم 8.18 ريال من بروتين سعره 163.48 ريال، أي 5%. ولا يخصم شيئاً من المنتج الذي عليه سعر مشطوب.\n\n## سعر المنتج نفسه في المتجرين\n\nبحثنا عن خمسة منتجات يبيعها الموقعان السعوديان يوم 28 ديسمبر 2026. هذه الأسعار قبل أي كود وقبل التوصيل، وهي تتغير كثيراً، فاعتبرها للاسترشاد.\n\n- **فيتامين د3 مع ك2، 120 كبسولة من NOW:** آي هيرب 38.32 ريال، دكتور نيوترشن 123.75 ريال.\n- **فيتامينات للنساء، 120 كبسولة Opti-Women:** آي هيرب 140.43 ريال، دكتور نيوترشن 101.67 ريال بعد التخفيض.\n- **كرياتين بودرة، 300 جرام من Optimum Nutrition:** آي هيرب 106.25 ريال، دكتور نيوترشن 94.23 ريال بعد التخفيض.\n- **كرياتين كبسولات، 200 كبسولة من Optimum Nutrition:** آي هيرب 170.38 ريال، دكتور نيوترشن 164.59 ريال بعد التخفيض.\n- **بري ورك أوت، 300 جرام من Optimum Nutrition:** آي هيرب 131.33 ريال، دكتور نيوترشن 122.62 ريال بعد التخفيض.\n\nكان دكتور نيوترشن أرخص في المنتجات الرياضية الأربعة، وكلها عليها تخفيض، فلن يضيف كود {{code:dr-nutrition}} شيئاً عليها. وكان آي هيرب أرخص بكثير في الفيتامين. خمسة منتجات لا تكفي لقاعدة، لكنها توضح لماذا يستحق الأمر مراجعة المتجرين.\n\n> الفرق الصغير قد ينقلب عند الدفع. مع خصم 10% تصبح كبسولات الكرياتين في آي هيرب 153.34 ريال، أقل من سعر دكتور نيوترشن المخفّض، قبل التوصيل والرسوم.\n\n## كم يضيف التوصيل والرسوم؟\n\n- **آي هيرب:** التوصيل العادي مجاني فوق 150 ريال، وتكلفته 30 ريال لأقل من ذلك. وتُضاف رسوم خدمة جمركية كانت 17.25 ريال في سلتنا.\n- **دكتور نيوترشن:** تظهر تكلفة التوصيل عند الدفع وتختلف حسب مدينتك. ويذكر المتجر أن رسوم الجمارك خارج الإمارات يدفعها العميل، فاسأل قبل طلب كبير.\n\nلذلك قد تدفع رسوماً على علبة صغيرة واحدة أكثر مما يوفره الكود. اجمع ما تحتاجه في طلب واحد، ثم قارن الإجمالي النهائي في السلتين.\n\n## متى تخصم البنوك على آي هيرب؟\n\nفي 2026 قدّم الراجحي عرضين على آي هيرب أقوى من أي كود لدينا. انتهى العرضان، لكنهما يوضحان ما يستحق الانتظار:\n\n- **من 18 إلى 20 أغسطس:** خصم 40% حتى 300 ريال، على طلب بقيمة 350 ريال فأكثر. [صفحة الراجحي](https://www.alrajhibank.com.sa/ar/Personal/Offers/CardsOffers/Health-and-Wellness/iHerb).\n- **من 28 إلى 31 أكتوبر:** خصم 30% حتى 300 ريال، على طلب بقيمة 400 ريال فأكثر. [صفحة الراجحي](https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Blue-week/iHerb).\n\nكان العرضان لبطاقات البنك الائتمانية ومسبقة الدفع، ولم يعملا مع Apple Pay ولا مع كود آخر ولا على المنتجات المخفّضة. إذا كان طلبك يحتمل الانتظار، فراجع تطبيق البنك قبل أي طلب كبير.\n\nولآي هيرب عروضه أيضاً. يوم 28 ديسمبر عرض موقعه السعودي خصم 20% على الطلبات فوق 300 ريال. جرّب العرض وجرّب كود {{code:iherb}}، واختر الأقل في الإجمالي.\n\n## قبل أن تطلب المكملات\n\n1. **قارن سعر الحصة الواحدة.** العبوة الأكبر ليست أوفر دائماً، وعدد الكبسولات لا يكفي بدون معرفة الجرعة.\n2. **لا تطلب كمية كبيرة.** يحدد آي هيرب المكملات للسعودية بكمية تكفي ثلاثة أشهر من كل منتج.\n3. **راجع سياسة الإرجاع.** يقبل آي هيرب طلبات الإرجاع خلال 30 يوماً لمعظم المنتجات. أما دكتور نيوترشن فخلال 48 ساعة، بشرط أن تكون العبوة غير مفتوحة.\n4. **اسأل الطبيب أو الصيدلي أولاً.** توضح الهيئة العامة للغذاء والدواء أن المكملات [ليست بديلاً عن الدواء الموصوف](https://www.sfda.gov.sa/ar/node/15664)، وأن الإفراط فيها قد يسبب ضرراً.\n\nتجد متاجر أخرى في صفحة [أكواد خصم السعودية](page:/ksa/)، ومواعيد مواسم السنة في [تخفيضات السعودية 2027](page:/blog/saudi-sales-2027/)."
+      }
+    },
+    {
       "key": "noon-saudi-bank-offers",
       "slug": "noon-saudi-bank-offers",
       "status": "published",

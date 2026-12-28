@@ -1238,6 +1238,12 @@ sub crumbs_html {
 # says so. The contact and legal pages are shared: they carry this chrome in a <template>, and static/js/site.js puts it in
 # when the address ends in #sa (nothing is stored). Words: data/ksa.json, "menu".
 sub sa_brand { my $b = shift; @KSA && $KSA_BRAND{ $b->{key} } && !ref $b->{region} && ($b->{region} // '') eq 'gcc' }
+sub ksa_card {   # $b: one of @KSA with its url for this language
+  my ($b, $l, $h, $name) = @_;
+  my $n = $b->{logo} =~ s/\.webp$//r; my ($x, $y) = map { esc($_) } @{ $b->{badge}{$l} };
+  '<li class="ksa-code" style="--k:' . $b->{color}[0] . ';--on:' . $b->{color}[1] . '"><p class="ksa-pct"><img src="/img/brands/' . $n . '-192.webp" alt="" width="44" height="44" decoding="async"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p>'
+    . qq{<div class="ksa-in"><$h>$name</$h><p>} . esc($b->{offer}{$l}) . '</p>' . code_btn($b, $l) . '</div></li>';
+}
 sub sa_posts { grep { ($_->{region} // '') eq 'gcc' && (!$_->{seasonEnd} || $_->{seasonEnd} ge $TODAY) } @PUB }
 sub sa_chrome {
   my ($l, $key, $lang_link) = @_;
@@ -1500,6 +1506,8 @@ my @ALL_OFFERS = map { offers_of($_) } @BRANDS;
 #   **bold** · [text](brand:key) a code page · [text](page:/path/) a page of this site · [text](https://...) another site
 #   {{code:key}} the brand's code and {{offer:key}} its offer, read from brands.json so an article never shows a stale code
 #   [[codes: key, key]] on its own line: those brands' code tickets
+#   [[ksa: key, key]] the same for a Saudi article, with the wording, discount and Saudi store address of data/ksa.json; use it for
+#   the brands whose own page has the Egyptian menu (iHerb, Dr. Nutrition), so a Saudi reader stays on the Saudi pages
 #   [[amazon]] on its own line: the first 4 Amazon picks (data/amazon-picks.json), [[amazon: ASIN, ASIN]] those picks; with the affiliate note
 # A published article must pass a quality gate (%BLOG_MIN) or the build stops: no thin or unlinked article goes live.
 my %BLOG_MIN = (words => 400, sections => 2, links => 2);   # the dashboard checks the same numbers
@@ -1532,7 +1540,7 @@ sub md_inline {
 }
 sub md_html {   # -> (html, [[id, heading html], ...] for the table of contents)
   my ($src, $l, $st) = @_;
-  $src = ($src // '') =~ s/^((?:#{2,3}\s|\[\[codes:|\[\[amazon[:\]]).*)$/\n$1\n/mgr;   # headings, ticket rows and picks are blocks of their own
+  $src = ($src // '') =~ s/^((?:#{2,3}\s|\[\[codes:|\[\[ksa:|\[\[amazon[:\]]).*)$/\n$1\n/mgr;   # headings, ticket rows and picks are blocks of their own
   my (@out, @toc);
   for my $blk (split /\n[ \t]*\n/, $src) {
     $blk =~ s/^\s+|\s+$//g;
@@ -1542,6 +1550,13 @@ sub md_html {   # -> (html, [[id, heading html], ...] for the table of contents)
       my @bs = grep { !$_->{ended} } map { md_brand($_) } grep { length } split /[\s,]+/, $1;
       $st->{links} += @bs;
       push @out, '<ul class="ticket-list post-codes">' . join('', map { map { ticket_li($_, $l) } offers_of($_) } @bs) . '</ul>' if @bs;
+    } elsif ($blk =~ /^\[\[ksa:\s*([a-z0-9,\s-]+)\]\]$/) {   # the store's name opens its Saudi site; a code that left /ksa/ leaves the article too
+      my @k = map { my $k = $_; md_brand($k); grep { $_->{key} eq $k } @KSA } grep { length } split /[\s,]+/, $1;
+      $st->{links} += @k;
+      push @out, '<ul class="ksa-codes post-ksa">' . join('', map {
+        my $b = ref $_->{url} ? { %$_, url => $_->{url}{$l} } : $_;
+        ksa_card($b, $l, 'h3', '<a href="' . esc($b->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}">} . esc($b->{name}{$l}) . ' ' . icon('external') . '</a>')
+      } @k) . '</ul>' if @k;
     } elsif ($blk =~ /^\[\[amazon(?::\s*([A-Za-z0-9,\s]+))?\]\]$/) {   # only products the owner picked: an ASIN that is not in amazon-picks.json stops the build
       my @all = @{ $PICKS->{items} // [] };
       my @it = defined $1
@@ -1564,7 +1579,7 @@ sub md_html {   # -> (html, [[id, heading html], ...] for the table of contents)
   }
   (join("\n", @out), \@toc);
 }
-sub md_words { my $s = shift // ''; $s =~ s/\[\[(?:codes|amazon)[^\]]*\]\]//g; $s =~ s/\{\{[^}]*\}\}/x/g; $s =~ s/\]\([^)]*\)/]/g; my $n = () = $s =~ /[\p{L}\p{N}]+/g; $n }
+sub md_words { my $s = shift // ''; $s =~ s/\[\[(?:codes|ksa|amazon)[^\]]*\]\]//g; $s =~ s/\{\{[^}]*\}\}/x/g; $s =~ s/\]\([^)]*\)/]/g; my $n = () = $s =~ /[\p{L}\p{N}]+/g; $n }
 my $NCODES = scalar @ALL_OFFERS;
 my @VERIFIED = sort grep { $_ } map { $_->{lastVerified} } @BRANDS;
 # Brands without lastVerified were never checked by us: they never count as checked anywhere on the site.
@@ -2340,9 +2355,7 @@ HTML
     my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !defined $q->{apps} || !$q->{apps} == !(grep { $_->{key} eq 'hungerstation' } @KSA_APPS) } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
     my $sn = 0;
     my $cards = join '', map {   # a short ticket: the discount on the store's colour, then the condition and the code
-      my $n = $_->{logo} =~ s/\.webp$//r; my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
-      '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><img src="/img/brands/' . $n . '-192.webp" alt="" width="44" height="44" decoding="async"><b dir="ltr">' . $x . '</b> <span>' . $y . '</span></p>'
-      . '<div class="ksa-in"><h2>' . (sa_brand($_) ? '<a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a>' : esc($_->{name}{$l})) . '</h2><p>' . esc($_->{offer}{$l}) . '</p>' . code_btn($_, $l) . '</div></li>'
+      ksa_card($_, $l, 'h2', sa_brand($_) ? '<a href="' . brand_url($_, $l) . '">' . esc($_->{name}{$l}) . '</a>' : esc($_->{name}{$l}))
     } @ks;   # iHerb and Dr. Nutrition: no link, their pages are the Egyptian ones too
     my $apps = @KSA_APPS ? '<section class="wrap section-tight" aria-labelledby="ksa-apps"><div class="section-head"><h2 class="h2" id="ksa-apps">' . esc($k->{apps}) . '</h2><p>' . esc($k->{appsP}) . '</p></div><ul class="ksa-codes">' . join('', map {
       my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
@@ -2505,7 +2518,8 @@ HTML
       . join('', map { qq{<li><a href="#$_->[0]">} . ($_->[1] =~ s/<[^>]+>//gr) . '</a></li>' } @$toc) . '</ol></nav>' : '';
     my $faq = @qa ? qq{<section class="post-faq" aria-labelledby="pfaq-title"><h2 id="pfaq-title">} . T($l, 'faq_eyebrow') . '</h2>' . faq_html(@qa) . '</section>' : '';
     my $side = @pb ? '<div class="side-card"><h2>' . T($l, 'blog_codes') . '</h2><ul class="side-list">' . join('', map {
-      '<li><a href="' . brand_url($_, $l) . '"><span class="logo-tile">' . logo_img($_, $l, 42) . '</span><span><b>' . esc($_->{name}{$l}) . '</b><small>' . esc($_->{offer}{$l}) . '</small></span></a></li>'
+      my $b = $_; my ($k) = $sa ? grep { $_->{key} eq $b->{key} } @KSA : ();   # a Saudi article: the Saudi wording, and /ksa/ in place of a page with the Egyptian menu
+      '<li><a href="' . ($sa && !sa_brand($b) ? path_for($l, '/ksa/') : brand_url($b, $l)) . '"><span class="logo-tile">' . logo_img($b, $l, 42) . '</span><span><b>' . esc($b->{name}{$l}) . '</b><small>' . esc(($k // $b)->{offer}{$l}) . '</small></span></a></li>'
     } @pb) . '</ul></div>' : '';
     my $body = <<"HTML";
 <section class="page-hero">

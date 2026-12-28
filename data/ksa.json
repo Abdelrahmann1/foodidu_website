@@ -61,7 +61,7 @@
     "en": {
       "nav": "Saudi Arabia promo codes",
       "menu": { "all": "All Saudi codes", "stores": "Store codes", "cards": "Al Rajhi card codes",
-        "posts": { "saudi-sales-2027": "Sale dates", "noon-saudi-bank-offers": "noon bank offers" }, "icons": { "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store" },
+        "posts": { "saudi-sales-2027": "Sale dates", "noon-saudi-bank-offers": "noon bank offers", "saudi-supplement-codes": "Vitamins and supplements" }, "icons": { "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store", "saudi-supplement-codes": "bag" },
         "blurb": "Promo codes for online stores in Saudi Arabia, with their conditions.", "egypt": "Foodidu Egypt" },
       "h1": "Saudi Arabia promo codes",
       "title": "Saudi Arabia Promo Codes: {top} & More",
@@ -93,7 +93,7 @@
     "ar": {
       "nav": "أكواد خصم السعودية",
       "menu": { "all": "كل أكواد السعودية", "stores": "أكواد المتاجر", "cards": "أكواد بطاقات الراجحي",
-        "posts": { "saudi-sales-2027": "مواعيد التخفيضات", "noon-saudi-bank-offers": "عروض البنوك على نون" }, "icons": { "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store" },
+        "posts": { "saudi-sales-2027": "مواعيد التخفيضات", "noon-saudi-bank-offers": "عروض البنوك على نون", "saudi-supplement-codes": "أكواد المكملات" }, "icons": { "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store", "saudi-supplement-codes": "bag" },
         "blurb": "أكواد خصم لمتاجر الأونلاين في السعودية، مع شروط كل كود.", "egypt": "Foodidu مصر" },
       "h1": "أكواد خصم السعودية",
       "title": "أكواد خصم السعودية: {top} والمزيد",
