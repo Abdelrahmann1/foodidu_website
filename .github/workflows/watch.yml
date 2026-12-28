@@ -1,0 +1,71 @@
+# Is foodidu.com up? Opens the website and the app's address from outside about every 15 minutes and sends the owner an
+# e-mail when one of them is down (tools/watch.py; README > Watch).
+#
+# GitHub starts the "schedule" jobs of this repository hours late (5 hours on average in November and December 2026), so
+# the runs start each other instead: the job "next" waits 15 minutes in the environment "watch-pause" (its wait timer; no
+# machine runs meanwhile) and then starts the next run. The schedule below only sets the chain going again if it ever breaks.
+name: Watch foodidu.com
+on:
+  workflow_dispatch:
+    inputs:
+      test_alarm:
+        description: Send a test e-mail (nothing is down)
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: [".github/workflows/watch.yml", "tools/watch.py"]
+  schedule:
+    - cron: "11 * * * *"
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write   # the alarm is an issue that names the owner: GitHub sends it as an e-mail
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools/watch.py
+          sparse-checkout-cone-mode: false
+      - name: Open the website and the app
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TEST_ALARM: ${{ inputs.test_alarm }}
+        run: python3 tools/watch.py
+  next:
+    needs: look
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: watch-pause   # Settings > Environments: wait timer 15 minutes
+      deployment: false
+    permissions:
+      actions: write   # to start the next run
+    steps:
+      - name: Start the next look, unless a newer one is there already
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # Without the wait timer the runs would chase each other without a pause: stop instead.
+          started=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          if [ $(( $(date +%s) - $(date -d "$started" +%s) )) -lt 600 ]; then
+            echo "::error::The environment watch-pause has no wait timer of 15 minutes any more (Settings > Environments)."
+            exit 1
+          fi
+          newer=$(gh api "repos/$GH_REPO/actions/workflows/watch.yml/runs?per_page=50" \
+            --jq "[.workflow_runs[] | select(.id > $GITHUB_RUN_ID and .status != \"completed\")] | length")
+          if [ "$newer" -gt 0 ]; then
+            echo "A newer look is on its way: it goes on from there."
+            exit 0
+          fi
+          for pause in 5 20 60 120; do
+            gh workflow run watch.yml --ref "$GITHUB_REF_NAME" && exit 0
+            sleep "$pause"
+          done
+          exit 1

@@ -101,7 +101,7 @@ window.FoodiduAdmin = (() => {
   }
   async function watchDeploy(sha) {
     const show = (cls, text, url) => deployBox.replaceChildren(el("b", { text: "آخر نشر: " }), ...[el("span", { class: "chip-s " + cls, text }), url ? el("a", { href: url, target: "_blank", rel: "noopener", text: "التفاصيل على GitHub" }) : null].filter(Boolean));
-    const runs = async () => { const p = `/repos/${REPO}/actions/runs?branch=${BRANCH}&per_page=10`; try { return await gh(p); } catch (e) { if (e.status === 403 || e.status === 401) return gh(p, { anon: true }); throw e; } };
+    const runs = async () => { const p = `/repos/${REPO}/actions/workflows/deploy.yml/runs?branch=${BRANCH}&per_page=10`; try { return await gh(p); } catch (e) { if (e.status === 403 || e.status === 401) return gh(p, { anon: true }); throw e; } };
     show("info", "اتحفظ على GitHub، مستني النشر يبدأ...");
     const started = Date.now();
     while (Date.now() - started < 10 * 60e3) {

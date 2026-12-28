@@ -269,6 +269,14 @@ One-time setup:
 1. **Deploy key for GitHub:** Firebase console > Project settings > Service accounts > Generate new private key (a JSON file). In GitHub: the repo > Settings > Secrets and variables > Actions > New repository secret, name `FIREBASE_SERVICE_ACCOUNT`, paste the whole JSON. Then delete the downloaded file.
 2. **GitHub token for the dashboard (per browser):** github.com/settings/personal-access-tokens/new, Repository access: only `foodidu_website`, Permissions: Contents = Read and write, Actions = Read-only. Paste it in the dashboard under إدارة المحتوى. It stays in that browser only; **Disconnect GitHub** removes it.
 
+## Watch: is foodidu.com up?
+
+`.github/workflows/watch.yml` opens the website and app.foodidu.com from outside about every 15 minutes (`tools/watch.py`): home page, sitemap, robots.txt, www, the dashboard, the app's codes, offers and places. When something is still down after four tries in 2.5 minutes, it opens an issue that names the owner, and GitHub sends that as an e-mail. When everything answers again, it closes the issue: one more e-mail. While it stays down, a reminder every 3 hours. It also warns when a certificate has less than 14 days left or no new build has come for 3 days.
+
+- GitHub starts scheduled jobs of this repository hours late, so each run starts the next one after 15 minutes (the wait timer of the environment `watch-pause` in the repo's Settings > Environments). The schedule in the file only sets the chain going again if it breaks.
+- Test the e-mail: `gh workflow run watch.yml -f test_alarm=true`, or Actions > Watch foodidu.com > Run workflow with the box ticked. The test closes by itself with the next look.
+- Stop it: Actions > Watch foodidu.com > ... > Disable workflow.
+
 ## AI assistants (ChatGPT, Gemini, Perplexity)
 
 AI assistants describe Foodidu from what they find on the web. Three things on the site give them the facts first-hand:
