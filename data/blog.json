@@ -2,6 +2,81 @@
   "_help": "Foodidu blog. Edit it from the dashboard (إدارة المحتوى > المدونة). status \"draft\" = built for review but hidden from Google and not linked; \"published\" = in /blog/ and the sitemap, and must pass the quality gate in tools/build.pl (words, ## sections, links to code pages). The body Markdown is described in tools/build.pl.",
   "posts": [
     {
+      "key": "saudi-first-order-codes",
+      "slug": "saudi-first-order-codes",
+      "status": "published",
+      "published": "2026-12-30",
+      "updated": "2026-12-30",
+      "region": "gcc",
+      "brands": [
+        "iherb"
+      ],
+      "seo": {
+        "en": {
+          "title": "First Order Promo Codes in Saudi Arabia (KSA)",
+          "description": "First order promo codes in Saudi Arabia for perfume, groceries, fashion and home: which ones we tried in a cart, which are for the app, and why a code is refused."
+        },
+        "ar": {
+          "title": "كود خصم أول طلب في السعودية: أكواد المتاجر",
+          "description": "أكواد خصم أول طلب في السعودية للعطور والمقاضي والأزياء والأثاث: ما جرّبناه في السلة، وما يعمل من التطبيق فقط، ولماذا يُرفض الكود أحياناً."
+        }
+      },
+      "h1": {
+        "en": "First order promo codes in Saudi Arabia",
+        "ar": "أكواد خصم أول طلب في السعودية"
+      },
+      "lede": {
+        "en": "New to a store? Start with its first order code. Here are the ones we found on the stores' own sites, and what each one leaves out.",
+        "ar": "تطلب من متجر لأول مرة؟ ابدأ بكود أول طلب. هذه أكواد وجدناها على مواقع المتاجر نفسها، مع ما لا يشمله كل كود."
+      },
+      "faq": [
+        {
+          "q": {
+            "en": "Is there a Namshi first order code in Saudi Arabia?",
+            "ar": "هل يوجد كود خصم نمشي أول طلب في السعودية؟"
+          },
+          "a": {
+            "en": "Yes, Namshi lists one for 20% off the first order in the app. It is above with the other codes. We did not try it.",
+            "ar": "نعم، يذكر نمشي كوداً بخصم 20% على أول طلب من التطبيق، وتجده في الأعلى مع باقي الأكواد. ولم نجرّبه."
+          }
+        },
+        {
+          "q": {
+            "en": "Is there a noon or Amazon first order code?",
+            "ar": "هل يوجد كود أول طلب لنون أو أمازون السعودية؟"
+          },
+          "a": {
+            "en": "We have no confirmed first order code for them now. Our noon code gives cashback, and it is on the Saudi codes page.",
+            "ar": "ليس لدينا كود أول طلب مؤكد لهما حالياً. كود نون عندنا يعطي كاش باك، وتجده في صفحة أكواد السعودية."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I use a first order code twice?",
+            "ar": "هل أستخدم كود أول طلب مرتين؟"
+          },
+          "a": {
+            "en": "No, it is for one order per customer.",
+            "ar": "لا، فهو لطلب واحد لكل عميل."
+          }
+        },
+        {
+          "q": {
+            "en": "Do these codes work with Tabby and Tamara?",
+            "ar": "هل تعمل هذه الأكواد مع تابي وتمارا؟"
+          },
+          "a": {
+            "en": "It depends on the store. Nice One, KOMA and Namshi accept Tabby and Tamara. Add the code first and look at the total before you choose how to pay.",
+            "ar": "يختلف حسب المتجر. نايس ون وكوما ونمشي تقبل تابي وتمارا. أضف الكود أولاً وراجع الإجمالي قبل اختيار الدفع."
+          }
+        }
+      ],
+      "body": {
+        "en": "## The codes, store by store\n\nThese stores word their code for a first order in Saudi Arabia. Tap a store's name to see its conditions, delivery and returns.\n\n[[ksa: mvc-fresh, deraah, koma, nice-one, namshi, abyat, speedi]]\n\n- **Tried by us:** MVC Fresh, Deraah and KOMA. Each code took money off in a new Saudi cart at the end of December 2026.\n- **Read on the store's own site, not tried:** Nice One, Namshi, Abyat and Speedi. Three of them are for the app, so check the total there before you pay.\n\n## Which one should you start with?\n\n1. **Groceries:** Speedi takes 20 SAR off and adds free delivery, in its app.\n2. **Meat and vegetables:** MVC Fresh takes 20% off. Whole animals, reduced items and groceries are left out.\n3. **Perfume:** Deraah takes 7% off, reduced perfumes included, and delivery is free above 111 SAR.\n4. **Skincare and makeup:** Nice One lists 20%, but not on sale items. KOMA gave us 8%, and it worked on a reduced one.\n5. **Clothes and shoes:** Namshi lists 20% in the app, with free returns within 14 days.\n6. **Furniture:** Abyat takes 50 SAR off in the app. It is a fixed amount, so it means more on a small order.\n\n## Stores that send you a first order code\n\nSome stores do not write the code on the page. They send it when you join their newsletter:\n\n- **Under Armour:** 15% off a first order. Before you join, look at the code on our [Under Armour page](page:/Under-Armour-KSA-PromoCode/), because it took 50% off in our cart.\n- **SQUATWOLF:** an extra 5% off a first order. The code on our [SQUATWOLF page](page:/SQUATWOLF-KSA-PromoCode/) took 10% off a marked item without an email.\n\n> A newsletter code usually works once, and it often comes with weekly mails. You can leave the list after your order.\n\n## How to use the code without losing it\n\n1. Fill the cart first, with full-price items if the store leaves out reduced ones.\n2. Copy the code from the card above and paste it in the discount box. At Deraah it is in the cart, at some stores it only shows on the next page.\n3. Compare the total before and after. If nothing moved, take the code out and check the store's condition on its page here.\n4. Look at the delivery line again: a lower total can drop below the free delivery limit.\n\n## Why a first order code gets refused\n\n- **You have ordered before.** The store may know you by your mobile number or address, not just by your account.\n- **You are on the website.** Namshi, Abyat and Speedi word theirs for the app.\n- **The item is already reduced.** Nice One and MVC Fresh leave sale items out.\n- **Another code is in the cart.** Most stores take one code per order.\n\n## Get the most from it\n\nYou use a first order code once, so make it count. Put what you need in one order, and read the store's return rules first: Nice One does not take perfume or makeup back, and Deraah wants the item unopened.\n\niHerb works another way: {{code:iherb}} takes about 10% off a first order there, and 5% after that.\n\nAlready a customer? The codes that are not tied to a first order are on the [Saudi Arabia promo codes](page:/ksa/) page, and the season dates are in [Saudi Arabia sales 2027](page:/blog/saudi-sales-2027/).",
+        "ar": "## الأكواد، متجراً بعد متجر\n\nهذه المتاجر تذكر كودها لأول طلب في السعودية. اضغط على اسم المتجر لتعرف شروطه والتوصيل والإرجاع.\n\n[[ksa: mvc-fresh, deraah, koma, nice-one, namshi, abyat, speedi]]\n\n- **جرّبناها:** إم في سي فريش ودرعه وكوما. كل كود منها خفّض الإجمالي في سلة سعودية جديدة في نهاية ديسمبر 2026.\n- **قرأناها على موقع المتجر ولم نجرّبها:** نايس ون ونمشي وأبيات وسبيدي. ثلاثة منها للتطبيق، فراجع الإجمالي هناك قبل الدفع.\n\n## بأي كود تبدأ؟\n\n1. **المقاضي:** سبيدي يخصم 20 ريال مع توصيل مجاني، من التطبيق.\n2. **اللحوم والخضار:** إم في سي فريش يخصم 20%، ما عدا الذبائح والمخفّض والمقاضي.\n3. **العطور:** درعه يخصم 7% حتى على العطور المخفّضة، والشحن مجاني فوق 111 ريال.\n4. **العناية والمكياج:** نايس ون يذكر 20% على غير المخفّض. وكوما أعطانا 8%، وعمل على منتج مخفّض.\n5. **الأزياء والأحذية:** نمشي يذكر 20% من التطبيق، والإرجاع مجاني خلال 14 يوماً.\n6. **الأثاث:** أبيات يخصم 50 ريال من التطبيق. المبلغ ثابت، ففائدته أكبر على الطلب الصغير.\n\n## متاجر ترسل لك كود أول طلب\n\nبعض المتاجر لا تكتب الكود في الموقع، بل ترسله عند الاشتراك في النشرة البريدية:\n\n- **أندر آرمر:** خصم 15% على أول طلب. وقبل أن تشترك، راجع الكود في [صفحة أندر آرمر](page:/Under-Armour-KSA-PromoCode/) عندنا، فقد خصم 50% في سلتنا.\n- **سكوات وولف:** خصم 5% إضافية على أول طلب. والكود في [صفحة سكوات وولف](page:/SQUATWOLF-KSA-PromoCode/) خصم 10% من منتج مشمول ودون بريد.\n\n> كود النشرة يعمل مرة واحدة في الغالب، ومعه رسائل دعائية. يمكنك إلغاء الاشتراك بعد طلبك.\n\n## كيف تستخدم الكود دون أن يضيع عليك؟\n\n1. املأ السلة أولاً، وبمنتجات غير مخفّضة إذا كان المتجر يستثني المخفّض.\n2. انسخ الكود من البطاقة في الأعلى والصقه في خانة الخصم. تجدها في درعه داخل السلة، وفي بعض المتاجر لا تظهر إلا في الصفحة التالية.\n3. قارن الإجمالي قبل الكود وبعده. إذا لم يتغير، فاحذف الكود وراجع شرط المتجر في صفحته عندنا.\n4. انظر إلى سطر التوصيل مرة أخرى، فقد ينزل الإجمالي بعد الخصم تحت حد التوصيل المجاني.\n\n## لماذا يُرفض كود أول طلب؟\n\n- **سبق لك الطلب.** قد يعرفك المتجر من رقم الجوال أو العنوان، وليس من الحساب فقط.\n- **تطلب من الموقع.** نمشي وأبيات وسبيدي تذكر الكود للتطبيق.\n- **المنتج مخفّض.** نايس ون وإم في سي فريش لا يشملان المخفّض.\n- **في السلة كود آخر.** أغلب المتاجر تقبل كوداً واحداً لكل طلب.\n\n## كيف تستفيد منه أكثر؟\n\nكود أول طلب يعمل مرة واحدة، فاجمع ما تحتاجه في طلب واحد. واقرأ شروط الإرجاع قبلها: نايس ون لا يسترجع العطور والمكياج، ودرعه يشترط ألا يكون المنتج مفتوحاً.\n\nأما آي هيرب فمختلف: كود {{code:iherb}} يخصم حوالي 10% على أول طلب، و5% بعد ذلك.\n\nسبق لك الطلب؟ تجد الأكواد غير المرتبطة بأول طلب في صفحة [أكواد خصم السعودية](page:/ksa/)، ومواعيد المواسم في [تخفيضات السعودية 2027](page:/blog/saudi-sales-2027/)."
+      }
+    },
+    {
       "key": "saudi-supplement-codes",
       "slug": "saudi-supplement-codes",
       "status": "published",

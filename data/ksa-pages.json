@@ -114,6 +114,70 @@
    }
   }
  },
+ "groups": [
+  [
+   "deraah",
+   "sultan-perfumes",
+   "venicea",
+   "paris-corner",
+   "koma",
+   "vanilla",
+   "nice-one",
+   "bath-body-works"
+  ],
+  [
+   "under-armour",
+   "squatwolf",
+   "puma",
+   "decathlon",
+   "crocs"
+  ],
+  [
+   "shader",
+   "fzah",
+   "actan",
+   "namshi",
+   "vogacloset",
+   "aivi",
+   "level-shoes",
+   "nad",
+   "alesaei"
+  ],
+  [
+   "khatoon",
+   "goldlolwa",
+   "shakasa",
+   "werdah",
+   "eyewa"
+  ],
+  [
+   "mvc-fresh",
+   "khayrat-halab",
+   "sorrah",
+   "wtr",
+   "sultan-aleasl",
+   "speedi",
+   "hungerstation"
+  ],
+  [
+   "oplus-pharmacy",
+   "iherb",
+   "dr-nutrition",
+   "koma",
+   "nice-one"
+  ],
+  [
+   "flyin",
+   "qatar-airways",
+   "makemytrip"
+  ],
+  [
+   "noon",
+   "abyat",
+   "alesaei",
+   "pet-shop"
+  ]
+ ],
  "pages": {
   "shader": {
    "slug": "Shader-KSA-PromoCode",
@@ -2377,8 +2441,8 @@
     "ar": "كود خصم أندر آرمر السعودية"
    },
    "title": {
-    "en": "Under Armour Promo Code KSA: NY27, 50% Off",
-    "ar": "كود خصم أندر آرمر NY27: خصم 50% السعودية"
+    "en": "Under Armour KSA Promo Code: NY27, 50% Off",
+    "ar": "كود خصم أندر آرمر السعودية NY27: خصم 50%"
    },
    "desc": {
     "en": "Under Armour promo code NY27 takes 50% off in Saudi Arabia on carts from 299 SAR: 399 SAR became 199.50 in our cart. See delivery and returns.",
@@ -2453,6 +2517,16 @@
    "faq": [
     {
      "q": {
+      "en": "Is there an Under Armour first order code in Saudi Arabia?",
+      "ar": "هل يوجد كود خصم أندر آرمر أول طلب في السعودية؟"
+     },
+     "a": {
+      "en": "Yes, the store sends a 15% code for a first order when you join its newsletter. NY27 takes 50% from 299 SAR, so try it first. The store does not add codes together.",
+      "ar": "نعم، يرسل المتجر كود 15% لأول طلب عند الاشتراك في نشرته البريدية. لكن NY27 يخصم 50% من 299 ريال، فابدأ به. ولا يُجمع أكثر من كود."
+     }
+    },
+    {
+     "q": {
       "en": "Why was NY27 refused?",
       "ar": "لماذا رُفض كود NY27؟"
      },
@@ -2482,7 +2556,7 @@
    ],
    "h1": {
     "en": "SQUATWOLF promo code",
-    "ar": "كود خصم سكوات وولف"
+    "ar": "كود خصم سكوات وولف السعودية"
    },
    "title": {
     "en": "SQUATWOLF Promo Code KSA: EOSS10, 10% Extra",
@@ -2551,6 +2625,16 @@
    "faq": [
     {
      "q": {
+      "en": "Is there a SQUATWOLF first order code?",
+      "ar": "هل يوجد كود خصم سكوات وولف أول طلب؟"
+     },
+     "a": {
+      "en": "The store offers an extra 5% off a first order when you leave your email. EOSS10 takes 10% off marked items, and it needs no email.",
+      "ar": "يعرض المتجر 5% إضافية لأول طلب عند تسجيل بريدك. أما EOSS10 فيخصم 10% من المنتجات المكتوب عليها، ودون تسجيل."
+     }
+    },
+    {
+     "q": {
       "en": "Does EOSS10 add up with the sale?",
       "ar": "هل يُجمع EOSS10 مع التخفيض؟"
      },
@@ -2583,8 +2667,8 @@
     "ar": "كود خصم درعه للعطور"
    },
    "title": {
-    "en": "Deraah Promo Code KSA: HALA, 7% Off Perfume",
-    "ar": "كود خصم درعه HALA: خصم 7% على العطور والعود"
+    "en": "Deraah Promo Code: HALA, 7% Off First Order",
+    "ar": "كود خصم درعه أول طلب HALA: خصم 7% على العطور"
    },
    "desc": {
     "en": "Deraah promo code HALA takes 7% off perfume in Saudi Arabia: 326 SAR became 303.18 in our cart. Delivery is free above 111 SAR. See the returns.",
@@ -2645,6 +2729,26 @@
       "en": "Yes, both perfumes in our cart were already at half price.",
       "ar": "نعم، العطران في سلتنا كانا بنصف السعر."
      }
+    },
+    {
+     "q": {
+      "en": "Is there a Deraah free delivery code?",
+      "ar": "هل يوجد كود خصم درعه توصيل مجاني؟"
+     },
+     "a": {
+      "en": "You do not need one: delivery is free above 111 SAR, with or without HALA.",
+      "ar": "لا تحتاج إليه، فالشحن مجاني فوق 111 ريال، مع كود HALA أو بدونه."
+     }
+    },
+    {
+     "q": {
+      "en": "Is HALA only for a first order at Deraah?",
+      "ar": "هل كود HALA لأول طلب فقط في درعه؟"
+     },
+     "a": {
+      "en": "That is how the store words it. We tried it in a new cart, without an account.",
+      "ar": "هكذا يذكره المتجر. وجرّبناه في سلة جديدة دون حساب."
+     }
     }
    ]
   },
@@ -2657,19 +2761,19 @@
    ],
    "h1": {
     "en": "Shakasa promo code",
-    "ar": "كود خصم شكّة للسبح"
+    "ar": "كود خصم شكة للسبح"
    },
    "title": {
     "en": "Shakasa Promo Code KSA: SH27, 20% Off Misbaha",
-    "ar": "كود خصم شكّة SH27: خصم 20% على السبح"
+    "ar": "كود خصم شكة للسبح SH27: خصم 20%"
    },
    "desc": {
     "en": "Shakasa promo code SH27 takes 20% off prayer beads in Saudi Arabia: 509.99 SAR became 407.99 in our cart. See delivery times and return fees.",
-    "ar": "كود خصم شكّة SH27 يعطيك 20% على السبح في السعودية: من 509.99 إلى 407.99 ريال في سلتنا. اعرف مدة التوصيل ورسوم الإرجاع والاستبدال."
+    "ar": "كود خصم متجر شكة SH27 يعطيك 20% على السبح في السعودية: من 509.99 إلى 407.99 ريال في سلتنا. اعرف مدة التوصيل ورسوم الإرجاع والاستبدال."
    },
    "about": {
     "en": "Shakasa is a Saudi store for prayer beads. It sells incense as well.",
-    "ar": "شكّة متجر سعودي للسبح، ويبيع البخور أيضاً."
+    "ar": "شكة متجر سعودي للسبح، ويبيع البخور أيضاً."
    },
    "rows": [
     {
@@ -2721,7 +2825,7 @@
     {
      "q": {
       "en": "Does Shakasa deliver outside Saudi Arabia?",
-      "ar": "هل يوصّل شكّة خارج السعودية؟"
+      "ar": "هل يوصّل شكة خارج السعودية؟"
      },
      "a": {
       "en": "Yes, but orders from abroad cannot be returned and customs are on you.",
@@ -2824,8 +2928,8 @@
     "ar": "كود خصم MVC Fresh للحوم والخضار"
    },
    "title": {
-    "en": "MVC Fresh Promo Code KSA: NEWMVC, 20% Off",
-    "ar": "كود خصم MVC Fresh: كود NEWMVC خصم 20%"
+    "en": "MVC Fresh Promo Code: NEWMVC, 20% First Order",
+    "ar": "كود خصم MVC Fresh أول طلب NEWMVC: خصم 20%"
    },
    "desc": {
     "en": "MVC Fresh promo code NEWMVC takes 20% off your first order in Saudi Arabia: 36.91 SAR became 29.53 in our cart. See what it leaves out and delivery.",
@@ -2968,6 +3072,16 @@
       "en": "No, the store says Riyadh only.",
       "ar": "لا، يذكر المتجر أن التوصيل داخل الرياض فقط."
      }
+    },
+    {
+     "q": {
+      "en": "Is delivery free at Werdah?",
+      "ar": "هل التوصيل مجاني من وردة؟"
+     },
+     "a": {
+      "en": "Yes, inside Riyadh and on the same day.",
+      "ar": "نعم، داخل الرياض وفي اليوم نفسه."
+     }
     }
    ]
   },
@@ -3057,11 +3171,11 @@
    ],
    "h1": {
     "en": "Venicea promo code",
-    "ar": "كود خصم فينيسيا للعطور والمكياج"
+    "ar": "كود خصم متجر فينيسيا للعطور"
    },
    "title": {
     "en": "Venicea Promo Code KSA: F25, 10% Off Perfume",
-    "ar": "كود خصم فينيسيا F25: خصم 10% على العطور"
+    "ar": "كود خصم متجر فينيسيا F25: خصم 10% على العطور"
    },
    "desc": {
     "en": "Venicea promo code F25 takes 10% off perfume and makeup in Saudi Arabia: 736.76 SAR became 663.08 in our cart. Shipping is free from 399 SAR.",
@@ -3220,7 +3334,7 @@
    },
    "title": {
     "en": "Khatoon Promo Code KSA: end, 7% Off Jewellery",
-    "ar": "كود خصم خاتون end: خصم 7% على المجوهرات"
+    "ar": "كود خصم خاتون للمجوهرات end: خصم 7%"
    },
    "desc": {
     "en": "Khatoon promo code end takes 7% off jewellery and accessories in Saudi Arabia above 299 SAR: 337 SAR became 313.42 in our cart. See the returns.",
@@ -3293,11 +3407,11 @@
    ],
    "h1": {
     "en": "Lamaat Al Lolwa promo code",
-    "ar": "كود خصم لمعة اللؤلؤة للذهب"
+    "ar": "كود خصم مجوهرات لمعة اللؤلؤة"
    },
    "title": {
     "en": "Lamaat Al Lolwa Gold Promo Code KSA: WF5, 5%",
-    "ar": "كود خصم لمعة اللؤلؤة WF5: خصم 5% على الذهب"
+    "ar": "كود خصم مجوهرات لمعة اللؤلؤة WF5: خصم 5%"
    },
    "desc": {
     "en": "Lamaat Al Lolwa promo code WF5 takes 5% off gold in Saudi Arabia: 4,258 SAR became 4,045.10 in our cart. See the delivery and the 24-hour returns.",
@@ -3354,6 +3468,16 @@
     }
    ],
    "faq": [
+    {
+     "q": {
+      "en": "Is there cashback at Lamaat Al Lolwa?",
+      "ar": "هل يوجد كاش باك في لمعة اللؤلؤة؟"
+     },
+     "a": {
+      "en": "Yes, the store lists 5% cashback along with the 5% off from WF5. We saw the discount in the cart, not the cashback.",
+      "ar": "نعم، يذكر المتجر كاش باك 5% مع خصم 5% من كود WF5. رأينا الخصم في السلة، ولم نرَ الكاش باك."
+     }
+    },
     {
      "q": {
       "en": "Can I return gold at a branch?",
@@ -3440,6 +3564,16 @@
      "a": {
       "en": "No, it only makes shipping free.",
       "ar": "لا، يجعل الشحن مجانياً فقط."
+     }
+    },
+    {
+     "q": {
+      "en": "What ages does Alesaei Kids sell for?",
+      "ar": "ما الأعمار في العيسائي للأطفال؟"
+     },
+     "a": {
+      "en": "From 6 months to 13 years, girls and boys.",
+      "ar": "من 6 أشهر حتى 13 سنة، للبنات والأولاد."
      }
     }
    ]

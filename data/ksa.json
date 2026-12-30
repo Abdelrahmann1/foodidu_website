@@ -43,7 +43,7 @@
     {"key": "paris-corner", "code": "PC10", "tried": true, "checked": "2026-12-28", "color": ["#1F2A44", "#FFFFFF"], "url": {"en": "https://paris-corner.com/en", "ar": "https://paris-corner.com/ar"}, "name": {"en": "Paris Corner", "ar": "ركن باريس"}, "badge": {"en": ["8%", "off"], "ar": ["8%", "خصم"]}, "offer": {"en": "Perfume, when you pay online. Our cart stopped at 40.25 SAR off.", "ar": "عطور، عند الدفع المسبق. توقف الخصم في سلتنا عند 40.25 ريال."}},
     {"key": "pet-shop", "code": "Saudi", "tried": true, "checked": "2026-12-28", "color": ["#2F6B4F", "#FFFFFF"], "url": {"en": "https://petshop.sa/en", "ar": "https://petshop.sa/ar"}, "name": {"en": "Pet Shop (petshop.sa)", "ar": "دكان الحيوان"}, "badge": {"en": ["11", "SAR off"], "ar": ["11", "ريال خصم"]}, "offer": {"en": "Pet food and supplies. The cart has to pass 100 SAR before tax.", "ar": "طعام ومستلزمات الحيوانات. السلة فوق 100 ريال قبل الضريبة."}},
     {"key": "nad", "code": "2027", "tried": true, "checked": "2026-12-28", "until": "2027-01-16", "color": ["#6B4A2B", "#FFFFFF"], "url": {"en": "https://nad.sa/en/", "ar": "https://nad.sa/"}, "name": {"en": "NAD", "ar": "نَد"}, "badge": {"en": ["Free", "shipping"], "ar": ["شحن", "مجاني"]}, "offer": {"en": "Men's oriental sandals. Until 16 January 2027.", "ar": "أحذية شرقية رجالية. حتى 16 يناير 2027."}},
-    {"key": "shakasa", "code": "SH27", "tried": true, "checked": "2026-12-30", "color": ["#5A3A22", "#FFFFFF"], "url": {"en": "https://shakasa.com/", "ar": "https://shakasa.com/"}, "name": {"en": "Shakasa", "ar": "شكّة"}, "badge": {"en": ["20%", "off"], "ar": ["20%", "خصم"]}, "offer": {"en": "Prayer beads.", "ar": "سبح."}},
+    {"key": "shakasa", "code": "SH27", "tried": true, "checked": "2026-12-30", "color": ["#5A3A22", "#FFFFFF"], "url": {"en": "https://shakasa.com/", "ar": "https://shakasa.com/"}, "name": {"en": "Shakasa", "ar": "شكة"}, "badge": {"en": ["20%", "off"], "ar": ["20%", "خصم"]}, "offer": {"en": "Prayer beads.", "ar": "سبح."}},
     {"key": "sultan-perfumes", "code": "M20", "tried": true, "checked": "2026-12-30", "color": ["#3A2A5C", "#FFFFFF"], "url": {"en": "https://sultanperfumes.net/", "ar": "https://sultanperfumes.net/"}, "name": {"en": "Sultan Perfumes", "ar": "السلطان للعطور"}, "badge": {"en": ["20%", "off"], "ar": ["20%", "خصم"]}, "offer": {"en": "Perfume, when you pay in full. M10 for instalments.", "ar": "عطور، عند الدفع كاملاً. وM10 للتقسيط."}},
     {"key": "mvc-fresh", "code": "NEWMVC", "tried": true, "checked": "2026-12-30", "color": ["#2E7D32", "#FFFFFF"], "url": {"en": "https://mvc-fresh.com/ar", "ar": "https://mvc-fresh.com/ar"}, "name": {"en": "MVC Fresh", "ar": "إم في سي فريش"}, "badge": {"en": ["20%", "off"], "ar": ["20%", "خصم"]}, "offer": {"en": "Meat, poultry and vegetables, on your first order.", "ar": "لحوم ودواجن وخضار، على أول طلب."}},
     {"key": "werdah", "code": "Werdah", "tried": true, "checked": "2026-12-30", "color": ["#B0305C", "#FFFFFF"], "url": {"en": "https://werdah.com/ar", "ar": "https://werdah.com/ar"}, "name": {"en": "Werdah", "ar": "وردة"}, "badge": {"en": ["10%", "off"], "ar": ["10%", "خصم"]}, "offer": {"en": "Flowers and gifts, delivered in Riyadh.", "ar": "ورد وهدايا، والتوصيل داخل الرياض."}},
@@ -85,7 +85,7 @@
     "en": {
       "nav": "Saudi Arabia promo codes",
       "menu": { "all": "All Saudi codes", "stores": "Store codes", "cards": "Al Rajhi card codes",
-        "posts": { "saudi-sales-2027": "Sale dates", "noon-saudi-bank-offers": "noon bank offers", "saudi-supplement-codes": "Vitamins and supplements" }, "icons": { "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store", "saudi-supplement-codes": "bag" },
+        "posts": { "saudi-first-order-codes": "First order codes", "saudi-sales-2027": "Sale dates", "noon-saudi-bank-offers": "noon bank offers", "saudi-supplement-codes": "Vitamins and supplements" }, "icons": { "saudi-first-order-codes": "gift", "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store", "saudi-supplement-codes": "bag" },
         "blurb": "Promo codes for online stores in Saudi Arabia, with their conditions.", "egypt": "Foodidu Egypt" },
       "h1": "Saudi Arabia promo codes",
       "title": "Saudi Arabia Promo Codes: {top} & More",
@@ -117,7 +117,7 @@
     "ar": {
       "nav": "أكواد خصم السعودية",
       "menu": { "all": "كل أكواد السعودية", "stores": "أكواد المتاجر", "cards": "أكواد بطاقات الراجحي",
-        "posts": { "saudi-sales-2027": "مواعيد التخفيضات", "noon-saudi-bank-offers": "عروض البنوك على نون", "saudi-supplement-codes": "أكواد المكملات" }, "icons": { "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store", "saudi-supplement-codes": "bag" },
+        "posts": { "saudi-first-order-codes": "أكواد أول طلب", "saudi-sales-2027": "مواعيد التخفيضات", "noon-saudi-bank-offers": "عروض البنوك على نون", "saudi-supplement-codes": "أكواد المكملات" }, "icons": { "saudi-first-order-codes": "gift", "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store", "saudi-supplement-codes": "bag" },
         "blurb": "أكواد خصم لمتاجر الأونلاين في السعودية، مع شروط كل كود.", "egypt": "Foodidu مصر" },
       "h1": "أكواد خصم السعودية",
       "title": "أكواد خصم السعودية: {top} والمزيد",

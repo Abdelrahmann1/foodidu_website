@@ -1274,9 +1274,17 @@ sub sa_ticket {   # %$o: badge, offer, color, terms (text) and the code_btn fiel
     . ($o->{terms} ? '<details class="sp-terms"><summary>' . T($l, 'b_terms') . icon('plus') . '</summary><p>' . esc($o->{terms}{$l}) . '</p></details>' : '') . '</div></div>';
 }
 sub sp_link { my ($e, $l, $t) = @_; '<a href="' . path_for($l, "/$KSA_SP{ $e->{key} }{slug}/") . qq{">$t</a>} }
-sub sa_strip {   # every other Saudi code, as small tickets
+sub shown_card {   # a code a store shows on its own site ("shown" in ksa.json), with a link to its page
+  my ($e, $l) = @_;
+  my ($x, $y) = map { esc($_) } @{ $e->{badge}{$l} };
+  '<li class="ksa-code" style="--k:' . $e->{color}[0] . ';--on:' . $e->{color}[1] . '"><p class="ksa-pct"><b dir="auto">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . sp_link($e, $l, esc($e->{name}{$l})) . '</h3><p>' . esc($e->{offer}{$l}) . '</p>'
+    . code_btn({ %$e, url => $e->{url}{$l}, category => 'shopping' }, $l) . '</div></li>';
+}
+sub sa_strip {   # every other Saudi code, as small tickets, the stores of the same kind first ("groups" in ksa-pages.json)
   my ($l, $key) = @_;
   my @c = ((map { [$_, brand_url($_, $l)] } grep { sa_brand($_) } @KSA), (map { [$_->{e}, path_for($l, "/$_->{slug}/")] } grep { $_->{live} } @KSA_SP));
+  my %near = map { ($_ => 1) } map { @$_ } grep { grep { $_ eq $key } @$_ } @{ $KSP->{groups} // [] };
+  @c = ((grep { $near{ $_->[0]{key} } } @c), (grep { !$near{ $_->[0]{key} } } @c));
   '<section class="wrap section-tight sp-more" aria-labelledby="sp-more"><div class="sp-more-h"><h2 class="h2" id="sp-more">' . esc($KSP->{text}{$l}{strip}) . '</h2><a href="' . path_for($l, '/ksa/') . '">' . esc($KSP->{text}{$l}{all}) . ' ' . icon('arrow', 'flip') . '</a></div><ul class="sp-strip">'
     . join('', map { my ($e, $u) = @$_; my ($x, $y) = map { esc($_) } @{ $e->{badge}{$l} };
       qq{<li><a href="$u" style="--k:$e->{color}[0];--on:$e->{color}[1]"><span class="sp-chip"><b dir="auto">$x</b><small>$y</small></span><span class="sp-name">} . esc($e->{name}{$l}) . '</span></a></li>' } grep { $_->[0]{key} ne $key } @c) . '</ul></section>';
@@ -1623,12 +1631,13 @@ sub md_html {   # -> (html, [[id, heading html], ...] for the table of contents)
       $st->{links} += @bs;
       push @out, '<ul class="ticket-list post-codes">' . join('', map { map { ticket_li($_, $l) } offers_of($_) } @bs) . '</ul>' if @bs;
     } elsif ($blk =~ /^\[\[ksa:\s*([a-z0-9,\s-]+)\]\]$/) {   # the store's name opens its Saudi page here, or its Saudi site when it has none; a code that left /ksa/ leaves the article too
-      my @k = map { my $k = $_; md_brand($k); grep { $_->{key} eq $k } @KSA } grep { length } split /[\s,]+/, $1;
+      my @k = map { my $k = $_; $KSA_SP{$k} ? (grep { $_->{key} eq $k } @KSA_SHOWN) : md_brand($k) && grep { $_->{key} eq $k } @KSA } grep { length } split /[\s,]+/, $1;
       $st->{links} += @k;
       push @out, '<ul class="ksa-codes post-ksa">' . join('', map {
+        $KSA_SP{ $_->{key} } ? shown_card($_, $l) : do {
         my $b = ref $_->{url} ? { %$_, url => $_->{url}{$l} } : $_;
         ksa_card($b, $l, 'h3', sa_brand($b) ? '<a href="' . brand_url($b, $l) . '">' . esc($b->{name}{$l}) . '</a>'
-          : '<a href="' . esc($b->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}">} . esc($b->{name}{$l}) . ' ' . icon('external') . '</a>')
+          : '<a href="' . esc($b->{url}) . qq{" rel="nofollow sponsored noopener" target="_blank" data-track="brand_link_click" data-brand="$b->{key}">} . esc($b->{name}{$l}) . ' ' . icon('external') . '</a>') }
       } @k) . '</ul>' if @k;
     } elsif ($blk =~ /^\[\[amazon(?::\s*([A-Za-z0-9,\s]+))?\]\]$/) {   # only products the owner picked: an ASIN that is not in amazon-picks.json stops the build
       my @all = @{ $PICKS->{items} // [] };
@@ -2440,9 +2449,7 @@ HTML
     my $ntried = grep { $_->{tried} } @KSA_SHOWN;
     die "ksa.json: in \"shown\" the tried codes come first\n" if grep { !$_->{tried} } @KSA_SHOWN[0 .. $ntried - 1];
     my $shown = @KSA_SHOWN ? '<section class="wrap section-tight" aria-labelledby="ksa-shown"><div class="section-head"><h2 class="h2" id="ksa-shown">' . esc($k->{shown}) . '</h2><p>' . esc(($ntried ? $k->{shownT} : $k->{shownP}) =~ s/\{date\}/$seen/r =~ s/\{rest\}/@KSA_SHOWN - $ntried/er) . '</p></div><ul class="ksa-codes">' . join('', map {
-      my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
-      '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="auto">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . sp_link($_, $l, esc($_->{name}{$l})) . '</h3><p>' . esc($_->{offer}{$l}) . '</p>'
-      . code_btn({ %$_, url => $_->{url}{$l}, category => 'shopping' }, $l) . '</div></li>'
+      shown_card($_, $l)
     } @KSA_SHOWN) . '</ul></section>' : '';
     my $steps = join '', map { $sn++; '<li class="step"><span class="num" aria-hidden="true">' . ($l eq 'ar' ? (qw(١ ٢ ٣))[$sn - 1] : $sn) . '</span><h3>' . esc($_->[0]) . '</h3><p>' . esc($_->[1]) . '</p></li>' } @{ $k->{steps} };
     my $body = <<"HTML";
