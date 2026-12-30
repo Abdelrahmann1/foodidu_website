@@ -2439,7 +2439,7 @@ HTML
     my $seen = @seen ? join(' - ', map { fmt_date($l, $_) } $seen[0], ($seen[-1] ne $seen[0] ? $seen[-1] : ())) : '';
     my $ntried = grep { $_->{tried} } @KSA_SHOWN;
     die "ksa.json: in \"shown\" the tried codes come first\n" if grep { !$_->{tried} } @KSA_SHOWN[0 .. $ntried - 1];
-    my $shown = @KSA_SHOWN ? '<section class="wrap section-tight" aria-labelledby="ksa-shown"><div class="section-head"><h2 class="h2" id="ksa-shown">' . esc($k->{shown}) . '</h2><p>' . esc(($ntried ? $k->{shownT} : $k->{shownP}) =~ s/\{date\}/$seen/r =~ s/\{m\}/$ntried/r) . '</p></div><ul class="ksa-codes">' . join('', map {
+    my $shown = @KSA_SHOWN ? '<section class="wrap section-tight" aria-labelledby="ksa-shown"><div class="section-head"><h2 class="h2" id="ksa-shown">' . esc($k->{shown}) . '</h2><p>' . esc(($ntried ? $k->{shownT} : $k->{shownP}) =~ s/\{date\}/$seen/r =~ s/\{rest\}/@KSA_SHOWN - $ntried/er) . '</p></div><ul class="ksa-codes">' . join('', map {
       my ($x, $y) = map { esc($_) } @{ $_->{badge}{$l} };
       '<li class="ksa-code" style="--k:' . $_->{color}[0] . ';--on:' . $_->{color}[1] . '"><p class="ksa-pct"><b dir="auto">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . sp_link($_, $l, esc($_->{name}{$l})) . '</h3><p>' . esc($_->{offer}{$l}) . '</p>'
       . code_btn({ %$_, url => $_->{url}{$l}, category => 'shopping' }, $l) . '</div></li>'
