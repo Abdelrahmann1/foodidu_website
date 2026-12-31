@@ -26,7 +26,7 @@ my $FORM_URL = $ENV{FORM_URL} || 'https://script.google.com/macros/s/AKfycbyxKza
 my $SITE_API = $ENV{SITE_API} || 'https://app.foodidu.com/api/site/v1';
 my @SOCIAL = (
   ['whatsapp',  'WhatsApp',  'https://whatsapp.com/channel/0029VbDn2NXK0IBiEFwKWp25'],
-  ['facebook',  'Facebook',  'https://www.facebook.com/Foodidu.EG'],
+  ['facebook',  'Facebook',  'https://www.facebook.com/foodidu.official'],
   ['instagram', 'Instagram', 'https://www.instagram.com/foodidu_official'],
   ['tiktok',    'TikTok',    'https://www.tiktok.com/@foodidu_'],
   ['linkedin',  'LinkedIn',  'https://www.linkedin.com/company/foodidu/'],
