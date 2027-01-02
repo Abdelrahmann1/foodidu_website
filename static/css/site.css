@@ -2018,7 +2018,17 @@ main:not(:has(#of-t)) .of-hero .xmas-didu { bottom: -46px; width: 122px; height:
   .ksa-steps .step h3 { font-size: 1.2rem; margin: 0; }
   .ksa-steps .step p { font-size: .92rem; line-height: 1.5; }
 }
-.ksa-in h3 { font-size: 1.45rem; line-height: 1.2; }
+.ksa-in h3, .ksa-in h4 { font-size: 1.45rem; line-height: 1.2; }
+.ksa-in h4 a { text-decoration: none; }
+.ksa-in h4 a:hover { text-decoration: underline; }
+.ksa-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.ksa-cat { font-size: 1.35rem; line-height: 1.3; margin: 22px 0 10px; scroll-margin-top: 90px; }
+@media (max-width: 760px) {
+  .ksa-cats { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 2px 16px; scrollbar-width: none; }
+  .ksa-cats::-webkit-scrollbar { display: none; }
+  .ksa-cats .chip { flex: none; }
+  .ksa-cat { font-size: 1.25rem; margin: 18px 0 8px; }
+}
 .ksa-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nf-seen { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .92rem; font-weight: 600; }
 .nf-seen .icon { width: 18px; height: 18px; }

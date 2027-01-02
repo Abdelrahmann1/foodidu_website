@@ -344,7 +344,7 @@ my %S = (
   h_lede => 'Copy promo codes for KFC, Pizza Hut, Rabbit, noon and more, with the conditions spelled out before you order. Free, no sign-up.',
   h_lede_of => 'Promo codes for KFC, Pizza Hut, Rabbit, noon and more, plus {n} at restaurants, with the conditions spelled out before you order. Free, no sign-up.',
   h_fact_free => 'Free, no sign-up', h_top => 'Picked for you', h_orbit => 'Popular brands on Foodidu',
-  h_cats => 'Browse codes and offers', h_c_offers => 'Restaurant offers', h_c_restaurants => 'Restaurant codes', h_c_groceries => 'Grocery codes', h_c_shopping => 'Shopping codes', h_c_first => 'First order codes', h_c_link => 'Got a product link?',
+  h_cats => 'Browse codes and offers', h_c_offers => 'Restaurant offers', h_c_restaurants => 'Restaurant codes', h_c_groceries => 'Grocery codes', h_c_shopping => 'Shopping codes', h_c_first => 'First order codes', h_c_ksa => 'Saudi codes', h_c_link => 'Got a product link?',
   h_feat_eyebrow => 'Featured codes', h_feat_title => 'Our top codes', h_feat_sub => 'Tap a code to copy it, then paste it at checkout.', h_see_all => 'See all {n} codes',
   h_brands_eyebrow => 'Brands', h_brands_title => 'Every brand on Foodidu', h_brands_sub => 'Tap a brand to see its codes and how to use them.',
   home_logo => 'Foodidu home', menu_more => 'Get the app, free',
@@ -608,7 +608,7 @@ my %S = (
   h_lede => 'انسخ أكواد خصم كنتاكي وبيتزا هت ورابيت ونون وغيرها، مع توضيح الشروط قبل أن تطلب. مجاناً وبدون تسجيل.',
   h_lede_of => 'أكواد خصم كنتاكي وبيتزا هت ورابيت ونون وغيرها، ومعها {n} على المطاعم، والشروط واضحة قبل أن تطلب. مجاناً وبدون تسجيل.',
   h_fact_free => 'مجاني وبدون تسجيل', h_top => 'اخترناها لك', h_orbit => 'براندات مشهورة على Foodidu',
-  h_cats => 'تصفّح الأكواد والعروض', h_c_offers => 'عروض المطاعم', h_c_restaurants => 'أكواد مطاعم', h_c_groceries => 'أكواد بقالة', h_c_shopping => 'أكواد تسوق', h_c_first => 'أكواد أول طلب', h_c_link => 'عندك لينك منتج؟',
+  h_cats => 'تصفّح الأكواد والعروض', h_c_offers => 'عروض المطاعم', h_c_restaurants => 'أكواد مطاعم', h_c_groceries => 'أكواد بقالة', h_c_shopping => 'أكواد تسوق', h_c_first => 'أكواد أول طلب', h_c_ksa => 'أكواد السعودية', h_c_link => 'عندك لينك منتج؟',
   h_feat_eyebrow => 'أكواد مختارة', h_feat_title => 'أقوى الأكواد عندنا', h_feat_sub => 'اضغط على الكود لنسخه، ثم الصقه عند الدفع.', h_see_all => 'عرض كل الأكواد ({n})',
   h_brands_eyebrow => 'العلامات التجارية', h_brands_title => 'كل العلامات على Foodidu', h_brands_sub => 'اضغط على أي علامة لترى أكوادها وطريقة استخدامها.',
   home_logo => 'الصفحة الرئيسية لـ Foodidu', menu_more => 'حمّل التطبيق مجانًا',
@@ -1275,9 +1275,9 @@ sub sa_ticket {   # %$o: badge, offer, color, terms (text) and the code_btn fiel
 }
 sub sp_link { my ($e, $l, $t) = @_; '<a href="' . path_for($l, "/$KSA_SP{ $e->{key} }{slug}/") . qq{">$t</a>} }
 sub shown_card {   # a code a store shows on its own site ("shown" in ksa.json), with a link to its page
-  my ($e, $l) = @_;
+  my ($e, $l, $h, $add) = @_; $h //= 'h3';
   my ($x, $y) = map { esc($_) } @{ $e->{badge}{$l} };
-  '<li class="ksa-code" style="--k:' . $e->{color}[0] . ';--on:' . $e->{color}[1] . '"><p class="ksa-pct"><b dir="auto">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in"><h3>' . sp_link($e, $l, esc($e->{name}{$l})) . '</h3><p>' . esc($e->{offer}{$l}) . '</p>'
+  '<li class="ksa-code" style="--k:' . $e->{color}[0] . ';--on:' . $e->{color}[1] . '"><p class="ksa-pct"><b dir="auto">' . $x . '</b> <span>' . $y . '</span></p><div class="ksa-in">' . "<$h>" . sp_link($e, $l, esc($e->{name}{$l})) . "</$h><p>" . esc($e->{offer}{$l}) . ($add ? ' <b>' . esc($add) . '</b>' : '') . '</p>'
     . code_btn({ %$e, url => $e->{url}{$l}, category => 'shopping' }, $l) . '</div></li>';
 }
 sub sa_strip {   # every other Saudi code, as small tickets, the stores of the same kind first ("groups" in ksa-pages.json)
@@ -2265,7 +2265,7 @@ for my $l (@LANGS) {
     my $chip = sub { my ($url, $ic, $k, $n) = @_; qq{<a class="chip" href="$url">} . icon($ic) . T($l, "h_c_$k") . ($n ? qq{ <span class="n">$n</span>} : '') . '</a>' };
     my $chips = join '', ($OF ? $chip->(path_for($l, '/offers/'), 'fork', 'offers', of_all_n()) : ()),
       (map { $chip->("$codes#$_", $CATICON{$_} eq 'fork' ? 'tag' : $CATICON{$_}, $_, count_cat($_)) } @CATS),
-      (@FO ? $chip->(path_for($l, '/first-order-promo-codes/'), 'gift', 'first', scalar @FO) : ()), $chip->(path_for($l, '/code-finder/'), 'search', 'link');
+      (@FO ? $chip->(path_for($l, '/first-order-promo-codes/'), 'gift', 'first', scalar @FO) : ()), (@KSA ? $chip->(path_for($l, '/ksa/'), 'pin', 'ksa', @KSA + @KSA_SHOWN + @KSA_APPS) : ()), $chip->(path_for($l, '/code-finder/'), 'search', 'link');
     # top codes: the brands marked "featured" with as many restaurants among them, in turns, filled up to whole rows of four. On a
     # phone the hero's three cards are right above, so the list leaves them out there and shows the codes that follow instead.
     my @top = grep { $_->{featured} } @BRANDS;
@@ -2432,7 +2432,7 @@ HTML
     my $last = pop @names;
     my $list = @names ? join($l eq 'ar' ? ' و' : ', ', @names) . ($l eq 'ar' ? ' و' : ' and ') . $last : $last;
     my @t3 = map { $_->{name}{$l} } grep { defined } @KSA[0 .. 2]; my $top = $l eq 'ar' ? join(' و', @t3) : join(', ', @t3);
-    my $fill = sub { my $s = shift; my $n = ncodes($l, scalar @KSA); $s =~ s/\{list\}/$list/g; $s =~ s/\{top\}/$top/g; my $all = ncodes($l, @KSA + @KSA_SHOWN + @KSA_APPS); $s =~ s/\{all\}/$all/g; $s =~ s/\{n\}/$n/g; $s };
+    my $fill = sub { my $s = shift; my $n = ncodes($l, scalar @KSA); $s =~ s/\{list\}/$list/g; $s =~ s/\{top\}/$top/g; my $all = ncodes($l, @KSA + @KSA_SHOWN + @KSA_APPS); $s =~ s/\{all\}/$all/g; my $tried = @KSA + grep { $_->{tried} } @KSA_SHOWN; $s =~ s/\{tried\}/$tried/g; $s =~ s/\{n\}/$n/g; $s };
     my @ks = map { my $b = $_; ref $b->{url} ? { %$b, url => $b->{url}{$l} } : $b } @KSA;
     my @qa = map { [esc($_->{q}), esc($_->{a})] } grep { my $q = $_; !defined $q->{apps} || !$q->{apps} == !(grep { $_->{key} eq 'hungerstation' } @KSA_APPS) } grep { my $q = $_; !$q->{brand} || grep { $_->{key} eq $q->{brand} } @KSA } @{ $k->{qa} };
     my $sn = 0;
@@ -2448,9 +2448,12 @@ HTML
     my $seen = @seen ? join(' - ', map { fmt_date($l, $_) } $seen[0], ($seen[-1] ne $seen[0] ? $seen[-1] : ())) : '';
     my $ntried = grep { $_->{tried} } @KSA_SHOWN;
     die "ksa.json: in \"shown\" the tried codes come first\n" if grep { !$_->{tried} } @KSA_SHOWN[0 .. $ntried - 1];
-    my $shown = @KSA_SHOWN ? '<section class="wrap section-tight" aria-labelledby="ksa-shown"><div class="section-head"><h2 class="h2" id="ksa-shown">' . esc($k->{shown}) . '</h2><p>' . esc(($ntried ? $k->{shownT} : $k->{shownP}) =~ s/\{date\}/$seen/r =~ s/\{rest\}/@KSA_SHOWN - $ntried/er) . '</p></div><ul class="ksa-codes">' . join('', map {
-      shown_card($_, $l)
-    } @KSA_SHOWN) . '</ul></section>' : '';
+    my %in; $in{$_}++ for map { @{ $_->{keys} } } @{ $KSA->{cats} };
+    for (@KSA_SHOWN) { die "ksa.json: \"$_->{key}\" has to be in one of the \"cats\"\n" unless ($in{ $_->{key} } // 0) == 1 }
+    my @cats = grep { @{ $_->{on} } } map { my $c = $_; my %c = map { ($_ => 1) } @{ $c->{keys} }; +{ %$c, on => [grep { $c{ $_->{key} } } @KSA_SHOWN] } } @{ $KSA->{cats} };   # a group whose codes have all ended leaves the page
+    my $shown = @KSA_SHOWN ? '<section class="wrap section-tight" aria-labelledby="ksa-shown"><div class="section-head"><h2 class="h2" id="ksa-shown">' . esc($k->{shown}) . '</h2>' . ($ntried == @KSA_SHOWN ? '' : '<p>' . esc(($ntried ? $k->{shownT} : $k->{shownP}) =~ s/\{date\}/$seen/r) . '</p>') . '</div>'
+      . '<nav class="ksa-cats" aria-label="' . esc($k->{shown}) . '">' . join('', map { qq{<a class="chip" href="#ksa-$_->{id}">} . esc($_->{short}{$l}) . ' <span class="n">' . @{ $_->{on} } . '</span></a>' } @cats) . '</nav>'
+      . join('', map { qq{<h3 class="ksa-cat" id="ksa-$_->{id}">} . esc($_->{$l}) . '</h3><ul class="ksa-codes">' . join('', map { shown_card($_, $l, 'h4', $ntried && !$_->{tried} ? $k->{untried} : '') } @{ $_->{on} }) . '</ul>' } @cats) . '</section>' : '';
     my $steps = join '', map { $sn++; '<li class="step"><span class="num" aria-hidden="true">' . ($l eq 'ar' ? (qw(١ ٢ ٣))[$sn - 1] : $sn) . '</span><h3>' . esc($_->[0]) . '</h3><p>' . esc($_->[1]) . '</p></li>' } @{ $k->{steps} };
     my $body = <<"HTML";
 <section class="page-hero ksa-hero">
@@ -2474,10 +2477,12 @@ $apps
 </section>
 HTML
     my $i = 0;
-    layout(lang => $l, key => '/ksa/', title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->($k->{desc}), locale => "${l}_SA", lastmod => (sort { $a cmp $b } mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
+    my @list = ((map { [$_->{name}{$l}, brand_url($_, $l)] } @ks), (map { [$_->{name}{$l}, path_for($l, "/$KSA_SP{ $_->{key} }{slug}/")] } (map { @{ $_->{on} } } @cats), @KSA_APPS));   # every code of the page, in its order
+    layout(lang => $l, key => '/ksa/', crumbs => [[T($l, 'home'), path_for($l, '/')], [$k->{h1}, $k_url]],   # for Google only: the page itself shows no way to the Egyptian pages
+      title => $fill->($k->{title}) . ' | Foodidu', desc => $fill->($k->{desc}), locale => "${l}_SA", lastmod => (sort { $a cmp $b } mdate($KSA_FILE), map { $_->{switched} // () } values %ENDED)[-1],
       body => $body, sa => 1, pagetype => 'CollectionPage', og => "/img/og/ksa-$l.png", about => { '@type' => 'Country', name => $l eq 'ar' ? 'السعودية' : 'Saudi Arabia' },
-      ld => [ { '@type' => 'ItemList', name => $k->{h1}, numberOfItems => scalar @ks,
-        itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->{name}{$l}, url => absu(brand_url($_, $l)) } } @ks ] }, faq_ld(@qa) ]);
+      ld => [ { '@type' => 'ItemList', name => $k->{h1}, numberOfItems => scalar @list,
+        itemListElement => [ map { { '@type' => 'ListItem', position => ++$i, name => $_->[0], url => absu($_->[1]) } } @list ] }, faq_ld(@qa) ]);
   }
 
   # ---------- one page for each store and bank code of /ksa/ that is not in brands.json (data/ksa-pages.json)

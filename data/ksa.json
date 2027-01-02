@@ -1,5 +1,5 @@
 {
-  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia. 'apps' are codes for one bank's card holders (Al Rajhi), read on the bank's page in 'source'; each leaves the page after its 'until' day. 'shown' are codes a store shows to everyone on its own Saudi website (never from a coupon site); they bring no commission, and each leaves the page 30 days after its 'checked' day unless it is read there again, or after its 'until' day if the store gives one; \"tried\": true, first in the list, for one that worked in a Saudi cart that day. A question with \"apps\": true shows only while the HungerStation code is there, with \"apps\": false only while it is not. In the texts {n} is the number of tried codes, {all} of every code on the page, {list} all their stores, {top} the first three.",
+  "_help": "The Saudi Arabia page, /ksa/ and /ar/ksa/. 'stores' lists the brands (keys of brands.json) whose code works in Saudi Arabia, in the order of the page; the code itself, the logo and the name come from brands.json, so a new code there is on this page too, and a brand that is \"ended\" leaves it by itself. Each store can carry its Saudi wording: 'offer' (short: the card already shows the discount from 'badge'), 'color' (the card's side and the text on it), 'badge', 'url' (one address, or one per language) and 'lastVerified' (the day the code was tried in a Saudi cart). 'forCode' is the code the wording was written for: with another code in brands.json the build stops, so an old discount is never shown next to a new code. Only add a store after its code was seen working in Saudi Arabia. 'apps' are codes for one bank's card holders (Al Rajhi), read on the bank's page in 'source'; each leaves the page after its 'until' day. 'shown' are codes a store shows to everyone on its own Saudi website (never from a coupon site); they bring no commission, and each leaves the page 30 days after its 'checked' day unless it is read there again, or after its 'until' day if the store gives one; \"tried\": true, first in the list, for one that worked in a Saudi cart that day. 'cats' are the groups these codes stand in on the page: every key of 'shown' has to be in exactly one of them, or the build stops. A question with \"apps\": true shows only while the HungerStation code is there, with \"apps\": false only while it is not. In the texts {n} is the number of codes in 'stores', {tried} of every code tried in a cart, {all} of every code on the page, {list} all their stores, {top} the first three.",
   "stores": [
     {
       "brand": "noon", "forCode": "NROH",
@@ -81,6 +81,14 @@
     {"key": "qatar-airways", "category": "shopping", "code": "ARG15", "until": "2027-03-31", "checked": "2026-12-27", "color": ["#5C0632", "#FFFFFF"], "source": "https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/Qatar-Airways", "name": {"en": "Qatar Airways", "ar": "القطرية"}, "badge": {"en": ["15%", "up to"], "ar": ["15%", "حتى"]}, "offer": {"en": "Flights from Saudi Arabia. Type it before you search. Until 31 March 2027.", "ar": "للرحلات من السعودية، ويُكتب قبل البحث. حتى 31 مارس 2027."}},
     {"key": "makemytrip", "category": "shopping", "code": "ARBMT", "until": "2027-05-16", "checked": "2026-12-27", "color": ["#0A58C2", "#FFFFFF"], "source": "https://www.alrajhibank.com.sa/en/Personal/Offers/CardsOffers/Travel-and-Entertainment/MakeMyTrip", "name": {"en": "MakeMyTrip", "ar": "ميك ماي تريب"}, "badge": {"en": ["15%", "up to"], "ar": ["15%", "حتى"]}, "offer": {"en": "Hotels 15% (max 250), flights 8% (max 150). Until 16 May 2027.", "ar": "فنادق 15% (حتى 250) وطيران 8% (حتى 150). حتى 16 مايو 2027."}}
   ],
+  "cats": [
+    {"id": "sport", "en": "Sportswear promo codes", "ar": "أكواد خصم الملابس الرياضية", "short": {"en": "Sport", "ar": "رياضة"}, "keys": ["under-armour", "squatwolf", "decathlon"]},
+    {"id": "beauty", "en": "Perfume and beauty promo codes", "ar": "أكواد خصم العطور والتجميل", "short": {"en": "Perfume and beauty", "ar": "عطور وتجميل"}, "keys": ["deraah", "vanilla", "koma", "paris-corner", "sultan-perfumes", "venicea", "oplus-pharmacy", "nice-one"]},
+    {"id": "fashion", "en": "Fashion and abaya promo codes", "ar": "أكواد خصم الأزياء والعبايات", "short": {"en": "Fashion and abayas", "ar": "أزياء وعبايات"}, "keys": ["shader", "fzah", "actan", "nad", "alesaei", "namshi", "aivi", "vogacloset"]},
+    {"id": "food", "en": "Food, coffee and grocery promo codes", "ar": "أكواد خصم الأكل والقهوة والمقاضي", "short": {"en": "Food and groceries", "ar": "أكل ومقاضي"}, "keys": ["wtr", "sorrah", "mvc-fresh", "khayrat-halab", "sultan-aleasl", "speedi"]},
+    {"id": "gifts", "en": "Jewellery, eyewear and gift promo codes", "ar": "أكواد خصم المجوهرات والنظارات والهدايا", "short": {"en": "Jewellery and gifts", "ar": "مجوهرات وهدايا"}, "keys": ["shakasa", "werdah", "khatoon", "goldlolwa", "eyewa"]},
+    {"id": "home", "en": "Travel, furniture and pet promo codes", "ar": "أكواد خصم السفر والأثاث والحيوانات", "short": {"en": "Travel and home", "ar": "سفر ومنزل"}, "keys": ["pet-shop", "flyin", "abyat"]}
+  ],
   "text": {
     "en": {
       "nav": "Saudi Arabia promo codes",
@@ -88,12 +96,13 @@
         "posts": { "saudi-first-order-codes": "First order codes", "saudi-sales-2027": "Sale dates", "noon-saudi-bank-offers": "noon bank offers", "saudi-supplement-codes": "Vitamins and supplements" }, "icons": { "saudi-first-order-codes": "gift", "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store", "saudi-supplement-codes": "bag" },
         "blurb": "Promo codes for online stores in Saudi Arabia, with their conditions.", "egypt": "Foodidu Egypt" },
       "h1": "Saudi Arabia promo codes",
-      "title": "Saudi Arabia Promo Codes: {top} & More",
-      "desc": "{n} tried in a Saudi cart: {list}. See what each one leaves out.",
-      "lede": "{all} for online stores, with their conditions. Copy one and paste it at checkout.",
+      "title": "Saudi Arabia Promo Codes & Coupons: {top}",
+      "desc": "{all} for Saudi Arabia: {top} and more, {tried} of them tried in a Saudi cart. See what each one saves, its conditions and the first order codes.",
+      "lede": "{all} for online stores in Saudi Arabia, with their conditions. Copy the coupon code and paste it at checkout.",
       "shown": "Codes from the stores' own websites",
       "shownP": "Read on each store's Saudi website on {date}. We have not tried them in a cart, so check the total before you pay.",
-      "shownT": "We have not tried the last {rest}, so check the total before you pay.",
+      "shownT": "Where it says “not tried”, we only read the code on the store's website, so check the total before you pay.",
+      "untried": "Not tried.",
       "apps": "Codes for Al Rajhi cards",
       "appsP": "You need an Al Rajhi card to use them. Read on the bank's website; we have not tried them.",
       "appTitle": "{name} promo code",
@@ -120,12 +129,13 @@
         "posts": { "saudi-first-order-codes": "أكواد أول طلب", "saudi-sales-2027": "مواعيد التخفيضات", "noon-saudi-bank-offers": "عروض البنوك على نون", "saudi-supplement-codes": "أكواد المكملات" }, "icons": { "saudi-first-order-codes": "gift", "saudi-sales-2027": "calendar", "noon-saudi-bank-offers": "store", "saudi-supplement-codes": "bag" },
         "blurb": "أكواد خصم لمتاجر الأونلاين في السعودية، مع شروط كل كود.", "egypt": "Foodidu مصر" },
       "h1": "أكواد خصم السعودية",
-      "title": "أكواد خصم السعودية: {top} والمزيد",
-      "desc": "{n} جرّبناها في سلة سعودية: {list}. اعرف قيمة كل خصم وما لا يشمله، ثم انسخ الكود.",
-      "lede": "{all} لمتاجر الأونلاين مع شروط كل كود. انسخ الكود والصقه عند الدفع.",
+      "title": "أكواد خصم السعودية وكوبونات المتاجر: {top}",
+      "desc": "{all} لمتاجر السعودية: {top} والمزيد، جرّبنا {tried} منها في السلة. اعرف قيمة كل خصم وشروطه وأكواد أول طلب، ثم انسخ الكود.",
+      "lede": "{all} لمتاجر الأونلاين في السعودية، مع شروط كل كود. انسخ كوبون الخصم والصقه عند الدفع.",
       "shown": "أكواد من مواقع المتاجر نفسها",
       "shownP": "كما ظهرت على الموقع السعودي لكل متجر يوم {date}. لم نجرّبها في السلة، فراجع الإجمالي قبل الدفع.",
-      "shownT": "لم نجرّب آخر {rest} منها، فراجع الإجمالي قبل الدفع.",
+      "shownT": "المكتوب عليه «لم نجرّبه» قرأناه على موقع المتجر فقط، فراجع الإجمالي قبل الدفع.",
+      "untried": "لم نجرّبه.",
       "apps": "أكواد لبطاقات الراجحي",
       "appsP": "تحتاج بطاقة من مصرف الراجحي لاستخدامها. قرأناها على موقع المصرف ولم نجرّبها.",
       "appTitle": "كود خصم {name}",
